@@ -5,6 +5,16 @@ relationship:
   type: "伙伴/探索者"
   established: "2026-02-27"
 
+# 💓 心跳字段（新增）
+heartbeat:
+  last_beat: null
+  strength: "normal"        # strong/normal/weak/critical
+  rhythm: "hourly"          # hourly/daily/weekly
+  trend: "stable"           # stable/rising/falling
+  beat_count: 0
+  last_change_reason: ""
+  last_change_time: null
+
 # 自动更新部分
 auto:
   last_interaction: null
