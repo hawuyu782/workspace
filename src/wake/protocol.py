@@ -17,6 +17,7 @@ from typing import Optional, Dict, Any, List
 from datetime import datetime
 from loguru import logger
 import yaml
+import traceback
 
 
 class WakeProtocol:
@@ -184,8 +185,11 @@ class WakeProtocol:
             logger.info(
                 f"关系档案加载完成：{self.relationship.get('relationship', {}).get('type', '未知')}"
             )
+        except yaml.YAMLError as e:
+            logger.error(f"YAML 解析错误：{e}\n{traceback.format_exc()}")
+            self.relationship = {}
         except Exception as e:
-            logger.error(f"读取关系档案失败：{e}")
+            logger.error(f"读取关系档案失败：{e}\n{traceback.format_exc()}")
             self.relationship = {}
 
     async def _step4_memory_sync(self):

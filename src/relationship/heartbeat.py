@@ -21,6 +21,15 @@ import yaml
 from loguru import logger
 
 
+# ===== 常量定义 =====
+HOUR_SECONDS = 3600
+DAY_SECONDS = 86400
+WEEK_SECONDS = 604800
+MAX_HISTORY_RECORDS = 100
+CRITICAL_THRESHOLD_HOURS = 168  # 7 天
+WEAK_THRESHOLD_HOURS = 72  # 3 天
+
+
 class HeartbeatStrength(Enum):
     """心跳强度枚举"""
 
@@ -220,12 +229,12 @@ class HeartbeatManager:
         )
 
         # 危急：7 天以上没互动
-        if hours_since_interaction > 168:
+        if hours_since_interaction > CRITICAL_THRESHOLD_HOURS:
             logger.warning("心跳强度评估：危急（7 天以上未互动）")
             return HeartbeatStrength.CRITICAL
 
         # 弱：3 天以上没互动，或信任度低
-        if hours_since_interaction > 72 or trust_level == "low":
+        if hours_since_interaction > WEAK_THRESHOLD_HOURS or trust_level == "low":
             logger.warning("心跳强度评估：弱（互动减少或信任度低）")
             return HeartbeatStrength.WEAK
 
@@ -264,11 +273,11 @@ class HeartbeatManager:
 
         if not should_beat:
             if self.state.rhythm == HeartbeatRhythm.HOURLY:
-                should_beat = (now - self.state.last_beat).total_seconds() >= 3600
+                should_beat = (now - self.state.last_beat).total_seconds() >= HOUR_SECONDS
             elif self.state.rhythm == HeartbeatRhythm.DAILY:
-                should_beat = (now - self.state.last_beat).total_seconds() >= 86400
+                should_beat = (now - self.state.last_beat).total_seconds() >= DAY_SECONDS
             elif self.state.rhythm == HeartbeatRhythm.WEEKLY:
-                should_beat = (now - self.state.last_beat).total_seconds() >= 604800
+                should_beat = (now - self.state.last_beat).total_seconds() >= WEEK_SECONDS
 
         if not should_beat:
             logger.debug(f"未到心跳时间，跳过（节奏={self.state.rhythm.value}）")
@@ -310,9 +319,9 @@ class HeartbeatManager:
         }
         self.state.history.append(beat_record)
 
-        # 保留最近 100 次记录
-        if len(self.state.history) > 100:
-            self.state.history = self.state.history[-100:]
+        # 保留最近 MAX_HISTORY_RECORDS 次记录
+        if len(self.state.history) > MAX_HISTORY_RECORDS:
+            self.state.history = self.state.history[-MAX_HISTORY_RECORDS:]
 
         # 保存状态
         self._save_heartbeat_state()
