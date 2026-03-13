@@ -136,15 +136,18 @@ class RelationshipManager:
 
     # ===== 自动更新方法 =====
 
-    def increment_conversation(self):
+    def increment_conversation(self) -> None:
         """增加对话轮数"""
-        if self.relationship:
-            current = self.relationship.auto.get("total_conversations", 0)
-            self.relationship.auto["total_conversations"] = current + 1
-            self.relationship.auto["last_interaction"] = datetime.now().isoformat()
-            logger.debug(f"对话轮数 +1: {current + 1}")
+        if not self.relationship:
+            logger.warning("无法更新对话计数：关系数据未加载")
+            return
+            
+        current = self.relationship.auto.get("total_conversations", 0)
+        self.relationship.auto["total_conversations"] = current + 1
+        self.relationship.auto["last_interaction"] = datetime.now().isoformat()
+        logger.debug(f"对话轮数 +1: {current} -> {current + 1}")
 
-    def update_response_time(self, response_time_seconds: float):
+    def update_response_time(self, response_time_seconds: float) -> None:
         """更新平均响应时间"""
         if self.relationship:
             current_avg = self.relationship.auto.get("avg_response_time")
@@ -159,7 +162,7 @@ class RelationshipManager:
                 f"平均响应时间：{self.relationship.auto['avg_response_time']:.2f}s"
             )
 
-    def add_hot_topic(self, topic: str):
+    def add_hot_topic(self, topic: str) -> None:
         """添加热门话题"""
         if self.relationship:
             hot_topics = self.relationship.auto.get("hot_topics", [])
@@ -172,7 +175,7 @@ class RelationshipManager:
 
     def add_milestone(
         self, date: str, event: str, impact: str, confirmed_by: List[str]
-    ):
+    ) -> None:
         """
         添加里程碑
 
@@ -194,7 +197,9 @@ class RelationshipManager:
             )
             logger.info(f"里程碑已添加：{event}")
 
-    def add_contract(self, contract_id: str, description: str, confirmed_by: List[str]):
+    def add_contract(
+        self, contract_id: str, description: str, confirmed_by: List[str]
+    ) -> None:
         """
         添加关系契约
 
@@ -220,7 +225,7 @@ class RelationshipManager:
         stage: str,
         trust_level: Optional[str] = None,
         rapport_level: Optional[str] = None,
-    ):
+    ) -> None:
         """
         更新成长阶段
 

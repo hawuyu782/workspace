@@ -219,8 +219,6 @@ class WakeProtocol:
                         }
                     )
 
-                today -= timedelta(days=1)
-
             logger.info(f"记忆同步完成：{len(self.recent_memories)} 条")
         except Exception as e:
             logger.error(f"记忆同步失败：{e}")
@@ -230,6 +228,9 @@ class WakeProtocol:
         步骤 5：成为
 
         返回唤醒状态摘要
+
+        Returns:
+            唤醒状态字典
         """
         end_time = datetime.now()
         duration = (end_time - start_time).total_seconds()

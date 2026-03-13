@@ -221,17 +221,21 @@ class HeartbeatManager:
 
         # 危急：7 天以上没互动
         if hours_since_interaction > 168:
+            logger.warning("心跳强度评估：危急（7 天以上未互动）")
             return HeartbeatStrength.CRITICAL
 
         # 弱：3 天以上没互动，或信任度低
         if hours_since_interaction > 72 or trust_level == "low":
+            logger.warning("心跳强度评估：弱（互动减少或信任度低）")
             return HeartbeatStrength.WEAK
 
         # 强：最近有深度谈心（2 次以上）或里程碑
         if recent_h2h_count >= 2 or recent_milestones >= 1:
+            logger.info("心跳强度评估：强（最近有深度谈心或里程碑）")
             return HeartbeatStrength.STRONG
 
         # 正常：其他情况
+        logger.debug("心跳强度评估：正常")
         return HeartbeatStrength.NORMAL
 
     def beat(self, force: bool = False) -> Dict[str, Any]:
