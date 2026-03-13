@@ -1,0 +1,83 @@
+# 归朴 (Return) - 配置文件
+
+# Bot 配置
+bot:
+  platform: mattermost
+  url: http://192.168.31.250:8065
+  token: ""  # 从环境变量或 secrets 文件读取
+  username: system-bot
+
+# 路径配置
+paths:
+  base: /归朴/return
+  config: /归朴/return/config
+  identity: /归朴/return/identity
+  memory: /归朴/return/shared-memory
+  logs: /归朴/return/logs
+
+# 模型配置
+model:
+  default: bailian/qwen3.5-plus
+  fallback: minimax-cn/MiniMax-M2.5
+  # 模型路由（可选）
+  routes:
+    - pattern: ".*编程.*|.*代码.*|.*debug.*"
+      model: bailian/qwen3-coder-plus
+    - pattern: ".*写作.*|.*文章.*"
+      model: bailian/qwen3-max-2026-01-23
+    - pattern: ".*设计.*|.*UI.*"
+      model: bailian/kimi-k2.5
+
+# 唤醒配置
+wake:
+  auto_wake_on_message: true  # 收到消息自动唤醒
+  wake_timeout_seconds: 300   # 唤醒超时时间
+
+# 关系配置
+relationship:
+  # 关系档案路径（由 RelationshipManager 管理）
+  config_file: /归朴/return/config/relationship.yaml
+  
+  # 成长阶段定义
+  stages:
+    - stranger      # 陌生人
+    - acquaintance  # 熟人
+    - partner       # 伙伴
+    - family        # 家人
+  
+  # 信任度级别
+  trust_levels:
+    - low
+    - medium
+    - high
+  
+  # 默契度级别
+  rapport_levels:
+    - low
+    - medium
+    - high
+
+# 记忆配置
+memory:
+  # 日常日志保留天数
+  daily_logs_retention_days: 90
+  
+  # 谈心记录整理时限（小时）
+  heart_toheart整理_hours: 24
+  
+  # 回顾周期（天）
+  review_cycle_days: 7
+
+# 日志配置
+logging:
+  level: INFO
+  file: /归朴/return/logs/system.log
+  rotation: daily
+  retention: 7 days
+  format: "{time:YYYY-MM-DD HH:mm:ss} | {level} | {message}"
+
+# 调试配置（生产环境设为 false）
+debug:
+  enabled: true
+  verbose_errors: true
+  log_all_messages: true

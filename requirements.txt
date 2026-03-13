@@ -1,0 +1,26 @@
+# 归朴 (Return) - Python 依赖
+
+# 核心依赖
+pyyaml>=6.0          # YAML 配置文件解析
+python-dotenv>=1.0.0  # 环境变量管理
+
+# IM 通道适配
+mattermostdriver>=7.0.0  # Mattermost API
+
+# 模型接入（OpenAI 兼容）
+openai>=1.0.0        # OpenAI API 兼容客户端
+httpx>=0.25.0        # HTTP 客户端（异步支持）
+
+# 工具库
+pydantic>=2.0.0      # 数据验证
+rich>=13.0.0         # 终端美化输出
+loguru>=0.7.0        # 日志管理
+
+# 测试
+pytest>=7.0.0        # 测试框架
+pytest-asyncio>=0.21.0  # 异步测试支持
+
+# 开发工具
+black>=23.0.0        # 代码格式化
+flake8>=6.0.0        # 代码检查
+mypy>=1.0.0          # 类型检查
