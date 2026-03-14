@@ -5,7 +5,7 @@ relationship:
   type: "伙伴/探索者"
   established: "2026-02-27"
 
-# 💓 心跳字段（新增）
+# 💓 心跳字段（阶段 3 完成）
 heartbeat:
   last_beat: null
   strength: "normal"        # strong/normal/weak/critical
@@ -14,6 +14,39 @@ heartbeat:
   beat_count: 0
   last_change_reason: ""
   last_change_time: null
+
+# 🏆 里程碑配置（阶段 4 新增）
+milestone:
+  enabled: true
+  auto_celebrate: true          # 自动庆祝里程碑
+  storage_path: "../shared-memory/milestones/"
+  achieved_types: []            # 已达成的里程碑类型（去重用）
+
+# 📊 成长系统配置（阶段 4 新增）
+growth:
+  enabled: true
+  weekly_report:
+    enabled: true
+    day: 6                      # 周日 (0=周一，6=周日)
+    time: "22:00"
+    storage_path: "../shared-memory/growth-reports/"
+  monthly_report:
+    enabled: true
+    day: -1                     # 每月最后一天
+    time: "22:00"
+    storage_path: "../shared-memory/growth-reports/"
+  review:
+    enabled: true
+    weekly: true                # 每周回顾
+    monthly: true               # 每月回顾
+
+# 📈 关系指标（阶段 4 新增）
+metrics:
+  trust_level: 7                # 信任度 (1-10)
+  trust_trend: "stable"         # rising/stable/falling
+  rapport_level: 7              # 默契度 (1-10)
+  rapport_trend: "stable"
+  last_assessment: null         # 最后评估时间
 
 # 自动更新部分
 auto:
