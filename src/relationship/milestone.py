@@ -101,6 +101,21 @@ class Milestone:
             celebrated=data.get("celebrated", False),
             celebration_message=data.get("celebration_message"),
         )
+    
+    @classmethod
+    def from_dict(cls, data: Dict[str, Any]) -> "Milestone":
+        """从字典创建"""
+        return cls(
+            milestone_id=data["milestone_id"],
+            milestone_type=MilestoneType(data["milestone_type"]),
+            title=data["title"],
+            description=data["description"],
+            created_at=datetime.fromisoformat(data["created_at"]),
+            participants=data.get("participants", []),
+            metadata=data.get("metadata", {}),
+            celebrated=data.get("celebrated", False),
+            celebration_message=data.get("celebration_message"),
+        )
 
 
 class MilestoneManager:
@@ -140,7 +155,7 @@ class MilestoneManager:
         try:
             data = {
                 "milestones": [m.to_dict() for m in self.milestones],
-                "achieved_types": list(self.achieved_types),
+                "achieved_types": [t.value for t in self.achieved_types],  # 枚举转字符串
                 "last_updated": datetime.now().isoformat(),
             }
             with open(milestone_file, "w", encoding="utf-8") as f:
@@ -270,6 +285,10 @@ class MilestoneManager:
         """获取最近 N 天的里程碑"""
         cutoff = datetime.now() - timedelta(days=days)
         return [m for m in self.milestones if m.created_at >= cutoff]
+    
+    def get_milestones_in_period(self, start: datetime, end: datetime) -> List[Milestone]:
+        """获取指定周期内的里程碑"""
+        return [m for m in self.milestones if start <= m.created_at <= end]
     
     def get_all_milestones(self) -> List[Milestone]:
         """获取所有里程碑"""
