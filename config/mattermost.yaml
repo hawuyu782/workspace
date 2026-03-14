@@ -1,0 +1,27 @@
+# 归朴 - Mattermost 通道配置
+
+mattermost:
+  # Mattermost 服务器地址
+  url: "http://192.168.31.250:8065"
+  
+  # Bot Token（从 Mattermost 后台获取）
+  bot_token: "6i8phot9zjdjfqqu5ur589qczc"
+  
+  # Bot 用户名
+  bot_username: "system-bot"
+  
+  # 默认频道（可以是频道 ID 或名称）
+  default_channel: "town-square"
+  
+  # 心跳检测间隔（秒）
+  heartbeat_interval: 60
+  
+  # 消息轮询间隔（秒）
+  poll_interval: 5
+  
+  # 启用功能
+  features:
+    send_messages: true
+    receive_messages: true
+    reactions: true
+    threads: true

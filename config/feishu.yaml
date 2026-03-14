@@ -1,0 +1,64 @@
+# 归朴 - 飞书 (Feishu/Lark) 通道配置
+
+feishu:
+  # 飞书应用配置（从飞书开放平台获取）
+  # 创建应用：https://open.feishu.cn/app
+  app_id: "cli_xxxxxxxxxxxxx"      # 替换为你的 App ID
+  app_secret: "xxxxxxxxxxxxxxxx"    # 替换为你的 App Secret
+  
+  # Bot 配置
+  bot_name: "归朴助手"
+  
+  # 默认聊天 ID（群聊或单聊）
+  # 群聊 ID 格式：oc_xxxxxxxxxxxxx
+  # 单聊 ID 格式：ou_xxxxxxxxxxxxx
+  default_chat_id: "oc_xxxxxxxxxxxxx"
+  
+  # 消息轮询间隔（秒）
+  poll_interval: 5
+  
+  # 启用功能
+  features:
+    send_messages: true
+    receive_messages: true
+    reactions: true
+    rich_text: true
+
+# ===== 飞书应用创建指南 =====
+#
+# 1. 登录飞书开放平台
+#    https://open.feishu.cn/
+#
+# 2. 创建企业自建应用
+#    - 进入「应用开发」→「自建应用」
+#    - 点击「创建应用」
+#    - 填写应用名称（如「归朴助手」）
+#
+# 3. 获取凭证
+#    - 进入应用详情页
+#    - 「凭证与基础信息」→ 获取 App ID 和 App Secret
+#    - 填入上方配置
+#
+# 4. 配置权限
+#    - 「权限管理」→ 添加以下权限：
+#      - 发送消息 (im:message)
+#      - 读取用户信息 (contact:user)
+#      - 读取群组信息 (contact:group)
+#      - 添加表情反应 (im:reaction)
+#    - 发布应用（需要管理员审核）
+#
+# 5. 配置事件订阅（可选，用于接收消息）
+#    - 「事件订阅」→ 启用事件
+#    - 添加事件：
+#      - 接收消息 (im.message.receive_v1)
+#    - 配置请求网址（需要公网可访问）
+#
+# 6. 获取聊天 ID
+#    - 方法 1：在飞书群里@机器人，查看日志获取 chat_id
+#    - 方法 2：使用 API 查询：GET /open-apis/im/v1/chats
+#    - 方法 3：从飞书群链接提取（需要群 ID）
+#
+# 7. 测试
+#    - 在飞书群里添加机器人
+#    - 发送消息测试
+#    - 查看日志确认收到消息
