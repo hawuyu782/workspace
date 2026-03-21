@@ -396,22 +396,46 @@ def _call_api_stream(
             call_start = datetime.now()
             logger.info(f"📡 开始流式调用 MiniMax API (尝试 {attempt+1}/{max_retries}) - messages={len(messages)}条")
             
+            # P1 错误处理：添加请求 ID 便于追踪
+            request_id = f"req_{datetime.now().strftime('%Y%m%d%H%M%S')}_{id(messages)}"
+            logger.debug(f"📝 请求 ID: {request_id}")
+            
             response = requests.post(
-            'https://api.minimaxi.com/v1/text/chatcompletion_v2',
-            headers=headers,
-            json=payload,
-            stream=True,  # ✅ requests 流式
-            timeout=120  # 流式给更长时间
-        )
-        
-        logger.info(f"📥 API 响应状态：{response.status_code}")
-        
-        if response.status_code != 200:
-            logger.error(f"❌ MiniMax API 错误：{response.status_code} - {response.text}")
-            return f"⚠️ MiniMax API 调用失败：{response.status_code}", [], {}
-        
-        # ✅ 解析官方错误码（base_resp）
-        # 注意：流式响应需要在最后一个块中检查
+                'https://api.minimaxi.com/v1/text/chatcompletion_v2',
+                headers=headers,
+                json=payload,
+                stream=True,  # ✅ requests 流式
+                timeout=120  # 流式给更长时间
+            )
+            
+            logger.info(f"📥 API 响应状态：{response.status_code}")
+            
+            # P1 错误处理：检查 HTTP 状态码
+            if response.status_code == 401:
+                logger.error(f"❌ API 认证失败 (401) - 请求 ID: {request_id}")
+                return "❌ API 密钥无效，请检查配置", [], {}
+            elif response.status_code == 429:
+                logger.warning(f"⚠️ 触发限流 (429) - 请求 ID: {request_id}")
+                if attempt < max_retries - 1:
+                    wait_time = retry_delay * (2 ** attempt)
+                    logger.info(f"⏱️ 等待 {wait_time}秒后重试...")
+                    time.sleep(wait_time)
+                    continue
+                return "⚠️ 触发限流，请稍后重试", [], {}
+            elif response.status_code == 500:
+                logger.error(f"❌ 服务器内部错误 (500) - 请求 ID: {request_id}")
+                if attempt < max_retries - 1:
+                    wait_time = retry_delay * (2 ** attempt)
+                    logger.info(f"⏱️ 等待 {wait_time}秒后重试...")
+                    time.sleep(wait_time)
+                    continue
+                return "❌ 服务器错误，请稍后重试", [], {}
+            elif response.status_code != 200:
+                logger.error(f"❌ MiniMax API 错误：{response.status_code} - 请求 ID: {request_id}")
+                return f"⚠️ API 调用失败：{response.status_code}", [], {}
+            
+            # ✅ 解析官方错误码（base_resp）
+            # 注意：流式响应需要在最后一个块中检查
         
         # 流式处理
         full_content = ""
@@ -495,6 +519,10 @@ def _call_api_stream(
         
         call_duration = (datetime.now() - call_start).total_seconds()
         
+        # P1 日志记录：详细性能指标
+        logger.info(f"✅ 流式调用完成 - 耗时{call_duration:.2f}秒，chunks={chunk_count}, content={len(full_content)}字符")
+        logger.debug(f"📊 性能指标：{call_duration:.2f}s, {chunk_count} chunks, {len(full_content)} chars")
+        
         # 完整元数据（思维链连续）
         call_metadata = {
             'duration_seconds': call_duration,
@@ -504,10 +532,9 @@ def _call_api_stream(
             'tool_calls_count': len(tool_calls),
             'full_message': last_message,  # ✅ 完整保存
             'total_tokens': 0,
-            'reasoning_tokens': 0
+            'reasoning_tokens': 0,
+            'request_id': request_id  # P1 日志：添加请求 ID
         }
-        
-        logger.info(f"✅ 流式调用完成 - 耗时{call_duration:.2f}秒，chunks={chunk_count}, content={len(full_content)}字符")
         
         # 空内容详细日志
         if not full_content or len(full_content.strip()) < 5:

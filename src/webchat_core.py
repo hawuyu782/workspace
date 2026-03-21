@@ -162,7 +162,19 @@ class WebChatCore:
             logger.info(f"自动加载历史对话：{len(context)} 条")
         
         # 3. 调用模型（一次完成）
-        reply, tool_calls = self._call_model(message, context)
+        try:
+            logger.info(f"📡 调用模型...")
+            reply, tool_calls = self._call_model(message, context)
+            logger.info(f"✅ 模型响应完成 - 回复长度：{len(reply) if reply else 0}, 工具调用：{len(tool_calls)}")
+            
+            # P1 日志记录：记录模型调用元数据
+            logger.debug(f"📊 模型调用详情：reply_len={len(reply) if reply else 0}, tools={len(tool_calls)}")
+        except Exception as e:
+            logger.error(f"❌ 模型调用失败：{e}", exc_info=True)
+            return {
+                'reply': f'❌ 模型调用失败：{str(e)}',
+                'timestamp': datetime.now().isoformat()
+            }
         
         # 4. 执行工具并感知（如果有）
         for tool_call in tool_calls:
@@ -209,20 +221,28 @@ class WebChatCore:
         
         tool_func = get_tool(tool_name)
         if not tool_func:
-            logger.error(f"工具不存在：{tool_name}")
+            logger.error(f"❌ 工具不存在：{tool_name}")
             return {'error': f'工具不存在：{tool_name}'}
         
         try:
+            exec_start = datetime.now()
+            logger.info(f"🔧 执行工具：{tool_name}")
+            
             if tool_name == 'execute_code':
                 result = tool_func(tool_args.get('code', ''))
             else:
                 result = tool_func(**tool_args)
             
-            logger.info(f"工具执行完成：{tool_name}")
+            exec_duration = (datetime.now() - exec_start).total_seconds()
+            logger.info(f"✅ 工具执行完成：{tool_name} - 耗时：{exec_duration:.3f}秒")
+            
+            # P1 日志记录：工具执行详情
+            logger.debug(f"📊 工具执行详情：name={tool_name}, duration={exec_duration:.3f}s, success={result.get('success', False)}")
+            
             return result
             
         except Exception as e:
-            logger.error(f"工具执行失败：{e}", exc_info=True)
+            logger.error(f"❌ 工具执行失败：{tool_name} - {e}", exc_info=True)
             return {'error': str(e)}
     
     def _execute_tool(self, tool_name: str, tool_input: str) -> Optional[Dict]:
