@@ -85,6 +85,7 @@ load_dedup()
 # ===== 去重模块结束 =====
 
 # 添加归朴路径
+sys.path.insert(0, str(Path(__file__).parent))  # src 目录
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 # 配置日志
@@ -275,6 +276,7 @@ def handle_message(data: P2ImMessageReceiveV1):
                 # 降级：直接处理（兼容模式）
                 if core is None:
                     import sys
+                    sys.path.insert(0, str(Path(__file__).parent))  # src 目录
                     sys.path.insert(0, str(Path(__file__).parent.parent))
                     from webchat_core import WebChatCore
                     core = WebChatCore(user_id='feishu_xiaoyun', channel='feishu')
@@ -315,6 +317,7 @@ def process_message_callback(sender_open_id: str, content: str) -> str:
         # 初始化归朴核心（如果还没初始化）
         if core is None:
             import sys
+            sys.path.insert(0, str(Path(__file__).parent))
             sys.path.insert(0, str(Path(__file__).parent.parent))
             from webchat_core import WebChatCore
             core = WebChatCore(user_id='feishu_xiaoyun', channel='feishu')

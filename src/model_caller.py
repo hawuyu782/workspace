@@ -130,51 +130,50 @@ def call_minimax_native(
     """
     调用 MiniMax 原生 Function Calling（流式版）
     
-    Args:
-        message: 用户消息
-        context: 对话上下文
-        channel: 通道名称（用于动态调整系统提示词）
-    
-    Returns:
-        (回复文本，工具调用列表)
-        - 如果不需要工具，工具调用列表为空
-        - 如果需要工具，返回工具调用元数据
+    官方要求：循环处理工具调用，直到没有工具调用为止
     """
     # 1. 构建 messages
     messages = _build_messages(message, context, channel)
     
-    # 2. 第一次调用（带 tools 参数，流式）
-    logger.info(f"🦞 第一次调用模型（流式，带工具）- {datetime.now().strftime('%H:%M:%S.%f')[:-3]}")
-    reply, tool_calls, call_metadata = _call_api_stream(messages, tools=TOOLS_SCHEMA)
+    # 2. 循环处理工具调用（官方要求）
+    max_tool_call_rounds = 5  # 最多 5 轮工具调用，防止死循环
+    all_tool_calls = []
     
-    # 记录完整元数据（思维链连续）
-    logger.info(f"📝 第一次调用元数据：tool_calls={len(tool_calls)}, content_length={len(reply) if reply else 0}")
-    
-    # 3. 如果需要工具，执行并再次调用
-    if tool_calls:
-        logger.info(f"🔧 模型决定调用工具：{len(tool_calls)} 个")
+    for round_num in range(max_tool_call_rounds):
+        logger.info(f"🦞 第{round_num + 1}轮调用模型 - {datetime.now().strftime('%H:%M:%S.%f')[:-3]}")
         
-        # 执行工具
-        tool_results = []
+        # 第一次调用带 tools，后续调用不带 tools（因为工具结果已经在 messages 里）
+        tools_param = TOOLS_SCHEMA if round_num == 0 else None
+        reply, tool_calls, call_metadata = _call_api_stream(messages, tools=tools_param)
+        
+        logger.info(f"📝 第{round_num + 1}轮元数据：tool_calls={len(tool_calls)}, content_length={len(reply) if reply else 0}")
+        
+        # 如果没有工具调用，结束循环
+        if not tool_calls:
+            logger.info(f"✅ 第{round_num + 1}轮没有工具调用，返回最终回复")
+            break
+        
+        # 有工具调用，执行工具
+        logger.info(f"🔧 第{round_num + 1}轮模型决定调用工具：{len(tool_calls)} 个")
+        
         for tool_call in tool_calls:
             result = _execute_tool(tool_call)
-            tool_results.append({
-                'tool_call': tool_call,
-                'result': result
-            })
             logger.info(f"✅ 工具执行完成：{tool_call['function']['name']}")
+            
+            # 构建工具结果消息
+            tool_result_message = {
+                "role": "tool",
+                "name": tool_call['function']['name'],
+                "content": _format_tool_result(result),
+                "tool_call_id": tool_call['id']
+            }
+            messages.append(tool_result_message)
+            
+            all_tool_calls.append(tool_call)
         
-        # 构建带工具结果的 messages
-        messages = _build_messages_with_tools(message, context, channel, tool_results, call_metadata)
-        
-        # 第二次调用（不带 tools 参数，流式）
-        logger.info(f"🦞 第二次调用模型（流式，带工具结果）- {datetime.now().strftime('%H:%M:%S.%f')[:-3]}")
-        reply, _, call_metadata = _call_api_stream(messages, tools=None)
-        
-        # 记录完整元数据
-        logger.info(f"📝 第二次调用元数据：content_length={len(reply) if reply else 0}")
+        logger.info(f"📋 第{round_num + 1}轮工具执行完成，messages 数量：{len(messages)}")
     
-    return reply, tool_calls
+    return reply, all_tool_calls
 
 
 def _build_messages(message: str, context: List[Dict], channel: str) -> List[Dict]:
@@ -364,6 +363,30 @@ def _call_api_stream(
     retry_delay = 1.0
     last_error = None
     
+    # 获取 API 请求头
+    try:
+        headers = Config.get_api_headers()
+        
+        # 初始化 call_metadata（避免未定义错误）
+        call_metadata = {}
+    except ValueError as e:
+        logger.error(f"❌ API 密钥配置错误：{e}")
+        return f"⚠️ 配置错误：{str(e)}", [], {}
+
+    # 构建请求 payload
+    payload = {
+        'model': 'MiniMax-M2.7',
+        'messages': messages,
+        'max_completion_tokens': 8192,
+        'temperature': 1.0,
+        'top_p': 0.95,
+        'stream': True
+    }
+
+    if tools:
+        payload['tools'] = tools
+        payload['tool_choice'] = 'auto'
+
     for attempt in range(max_retries):
         try:
             call_start = datetime.now()

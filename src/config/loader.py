@@ -62,7 +62,8 @@ class Config:
         env = os.getenv('GUIPU_ENV', 'development')
         
         # 确定配置文件路径
-        config_dir = Path(__file__).parent.parent / 'config'
+        # 配置目录在 /归朴/return/config/
+        config_dir = Path(__file__).parent.parent.parent / 'config'
         config_file = config_dir / f'{env}.yaml'
         
         if not config_file.exists():

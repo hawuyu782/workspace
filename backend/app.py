@@ -5,7 +5,12 @@ from flask import Flask, send_from_directory, jsonify, request
 from flask_cors import CORS
 import os
 import logging
+import sys
 from pathlib import Path
+
+# 添加项目根目录到路径
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # /归朴/return/backend
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # /归朴/return
 
 # P2 配置管理：导入配置模块
 from src.config.loader import Config
@@ -99,4 +104,4 @@ if __name__ == '__main__':
     logger.info(f"📂 数据目录：{Path(__file__).parent.parent}")
     logger.info(f"{'='*50}")
     
-    app.run(host=config.server_host, port=config.server_port, debug=config.is_development)
+    app.run(host='0.0.0.0', port=config.server_port, debug=config.is_development)

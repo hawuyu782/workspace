@@ -1,0 +1,724 @@
+2026-03-21 14:45:42,448 - __main__ - INFO - ⚠️ 开发模式：CORS 允许所有来源
+2026-03-21 14:45:42,448 - backend.middleware.rate_limiter - INFO - ⚠️ 频率限制已禁用
+2026-03-21 14:45:42,565 - __main__ - INFO - 🦞 归朴 WebUI 启动中...
+2026-03-21 14:45:42,565 - __main__ - INFO - 📍 监听地址：http://localhost:5000
+2026-03-21 14:45:42,565 - __main__ - INFO - 🌍 环境：development
+2026-03-21 14:45:42,565 - __main__ - INFO - 🔒 频率限制：❌ 关闭
+2026-03-21 14:45:42,566 - __main__ - INFO - 📂 数据目录：/归朴/return
+2026-03-21 14:45:42,566 - __main__ - INFO - ==================================================
+2026-03-21 14:45:42,572 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://localhost:5000
+2026-03-21 14:45:42,572 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-03-21 14:45:42,573 - werkzeug - INFO -  * Restarting with stat
+2026-03-21 14:45:42,783 - __main__ - INFO - ⚠️ 开发模式：CORS 允许所有来源
+2026-03-21 14:45:42,783 - backend.middleware.rate_limiter - INFO - ⚠️ 频率限制已禁用
+2026-03-21 14:45:42,848 - __main__ - INFO - 🦞 归朴 WebUI 启动中...
+2026-03-21 14:45:42,848 - __main__ - INFO - 📍 监听地址：http://localhost:5000
+2026-03-21 14:45:42,848 - __main__ - INFO - 🌍 环境：development
+2026-03-21 14:45:42,848 - __main__ - INFO - 🔒 频率限制：❌ 关闭
+2026-03-21 14:45:42,848 - __main__ - INFO - 📂 数据目录：/归朴/return
+2026-03-21 14:45:42,848 - __main__ - INFO - ==================================================
+2026-03-21 14:45:42,851 - werkzeug - WARNING -  * Debugger is active!
+2026-03-21 14:45:42,856 - werkzeug - INFO -  * Debugger PIN: 372-705-371
+2026-03-21 14:57:35,564 - werkzeug - INFO - 127.0.0.1 - - [21/Mar/2026 14:57:35] "GET / HTTP/1.1" 200 -
+2026-03-21 14:57:37,739 - werkzeug - INFO - 127.0.0.1 - - [21/Mar/2026 14:57:37] "GET /api/growth/reports HTTP/1.1" 200 -
+2026-03-21 14:57:37,747 - werkzeug - INFO - 127.0.0.1 - - [21/Mar/2026 14:57:37] "GET /api/dashboard HTTP/1.1" 200 -
+2026-03-21 14:57:37,755 - werkzeug - INFO - 127.0.0.1 - - [21/Mar/2026 14:57:37] "GET /api/dashboard HTTP/1.1" 200 -
+2026-03-21 14:57:37,769 - werkzeug - INFO - 127.0.0.1 - - [21/Mar/2026 14:57:37] "GET /favicon.ico HTTP/1.1" 200 -
+2026-03-21 14:57:43,592 - active_agent - INFO - 加载主动代理状态：True
+2026-03-21 14:57:43,592 - active_agent - INFO - 主动代理已初始化
+2026-03-21 14:57:43,594 - model_caller - DEBUG - 📋 构建 messages 完成：共12条
+2026-03-21 14:57:43,594 - model_caller - INFO - 🦞 第一次调用模型（流式，带工具）- 14:57:43.594
+2026-03-21 14:57:43,594 - model_caller - INFO - 📡 开始流式调用 MiniMax API (尝试 1/3)
+2026-03-21 14:57:43,594 - model_caller - DEBUG - 📝 请求 ID: req_20260321145743_139790307358208
+2026-03-21 14:57:43,594 - model_caller - ERROR - ❌ 模型调用异常：name 'headers' is not defined
+Traceback (most recent call last):
+  File "/归朴/return/src/model_caller.py", line 378, in _call_api_stream
+    headers=headers,
+            ^^^^^^^
+NameError: name 'headers' is not defined
+2026-03-21 14:57:43,595 - model_caller - INFO - 📝 第一次调用元数据：tool_calls=0, content_length=39
+2026-03-21 14:57:43,597 - werkzeug - INFO - 127.0.0.1 - - [21/Mar/2026 14:57:43] "POST /api/chat HTTP/1.1" 200 -
+2026-03-21 15:03:13,966 - model_caller - DEBUG - 📋 构建 messages 完成：共14条
+2026-03-21 15:03:13,966 - model_caller - INFO - 🦞 第一次调用模型（流式，带工具）- 15:03:13.966
+2026-03-21 15:03:13,966 - model_caller - INFO - 📡 开始流式调用 MiniMax API (尝试 1/3)
+2026-03-21 15:03:13,966 - model_caller - DEBUG - 📝 请求 ID: req_20260321150313_139790307068864
+2026-03-21 15:03:13,966 - model_caller - ERROR - ❌ 模型调用异常：name 'headers' is not defined
+Traceback (most recent call last):
+  File "/归朴/return/src/model_caller.py", line 378, in _call_api_stream
+    headers=headers,
+            ^^^^^^^
+NameError: name 'headers' is not defined
+2026-03-21 15:03:13,967 - model_caller - INFO - 📝 第一次调用元数据：tool_calls=0, content_length=39
+2026-03-21 15:03:13,969 - werkzeug - INFO - 127.0.0.1 - - [21/Mar/2026 15:03:13] "POST /api/chat HTTP/1.1" 200 -
+2026-03-21 15:04:00,975 - werkzeug - INFO -  * Detected change in '/归朴/return/src/model_caller.py', reloading
+2026-03-21 15:04:01,075 - werkzeug - INFO -  * Restarting with stat
+2026-03-21 15:04:01,383 - __main__ - INFO - ⚠️ 开发模式：CORS 允许所有来源
+2026-03-21 15:04:01,383 - backend.middleware.rate_limiter - INFO - ⚠️ 频率限制已禁用
+2026-03-21 15:04:01,490 - __main__ - INFO - 🦞 归朴 WebUI 启动中...
+2026-03-21 15:04:01,490 - __main__ - INFO - 📍 监听地址：http://localhost:5000
+2026-03-21 15:04:01,490 - __main__ - INFO - 🌍 环境：development
+2026-03-21 15:04:01,491 - __main__ - INFO - 🔒 频率限制：❌ 关闭
+2026-03-21 15:04:01,491 - __main__ - INFO - 📂 数据目录：/归朴/return
+2026-03-21 15:04:01,491 - __main__ - INFO - ==================================================
+2026-03-21 15:04:01,496 - werkzeug - WARNING -  * Debugger is active!
+2026-03-21 15:04:01,501 - werkzeug - INFO -  * Debugger PIN: 372-705-371
+2026-03-21 15:05:22,681 - __main__ - INFO - ⚠️ 开发模式：CORS 允许所有来源
+2026-03-21 15:05:22,681 - backend.middleware.rate_limiter - INFO - ⚠️ 频率限制已禁用
+2026-03-21 15:05:22,753 - __main__ - INFO - 🦞 归朴 WebUI 启动中...
+2026-03-21 15:05:22,754 - __main__ - INFO - 📍 监听地址：http://localhost:5000
+2026-03-21 15:05:22,754 - __main__ - INFO - 🌍 环境：development
+2026-03-21 15:05:22,754 - __main__ - INFO - 🔒 频率限制：❌ 关闭
+2026-03-21 15:05:22,754 - __main__ - INFO - 📂 数据目录：/归朴/return
+2026-03-21 15:05:22,754 - __main__ - INFO - ==================================================
+2026-03-21 15:05:22,759 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://localhost:5000
+2026-03-21 15:05:22,759 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-03-21 15:05:22,760 - werkzeug - INFO -  * Restarting with stat
+2026-03-21 15:05:23,003 - __main__ - INFO - ⚠️ 开发模式：CORS 允许所有来源
+2026-03-21 15:05:23,003 - backend.middleware.rate_limiter - INFO - ⚠️ 频率限制已禁用
+2026-03-21 15:05:23,077 - __main__ - INFO - 🦞 归朴 WebUI 启动中...
+2026-03-21 15:05:23,077 - __main__ - INFO - 📍 监听地址：http://localhost:5000
+2026-03-21 15:05:23,077 - __main__ - INFO - 🌍 环境：development
+2026-03-21 15:05:23,077 - __main__ - INFO - 🔒 频率限制：❌ 关闭
+2026-03-21 15:05:23,077 - __main__ - INFO - 📂 数据目录：/归朴/return
+2026-03-21 15:05:23,077 - __main__ - INFO - ==================================================
+2026-03-21 15:05:23,081 - werkzeug - WARNING -  * Debugger is active!
+2026-03-21 15:05:23,083 - werkzeug - INFO -  * Debugger PIN: 120-863-405
+2026-03-21 15:06:55,644 - active_agent - INFO - 加载主动代理状态：True
+2026-03-21 15:06:55,644 - active_agent - INFO - 主动代理已初始化
+2026-03-21 15:06:55,653 - model_caller - DEBUG - 📋 构建 messages 完成：共15条
+2026-03-21 15:06:55,653 - model_caller - INFO - 🦞 第一次调用模型（流式，带工具）- 15:06:55.653
+2026-03-21 15:06:55,653 - model_caller - ERROR - ❌ API 密钥配置错误：缺少必要的 API 密钥：MINIMAX_GROUP_ID
+2026-03-21 15:06:55,653 - model_caller - INFO - 📝 第一次调用元数据：tool_calls=0, content_length=37
+2026-03-21 15:06:55,655 - werkzeug - INFO - 127.0.0.1 - - [21/Mar/2026 15:06:55] "POST /api/chat HTTP/1.1" 200 -
+2026-03-21 15:07:03,879 - model_caller - DEBUG - 📋 构建 messages 完成：共17条
+2026-03-21 15:07:03,879 - model_caller - INFO - 🦞 第一次调用模型（流式，带工具）- 15:07:03.879
+2026-03-21 15:07:03,879 - model_caller - ERROR - ❌ API 密钥配置错误：缺少必要的 API 密钥：MINIMAX_GROUP_ID
+2026-03-21 15:07:03,879 - model_caller - INFO - 📝 第一次调用元数据：tool_calls=0, content_length=37
+2026-03-21 15:07:03,881 - werkzeug - INFO - 127.0.0.1 - - [21/Mar/2026 15:07:03] "POST /api/chat HTTP/1.1" 200 -
+2026-03-21 15:07:10,077 - model_caller - DEBUG - 📋 构建 messages 完成：共17条
+2026-03-21 15:07:10,077 - model_caller - INFO - 🦞 第一次调用模型（流式，带工具）- 15:07:10.077
+2026-03-21 15:07:10,077 - model_caller - ERROR - ❌ API 密钥配置错误：缺少必要的 API 密钥：MINIMAX_GROUP_ID
+2026-03-21 15:07:10,077 - model_caller - INFO - 📝 第一次调用元数据：tool_calls=0, content_length=37
+2026-03-21 15:07:10,079 - werkzeug - INFO - 127.0.0.1 - - [21/Mar/2026 15:07:10] "POST /api/chat HTTP/1.1" 200 -
+2026-03-21 15:07:24,936 - model_caller - DEBUG - 📋 构建 messages 完成：共17条
+2026-03-21 15:07:24,936 - model_caller - INFO - 🦞 第一次调用模型（流式，带工具）- 15:07:24.936
+2026-03-21 15:07:24,936 - model_caller - ERROR - ❌ API 密钥配置错误：缺少必要的 API 密钥：MINIMAX_GROUP_ID
+2026-03-21 15:07:24,936 - model_caller - INFO - 📝 第一次调用元数据：tool_calls=0, content_length=37
+2026-03-21 15:07:24,938 - werkzeug - INFO - 127.0.0.1 - - [21/Mar/2026 15:07:24] "POST /api/chat HTTP/1.1" 200 -
+2026-03-21 15:08:03,492 - model_caller - DEBUG - 📋 构建 messages 完成：共15条
+2026-03-21 15:08:03,492 - model_caller - INFO - 🦞 第一次调用模型（流式，带工具）- 15:08:03.492
+2026-03-21 15:08:03,492 - model_caller - ERROR - ❌ API 密钥配置错误：缺少必要的 API 密钥：MINIMAX_GROUP_ID
+2026-03-21 15:08:03,492 - model_caller - INFO - 📝 第一次调用元数据：tool_calls=0, content_length=37
+2026-03-21 15:08:03,494 - werkzeug - INFO - 127.0.0.1 - - [21/Mar/2026 15:08:03] "POST /api/chat HTTP/1.1" 200 -
+2026-03-21 15:08:09,739 - model_caller - DEBUG - 📋 构建 messages 完成：共13条
+2026-03-21 15:08:09,740 - model_caller - INFO - 🦞 第一次调用模型（流式，带工具）- 15:08:09.740
+2026-03-21 15:08:09,740 - model_caller - ERROR - ❌ API 密钥配置错误：缺少必要的 API 密钥：MINIMAX_GROUP_ID
+2026-03-21 15:08:09,740 - model_caller - INFO - 📝 第一次调用元数据：tool_calls=0, content_length=37
+2026-03-21 15:08:09,741 - werkzeug - INFO - 127.0.0.1 - - [21/Mar/2026 15:08:09] "POST /api/chat HTTP/1.1" 200 -
+2026-03-21 15:19:20,308 - __main__ - INFO - ⚠️ 开发模式：CORS 允许所有来源
+2026-03-21 15:19:20,308 - backend.middleware.rate_limiter - INFO - ⚠️ 频率限制已禁用
+2026-03-21 15:19:20,382 - __main__ - INFO - 🦞 归朴 WebUI 启动中...
+2026-03-21 15:19:20,382 - __main__ - INFO - 📍 监听地址：http://localhost:5000
+2026-03-21 15:19:20,382 - __main__ - INFO - 🌍 环境：development
+2026-03-21 15:19:20,382 - __main__ - INFO - 🔒 频率限制：❌ 关闭
+2026-03-21 15:19:20,382 - __main__ - INFO - 📂 数据目录：/归朴/return
+2026-03-21 15:19:20,382 - __main__ - INFO - ==================================================
+2026-03-21 15:19:20,390 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://localhost:5000
+2026-03-21 15:19:20,390 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-03-21 15:19:20,391 - werkzeug - INFO -  * Restarting with stat
+2026-03-21 15:19:20,600 - __main__ - INFO - ⚠️ 开发模式：CORS 允许所有来源
+2026-03-21 15:19:20,601 - backend.middleware.rate_limiter - INFO - ⚠️ 频率限制已禁用
+2026-03-21 15:19:20,669 - __main__ - INFO - 🦞 归朴 WebUI 启动中...
+2026-03-21 15:19:20,669 - __main__ - INFO - 📍 监听地址：http://localhost:5000
+2026-03-21 15:19:20,670 - __main__ - INFO - 🌍 环境：development
+2026-03-21 15:19:20,670 - __main__ - INFO - 🔒 频率限制：❌ 关闭
+2026-03-21 15:19:20,670 - __main__ - INFO - 📂 数据目录：/归朴/return
+2026-03-21 15:19:20,670 - __main__ - INFO - ==================================================
+2026-03-21 15:19:20,673 - werkzeug - WARNING -  * Debugger is active!
+2026-03-21 15:19:20,679 - werkzeug - INFO -  * Debugger PIN: 624-334-837
+2026-03-21 15:19:31,952 - werkzeug - INFO - 127.0.0.1 - - [21/Mar/2026 15:19:31] "[36mGET / HTTP/1.1[0m" 304 -
+2026-03-21 15:19:32,739 - werkzeug - INFO - 127.0.0.1 - - [21/Mar/2026 15:19:32] "GET /api/growth/reports HTTP/1.1" 200 -
+2026-03-21 15:19:32,743 - werkzeug - INFO - 127.0.0.1 - - [21/Mar/2026 15:19:32] "GET /api/dashboard HTTP/1.1" 200 -
+2026-03-21 15:19:32,756 - werkzeug - INFO - 127.0.0.1 - - [21/Mar/2026 15:19:32] "GET /api/dashboard HTTP/1.1" 200 -
+2026-03-21 15:19:40,417 - active_agent - INFO - 加载主动代理状态：True
+2026-03-21 15:19:40,417 - active_agent - INFO - 主动代理已初始化
+2026-03-21 15:19:40,419 - model_caller - DEBUG - 📋 构建 messages 完成：共11条
+2026-03-21 15:19:40,419 - model_caller - INFO - 🦞 第一次调用模型（流式，带工具）- 15:19:40.419
+2026-03-21 15:19:40,419 - model_caller - INFO - 📡 开始流式调用 MiniMax API (尝试 1/3)
+2026-03-21 15:19:40,419 - model_caller - DEBUG - 📝 请求 ID: req_20260321151940_140117405438208
+2026-03-21 15:19:40,420 - urllib3.connectionpool - DEBUG - Starting new HTTPS connection (1): api.minimaxi.com:443
+2026-03-21 15:19:42,651 - urllib3.connectionpool - DEBUG - https://api.minimaxi.com:443 "POST /v1/text/chatcompletion_v2 HTTP/1.1" 200 None
+2026-03-21 15:19:42,651 - model_caller - INFO - 📥 API 响应状态：200
+2026-03-21 15:19:43,893 - model_caller - ERROR - ❌ 模型调用异常：cannot access local variable 'call_metadata' where it is not associated with a value
+Traceback (most recent call last):
+  File "/归朴/return/src/model_caller.py", line 473, in _call_api_stream
+    call_metadata['total_tokens'] = usage.get('total_tokens', 0)
+    ^^^^^^^^^^^^^
+UnboundLocalError: cannot access local variable 'call_metadata' where it is not associated with a value
+2026-03-21 15:19:43,895 - model_caller - INFO - 📝 第一次调用元数据：tool_calls=0, content_length=94
+2026-03-21 15:19:43,897 - werkzeug - INFO - 127.0.0.1 - - [21/Mar/2026 15:19:43] "POST /api/chat HTTP/1.1" 200 -
+2026-03-21 15:20:09,333 - model_caller - DEBUG - 📋 构建 messages 完成：共11条
+2026-03-21 15:20:09,333 - model_caller - INFO - 🦞 第一次调用模型（流式，带工具）- 15:20:09.333
+2026-03-21 15:20:09,334 - model_caller - INFO - 📡 开始流式调用 MiniMax API (尝试 1/3)
+2026-03-21 15:20:09,334 - model_caller - DEBUG - 📝 请求 ID: req_20260321152009_140117405619456
+2026-03-21 15:20:09,335 - urllib3.connectionpool - DEBUG - Starting new HTTPS connection (1): api.minimaxi.com:443
+2026-03-21 15:20:10,061 - urllib3.connectionpool - DEBUG - https://api.minimaxi.com:443 "POST /v1/text/chatcompletion_v2 HTTP/1.1" 200 None
+2026-03-21 15:20:10,061 - model_caller - INFO - 📥 API 响应状态：200
+2026-03-21 15:20:12,157 - model_caller - ERROR - ❌ 模型调用异常：cannot access local variable 'call_metadata' where it is not associated with a value
+Traceback (most recent call last):
+  File "/归朴/return/src/model_caller.py", line 473, in _call_api_stream
+    call_metadata['total_tokens'] = usage.get('total_tokens', 0)
+    ^^^^^^^^^^^^^
+UnboundLocalError: cannot access local variable 'call_metadata' where it is not associated with a value
+2026-03-21 15:20:12,158 - model_caller - INFO - 📝 第一次调用元数据：tool_calls=0, content_length=94
+2026-03-21 15:20:12,160 - werkzeug - INFO - 127.0.0.1 - - [21/Mar/2026 15:20:12] "POST /api/chat HTTP/1.1" 200 -
+2026-03-21 15:21:44,537 - werkzeug - INFO -  * Detected change in '/归朴/return/backend/app.py', reloading
+2026-03-21 15:25:35,869 - __main__ - INFO - ⚠️ 开发模式：CORS 允许所有来源
+2026-03-21 15:25:35,869 - backend.middleware.rate_limiter - INFO - ⚠️ 频率限制已禁用
+2026-03-21 15:25:35,935 - __main__ - INFO - 🦞 归朴 WebUI 启动中...
+2026-03-21 15:25:35,935 - __main__ - INFO - 📍 监听地址：http://localhost:5000
+2026-03-21 15:25:35,935 - __main__ - INFO - 🌍 环境：development
+2026-03-21 15:25:35,935 - __main__ - INFO - 🔒 频率限制：❌ 关闭
+2026-03-21 15:25:35,935 - __main__ - INFO - 📂 数据目录：/归朴/return
+2026-03-21 15:25:35,935 - __main__ - INFO - ==================================================
+2026-03-21 15:25:35,942 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.31.204:5000
+2026-03-21 15:25:35,942 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-03-21 15:25:35,943 - werkzeug - INFO -  * Restarting with stat
+2026-03-21 15:25:36,153 - __main__ - INFO - ⚠️ 开发模式：CORS 允许所有来源
+2026-03-21 15:25:36,153 - backend.middleware.rate_limiter - INFO - ⚠️ 频率限制已禁用
+2026-03-21 15:25:36,219 - __main__ - INFO - 🦞 归朴 WebUI 启动中...
+2026-03-21 15:25:36,220 - __main__ - INFO - 📍 监听地址：http://localhost:5000
+2026-03-21 15:25:36,220 - __main__ - INFO - 🌍 环境：development
+2026-03-21 15:25:36,220 - __main__ - INFO - 🔒 频率限制：❌ 关闭
+2026-03-21 15:25:36,220 - __main__ - INFO - 📂 数据目录：/归朴/return
+2026-03-21 15:25:36,220 - __main__ - INFO - ==================================================
+2026-03-21 15:25:36,223 - werkzeug - WARNING -  * Debugger is active!
+2026-03-21 15:25:36,225 - werkzeug - INFO -  * Debugger PIN: 106-105-534
+2026-03-21 15:27:07,500 - werkzeug - INFO - 127.0.0.1 - - [21/Mar/2026 15:27:07] "[36mGET / HTTP/1.1[0m" 304 -
+2026-03-21 15:27:08,182 - werkzeug - INFO - 127.0.0.1 - - [21/Mar/2026 15:27:08] "GET /api/growth/reports HTTP/1.1" 200 -
+2026-03-21 15:27:08,186 - werkzeug - INFO - 127.0.0.1 - - [21/Mar/2026 15:27:08] "GET /api/dashboard HTTP/1.1" 200 -
+2026-03-21 15:27:08,195 - werkzeug - INFO - 127.0.0.1 - - [21/Mar/2026 15:27:08] "GET /api/dashboard HTTP/1.1" 200 -
+2026-03-21 15:27:12,712 - active_agent - INFO - 加载主动代理状态：True
+2026-03-21 15:27:12,712 - active_agent - INFO - 主动代理已初始化
+2026-03-21 15:27:12,714 - model_caller - DEBUG - 📋 构建 messages 完成：共9条
+2026-03-21 15:27:12,714 - model_caller - INFO - 🦞 第一次调用模型（流式，带工具）- 15:27:12.714
+2026-03-21 15:27:12,714 - model_caller - INFO - 📡 开始流式调用 MiniMax API (尝试 1/3)
+2026-03-21 15:27:12,714 - model_caller - DEBUG - 📝 请求 ID: req_20260321152712_140111682148608
+2026-03-21 15:27:12,716 - urllib3.connectionpool - DEBUG - Starting new HTTPS connection (1): api.minimaxi.com:443
+2026-03-21 15:27:13,543 - urllib3.connectionpool - DEBUG - https://api.minimaxi.com:443 "POST /v1/text/chatcompletion_v2 HTTP/1.1" 200 None
+2026-03-21 15:27:13,544 - model_caller - INFO - 📥 API 响应状态：200
+2026-03-21 15:27:16,000 - model_caller - ERROR - ❌ 模型调用异常：cannot access local variable 'call_metadata' where it is not associated with a value
+Traceback (most recent call last):
+  File "/归朴/return/src/model_caller.py", line 473, in _call_api_stream
+    call_metadata['total_tokens'] = usage.get('total_tokens', 0)
+    ^^^^^^^^^^^^^
+UnboundLocalError: cannot access local variable 'call_metadata' where it is not associated with a value
+2026-03-21 15:27:16,002 - model_caller - INFO - 📝 第一次调用元数据：tool_calls=0, content_length=94
+2026-03-21 15:27:16,004 - werkzeug - INFO - 127.0.0.1 - - [21/Mar/2026 15:27:16] "POST /api/chat HTTP/1.1" 200 -
+2026-03-21 15:29:01,762 - model_caller - DEBUG - 📋 构建 messages 完成：共8条
+2026-03-21 15:29:01,762 - model_caller - INFO - 🦞 第一次调用模型（流式，带工具）- 15:29:01.762
+2026-03-21 15:29:01,762 - model_caller - INFO - 📡 开始流式调用 MiniMax API (尝试 1/3)
+2026-03-21 15:29:01,763 - model_caller - DEBUG - 📝 请求 ID: req_20260321152901_140111682062464
+2026-03-21 15:29:01,763 - urllib3.connectionpool - DEBUG - Starting new HTTPS connection (1): api.minimaxi.com:443
+2026-03-21 15:29:02,496 - urllib3.connectionpool - DEBUG - https://api.minimaxi.com:443 "POST /v1/text/chatcompletion_v2 HTTP/1.1" 200 None
+2026-03-21 15:29:02,497 - model_caller - INFO - 📥 API 响应状态：200
+2026-03-21 15:29:06,192 - model_caller - ERROR - ❌ 模型调用异常：cannot access local variable 'call_metadata' where it is not associated with a value
+Traceback (most recent call last):
+  File "/归朴/return/src/model_caller.py", line 473, in _call_api_stream
+    call_metadata['total_tokens'] = usage.get('total_tokens', 0)
+    ^^^^^^^^^^^^^
+UnboundLocalError: cannot access local variable 'call_metadata' where it is not associated with a value
+2026-03-21 15:29:06,195 - model_caller - INFO - 📝 第一次调用元数据：tool_calls=0, content_length=94
+2026-03-21 15:29:06,197 - werkzeug - INFO - 127.0.0.1 - - [21/Mar/2026 15:29:06] "POST /api/chat HTTP/1.1" 200 -
+2026-03-21 15:29:17,753 - werkzeug - INFO - 127.0.0.1 - - [21/Mar/2026 15:29:17] "[36mGET / HTTP/1.1[0m" 304 -
+2026-03-21 15:29:18,384 - werkzeug - INFO - 127.0.0.1 - - [21/Mar/2026 15:29:18] "GET /api/growth/reports HTTP/1.1" 200 -
+2026-03-21 15:29:18,388 - werkzeug - INFO - 127.0.0.1 - - [21/Mar/2026 15:29:18] "GET /api/dashboard HTTP/1.1" 200 -
+2026-03-21 15:29:18,396 - werkzeug - INFO - 127.0.0.1 - - [21/Mar/2026 15:29:18] "GET /api/dashboard HTTP/1.1" 200 -
+2026-03-21 15:29:21,862 - model_caller - DEBUG - 📋 构建 messages 完成：共6条
+2026-03-21 15:29:21,862 - model_caller - INFO - 🦞 第一次调用模型（流式，带工具）- 15:29:21.862
+2026-03-21 15:29:21,862 - model_caller - INFO - 📡 开始流式调用 MiniMax API (尝试 1/3)
+2026-03-21 15:29:21,862 - model_caller - DEBUG - 📝 请求 ID: req_20260321152921_140111681559552
+2026-03-21 15:29:21,863 - urllib3.connectionpool - DEBUG - Starting new HTTPS connection (1): api.minimaxi.com:443
+2026-03-21 15:29:22,465 - urllib3.connectionpool - DEBUG - https://api.minimaxi.com:443 "POST /v1/text/chatcompletion_v2 HTTP/1.1" 200 None
+2026-03-21 15:29:22,465 - model_caller - INFO - 📥 API 响应状态：200
+2026-03-21 15:29:24,104 - model_caller - ERROR - ❌ 模型调用异常：cannot access local variable 'call_metadata' where it is not associated with a value
+Traceback (most recent call last):
+  File "/归朴/return/src/model_caller.py", line 473, in _call_api_stream
+    call_metadata['total_tokens'] = usage.get('total_tokens', 0)
+    ^^^^^^^^^^^^^
+UnboundLocalError: cannot access local variable 'call_metadata' where it is not associated with a value
+2026-03-21 15:29:24,106 - model_caller - INFO - 📝 第一次调用元数据：tool_calls=0, content_length=94
+2026-03-21 15:29:24,107 - werkzeug - INFO - 127.0.0.1 - - [21/Mar/2026 15:29:24] "POST /api/chat HTTP/1.1" 200 -
+2026-03-21 15:31:34,043 - werkzeug - INFO -  * Detected change in '/归朴/return/src/model_caller.py', reloading
+2026-03-21 15:33:27,612 - __main__ - INFO - ⚠️ 开发模式：CORS 允许所有来源
+2026-03-21 15:33:27,612 - backend.middleware.rate_limiter - INFO - ⚠️ 频率限制已禁用
+2026-03-21 15:33:27,678 - __main__ - INFO - 🦞 归朴 WebUI 启动中...
+2026-03-21 15:33:27,678 - __main__ - INFO - 📍 监听地址：http://localhost:5000
+2026-03-21 15:33:27,678 - __main__ - INFO - 🌍 环境：development
+2026-03-21 15:33:27,678 - __main__ - INFO - 🔒 频率限制：❌ 关闭
+2026-03-21 15:33:27,678 - __main__ - INFO - 📂 数据目录：/归朴/return
+2026-03-21 15:33:27,678 - __main__ - INFO - ==================================================
+2026-03-21 15:33:27,685 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.31.204:5000
+2026-03-21 15:33:27,685 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-03-21 15:33:27,686 - werkzeug - INFO -  * Restarting with stat
+2026-03-21 15:33:27,897 - __main__ - INFO - ⚠️ 开发模式：CORS 允许所有来源
+2026-03-21 15:33:27,898 - backend.middleware.rate_limiter - INFO - ⚠️ 频率限制已禁用
+2026-03-21 15:33:27,963 - __main__ - INFO - 🦞 归朴 WebUI 启动中...
+2026-03-21 15:33:27,963 - __main__ - INFO - 📍 监听地址：http://localhost:5000
+2026-03-21 15:33:27,963 - __main__ - INFO - 🌍 环境：development
+2026-03-21 15:33:27,963 - __main__ - INFO - 🔒 频率限制：❌ 关闭
+2026-03-21 15:33:27,963 - __main__ - INFO - 📂 数据目录：/归朴/return
+2026-03-21 15:33:27,963 - __main__ - INFO - ==================================================
+2026-03-21 15:33:27,967 - werkzeug - WARNING -  * Debugger is active!
+2026-03-21 15:33:27,969 - werkzeug - INFO -  * Debugger PIN: 256-280-425
+2026-03-21 15:40:09,544 - werkzeug - INFO - 127.0.0.1 - - [21/Mar/2026 15:40:09] "[36mGET / HTTP/1.1[0m" 304 -
+2026-03-21 15:40:10,300 - werkzeug - INFO - 127.0.0.1 - - [21/Mar/2026 15:40:10] "GET /api/growth/reports HTTP/1.1" 200 -
+2026-03-21 15:40:10,307 - werkzeug - INFO - 127.0.0.1 - - [21/Mar/2026 15:40:10] "GET /api/dashboard HTTP/1.1" 200 -
+2026-03-21 15:40:10,316 - werkzeug - INFO - 127.0.0.1 - - [21/Mar/2026 15:40:10] "GET /api/dashboard HTTP/1.1" 200 -
+2026-03-21 15:40:14,004 - active_agent - INFO - 加载主动代理状态：True
+2026-03-21 15:40:14,004 - active_agent - INFO - 主动代理已初始化
+2026-03-21 15:40:14,006 - model_caller - DEBUG - 📋 构建 messages 完成：共6条
+2026-03-21 15:40:14,006 - model_caller - INFO - 🦞 第一次调用模型（流式，带工具）- 15:40:14.006
+2026-03-21 15:40:14,006 - model_caller - INFO - 📡 开始流式调用 MiniMax API (尝试 1/3)
+2026-03-21 15:40:14,006 - model_caller - DEBUG - 📝 请求 ID: req_20260321154014_139955793590400
+2026-03-21 15:40:14,007 - urllib3.connectionpool - DEBUG - Starting new HTTPS connection (1): api.minimaxi.com:443
+2026-03-21 15:40:15,002 - urllib3.connectionpool - DEBUG - https://api.minimaxi.com:443 "POST /v1/text/chatcompletion_v2 HTTP/1.1" 200 None
+2026-03-21 15:40:15,002 - model_caller - INFO - 📥 API 响应状态：200
+2026-03-21 15:40:17,421 - model_caller - INFO - ✅ 流式调用完成 - 耗时3.41秒
+2026-03-21 15:40:17,422 - model_caller - INFO - 📝 第一次调用元数据：tool_calls=0, content_length=64
+2026-03-21 15:40:17,424 - werkzeug - INFO - 127.0.0.1 - - [21/Mar/2026 15:40:17] "POST /api/chat HTTP/1.1" 200 -
+2026-03-21 15:42:13,469 - model_caller - DEBUG - 📋 构建 messages 完成：共7条
+2026-03-21 15:42:13,469 - model_caller - INFO - 🦞 第一次调用模型（流式，带工具）- 15:42:13.469
+2026-03-21 15:42:13,469 - model_caller - INFO - 📡 开始流式调用 MiniMax API (尝试 1/3)
+2026-03-21 15:42:13,469 - model_caller - DEBUG - 📝 请求 ID: req_20260321154213_139955772946176
+2026-03-21 15:42:13,470 - urllib3.connectionpool - DEBUG - Starting new HTTPS connection (1): api.minimaxi.com:443
+2026-03-21 15:42:15,489 - urllib3.connectionpool - DEBUG - https://api.minimaxi.com:443 "POST /v1/text/chatcompletion_v2 HTTP/1.1" 200 None
+2026-03-21 15:42:15,489 - model_caller - INFO - 📥 API 响应状态：200
+2026-03-21 15:42:18,063 - model_caller - INFO - 🔧 模型返回工具调用：2 个
+2026-03-21 15:42:18,063 - model_caller - INFO - ✅ 流式调用完成 - 耗时4.59秒
+2026-03-21 15:42:18,064 - model_caller - INFO - 📝 第一次调用元数据：tool_calls=2, content_length=24
+2026-03-21 15:42:18,064 - model_caller - INFO - 🔧 模型决定调用工具：2 个
+2026-03-21 15:42:18,166 - model_caller - INFO - ✅ 工具执行完成：execute_code
+2026-03-21 15:42:18,166 - model_caller - INFO - ✅ 工具执行完成：execute_code
+2026-03-21 15:42:18,173 - model_caller - INFO - ✅ 工具执行完成：execute_code
+2026-03-21 15:42:18,173 - model_caller - INFO - ✅ 工具执行完成：execute_code
+2026-03-21 15:42:18,173 - model_caller - DEBUG - 📋 构建带工具 messages 完成：共26条
+2026-03-21 15:42:18,173 - model_caller - INFO - 🦞 第二次调用模型（流式，带工具结果）- 15:42:18.173
+2026-03-21 15:42:18,173 - model_caller - INFO - 📡 开始流式调用 MiniMax API (尝试 1/3)
+2026-03-21 15:42:18,173 - model_caller - DEBUG - 📝 请求 ID: req_20260321154218_139955772947968
+2026-03-21 15:42:18,174 - urllib3.connectionpool - DEBUG - Starting new HTTPS connection (1): api.minimaxi.com:443
+2026-03-21 15:42:19,175 - urllib3.connectionpool - DEBUG - https://api.minimaxi.com:443 "POST /v1/text/chatcompletion_v2 HTTP/1.1" 200 None
+2026-03-21 15:42:19,175 - model_caller - INFO - 📥 API 响应状态：200
+2026-03-21 15:42:20,507 - model_caller - INFO - ✅ 流式调用完成 - 耗时2.33秒
+2026-03-21 15:42:20,508 - model_caller - INFO - 📝 第二次调用元数据：content_length=15
+2026-03-21 15:42:20,619 - werkzeug - INFO - 127.0.0.1 - - [21/Mar/2026 15:42:20] "POST /api/chat HTTP/1.1" 200 -
+2026-03-21 15:56:26,659 - model_caller - DEBUG - 📋 构建 messages 完成：共9条
+2026-03-21 15:56:26,659 - model_caller - INFO - 🦞 第一次调用模型（流式，带工具）- 15:56:26.659
+2026-03-21 15:56:26,659 - model_caller - INFO - 📡 开始流式调用 MiniMax API (尝试 1/3)
+2026-03-21 15:56:26,659 - model_caller - DEBUG - 📝 请求 ID: req_20260321155626_139955772812224
+2026-03-21 15:56:26,660 - urllib3.connectionpool - DEBUG - Starting new HTTPS connection (1): api.minimaxi.com:443
+2026-03-21 15:56:27,669 - urllib3.connectionpool - DEBUG - https://api.minimaxi.com:443 "POST /v1/text/chatcompletion_v2 HTTP/1.1" 200 None
+2026-03-21 15:56:27,669 - model_caller - INFO - 📥 API 响应状态：200
+2026-03-21 15:56:34,759 - model_caller - INFO - ✅ 流式调用完成 - 耗时8.10秒
+2026-03-21 15:56:34,760 - model_caller - INFO - 📝 第一次调用元数据：tool_calls=0, content_length=640
+2026-03-21 15:56:34,762 - werkzeug - INFO - 127.0.0.1 - - [21/Mar/2026 15:56:34] "POST /api/chat HTTP/1.1" 200 -
+2026-03-21 15:57:19,312 - model_caller - DEBUG - 📋 构建 messages 完成：共11条
+2026-03-21 15:57:19,312 - model_caller - INFO - 🦞 第一次调用模型（流式，带工具）- 15:57:19.312
+2026-03-21 15:57:19,312 - model_caller - INFO - 📡 开始流式调用 MiniMax API (尝试 1/3)
+2026-03-21 15:57:19,312 - model_caller - DEBUG - 📝 请求 ID: req_20260321155719_139955773062848
+2026-03-21 15:57:19,313 - urllib3.connectionpool - DEBUG - Starting new HTTPS connection (1): api.minimaxi.com:443
+2026-03-21 15:57:20,200 - urllib3.connectionpool - DEBUG - https://api.minimaxi.com:443 "POST /v1/text/chatcompletion_v2 HTTP/1.1" 200 None
+2026-03-21 15:57:20,200 - model_caller - INFO - 📥 API 响应状态：200
+2026-03-21 15:57:24,194 - model_caller - INFO - 🔧 模型返回工具调用：3 个
+2026-03-21 15:57:24,194 - model_caller - INFO - ✅ 流式调用完成 - 耗时4.88秒
+2026-03-21 15:57:24,195 - model_caller - INFO - 📝 第一次调用元数据：tool_calls=3, content_length=25
+2026-03-21 15:57:24,196 - model_caller - INFO - 🔧 模型决定调用工具：3 个
+2026-03-21 15:57:24,197 - model_caller - INFO - ✅ 工具执行完成：read_file
+2026-03-21 15:57:24,197 - model_caller - INFO - ✅ 工具执行完成：read_file
+2026-03-21 15:57:24,198 - model_caller - INFO - ✅ 工具执行完成：read_file
+2026-03-21 15:57:24,198 - model_caller - INFO - ✅ 工具执行完成：read_file
+2026-03-21 15:57:24,198 - model_caller - INFO - ✅ 工具执行完成：read_file
+2026-03-21 15:57:24,198 - model_caller - INFO - ✅ 工具执行完成：read_file
+2026-03-21 15:57:24,198 - model_caller - DEBUG - 📋 构建带工具 messages 完成：共28条
+2026-03-21 15:57:24,199 - model_caller - INFO - 🦞 第二次调用模型（流式，带工具结果）- 15:57:24.199
+2026-03-21 15:57:24,199 - model_caller - INFO - 📡 开始流式调用 MiniMax API (尝试 1/3)
+2026-03-21 15:57:24,199 - model_caller - DEBUG - 📝 请求 ID: req_20260321155724_139955773050752
+2026-03-21 15:57:24,200 - urllib3.connectionpool - DEBUG - Starting new HTTPS connection (1): api.minimaxi.com:443
+2026-03-21 15:57:26,548 - urllib3.connectionpool - DEBUG - https://api.minimaxi.com:443 "POST /v1/text/chatcompletion_v2 HTTP/1.1" 200 None
+2026-03-21 15:57:26,549 - model_caller - INFO - 📥 API 响应状态：200
+2026-03-21 15:57:28,904 - model_caller - INFO - ✅ 流式调用完成 - 耗时4.71秒
+2026-03-21 15:57:28,905 - model_caller - INFO - 📝 第二次调用元数据：content_length=25
+2026-03-21 15:57:28,914 - werkzeug - INFO - 127.0.0.1 - - [21/Mar/2026 15:57:28] "POST /api/chat HTTP/1.1" 200 -
+2026-03-21 15:58:12,636 - model_caller - DEBUG - 📋 构建 messages 完成：共13条
+2026-03-21 15:58:12,636 - model_caller - INFO - 🦞 第一次调用模型（流式，带工具）- 15:58:12.636
+2026-03-21 15:58:12,636 - model_caller - INFO - 📡 开始流式调用 MiniMax API (尝试 1/3)
+2026-03-21 15:58:12,636 - model_caller - DEBUG - 📝 请求 ID: req_20260321155812_139955773050752
+2026-03-21 15:58:12,637 - urllib3.connectionpool - DEBUG - Starting new HTTPS connection (1): api.minimaxi.com:443
+2026-03-21 15:58:13,347 - urllib3.connectionpool - DEBUG - https://api.minimaxi.com:443 "POST /v1/text/chatcompletion_v2 HTTP/1.1" 200 None
+2026-03-21 15:58:13,347 - model_caller - INFO - 📥 API 响应状态：200
+2026-03-21 15:58:20,515 - model_caller - INFO - ✅ 流式调用完成 - 耗时7.88秒
+2026-03-21 15:58:20,516 - model_caller - INFO - 📝 第一次调用元数据：tool_calls=0, content_length=699
+2026-03-21 15:58:20,518 - werkzeug - INFO - 127.0.0.1 - - [21/Mar/2026 15:58:20] "POST /api/chat HTTP/1.1" 200 -
+2026-03-21 16:00:45,952 - model_caller - DEBUG - 📋 构建 messages 完成：共14条
+2026-03-21 16:00:45,952 - model_caller - INFO - 🦞 第一次调用模型（流式，带工具）- 16:00:45.952
+2026-03-21 16:00:45,952 - model_caller - INFO - 📡 开始流式调用 MiniMax API (尝试 1/3)
+2026-03-21 16:00:45,953 - model_caller - DEBUG - 📝 请求 ID: req_20260321160045_139955773055808
+2026-03-21 16:00:45,953 - urllib3.connectionpool - DEBUG - Starting new HTTPS connection (1): api.minimaxi.com:443
+2026-03-21 16:00:48,586 - urllib3.connectionpool - DEBUG - https://api.minimaxi.com:443 "POST /v1/text/chatcompletion_v2 HTTP/1.1" 200 None
+2026-03-21 16:00:48,586 - model_caller - INFO - 📥 API 响应状态：200
+2026-03-21 16:00:52,685 - model_caller - INFO - 🔧 模型返回工具调用：1 个
+2026-03-21 16:00:52,685 - model_caller - INFO - ✅ 流式调用完成 - 耗时6.73秒
+2026-03-21 16:00:52,686 - model_caller - INFO - 📝 第一次调用元数据：tool_calls=1, content_length=55
+2026-03-21 16:00:52,686 - model_caller - INFO - 🔧 模型决定调用工具：1 个
+2026-03-21 16:00:52,714 - model_caller - INFO - ✅ 工具执行完成：execute_code
+2026-03-21 16:00:52,714 - model_caller - INFO - ✅ 工具执行完成：execute_code
+2026-03-21 16:00:52,714 - model_caller - DEBUG - 📋 构建带工具 messages 完成：共24条
+2026-03-21 16:00:52,715 - model_caller - INFO - 🦞 第二次调用模型（流式，带工具结果）- 16:00:52.714
+2026-03-21 16:00:52,715 - model_caller - INFO - 📡 开始流式调用 MiniMax API (尝试 1/3)
+2026-03-21 16:00:52,715 - model_caller - DEBUG - 📝 请求 ID: req_20260321160052_139955773059968
+2026-03-21 16:00:52,715 - urllib3.connectionpool - DEBUG - Starting new HTTPS connection (1): api.minimaxi.com:443
+2026-03-21 16:00:53,501 - urllib3.connectionpool - DEBUG - https://api.minimaxi.com:443 "POST /v1/text/chatcompletion_v2 HTTP/1.1" 200 None
+2026-03-21 16:00:53,501 - model_caller - INFO - 📥 API 响应状态：200
+2026-03-21 16:00:55,139 - model_caller - INFO - ✅ 流式调用完成 - 耗时2.42秒
+2026-03-21 16:00:55,139 - model_caller - INFO - 📝 第二次调用元数据：content_length=0
+2026-03-21 16:00:55,145 - werkzeug - INFO - 127.0.0.1 - - [21/Mar/2026 16:00:55] "POST /api/chat HTTP/1.1" 200 -
+2026-03-21 16:11:47,744 - model_caller - DEBUG - 📋 构建 messages 完成：共14条
+2026-03-21 16:11:47,744 - model_caller - INFO - 🦞 第一次调用模型（流式，带工具）- 16:11:47.744
+2026-03-21 16:11:47,744 - model_caller - INFO - 📡 开始流式调用 MiniMax API (尝试 1/3)
+2026-03-21 16:11:47,744 - model_caller - DEBUG - 📝 请求 ID: req_20260321161147_139955773047552
+2026-03-21 16:11:47,745 - urllib3.connectionpool - DEBUG - Starting new HTTPS connection (1): api.minimaxi.com:443
+2026-03-21 16:11:49,377 - urllib3.connectionpool - DEBUG - https://api.minimaxi.com:443 "POST /v1/text/chatcompletion_v2 HTTP/1.1" 200 None
+2026-03-21 16:11:49,378 - model_caller - INFO - 📥 API 响应状态：200
+2026-03-21 16:11:53,269 - model_caller - INFO - 🔧 模型返回工具调用：1 个
+2026-03-21 16:11:53,269 - model_caller - INFO - ✅ 流式调用完成 - 耗时5.53秒
+2026-03-21 16:11:53,271 - model_caller - INFO - 📝 第一次调用元数据：tool_calls=1, content_length=39
+2026-03-21 16:11:53,272 - model_caller - INFO - 🔧 模型决定调用工具：1 个
+2026-03-21 16:11:53,273 - model_caller - INFO - ✅ 工具执行完成：execute_code
+2026-03-21 16:11:53,274 - model_caller - INFO - ✅ 工具执行完成：execute_code
+2026-03-21 16:11:53,274 - model_caller - DEBUG - 📋 构建带工具 messages 完成：共23条
+2026-03-21 16:11:53,274 - model_caller - INFO - 🦞 第二次调用模型（流式，带工具结果）- 16:11:53.274
+2026-03-21 16:11:53,274 - model_caller - INFO - 📡 开始流式调用 MiniMax API (尝试 1/3)
+2026-03-21 16:11:53,274 - model_caller - DEBUG - 📝 请求 ID: req_20260321161153_139955772688576
+2026-03-21 16:11:53,274 - urllib3.connectionpool - DEBUG - Starting new HTTPS connection (1): api.minimaxi.com:443
+2026-03-21 16:11:56,648 - urllib3.connectionpool - DEBUG - https://api.minimaxi.com:443 "POST /v1/text/chatcompletion_v2 HTTP/1.1" 200 None
+2026-03-21 16:11:56,648 - model_caller - INFO - 📥 API 响应状态：200
+2026-03-21 16:11:58,082 - model_caller - INFO - ✅ 流式调用完成 - 耗时4.81秒
+2026-03-21 16:11:58,083 - model_caller - INFO - 📝 第二次调用元数据：content_length=0
+2026-03-21 16:11:58,089 - werkzeug - INFO - 127.0.0.1 - - [21/Mar/2026 16:11:58] "POST /api/chat HTTP/1.1" 200 -
+2026-03-21 16:12:01,520 - model_caller - DEBUG - 📋 构建 messages 完成：共15条
+2026-03-21 16:12:01,520 - model_caller - INFO - 🦞 第一次调用模型（流式，带工具）- 16:12:01.520
+2026-03-21 16:12:01,521 - model_caller - INFO - 📡 开始流式调用 MiniMax API (尝试 1/3)
+2026-03-21 16:12:01,521 - model_caller - DEBUG - 📝 请求 ID: req_20260321161201_139955773592640
+2026-03-21 16:12:01,521 - urllib3.connectionpool - DEBUG - Starting new HTTPS connection (1): api.minimaxi.com:443
+2026-03-21 16:12:02,485 - urllib3.connectionpool - DEBUG - https://api.minimaxi.com:443 "POST /v1/text/chatcompletion_v2 HTTP/1.1" 200 None
+2026-03-21 16:12:02,485 - model_caller - INFO - 📥 API 响应状态：200
+2026-03-21 16:12:06,587 - model_caller - INFO - 🔧 模型返回工具调用：1 个
+2026-03-21 16:12:06,587 - model_caller - INFO - ✅ 流式调用完成 - 耗时5.07秒
+2026-03-21 16:12:06,588 - model_caller - INFO - 📝 第一次调用元数据：tool_calls=1, content_length=37
+2026-03-21 16:12:06,588 - model_caller - INFO - 🔧 模型决定调用工具：1 个
+2026-03-21 16:12:06,590 - model_caller - INFO - ✅ 工具执行完成：execute_code
+2026-03-21 16:12:06,590 - model_caller - INFO - ✅ 工具执行完成：execute_code
+2026-03-21 16:12:06,590 - model_caller - DEBUG - 📋 构建带工具 messages 完成：共22条
+2026-03-21 16:12:06,590 - model_caller - INFO - 🦞 第二次调用模型（流式，带工具结果）- 16:12:06.590
+2026-03-21 16:12:06,590 - model_caller - INFO - 📡 开始流式调用 MiniMax API (尝试 1/3)
+2026-03-21 16:12:06,590 - model_caller - DEBUG - 📝 请求 ID: req_20260321161206_139955772687680
+2026-03-21 16:12:06,591 - urllib3.connectionpool - DEBUG - Starting new HTTPS connection (1): api.minimaxi.com:443
+2026-03-21 16:12:08,904 - urllib3.connectionpool - DEBUG - https://api.minimaxi.com:443 "POST /v1/text/chatcompletion_v2 HTTP/1.1" 200 None
+2026-03-21 16:12:08,904 - model_caller - INFO - 📥 API 响应状态：200
+2026-03-21 16:12:10,574 - model_caller - INFO - ✅ 流式调用完成 - 耗时3.98秒
+2026-03-21 16:12:10,575 - model_caller - INFO - 📝 第二次调用元数据：content_length=0
+2026-03-21 16:12:10,582 - werkzeug - INFO - 127.0.0.1 - - [21/Mar/2026 16:12:10] "POST /api/chat HTTP/1.1" 200 -
+2026-03-21 16:12:13,696 - model_caller - DEBUG - 📋 构建 messages 完成：共15条
+2026-03-21 16:12:13,696 - model_caller - INFO - 🦞 第一次调用模型（流式，带工具）- 16:12:13.696
+2026-03-21 16:12:13,696 - model_caller - INFO - 📡 开始流式调用 MiniMax API (尝试 1/3)
+2026-03-21 16:12:13,696 - model_caller - DEBUG - 📝 请求 ID: req_20260321161213_139955773599744
+2026-03-21 16:12:13,697 - urllib3.connectionpool - DEBUG - Starting new HTTPS connection (1): api.minimaxi.com:443
+2026-03-21 16:12:14,671 - urllib3.connectionpool - DEBUG - https://api.minimaxi.com:443 "POST /v1/text/chatcompletion_v2 HTTP/1.1" 200 None
+2026-03-21 16:12:14,671 - model_caller - INFO - 📥 API 响应状态：200
+2026-03-21 16:12:20,508 - model_caller - INFO - 🔧 模型返回工具调用：6 个
+2026-03-21 16:12:20,508 - model_caller - INFO - ✅ 流式调用完成 - 耗时6.81秒
+2026-03-21 16:12:20,509 - model_caller - INFO - 📝 第一次调用元数据：tool_calls=6, content_length=41
+2026-03-21 16:12:20,509 - model_caller - INFO - 🔧 模型决定调用工具：6 个
+2026-03-21 16:12:20,509 - model_caller - INFO - ✅ 工具执行完成：read_file
+2026-03-21 16:12:20,509 - model_caller - INFO - ✅ 工具执行完成：read_file
+2026-03-21 16:12:20,510 - model_caller - INFO - ✅ 工具执行完成：read_file
+2026-03-21 16:12:20,510 - model_caller - INFO - ✅ 工具执行完成：read_file
+2026-03-21 16:12:20,510 - model_caller - INFO - ✅ 工具执行完成：read_file
+2026-03-21 16:12:20,510 - model_caller - INFO - ✅ 工具执行完成：read_file
+2026-03-21 16:12:20,510 - model_caller - INFO - ✅ 工具执行完成：read_file
+2026-03-21 16:12:20,511 - model_caller - INFO - ✅ 工具执行完成：read_file
+2026-03-21 16:12:20,511 - model_caller - INFO - ✅ 工具执行完成：read_file
+2026-03-21 16:12:20,511 - model_caller - INFO - ✅ 工具执行完成：read_file
+2026-03-21 16:12:20,511 - model_caller - INFO - ✅ 工具执行完成：read_file
+2026-03-21 16:12:20,511 - model_caller - INFO - ✅ 工具执行完成：read_file
+2026-03-21 16:12:20,511 - model_caller - DEBUG - 📋 构建带工具 messages 完成：共31条
+2026-03-21 16:12:20,511 - model_caller - INFO - 🦞 第二次调用模型（流式，带工具结果）- 16:12:20.511
+2026-03-21 16:12:20,512 - model_caller - INFO - 📡 开始流式调用 MiniMax API (尝试 1/3)
+2026-03-21 16:12:20,512 - model_caller - DEBUG - 📝 请求 ID: req_20260321161220_139955773452864
+2026-03-21 16:12:20,512 - urllib3.connectionpool - DEBUG - Starting new HTTPS connection (1): api.minimaxi.com:443
+2026-03-21 16:12:21,429 - urllib3.connectionpool - DEBUG - https://api.minimaxi.com:443 "POST /v1/text/chatcompletion_v2 HTTP/1.1" 200 None
+2026-03-21 16:12:21,429 - model_caller - INFO - 📥 API 响应状态：200
+2026-03-21 16:12:23,579 - model_caller - INFO - ✅ 流式调用完成 - 耗时3.07秒
+2026-03-21 16:12:23,580 - model_caller - INFO - 📝 第二次调用元数据：content_length=41
+2026-03-21 16:12:23,602 - werkzeug - INFO - 127.0.0.1 - - [21/Mar/2026 16:12:23] "POST /api/chat HTTP/1.1" 200 -
+2026-03-21 16:12:41,001 - model_caller - DEBUG - 📋 构建 messages 完成：共17条
+2026-03-21 16:12:41,001 - model_caller - INFO - 🦞 第一次调用模型（流式，带工具）- 16:12:41.001
+2026-03-21 16:12:41,001 - model_caller - INFO - 📡 开始流式调用 MiniMax API (尝试 1/3)
+2026-03-21 16:12:41,001 - model_caller - DEBUG - 📝 请求 ID: req_20260321161241_139955773445952
+2026-03-21 16:12:41,002 - urllib3.connectionpool - DEBUG - Starting new HTTPS connection (1): api.minimaxi.com:443
+2026-03-21 16:12:42,005 - urllib3.connectionpool - DEBUG - https://api.minimaxi.com:443 "POST /v1/text/chatcompletion_v2 HTTP/1.1" 200 None
+2026-03-21 16:12:42,006 - model_caller - INFO - 📥 API 响应状态：200
+2026-03-21 16:12:43,347 - model_caller - INFO - ✅ 流式调用完成 - 耗时2.35秒
+2026-03-21 16:12:43,348 - model_caller - INFO - 📝 第一次调用元数据：tool_calls=0, content_length=27
+2026-03-21 16:12:43,350 - werkzeug - INFO - 127.0.0.1 - - [21/Mar/2026 16:12:43] "POST /api/chat HTTP/1.1" 200 -
+2026-03-21 16:14:43,389 - model_caller - DEBUG - 📋 构建 messages 完成：共18条
+2026-03-21 16:14:43,389 - model_caller - INFO - 🦞 第一次调用模型（流式，带工具）- 16:14:43.389
+2026-03-21 16:14:43,389 - model_caller - INFO - 📡 开始流式调用 MiniMax API (尝试 1/3)
+2026-03-21 16:14:43,389 - model_caller - DEBUG - 📝 请求 ID: req_20260321161443_139955773600064
+2026-03-21 16:14:43,391 - urllib3.connectionpool - DEBUG - Starting new HTTPS connection (1): api.minimaxi.com:443
+2026-03-21 16:14:44,981 - urllib3.connectionpool - DEBUG - https://api.minimaxi.com:443 "POST /v1/text/chatcompletion_v2 HTTP/1.1" 200 None
+2026-03-21 16:14:44,981 - model_caller - INFO - 📥 API 响应状态：200
+2026-03-21 16:14:46,532 - model_caller - INFO - ✅ 流式调用完成 - 耗时3.14秒
+2026-03-21 16:14:46,533 - model_caller - INFO - 📝 第一次调用元数据：tool_calls=0, content_length=33
+2026-03-21 16:14:46,535 - werkzeug - INFO - 127.0.0.1 - - [21/Mar/2026 16:14:46] "POST /api/chat HTTP/1.1" 200 -
+2026-03-21 16:16:19,862 - model_caller - DEBUG - 📋 构建 messages 完成：共19条
+2026-03-21 16:16:19,862 - model_caller - INFO - 🦞 第一次调用模型（流式，带工具）- 16:16:19.862
+2026-03-21 16:16:19,862 - model_caller - INFO - 📡 开始流式调用 MiniMax API (尝试 1/3)
+2026-03-21 16:16:19,862 - model_caller - DEBUG - 📝 请求 ID: req_20260321161619_139955773440896
+2026-03-21 16:16:19,863 - urllib3.connectionpool - DEBUG - Starting new HTTPS connection (1): api.minimaxi.com:443
+2026-03-21 16:16:21,354 - urllib3.connectionpool - DEBUG - https://api.minimaxi.com:443 "POST /v1/text/chatcompletion_v2 HTTP/1.1" 200 None
+2026-03-21 16:16:21,354 - model_caller - INFO - 📥 API 响应状态：200
+2026-03-21 16:16:22,890 - model_caller - INFO - ✅ 流式调用完成 - 耗时3.03秒
+2026-03-21 16:16:22,891 - model_caller - INFO - 📝 第一次调用元数据：tool_calls=0, content_length=23
+2026-03-21 16:16:22,894 - werkzeug - INFO - 127.0.0.1 - - [21/Mar/2026 16:16:22] "POST /api/chat HTTP/1.1" 200 -
+2026-03-21 16:17:55,848 - model_caller - DEBUG - 📋 构建 messages 完成：共19条
+2026-03-21 16:17:55,848 - model_caller - INFO - 🦞 第一次调用模型（流式，带工具）- 16:17:55.848
+2026-03-21 16:17:55,848 - model_caller - INFO - 📡 开始流式调用 MiniMax API (尝试 1/3)
+2026-03-21 16:17:55,848 - model_caller - DEBUG - 📝 请求 ID: req_20260321161755_139955773454784
+2026-03-21 16:17:55,849 - urllib3.connectionpool - DEBUG - Starting new HTTPS connection (1): api.minimaxi.com:443
+2026-03-21 16:17:57,917 - urllib3.connectionpool - DEBUG - https://api.minimaxi.com:443 "POST /v1/text/chatcompletion_v2 HTTP/1.1" 200 None
+2026-03-21 16:17:57,918 - model_caller - INFO - 📥 API 响应状态：200
+2026-03-21 16:17:59,660 - model_caller - INFO - ✅ 流式调用完成 - 耗时3.81秒
+2026-03-21 16:17:59,661 - model_caller - INFO - 📝 第一次调用元数据：tool_calls=0, content_length=19
+2026-03-21 16:17:59,663 - werkzeug - INFO - 127.0.0.1 - - [21/Mar/2026 16:17:59] "POST /api/chat HTTP/1.1" 200 -
+2026-03-21 16:19:05,436 - werkzeug - INFO - 192.168.31.253 - - [21/Mar/2026 16:19:05] "GET / HTTP/1.1" 200 -
+2026-03-21 16:19:06,942 - werkzeug - INFO - 192.168.31.253 - - [21/Mar/2026 16:19:06] "GET /api/dashboard HTTP/1.1" 200 -
+2026-03-21 16:19:06,947 - werkzeug - INFO - 192.168.31.253 - - [21/Mar/2026 16:19:06] "GET /favicon.ico HTTP/1.1" 200 -
+2026-03-21 16:19:06,948 - werkzeug - INFO - 192.168.31.253 - - [21/Mar/2026 16:19:06] "GET /api/growth/reports HTTP/1.1" 200 -
+2026-03-21 16:19:06,965 - werkzeug - INFO - 192.168.31.253 - - [21/Mar/2026 16:19:06] "GET /api/dashboard HTTP/1.1" 200 -
+2026-03-21 16:19:22,427 - model_caller - DEBUG - 📋 构建 messages 完成：共19条
+2026-03-21 16:19:22,427 - model_caller - INFO - 🦞 第一次调用模型（流式，带工具）- 16:19:22.427
+2026-03-21 16:19:22,427 - model_caller - INFO - 📡 开始流式调用 MiniMax API (尝试 1/3)
+2026-03-21 16:19:22,427 - model_caller - DEBUG - 📝 请求 ID: req_20260321161922_139955755654144
+2026-03-21 16:19:22,428 - urllib3.connectionpool - DEBUG - Starting new HTTPS connection (1): api.minimaxi.com:443
+2026-03-21 16:19:23,423 - urllib3.connectionpool - DEBUG - https://api.minimaxi.com:443 "POST /v1/text/chatcompletion_v2 HTTP/1.1" 200 None
+2026-03-21 16:19:23,424 - model_caller - INFO - 📥 API 响应状态：200
+2026-03-21 16:19:24,447 - model_caller - INFO - ✅ 流式调用完成 - 耗时2.02秒
+2026-03-21 16:19:24,448 - model_caller - INFO - 📝 第一次调用元数据：tool_calls=0, content_length=21
+2026-03-21 16:19:24,450 - werkzeug - INFO - 192.168.31.253 - - [21/Mar/2026 16:19:24] "POST /api/chat HTTP/1.1" 200 -
+2026-03-21 16:29:31,390 - model_caller - DEBUG - 📋 构建 messages 完成：共19条
+2026-03-21 16:29:31,390 - model_caller - INFO - 🦞 第一次调用模型（流式，带工具）- 16:29:31.390
+2026-03-21 16:29:31,390 - model_caller - INFO - 📡 开始流式调用 MiniMax API (尝试 1/3)
+2026-03-21 16:29:31,390 - model_caller - DEBUG - 📝 请求 ID: req_20260321162931_139955755661120
+2026-03-21 16:29:31,390 - urllib3.connectionpool - DEBUG - Starting new HTTPS connection (1): api.minimaxi.com:443
+2026-03-21 16:29:32,400 - urllib3.connectionpool - DEBUG - https://api.minimaxi.com:443 "POST /v1/text/chatcompletion_v2 HTTP/1.1" 200 None
+2026-03-21 16:29:32,400 - model_caller - INFO - 📥 API 响应状态：200
+2026-03-21 16:29:33,136 - model_caller - INFO - ✅ 流式调用完成 - 耗时1.75秒
+2026-03-21 16:29:33,137 - model_caller - INFO - 📝 第一次调用元数据：tool_calls=0, content_length=14
+2026-03-21 16:29:33,140 - werkzeug - INFO - 192.168.31.253 - - [21/Mar/2026 16:29:33] "POST /api/chat HTTP/1.1" 200 -
+2026-03-21 16:43:19,103 - werkzeug - INFO -  * Detected change in '/归朴/return/src/model_caller.py', reloading
+2026-03-21 16:43:19,173 - werkzeug - INFO -  * Restarting with stat
+2026-03-21 16:43:19,382 - __main__ - INFO - ⚠️ 开发模式：CORS 允许所有来源
+2026-03-21 16:43:19,383 - backend.middleware.rate_limiter - INFO - ⚠️ 频率限制已禁用
+2026-03-21 16:43:19,448 - __main__ - INFO - 🦞 归朴 WebUI 启动中...
+2026-03-21 16:43:19,448 - __main__ - INFO - 📍 监听地址：http://localhost:5000
+2026-03-21 16:43:19,448 - __main__ - INFO - 🌍 环境：development
+2026-03-21 16:43:19,448 - __main__ - INFO - 🔒 频率限制：❌ 关闭
+2026-03-21 16:43:19,448 - __main__ - INFO - 📂 数据目录：/归朴/return
+2026-03-21 16:43:19,449 - __main__ - INFO - ==================================================
+2026-03-21 16:43:19,452 - werkzeug - WARNING -  * Debugger is active!
+2026-03-21 16:43:19,455 - werkzeug - INFO -  * Debugger PIN: 256-280-425
+2026-03-21 16:44:15,631 - __main__ - INFO - ⚠️ 开发模式：CORS 允许所有来源
+2026-03-21 16:44:15,632 - backend.middleware.rate_limiter - INFO - ⚠️ 频率限制已禁用
+2026-03-21 16:44:15,697 - __main__ - INFO - 🦞 归朴 WebUI 启动中...
+2026-03-21 16:44:15,697 - __main__ - INFO - 📍 监听地址：http://localhost:5000
+2026-03-21 16:44:15,698 - __main__ - INFO - 🌍 环境：development
+2026-03-21 16:44:15,698 - __main__ - INFO - 🔒 频率限制：❌ 关闭
+2026-03-21 16:44:15,698 - __main__ - INFO - 📂 数据目录：/归朴/return
+2026-03-21 16:44:15,698 - __main__ - INFO - ==================================================
+2026-03-21 16:44:15,705 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.31.204:5000
+2026-03-21 16:44:15,705 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-03-21 16:44:15,705 - werkzeug - INFO -  * Restarting with stat
+2026-03-21 16:44:15,917 - __main__ - INFO - ⚠️ 开发模式：CORS 允许所有来源
+2026-03-21 16:44:15,917 - backend.middleware.rate_limiter - INFO - ⚠️ 频率限制已禁用
+2026-03-21 16:44:15,983 - __main__ - INFO - 🦞 归朴 WebUI 启动中...
+2026-03-21 16:44:15,983 - __main__ - INFO - 📍 监听地址：http://localhost:5000
+2026-03-21 16:44:15,983 - __main__ - INFO - 🌍 环境：development
+2026-03-21 16:44:15,983 - __main__ - INFO - 🔒 频率限制：❌ 关闭
+2026-03-21 16:44:15,983 - __main__ - INFO - 📂 数据目录：/归朴/return
+2026-03-21 16:44:15,983 - __main__ - INFO - ==================================================
+2026-03-21 16:44:15,987 - werkzeug - WARNING -  * Debugger is active!
+2026-03-21 16:44:15,989 - werkzeug - INFO -  * Debugger PIN: 214-012-617
+2026-03-21 16:45:32,623 - werkzeug - INFO - 192.168.31.253 - - [21/Mar/2026 16:45:32] "[36mGET / HTTP/1.1[0m" 304 -
+2026-03-21 16:45:33,439 - werkzeug - INFO - 192.168.31.253 - - [21/Mar/2026 16:45:33] "GET /api/dashboard HTTP/1.1" 200 -
+2026-03-21 16:45:33,448 - werkzeug - INFO - 192.168.31.253 - - [21/Mar/2026 16:45:33] "[36mGET /favicon.ico HTTP/1.1[0m" 304 -
+2026-03-21 16:45:33,449 - werkzeug - INFO - 192.168.31.253 - - [21/Mar/2026 16:45:33] "GET /api/growth/reports HTTP/1.1" 200 -
+2026-03-21 16:45:33,471 - werkzeug - INFO - 192.168.31.253 - - [21/Mar/2026 16:45:33] "GET /api/dashboard HTTP/1.1" 200 -
+2026-03-21 16:49:45,575 - werkzeug - INFO - 192.168.31.253 - - [21/Mar/2026 16:49:45] "[36mGET / HTTP/1.1[0m" 304 -
+2026-03-21 16:49:46,369 - werkzeug - INFO - 192.168.31.253 - - [21/Mar/2026 16:49:46] "GET /api/dashboard HTTP/1.1" 200 -
+2026-03-21 16:49:46,396 - werkzeug - INFO - 192.168.31.253 - - [21/Mar/2026 16:49:46] "[36mGET /favicon.ico HTTP/1.1[0m" 304 -
+2026-03-21 16:49:46,396 - werkzeug - INFO - 192.168.31.253 - - [21/Mar/2026 16:49:46] "GET /api/growth/reports HTTP/1.1" 200 -
+2026-03-21 16:49:46,406 - werkzeug - INFO - 192.168.31.253 - - [21/Mar/2026 16:49:46] "GET /api/dashboard HTTP/1.1" 200 -
+2026-03-21 16:49:50,881 - active_agent - INFO - 加载主动代理状态：True
+2026-03-21 16:49:50,881 - active_agent - INFO - 主动代理已初始化
+2026-03-21 16:49:50,883 - model_caller - DEBUG - 📋 构建 messages 完成：共18条
+2026-03-21 16:49:50,883 - model_caller - INFO - 🦞 第1轮调用模型 - 16:49:50.883
+2026-03-21 16:49:50,883 - model_caller - INFO - 📡 开始流式调用 MiniMax API (尝试 1/3)
+2026-03-21 16:49:50,883 - model_caller - DEBUG - 📝 请求 ID: req_20260321164950_139899390773952
+2026-03-21 16:49:50,884 - urllib3.connectionpool - DEBUG - Starting new HTTPS connection (1): api.minimaxi.com:443
+2026-03-21 16:49:52,609 - urllib3.connectionpool - DEBUG - https://api.minimaxi.com:443 "POST /v1/text/chatcompletion_v2 HTTP/1.1" 200 None
+2026-03-21 16:49:52,609 - model_caller - INFO - 📥 API 响应状态：200
+2026-03-21 16:49:57,322 - model_caller - INFO - 🔧 模型返回工具调用：4 个
+2026-03-21 16:49:57,322 - model_caller - INFO - ✅ 流式调用完成 - 耗时6.44秒
+2026-03-21 16:49:57,323 - model_caller - INFO - 📝 第1轮元数据：tool_calls=4, content_length=78
+2026-03-21 16:49:57,323 - model_caller - INFO - 🔧 第1轮模型决定调用工具：4 个
+2026-03-21 16:49:57,324 - model_caller - INFO - ✅ 工具执行完成：read_file
+2026-03-21 16:49:57,324 - model_caller - INFO - ✅ 工具执行完成：read_file
+2026-03-21 16:49:57,324 - model_caller - INFO - ✅ 工具执行完成：read_file
+2026-03-21 16:49:57,325 - model_caller - INFO - ✅ 工具执行完成：read_file
+2026-03-21 16:49:57,325 - model_caller - INFO - ✅ 工具执行完成：read_file
+2026-03-21 16:49:57,325 - model_caller - INFO - ✅ 工具执行完成：read_file
+2026-03-21 16:49:57,325 - model_caller - INFO - ✅ 工具执行完成：read_file
+2026-03-21 16:49:57,325 - model_caller - INFO - ✅ 工具执行完成：read_file
+2026-03-21 16:49:57,325 - model_caller - INFO - 📋 第1轮工具执行完成，messages 数量：22
+2026-03-21 16:49:57,326 - model_caller - INFO - 🦞 第2轮调用模型 - 16:49:57.325
+2026-03-21 16:49:57,326 - model_caller - INFO - 📡 开始流式调用 MiniMax API (尝试 1/3)
+2026-03-21 16:49:57,326 - model_caller - DEBUG - 📝 请求 ID: req_20260321164957_139899390773952
+2026-03-21 16:49:57,326 - urllib3.connectionpool - DEBUG - Starting new HTTPS connection (1): api.minimaxi.com:443
+2026-03-21 16:49:57,559 - urllib3.connectionpool - DEBUG - https://api.minimaxi.com:443 "POST /v1/text/chatcompletion_v2 HTTP/1.1" 200 155
+2026-03-21 16:49:57,559 - model_caller - INFO - 📥 API 响应状态：200
+2026-03-21 16:49:57,559 - model_caller - INFO - ✅ 流式调用完成 - 耗时0.23秒
+2026-03-21 16:49:57,560 - model_caller - WARNING - ⚠️ 模型返回空内容或太短！
+2026-03-21 16:49:57,560 - model_caller - INFO - 📝 第2轮元数据：tool_calls=0, content_length=28
+2026-03-21 16:49:57,561 - model_caller - INFO - ✅ 第2轮没有工具调用，返回最终回复
+2026-03-21 16:49:57,571 - werkzeug - INFO - 192.168.31.253 - - [21/Mar/2026 16:49:57] "POST /api/chat HTTP/1.1" 200 -
+2026-03-21 16:50:28,868 - model_caller - DEBUG - 📋 构建 messages 完成：共19条
+2026-03-21 16:50:28,868 - model_caller - INFO - 🦞 第1轮调用模型 - 16:50:28.868
+2026-03-21 16:50:28,868 - model_caller - INFO - 📡 开始流式调用 MiniMax API (尝试 1/3)
+2026-03-21 16:50:28,868 - model_caller - DEBUG - 📝 请求 ID: req_20260321165028_139899391585600
+2026-03-21 16:50:28,869 - urllib3.connectionpool - DEBUG - Starting new HTTPS connection (1): api.minimaxi.com:443
+2026-03-21 16:50:30,088 - urllib3.connectionpool - DEBUG - https://api.minimaxi.com:443 "POST /v1/text/chatcompletion_v2 HTTP/1.1" 200 None
+2026-03-21 16:50:30,088 - model_caller - INFO - 📥 API 响应状态：200
+2026-03-21 16:50:33,427 - model_caller - INFO - ✅ 流式调用完成 - 耗时4.56秒
+2026-03-21 16:50:33,428 - model_caller - INFO - 📝 第1轮元数据：tool_calls=0, content_length=147
+2026-03-21 16:50:33,428 - model_caller - INFO - ✅ 第1轮没有工具调用，返回最终回复
+2026-03-21 16:50:33,431 - werkzeug - INFO - 192.168.31.253 - - [21/Mar/2026 16:50:33] "POST /api/chat HTTP/1.1" 200 -
+2026-03-21 16:51:08,705 - model_caller - DEBUG - 📋 构建 messages 完成：共21条
+2026-03-21 16:51:08,705 - model_caller - INFO - 🦞 第1轮调用模型 - 16:51:08.705
+2026-03-21 16:51:08,705 - model_caller - INFO - 📡 开始流式调用 MiniMax API (尝试 1/3)
+2026-03-21 16:51:08,705 - model_caller - DEBUG - 📝 请求 ID: req_20260321165108_139899391580864
+2026-03-21 16:51:08,706 - urllib3.connectionpool - DEBUG - Starting new HTTPS connection (1): api.minimaxi.com:443
+2026-03-21 16:51:09,716 - urllib3.connectionpool - DEBUG - https://api.minimaxi.com:443 "POST /v1/text/chatcompletion_v2 HTTP/1.1" 200 None
+2026-03-21 16:51:09,716 - model_caller - INFO - 📥 API 响应状态：200
+2026-03-21 16:51:18,625 - model_caller - INFO - ✅ 流式调用完成 - 耗时9.92秒
+2026-03-21 16:51:18,626 - model_caller - INFO - 📝 第1轮元数据：tool_calls=0, content_length=210
+2026-03-21 16:51:18,626 - model_caller - INFO - ✅ 第1轮没有工具调用，返回最终回复
+2026-03-21 16:51:18,629 - werkzeug - INFO - 192.168.31.253 - - [21/Mar/2026 16:51:18] "POST /api/chat HTTP/1.1" 200 -
+2026-03-21 16:51:45,157 - model_caller - DEBUG - 📋 构建 messages 完成：共22条
+2026-03-21 16:51:45,157 - model_caller - INFO - 🦞 第1轮调用模型 - 16:51:45.157
+2026-03-21 16:51:45,157 - model_caller - INFO - 📡 开始流式调用 MiniMax API (尝试 1/3)
+2026-03-21 16:51:45,157 - model_caller - DEBUG - 📝 请求 ID: req_20260321165145_139899391580736
+2026-03-21 16:51:45,158 - urllib3.connectionpool - DEBUG - Starting new HTTPS connection (1): api.minimaxi.com:443
+2026-03-21 16:51:47,297 - urllib3.connectionpool - DEBUG - https://api.minimaxi.com:443 "POST /v1/text/chatcompletion_v2 HTTP/1.1" 200 None
+2026-03-21 16:51:47,298 - model_caller - INFO - 📥 API 响应状态：200
+2026-03-21 16:51:48,935 - model_caller - INFO - 🔧 模型返回工具调用：1 个
+2026-03-21 16:51:48,935 - model_caller - INFO - ✅ 流式调用完成 - 耗时3.78秒
+2026-03-21 16:51:48,936 - model_caller - INFO - 📝 第1轮元数据：tool_calls=1, content_length=22
+2026-03-21 16:51:48,936 - model_caller - INFO - 🔧 第1轮模型决定调用工具：1 个
+2026-03-21 16:51:48,940 - model_caller - INFO - ✅ 工具执行完成：execute_code
+2026-03-21 16:51:48,940 - model_caller - INFO - ✅ 工具执行完成：execute_code
+2026-03-21 16:51:48,940 - model_caller - INFO - 📋 第1轮工具执行完成，messages 数量：23
+2026-03-21 16:51:48,940 - model_caller - INFO - 🦞 第2轮调用模型 - 16:51:48.940
+2026-03-21 16:51:48,940 - model_caller - INFO - 📡 开始流式调用 MiniMax API (尝试 1/3)
+2026-03-21 16:51:48,940 - model_caller - DEBUG - 📝 请求 ID: req_20260321165148_139899391580736
+2026-03-21 16:51:48,941 - urllib3.connectionpool - DEBUG - Starting new HTTPS connection (1): api.minimaxi.com:443
+2026-03-21 16:51:49,169 - urllib3.connectionpool - DEBUG - https://api.minimaxi.com:443 "POST /v1/text/chatcompletion_v2 HTTP/1.1" 200 155
+2026-03-21 16:51:49,169 - model_caller - INFO - 📥 API 响应状态：200
+2026-03-21 16:51:49,169 - model_caller - INFO - ✅ 流式调用完成 - 耗时0.23秒
+2026-03-21 16:51:49,169 - model_caller - WARNING - ⚠️ 模型返回空内容或太短！
+2026-03-21 16:51:49,170 - model_caller - INFO - 📝 第2轮元数据：tool_calls=0, content_length=28
+2026-03-21 16:51:49,170 - model_caller - INFO - ✅ 第2轮没有工具调用，返回最终回复
+2026-03-21 16:51:49,177 - werkzeug - INFO - 192.168.31.253 - - [21/Mar/2026 16:51:49] "POST /api/chat HTTP/1.1" 200 -
+2026-03-21 16:52:04,719 - model_caller - DEBUG - 📋 构建 messages 完成：共21条
+2026-03-21 16:52:04,719 - model_caller - INFO - 🦞 第1轮调用模型 - 16:52:04.719
+2026-03-21 16:52:04,719 - model_caller - INFO - 📡 开始流式调用 MiniMax API (尝试 1/3)
+2026-03-21 16:52:04,719 - model_caller - DEBUG - 📝 请求 ID: req_20260321165204_139899391583744
+2026-03-21 16:52:04,720 - urllib3.connectionpool - DEBUG - Starting new HTTPS connection (1): api.minimaxi.com:443
+2026-03-21 16:52:05,729 - urllib3.connectionpool - DEBUG - https://api.minimaxi.com:443 "POST /v1/text/chatcompletion_v2 HTTP/1.1" 200 None
+2026-03-21 16:52:05,729 - model_caller - INFO - 📥 API 响应状态：200
+2026-03-21 16:52:09,417 - model_caller - INFO - 🔧 模型返回工具调用：1 个
+2026-03-21 16:52:09,417 - model_caller - INFO - ✅ 流式调用完成 - 耗时4.70秒
+2026-03-21 16:52:09,418 - model_caller - INFO - 📝 第1轮元数据：tool_calls=1, content_length=17
+2026-03-21 16:52:09,418 - model_caller - INFO - 🔧 第1轮模型决定调用工具：1 个
+2026-03-21 16:52:09,455 - model_caller - INFO - ✅ 工具执行完成：execute_code
+2026-03-21 16:52:09,455 - model_caller - INFO - ✅ 工具执行完成：execute_code
+2026-03-21 16:52:09,455 - model_caller - INFO - 📋 第1轮工具执行完成，messages 数量：22
+2026-03-21 16:52:09,456 - model_caller - INFO - 🦞 第2轮调用模型 - 16:52:09.456
+2026-03-21 16:52:09,456 - model_caller - INFO - 📡 开始流式调用 MiniMax API (尝试 1/3)
+2026-03-21 16:52:09,456 - model_caller - DEBUG - 📝 请求 ID: req_20260321165209_139899391583744
+2026-03-21 16:52:09,456 - urllib3.connectionpool - DEBUG - Starting new HTTPS connection (1): api.minimaxi.com:443
+2026-03-21 16:52:09,704 - urllib3.connectionpool - DEBUG - https://api.minimaxi.com:443 "POST /v1/text/chatcompletion_v2 HTTP/1.1" 200 155
+2026-03-21 16:52:09,704 - model_caller - INFO - 📥 API 响应状态：200
+2026-03-21 16:52:09,704 - model_caller - INFO - ✅ 流式调用完成 - 耗时0.25秒
+2026-03-21 16:52:09,705 - model_caller - WARNING - ⚠️ 模型返回空内容或太短！
+2026-03-21 16:52:09,705 - model_caller - INFO - 📝 第2轮元数据：tool_calls=0, content_length=28
+2026-03-21 16:52:09,706 - model_caller - INFO - ✅ 第2轮没有工具调用，返回最终回复
+2026-03-21 16:52:09,719 - werkzeug - INFO - 192.168.31.253 - - [21/Mar/2026 16:52:09] "POST /api/chat HTTP/1.1" 200 -
+2026-03-21 16:53:07,691 - model_caller - DEBUG - 📋 构建 messages 完成：共19条
+2026-03-21 16:53:07,691 - model_caller - INFO - 🦞 第1轮调用模型 - 16:53:07.691
+2026-03-21 16:53:07,691 - model_caller - INFO - 📡 开始流式调用 MiniMax API (尝试 1/3)
+2026-03-21 16:53:07,691 - model_caller - DEBUG - 📝 请求 ID: req_20260321165307_139899391676928
+2026-03-21 16:53:07,692 - urllib3.connectionpool - DEBUG - Starting new HTTPS connection (1): api.minimaxi.com:443
+2026-03-21 16:53:08,603 - urllib3.connectionpool - DEBUG - https://api.minimaxi.com:443 "POST /v1/text/chatcompletion_v2 HTTP/1.1" 200 None
+2026-03-21 16:53:08,603 - model_caller - INFO - 📥 API 响应状态：200
+2026-03-21 16:53:11,350 - model_caller - INFO - 🔧 模型返回工具调用：1 个
+2026-03-21 16:53:11,350 - model_caller - INFO - ✅ 流式调用完成 - 耗时3.66秒
+2026-03-21 16:53:11,351 - model_caller - INFO - 📝 第1轮元数据：tool_calls=1, content_length=23
+2026-03-21 16:53:11,351 - model_caller - INFO - 🔧 第1轮模型决定调用工具：1 个
+2026-03-21 16:53:11,354 - model_caller - INFO - ✅ 工具执行完成：execute_code
+2026-03-21 16:53:11,354 - model_caller - INFO - ✅ 工具执行完成：execute_code
+2026-03-21 16:53:11,354 - model_caller - INFO - 📋 第1轮工具执行完成，messages 数量：20
+2026-03-21 16:53:11,354 - model_caller - INFO - 🦞 第2轮调用模型 - 16:53:11.354
+2026-03-21 16:53:11,354 - model_caller - INFO - 📡 开始流式调用 MiniMax API (尝试 1/3)
+2026-03-21 16:53:11,355 - model_caller - DEBUG - 📝 请求 ID: req_20260321165311_139899391676928
+2026-03-21 16:53:11,355 - urllib3.connectionpool - DEBUG - Starting new HTTPS connection (1): api.minimaxi.com:443
+2026-03-21 16:53:11,602 - urllib3.connectionpool - DEBUG - https://api.minimaxi.com:443 "POST /v1/text/chatcompletion_v2 HTTP/1.1" 200 155
+2026-03-21 16:53:11,603 - model_caller - INFO - 📥 API 响应状态：200
+2026-03-21 16:53:11,603 - model_caller - INFO - ✅ 流式调用完成 - 耗时0.25秒
+2026-03-21 16:53:11,603 - model_caller - WARNING - ⚠️ 模型返回空内容或太短！
+2026-03-21 16:53:11,604 - model_caller - INFO - 📝 第2轮元数据：tool_calls=0, content_length=28
+2026-03-21 16:53:11,604 - model_caller - INFO - ✅ 第2轮没有工具调用，返回最终回复
+2026-03-21 16:53:11,611 - werkzeug - INFO - 192.168.31.253 - - [21/Mar/2026 16:53:11] "POST /api/chat HTTP/1.1" 200 -
+2026-03-21 16:54:15,384 - model_caller - DEBUG - 📋 构建 messages 完成：共17条
+2026-03-21 16:54:15,384 - model_caller - INFO - 🦞 第1轮调用模型 - 16:54:15.384
+2026-03-21 16:54:15,385 - model_caller - INFO - 📡 开始流式调用 MiniMax API (尝试 1/3)
+2026-03-21 16:54:15,385 - model_caller - DEBUG - 📝 请求 ID: req_20260321165415_139899391689664
+2026-03-21 16:54:15,385 - urllib3.connectionpool - DEBUG - Starting new HTTPS connection (1): api.minimaxi.com:443
+2026-03-21 16:54:15,982 - urllib3.connectionpool - DEBUG - https://api.minimaxi.com:443 "POST /v1/text/chatcompletion_v2 HTTP/1.1" 200 None
+2026-03-21 16:54:15,983 - model_caller - INFO - 📥 API 响应状态：200
+2026-03-21 16:54:17,723 - model_caller - INFO - ✅ 流式调用完成 - 耗时2.34秒
+2026-03-21 16:54:17,724 - model_caller - INFO - 📝 第1轮元数据：tool_calls=0, content_length=20
+2026-03-21 16:54:17,724 - model_caller - INFO - ✅ 第1轮没有工具调用，返回最终回复
+2026-03-21 16:54:17,727 - werkzeug - INFO - 192.168.31.253 - - [21/Mar/2026 16:54:17] "POST /api/chat HTTP/1.1" 200 -
