@@ -18,6 +18,7 @@ import logging
 from typing import List, Dict, Optional, Any, Tuple, Generator
 from pathlib import Path
 from datetime import datetime
+from src.config import Config
 
 # 初始化 logger
 logger = logging.getLogger(__name__)
@@ -364,16 +365,12 @@ def _call_api_stream(
     Returns:
         (回复文本，工具调用列表，调用元数据)
     """
-    api_key = os.getenv('MINIMAX_API_KEY', '')
-    
-    if not api_key:
-        logger.error("❌ MiniMax API Key 未配置")
-        return "⚠️ MiniMax API Key 未配置，无法调用模型。", [], {}
-    
-    headers = {
-        'Authorization': f'Bearer {api_key}',
-        'Content-Type': 'application/json'
-    }
+    # P0 安全修复：使用配置模块读取 API 密钥
+    try:
+        headers = Config.get_api_headers()
+    except ValueError as e:
+        logger.error(f"❌ API 密钥配置错误：{e}")
+        return f"⚠️ 配置错误：{str(e)}", [], {}
     
     # 关键改造：官方推荐参数
     payload = {

@@ -28,6 +28,9 @@ from tools.execute_code import execute_code
 # 导入主动代理模块
 from active_agent import ActiveAgent, ActiveReason
 
+# P0 安全修复：导入输入验证
+from utils.validators import validate_input, is_input_safe
+
 
 class WebChatCore:
     """归朴核心（支持多通道）"""
@@ -104,7 +107,23 @@ class WebChatCore:
         Returns:
             {"reply": str, "tool_calls": List}
         """
-        logger.info(f"处理消息：{message[:50]}...")
+        # P0 安全修复：输入验证
+        try:
+            logger.info(f"验证输入：{message[:50]}...")
+            if not is_input_safe(message):
+                logger.warning(f"⚠️ 输入不安全，已拒绝")
+                return {
+                    'reply': '⚠️ 你的输入包含不安全内容，请重新输入',
+                    'timestamp': datetime.now().isoformat()
+                }
+            message = validate_input(message)
+            logger.info(f"处理消息：{message[:50]}...")
+        except ValueError as e:
+            logger.error(f"❌ 输入验证失败：{e}")
+            return {
+                'reply': f'⚠️ 输入验证失败：{str(e)}',
+                'timestamp': datetime.now().isoformat()
+            }
         
         # 0. 检查主动代理开关命令
         if "关闭主动消息" in message or "停用主动消息" in message:
