@@ -7,12 +7,18 @@
 import sys
 from pathlib import Path
 from datetime import datetime, timedelta
-from typing import Dict, List, Optional
+from typing import Dict, List, Optional, Tuple, Any
 import json
 
 # 添加归朴路径
 GUIPU_BASE = Path('/归朴/return')
 sys.path.insert(0, str(GUIPU_BASE / 'src'))
+
+# P3 类型提示：导入类型定义
+from src.types import (
+    MessageDict, ToolCallDict, ModelResponse,
+    ConversationContext, HeartbeatResult, ToolResultDict
+)
 
 from relationship.heartbeat import HeartbeatManager, HeartbeatStrength
 from relationship.milestone import MilestoneManager, MilestoneType
