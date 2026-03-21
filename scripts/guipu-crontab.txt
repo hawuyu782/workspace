@@ -1,0 +1,10 @@
+# 归朴心跳定时任务
+# 每小时执行一次
+
+# 环境变量
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+PYTHONPATH=/归朴/return/src
+
+# 心跳任务 - 每小时整点执行
+0 * * * * /usr/bin/python3 /归朴/return/scripts/heartbeat_task.py >> /归朴/return/logs/heartbeat-cron.log 2>&1

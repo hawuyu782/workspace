@@ -1,0 +1,118 @@
+# 归朴 - 通道配置文件
+# 所有通道的配置集中管理，实现配置化
+
+# 通道开关
+global:
+  enabled_channels:
+    - mattermost
+    - webchat
+    # - feishu  # 飞书需要独立进程启动
+  
+  default_channel: mattermost
+  log_level: INFO
+
+# Mattermost 通道配置
+channels:
+  mattermost:
+    enabled: true
+    name: "Mattermost"
+    
+    # 服务器配置
+    server:
+      url: "192.168.31.250"
+      port: 8065
+      scheme: "http"
+      base_path: ""
+      verify_ssl: true
+    
+    # Bot 认证
+    auth:
+      type: "password"  # password | token
+      login: "system-bot"
+      password: ""  # 从环境变量读取
+      # token: ""  # 如果用 token 认证
+    
+    # 消息配置
+    message:
+      poll_interval: 5  # 轮询间隔（秒）
+      max_posts: 60     # 每次最多获取多少条
+    
+    # 功能开关
+    features:
+      send_messages: true
+      receive_messages: true
+      reactions: true
+      threads: true
+  
+  webchat:
+    enabled: true
+    name: "WebChat"
+    
+    # WebUI 配置
+    server:
+      host: "0.0.0.0"
+      port: 5000
+      debug: false
+    
+    # 会话配置
+    session:
+      max_history: 300  # 最多保留多少条历史
+      timeout: 3600     # 会话超时时间（秒）
+    
+    # 功能开关
+    features:
+      send_messages: true
+      receive_messages: true
+      file_upload: true
+      voice_input: false
+  
+  # 飞书通道配置（独立进程）
+  feishu:
+    enabled: true
+    name: "Feishu"
+    
+    # 飞书应用配置
+    app:
+      app_id: ""      # 从环境变量读取
+      app_secret: ""  # 从环境变量读取
+    
+    # Bot 配置
+    bot:
+      name: "归朴助手"
+      dm_policy: "open"  # open | allowlist
+    
+    # 消息配置
+    message:
+      dedup_ttl: 86400  # 去重 TTL（秒）
+      filter_think: true  # 过滤 think 标签
+    
+    # 功能开关
+    features:
+      send_messages: true
+      receive_messages: true
+      reactions: false
+      rich_text: false
+  
+  # 未来通道示例（微信）
+  # wechat:
+  #   enabled: false
+  #   name: "WeChat"
+  #   
+  #   # 微信配置
+  #   bot:
+  #     type: "enterprise"  # enterprise | personal
+  #     corp_id: ""
+  #     agent_id: ""
+  #     secret: ""
+  #   
+  #   features:
+  #     send_messages: true
+  #     receive_messages: true
+  #     voice: false
+
+# 环境变量映射
+# 配置中的空值会从环境变量读取
+env_mapping:
+  MATTERMOST_PASSWORD: "channels.mattermost.auth.password"
+  FEISHU_APP_ID: "channels.feishu.app.app_id"
+  FEISHU_APP_SECRET: "channels.feishu.app.app_secret"

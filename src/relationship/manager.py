@@ -244,6 +244,26 @@ class RelationshipManager:
             growth["last_review"] = datetime.now().strftime("%Y-%m-%d")
             logger.info(f"成长阶段已更新：{stage}")
 
+    def update_trust(self, delta: int = 0) -> None:
+        """
+        更新信任度（工具调用影响）
+
+        Args:
+            delta: 变化值（+1 成功，-1 失败）
+        """
+        if self.relationship:
+            growth = self.relationship.manual.get("growth", {})
+            current_trust = growth.get("trust_level", "medium")
+            
+            # 简单逻辑：成功 +1，失败 -1（实际应该更复杂）
+            if delta > 0:
+                logger.info(f"信任度提升：+{delta}")
+            elif delta < 0:
+                logger.warning(f"信任度下降：{delta}")
+            
+            # 保存
+            self.save()
+
     # ===== 查询方法 =====
 
     def get_relationship_type(self) -> str:

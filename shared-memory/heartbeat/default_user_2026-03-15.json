@@ -1,0 +1,314 @@
+[
+  {
+    "timestamp": "2026-03-15T18:46:23.571436",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "default_user"
+  },
+  {
+    "timestamp": "2026-03-15T18:46:33.502382",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "default_user"
+  },
+  {
+    "timestamp": "2026-03-15T18:48:21.229500",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "default_user"
+  },
+  {
+    "timestamp": "2026-03-15T18:56:11.770470",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "default_user"
+  },
+  {
+    "timestamp": "2026-03-15T18:56:19.044441",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "default_user"
+  },
+  {
+    "timestamp": "2026-03-15T18:56:20.985313",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "default_user"
+  },
+  {
+    "timestamp": "2026-03-15T19:02:16.546280",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "default_user"
+  },
+  {
+    "timestamp": "2026-03-15T19:03:43.032692",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "default_user"
+  },
+  {
+    "timestamp": "2026-03-15T19:03:56.762408",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "default_user"
+  },
+  {
+    "timestamp": "2026-03-15T19:07:07.431967",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "default_user"
+  },
+  {
+    "timestamp": "2026-03-15T19:07:59.479058",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "default_user"
+  },
+  {
+    "timestamp": "2026-03-15T19:08:05.604923",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "default_user"
+  },
+  {
+    "timestamp": "2026-03-15T19:08:44.828417",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "default_user"
+  },
+  {
+    "timestamp": "2026-03-15T19:13:39.230347",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "default_user"
+  },
+  {
+    "timestamp": "2026-03-15T19:13:45.363460",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "default_user"
+  },
+  {
+    "timestamp": "2026-03-15T19:15:39.108162",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "default_user"
+  },
+  {
+    "timestamp": "2026-03-15T19:15:44.055543",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "default_user"
+  },
+  {
+    "timestamp": "2026-03-15T19:22:08.960842",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "default_user"
+  },
+  {
+    "timestamp": "2026-03-15T19:23:08.174638",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "default_user"
+  },
+  {
+    "timestamp": "2026-03-15T19:23:26.278777",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "default_user"
+  },
+  {
+    "timestamp": "2026-03-15T19:25:36.440406",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "default_user"
+  },
+  {
+    "timestamp": "2026-03-15T19:25:57.832330",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "default_user"
+  },
+  {
+    "timestamp": "2026-03-15T19:27:21.412065",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "default_user"
+  },
+  {
+    "timestamp": "2026-03-15T19:27:51.724473",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "default_user"
+  },
+  {
+    "timestamp": "2026-03-15T19:27:52.073625",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "default_user"
+  },
+  {
+    "timestamp": "2026-03-15T19:28:22.767661",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "default_user"
+  },
+  {
+    "timestamp": "2026-03-15T19:29:46.169001",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "default_user"
+  },
+  {
+    "timestamp": "2026-03-15T19:29:54.799099",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "default_user"
+  },
+  {
+    "timestamp": "2026-03-15T19:30:05.594954",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "default_user"
+  },
+  {
+    "timestamp": "2026-03-15T19:32:19.566692",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "default_user"
+  },
+  {
+    "timestamp": "2026-03-15T19:36:24.530238",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "default_user"
+  },
+  {
+    "timestamp": "2026-03-15T19:37:40.122495",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "default_user"
+  },
+  {
+    "timestamp": "2026-03-15T19:39:13.655106",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "default_user"
+  },
+  {
+    "timestamp": "2026-03-15T19:39:37.067258",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "default_user"
+  },
+  {
+    "timestamp": "2026-03-15T19:43:16.688095",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "default_user"
+  },
+  {
+    "timestamp": "2026-03-15T19:44:09.029514",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "default_user"
+  },
+  {
+    "timestamp": "2026-03-15T19:44:32.772907",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "default_user"
+  },
+  {
+    "timestamp": "2026-03-15T19:44:38.814120",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "default_user"
+  },
+  {
+    "timestamp": "2026-03-15T19:44:44.854682",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "default_user"
+  },
+  {
+    "timestamp": "2026-03-15T19:45:10.777595",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "default_user"
+  },
+  {
+    "timestamp": "2026-03-15T19:45:40.376527",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "default_user"
+  },
+  {
+    "timestamp": "2026-03-15T19:45:43.343192",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "default_user"
+  },
+  {
+    "timestamp": "2026-03-15T19:47:05.784126",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "default_user"
+  },
+  {
+    "timestamp": "2026-03-15T19:47:20.539484",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "default_user"
+  },
+  {
+    "timestamp": "2026-03-15T19:47:21.529518",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "default_user"
+  },
+  {
+    "timestamp": "2026-03-15T19:49:55.670582",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "default_user"
+  },
+  {
+    "timestamp": "2026-03-15T19:55:08.698489",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "default_user"
+  },
+  {
+    "timestamp": "2026-03-15T19:58:14.337636",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "default_user"
+  },
+  {
+    "timestamp": "2026-03-15T19:59:58.474452",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "default_user"
+  },
+  {
+    "timestamp": "2026-03-15T20:05:57.900304",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "default_user"
+  },
+  {
+    "timestamp": "2026-03-15T20:06:30.769623",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "default_user"
+  },
+  {
+    "timestamp": "2026-03-15T20:12:54.791666",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "default_user"
+  }
+]

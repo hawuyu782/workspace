@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-03-19T20:10:54.413331",
+  "monitoring": false,
+  "check_interval": 60,
+  "channels": {
+    "mock": {
+      "health": {},
+      "metrics": {}
+    }
+  },
+  "summary": {
+    "total_channels": 1,
+    "healthy_channels": 0,
+    "unhealthy_channels": 0,
+    "degraded_channels": 1,
+    "overall_health": "unhealthy"
+  }
+}

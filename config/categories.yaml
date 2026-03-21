@@ -1,0 +1,20 @@
+# 归朴 - 对话分类配置
+
+categories:
+  - id: general
+    name: 日常对话
+    keywords: [你好，谢谢，再见]
+  
+  - id: technical
+    name: 技术咨询
+    keywords: [代码，编程，技术]
+  
+  - id: relationship
+    name: 关系维护
+    keywords: [信任，默契，关系]
+  
+  - id: growth
+    name: 成长记录
+    keywords: [里程碑，报告，进步]
+
+default_category: general

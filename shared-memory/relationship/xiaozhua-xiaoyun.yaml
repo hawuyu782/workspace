@@ -1,0 +1,10 @@
+auto:
+  avg_response_time: null
+  hot_topics: []
+  last_interaction: null
+  total_conversations: 0
+manual:
+  contracts: []
+  growth: {last_review: null, rapport_level: null, stage: stranger, trust_level: null}
+  milestones: []
+relationship: {established: '2026-02-27', id: xiaozhua-xiaoyun, type: 伙伴/探索者}

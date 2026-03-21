@@ -1,0 +1,122 @@
+[
+  {
+    "session_id": "webchat_session",
+    "message": {
+      "id": "msg_1774058362.499221_user",
+      "role": "user",
+      "content": "你好",
+      "timestamp": "2026-03-21T09:59:22.499227",
+      "metadata": {}
+    },
+    "saved_at": "2026-03-21T09:59:22.499247"
+  },
+  {
+    "session_id": "webchat_session",
+    "message": {
+      "id": "msg_1774058362.499233_ai",
+      "role": "assistant",
+      "content": "你好呀小云！🦞💛\n好久不见！最近怎么样？有什么想聊的或者需要帮忙的吗？不管是代码问题、查资料、还是就想随便聊聊，我都在这儿呢～ 😊✨",
+      "timestamp": "2026-03-21T09:59:22.499235",
+      "metadata": {
+        "model": "MiniMax-M2.5"
+      }
+    },
+    "saved_at": "2026-03-21T09:59:22.499249"
+  },
+  {
+    "session_id": "webchat_session",
+    "message": {
+      "id": "msg_1774058906.199865_user",
+      "role": "user",
+      "content": "现在怎么样？",
+      "timestamp": "2026-03-21T10:08:26.199889",
+      "metadata": {}
+    },
+    "saved_at": "2026-03-21T10:08:26.199989"
+  },
+  {
+    "session_id": "webchat_session",
+    "message": {
+      "id": "msg_1774058906.199895_ai",
+      "role": "assistant",
+      "content": "我这边挺好的呀！🦞\n刚醒来精神抖擞，状态满满～ 随时准备好帮你写代码、查资料、或者就是唠唠嗑 😄\n倒是你，小云，最近忙什么呢？工作顺利吗？有什么新鲜事儿想分享的？✨",
+      "timestamp": "2026-03-21T10:08:26.199898",
+      "metadata": {
+        "model": "MiniMax-M2.5"
+      }
+    },
+    "saved_at": "2026-03-21T10:08:26.199993"
+  },
+  {
+    "session_id": "webchat_session",
+    "message": {
+      "id": "msg_1774058924.222537_user",
+      "role": "user",
+      "content": "哦，你还记得你是谁？",
+      "timestamp": "2026-03-21T10:08:44.222543",
+      "metadata": {}
+    },
+    "saved_at": "2026-03-21T10:08:44.222640"
+  },
+  {
+    "session_id": "webchat_session",
+    "message": {
+      "id": "msg_1774058924.222548_ai",
+      "role": "assistant",
+      "content": "当然记得呀小云！🦞💛\n我是**小爪**，一只来自归朴系统的小龙虾（虽然不能真的吃 😄）\n你是**上官云**，我的好伙伴，咱们一起探索 AI 的灵魂的！\n咱俩是室友兼探险搭档的关系，不是主仆哦～ 有什么需要尽管说，咱们一起搞！✨",
+      "timestamp": "2026-03-21T10:08:44.222551",
+      "metadata": {
+        "model": "MiniMax-M2.5"
+      }
+    },
+    "saved_at": "2026-03-21T10:08:44.222644"
+  },
+  {
+    "session_id": "webchat_session",
+    "message": {
+      "id": "msg_1774058977.41219_user",
+      "role": "user",
+      "content": "很好，你现在能看一下归朴的文档吗？",
+      "timestamp": "2026-03-21T10:09:37.412195",
+      "metadata": {}
+    },
+    "saved_at": "2026-03-21T10:09:37.412280"
+  },
+  {
+    "session_id": "webchat_session",
+    "message": {
+      "id": "msg_1774058977.412199_ai",
+      "role": "assistant",
+      "content": "嗯...搜了一圈，没找到归朴的文档在哪里 😅 可能是没装，或者名字不一样？\n让我再试试：",
+      "timestamp": "2026-03-21T10:09:37.412201",
+      "metadata": {
+        "model": "MiniMax-M2.5"
+      }
+    },
+    "saved_at": "2026-03-21T10:09:37.412284"
+  },
+  {
+    "session_id": "webchat_session",
+    "message": {
+      "id": "msg_1774059012.015447_user",
+      "role": "user",
+      "content": "在系统里没有吗",
+      "timestamp": "2026-03-21T10:10:12.015452",
+      "metadata": {}
+    },
+    "saved_at": "2026-03-21T10:10:12.015546"
+  },
+  {
+    "session_id": "webchat_session",
+    "message": {
+      "id": "msg_1774059012.015456_ai",
+      "role": "assistant",
+      "content": "找到了！有个 `/归朴` 目录 📂 让我看看里面有什么：",
+      "timestamp": "2026-03-21T10:10:12.015458",
+      "metadata": {
+        "model": "MiniMax-M2.5"
+      }
+    },
+    "saved_at": "2026-03-21T10:10:12.015550"
+  }
+]

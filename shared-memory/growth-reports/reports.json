@@ -1,0 +1,110 @@
+{
+  "reports": [
+    {
+      "report_id": "weekly_20260315",
+      "report_type": "weekly",
+      "period_start": "2026-03-08T21:13:30.183573",
+      "period_end": "2026-03-15T21:13:30.183573",
+      "generated_at": "2026-03-15T21:13:30.183714",
+      "metrics": {
+        "trust_level": 5,
+        "trust_trend": "stable",
+        "rapport_level": 5,
+        "rapport_trend": "stable",
+        "conversation_count": 0,
+        "heart_to_heart_count": 0,
+        "milestone_count": 0,
+        "deep_conversation_count": 0,
+        "heartbeat_count": 0,
+        "heartbeat_strong_count": 0,
+        "heartbeat_weak_count": 0,
+        "total_conversation_minutes": 0,
+        "average_response_seconds": 0.0
+      },
+      "milestones": [],
+      "key_moments": [],
+      "growth_insights": [
+        "🤐 本周互动较少，可以多聊聊"
+      ],
+      "suggestions": [
+        "💡 建议每天至少一次深度对话"
+      ],
+      "next_period_goals": [
+        "📅 本周目标：保持每天至少一次对话",
+        "💬 本周目标：安排一次谈心",
+        "🤝 本周目标：信任度提升到 6"
+      ]
+    },
+    {
+      "report_id": "weekly_20260315",
+      "report_type": "weekly",
+      "period_start": "2026-03-08T21:14:22.636309",
+      "period_end": "2026-03-15T21:14:22.636309",
+      "generated_at": "2026-03-15T21:14:22.636509",
+      "metrics": {
+        "trust_level": 5,
+        "trust_trend": "stable",
+        "rapport_level": 5,
+        "rapport_trend": "stable",
+        "conversation_count": 0,
+        "heart_to_heart_count": 0,
+        "milestone_count": 0,
+        "deep_conversation_count": 0,
+        "heartbeat_count": 0,
+        "heartbeat_strong_count": 0,
+        "heartbeat_weak_count": 0,
+        "total_conversation_minutes": 0,
+        "average_response_seconds": 0.0
+      },
+      "milestones": [],
+      "key_moments": [],
+      "growth_insights": [
+        "🤐 本周互动较少，可以多聊聊"
+      ],
+      "suggestions": [
+        "💡 建议每天至少一次深度对话"
+      ],
+      "next_period_goals": [
+        "📅 本周目标：保持每天至少一次对话",
+        "💬 本周目标：安排一次谈心",
+        "🤝 本周目标：信任度提升到 6"
+      ]
+    },
+    {
+      "report_id": "weekly_20260315",
+      "report_type": "weekly",
+      "period_start": "2026-03-08T21:17:29.311405",
+      "period_end": "2026-03-15T21:17:29.311405",
+      "generated_at": "2026-03-15T21:17:29.311576",
+      "metrics": {
+        "trust_level": 5,
+        "trust_trend": "stable",
+        "rapport_level": 5,
+        "rapport_trend": "stable",
+        "conversation_count": 0,
+        "heart_to_heart_count": 0,
+        "milestone_count": 0,
+        "deep_conversation_count": 0,
+        "heartbeat_count": 0,
+        "heartbeat_strong_count": 0,
+        "heartbeat_weak_count": 0,
+        "total_conversation_minutes": 0,
+        "average_response_seconds": 0.0
+      },
+      "milestones": [],
+      "key_moments": [],
+      "growth_insights": [
+        "🤐 本周互动较少，可以多聊聊"
+      ],
+      "suggestions": [
+        "💡 建议每天至少一次深度对话"
+      ],
+      "next_period_goals": [
+        "📅 本周目标：保持每天至少一次对话",
+        "💬 本周目标：安排一次谈心",
+        "🤝 本周目标：信任度提升到 6"
+      ]
+    }
+  ],
+  "last_updated": "2026-03-15T21:17:29.311607"
+}

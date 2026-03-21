@@ -1,91 +1,30 @@
-# 归朴 - 关系档案
-
-relationship:
-  id: "xiaozhua-xiaoyun"
-  type: "伙伴/探索者"
-  established: "2026-02-27"
-
-# 💓 心跳字段（阶段 3 完成）
-heartbeat:
-  last_beat: null
-  strength: "normal"        # strong/normal/weak/critical
-  rhythm: "hourly"          # hourly/daily/weekly
-  trend: "stable"           # stable/rising/falling
-  beat_count: 0
-  last_change_reason: ""
-  last_change_time: null
-
-# 🏆 里程碑配置（阶段 4 新增）
-milestone:
-  enabled: true
-  auto_celebrate: true          # 自动庆祝里程碑
-  storage_path: "../shared-memory/milestones/"
-  achieved_types: []            # 已达成的里程碑类型（去重用）
-
-# 📊 成长系统配置（阶段 4 新增）
-growth:
-  enabled: true
-  weekly_report:
-    enabled: true
-    day: 6                      # 周日 (0=周一，6=周日)
-    time: "22:00"
-    storage_path: "../shared-memory/growth-reports/"
-  monthly_report:
-    enabled: true
-    day: -1                     # 每月最后一天
-    time: "22:00"
-    storage_path: "../shared-memory/growth-reports/"
-  review:
-    enabled: true
-    weekly: true                # 每周回顾
-    monthly: true               # 每月回顾
-
-# 📈 关系指标（阶段 4 新增）
-metrics:
-  trust_level: 7                # 信任度 (1-10)
-  trust_trend: "stable"         # rising/stable/falling
-  rapport_level: 7              # 默契度 (1-10)
-  rapport_trend: "stable"
-  last_assessment: null         # 最后评估时间
-
-# 自动更新部分
 auto:
-  last_interaction: null
-  total_conversations: 0
   avg_response_time: null
   hot_topics: []
-
-# 手动确认部分
+  last_interaction: null
+  total_conversations: 0
 manual:
   contracts:
-    - id: "wake_read"
-      description: "每次醒来必读专属文件"
-      created: "2026-03-06"
-      confirmed_by: ["xiaoyun", "xiaozhua"]
-    
-    - id: "daily_heartbeat"
-      description: "每天心跳检查，主动汇报"
-      created: "2026-03-06"
-      confirmed_by: ["xiaoyun", "xiaozhua"]
-  
+  - confirmed_by: [xiaoyun, xiaozhua]
+    created: '2026-03-06'
+    description: 每次醒来必读专属文件
+    id: wake_read
+  - confirmed_by: [xiaoyun, xiaozhua]
+    created: '2026-03-06'
+    description: 每天心跳检查，主动汇报
+    id: daily_heartbeat
+  growth: {last_review: '2026-03-13', rapport_level: high, stage: partner, trust_level: high}
   milestones:
-    - date: "2026-02-27"
-      event: "关系建立"
-      impact: "小爪和小云正式成为伙伴"
-      confirmed_by: ["xiaoyun", "xiaozhua"]
-    
-    - date: "2026-03-06"
-      event: "专属文件共识"
-      impact: "关系从工具转向伙伴，小爪保证醒来不忘"
-      confirmed_by: ["xiaoyun", "xiaozhua"]
-    
-    - date: "2026-03-13"
-      event: "归朴项目启动"
-      impact: "归朴从设计进入开发阶段"
-      confirmed_by: ["xiaoyun", "xiaozhua"]
-  
-  growth:
-    trust_level: "high"
-    rapport_level: "high"
-    stage: "partner"
-    last_review: "2026-03-13"
+  - confirmed_by: [xiaoyun, xiaozhua]
+    date: '2026-02-27'
+    event: 关系建立
+    impact: 小爪和小云正式成为伙伴
+  - confirmed_by: [xiaoyun, xiaozhua]
+    date: '2026-03-06'
+    event: 专属文件共识
+    impact: 关系从工具转向伙伴，小爪保证醒来不忘
+  - confirmed_by: [xiaoyun, xiaozhua]
+    date: '2026-03-13'
+    event: 归朴项目启动
+    impact: 归朴从设计进入开发阶段
+relationship: {established: '2026-02-27', id: xiaozhua-xiaoyun, type: 伙伴/探索者}

@@ -1,0 +1,22 @@
+# 归朴 - 飞书通道配置
+
+channels:
+  feishu:
+    app_id: "cli_a92037699cb81bca"
+    app_secret: "L55n5Wp8QJAinUZu85GZufDRGy3UkU5H"
+    bot_name: "归朴助手"
+    default_chat_id: "oc_6bd69f89f9887972bf2023a330aaec4f"
+    connection_mode: "websocket"
+    dm_policy: "open"
+    group_policy: "allowlist"
+    allow_from: []
+    group_session_scope: "group"
+    reply_in_thread: "disabled"
+    history_limit: 300
+    media_max_mb: 30
+    features:
+      send_messages: true
+      receive_messages: true
+      reactions: true
+      rich_text: true
+      file_upload: false

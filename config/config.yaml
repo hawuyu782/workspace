@@ -17,8 +17,8 @@ paths:
 
 # 模型配置
 model:
-  default: bailian/qwen3.5-plus
-  fallback: minimax-cn/MiniMax-M2.5
+  default: minimax-cn/MiniMax-M2.5
+  fallback: bailian/qwen3.5-plus
   # 模型路由（可选）
   routes:
     - pattern: ".*编程.*|.*代码.*|.*debug.*"

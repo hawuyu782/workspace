@@ -1,0 +1,116 @@
+[
+  {
+    "timestamp": "2026-03-15T22:58:24.564862",
+    "tool_name": "execute_code",
+    "user_id": "default_user",
+    "result": {
+      "success": true,
+      "output": "1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000\n    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00\n    inet 127.0.0.1/8 scope host lo\n       valid_lft forever preferred_lft forever\n    inet6 ::1/128 scope host noprefixroute \n       valid_lft forever preferred_lft forever\n2: wlp2s0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 1000\n    link/ether 8a:d3:5b:63:34:c6 brd ff:ff:ff:ff:ff:ff permaddr f8:a2:d6:c4:8d:0b\n    altname wlxf8a2d6c48d0b\n    inet 192.168.31.204/24 brd 192.168.31.255 scope global dynamic noprefixroute wlp2s0\n       valid_lft 38133sec preferred_lft 38133sec\n    inet6 2408:8220:831b:efe1::5d2/128 scope global deprecated dynamic noprefixroute \n       valid_lft 13804sec preferred_lft 0sec\n    inet6 2408:8220:831b:efe1:57a5:8e97:587e:ea47/64 scope global deprecated dynamic noprefixroute \n       valid_lft 7083sec preferred_lft 0sec\n    inet6 fe80::1f37:98ef:e8fd:e288/64 scope link noprefixroute \n       valid_lft forever preferred_lft forever\n3: br-0b7504bbca26: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc noqueue state DOWN group default \n    link/ether 9e:a8:a6:9e:7b:11 brd ff:ff:ff:ff:ff:ff\n    inet 172.18.0.1/16 brd 172.18.255.255 scope global br-0b7504bbca26\n       valid_lft forever preferred_lft forever\n4: br-0ca78f01d248: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc noqueue state DOWN group default \n    link/ether fa:2d:c9:5d:22:9d brd ff:ff:ff:ff:ff:ff\n    inet 172.20.0.1/16 brd 172.20.255.255 scope global br-0ca78f01d248\n       valid_lft forever preferred_lft forever\n5: br-3599c33eb69d: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc noqueue state DOWN group default \n    link/ether 26:16:b9:93:cf:99 brd ff:ff:ff:ff:ff:ff\n    inet 172.19.0.1/16 brd 172.19.255.255 scope global br-3599c33eb69d\n       valid_lft forever preferred_lft forever\n6: docker0: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc noqueue state DOWN group default \n    link/ether d6:98:22:6d:3a:d4 brd ff:ff:ff:ff:ff:ff\n    inet 172.17.0.1/16 brd 172.17.255.255 scope global docker0\n       valid_lft forever preferred_lft forever\n",
+      "error": "",
+      "execution_time": 0.003378,
+      "timestamp": "2026-03-15T22:58:24.561132",
+      "type": "shell"
+    }
+  },
+  {
+    "timestamp": "2026-03-15T22:58:59.377011",
+    "tool_name": "execute_code",
+    "user_id": "default_user",
+    "result": {
+      "error": "未能识别代码"
+    }
+  },
+  {
+    "timestamp": "2026-03-15T23:02:01.345014",
+    "tool_name": "execute_code",
+    "user_id": "default_user",
+    "result": {
+      "success": false,
+      "output": "",
+      "error": "/bin/sh: 行 1: 执行：echo: 未找到命令\n",
+      "execution_time": 0.001666,
+      "timestamp": "2026-03-15T23:02:01.342989",
+      "type": "shell"
+    }
+  },
+  {
+    "timestamp": "2026-03-15T23:06:48.986647",
+    "tool_name": "execute_code",
+    "user_id": "default_user",
+    "result": {
+      "success": false,
+      "output": "",
+      "error": "SyntaxError: invalid character '，' (U+FF0C) (<string>, line 1)\n\nTraceback (most recent call last):\n  File \"/归朴/return/src/tools/execute_code.py\", line 109, in execute_python_code\n    exec(code, exec_env)\n    ~~~~^^^^^^^^^^^^^^^^\n  File \"<string>\", line 1\n    现在测试一下工具调用能力，查看本机IP\n                ^\nSyntaxError: invalid character '，' (U+FF0C)\n",
+      "execution_time": 0,
+      "timestamp": "2026-03-15T23:06:48.985603",
+      "type": "python"
+    }
+  },
+  {
+    "timestamp": "2026-03-15T23:08:01.997872",
+    "tool_name": "execute_code",
+    "user_id": "default_user",
+    "result": {
+      "success": false,
+      "output": "",
+      "error": "SyntaxError: invalid syntax (<string>, line 1)\n\nTraceback (most recent call last):\n  File \"/归朴/return/src/tools/execute_code.py\", line 109, in execute_python_code\n    exec(code, exec_env)\n    ~~~~^^^^^^^^^^^^^^^^\n  File \"<string>\", line 1\n    帮我查一下本机 IP\n            ^^\nSyntaxError: invalid syntax\n",
+      "execution_time": 0,
+      "timestamp": "2026-03-15T23:08:01.996857",
+      "type": "python"
+    }
+  },
+  {
+    "timestamp": "2026-03-15T23:09:56.585180",
+    "tool_name": "execute_code",
+    "user_id": "default_user",
+    "result": {
+      "success": false,
+      "output": "",
+      "error": "NameError: name '你查询一下本地跑的服务器信息' is not defined\n\nTraceback (most recent call last):\n  File \"/归朴/return/src/tools/execute_code.py\", line 109, in execute_python_code\n    exec(code, exec_env)\n    ~~~~^^^^^^^^^^^^^^^^\n  File \"<string>\", line 1, in <module>\nNameError: name '你查询一下本地跑的服务器信息' is not defined\n",
+      "execution_time": 0,
+      "timestamp": "2026-03-15T23:09:56.584305",
+      "type": "python"
+    }
+  },
+  {
+    "timestamp": "2026-03-15T23:10:30.172579",
+    "tool_name": "execute_code",
+    "user_id": "default_user",
+    "result": {
+      "success": false,
+      "output": "",
+      "error": "NameError: name '查一下进程信息' is not defined\n\nTraceback (most recent call last):\n  File \"/归朴/return/src/tools/execute_code.py\", line 109, in execute_python_code\n    exec(code, exec_env)\n    ~~~~^^^^^^^^^^^^^^^^\n  File \"<string>\", line 1, in <module>\nNameError: name '查一下进程信息' is not defined\n",
+      "execution_time": 0,
+      "timestamp": "2026-03-15T23:10:30.171648",
+      "type": "python"
+    }
+  },
+  {
+    "timestamp": "2026-03-15T23:59:14.635515",
+    "tool_name": "execute_code",
+    "user_id": "default_user",
+    "result": {
+      "success": true,
+      "output": "Hello Guipu\n",
+      "error": "",
+      "execution_time": 0.001493,
+      "timestamp": "2026-03-15T23:59:14.633680",
+      "type": "shell",
+      "tool_call_id": "call_function_hjtumjl7y5jv_1"
+    }
+  },
+  {
+    "timestamp": "2026-03-15T23:59:48.016693",
+    "tool_name": "execute_code",
+    "user_id": "default_user",
+    "result": {
+      "success": true,
+      "output": "Hello Guipu\n",
+      "error": "",
+      "execution_time": 0.001452,
+      "timestamp": "2026-03-15T23:59:48.014907",
+      "type": "shell",
+      "tool_call_id": "call_function_kwkabh30gfvy_1"
+    }
+  }
+]

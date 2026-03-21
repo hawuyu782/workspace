@@ -11,6 +11,9 @@ from datetime import datetime
 from loguru import logger
 import os
 
+# 导入基类
+from .base import BaseChannel, Message as BaseMessage
+
 # 尝试导入 mattermostdriver
 try:
     from mattermostdriver import Driver
@@ -20,20 +23,7 @@ except ImportError:
     logger.warning("mattermostdriver 未安装，Mattermost 通道不可用")
 
 
-@dataclass
-class Message:
-    """统一消息数据结构"""
-    id: str
-    channel_id: str
-    user_id: str
-    message: str
-    timestamp: datetime
-    is_from_bot: bool = False
-    reply_to: Optional[str] = None
-    attachments: Optional[List[Dict]] = None
-
-
-class MattermostChannel:
+class MattermostChannel(BaseChannel):
     """
     Mattermost 通道适配器
     
@@ -58,7 +48,7 @@ class MattermostChannel:
                 - bot_login: Bot 用户名
                 - bot_password: Bot 密码（或 token）
         """
-        self.config = config
+        super().__init__(config)
         self.driver: Optional[Driver] = None
         self.bot_user_id: Optional[str] = None
         self.message_handlers: List[Callable] = []
@@ -189,6 +179,30 @@ class MattermostChannel:
         except Exception as e:
             logger.error(f"发送消息失败：{e}")
             return {"success": False, "error": str(e)}
+    
+    def send_text(self, chat_id: str, text: str) -> Optional[str]:
+        """
+        发送文本消息（实现基类方法）
+        
+        Args:
+            chat_id: 聊天 ID
+            text: 消息文本
+        
+        Returns:
+            消息 ID（成功）或 None（失败）
+        """
+        result = self.send_message(chat_id, text)
+        return result.get('post_id') if result.get('success') else None
+    
+    def receive_messages(self, callback) -> None:
+        """
+        接收消息（实现基类方法）
+        
+        Args:
+            callback: 消息回调函数
+        """
+        self.register_handler(callback)
+        self.start_listening()
     
     def send_reaction(self, post_id: str, emoji: str) -> Dict[str, Any]:
         """

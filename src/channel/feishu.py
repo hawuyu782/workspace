@@ -1,5 +1,9 @@
 """
-归朴 - 飞书 (Feishu/Lark) 通道适配
+归朴 - 飞书 (Feishu/Lark) 通道适配（HTTP 轮询版 - 已弃用）
+
+⚠️ 弃用通知：此 HTTP 轮询版已被 WebSocket 长连接版替代！
+
+请使用：src/channel/start_feishu.py（WebSocket 长连接）
 
 通道适配层负责统一不同 IM 平台的接口。
 飞书是归朴的第二个支持平台。

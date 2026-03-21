@@ -1,0 +1,15 @@
+[Unit]
+Description=归朴心跳服务
+After=network.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /归朴/return/scripts/heartbeat_task.py
+WorkingDirectory=/归朴/return
+StandardOutput=journal
+StandardError=journal
+User=shangguanyun1
+Group=shangguanyun1
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,38 @@
+# 归朴 - WebChat 通道配置
+
+# WebChat 通道是归朴的原生 Web 对话通道
+# 作为其他通道（Mattermost、飞书）故障时的保底通道
+
+webchat:
+  # 会话配置
+  session:
+    timeout_minutes: 30      # 会话超时时间（分钟）
+    max_history: 50          # 最大历史记录数
+  
+  # WebSocket 配置（未来扩展）
+  websocket:
+    enabled: false           # 暂时使用 HTTP，后续启用
+    ping_interval_seconds: 30
+    pong_timeout_seconds: 10
+  
+  # HTTP 轮询配置（备用）
+  polling:
+    enabled: false           # 暂时使用请求 - 响应模式
+  
+  # UI 配置
+  ui:
+    default_theme: purple    # 默认主题（purple/blue/green/dark）
+    max_message_length: 2000 # 最大消息长度
+    show_typing_indicator: true  # 显示"正在输入"提示
+  
+  # 安全配置
+  security:
+    rate_limit_per_minute: 60   # 每分钟最大请求数
+    max_concurrent_sessions: 100 # 最大并发会话数
+    allow_anonymous: true       # 允许匿名用户
+  
+  # 日志配置
+  logging:
+    log_all_messages: true      # 记录所有消息
+    log_metadata: false         # 记录元数据（IP、User-Agent 等）
+    retention_days: 90          # 日志保留天数

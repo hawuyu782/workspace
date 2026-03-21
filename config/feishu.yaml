@@ -1,10 +1,11 @@
 # 归朴 - 飞书 (Feishu/Lark) 通道配置
+# 更新日期：2026-03-19 15:24
 
 feishu:
   # 飞书应用配置（从飞书开放平台获取）
   # 创建应用：https://open.feishu.cn/app
-  app_id: "cli_xxxxxxxxxxxxx"      # 替换为你的 App ID
-  app_secret: "xxxxxxxxxxxxxxxx"    # 替换为你的 App Secret
+  app_id: "cli_a92037699cb81bca"
+  app_secret: "L55n5Wp8QJAinUZu85GZufDRGy3UkU5H"
   
   # Bot 配置
   bot_name: "归朴助手"
