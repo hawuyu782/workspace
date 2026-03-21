@@ -57,8 +57,9 @@
             padding: 14px 18px;
             border-radius: 16px;
             margin: 10px 0;
-            line-height: 1.6;
+            line-height: 1.8;
             word-wrap: break-word;
+            white-space: pre-wrap;
             box-shadow: 0 1px 3px rgba(0,0,0,0.1);
             transition: all 0.2s ease;
         }
@@ -1060,6 +1061,17 @@
                                 content: msg.content
                             }));
                             console.log(`加载历史对话：${result.data.count} 条`);
+                            
+                            // 保存到 localStorage
+                            localStorage.setItem('chatMessages', JSON.stringify(chatMessages.value));
+                        } else {
+                            // 尝试从 localStorage 加载
+                            const saved = localStorage.getItem('chatMessages');
+                            if (saved) {
+                                chatMessages.value = JSON.parse(saved);
+                                console.log(`从 localStorage 加载历史对话：${chatMessages.value.length} 条`);
+                            }
+                        }
                             
                             // 滚动到底部
                             await nextTick();
