@@ -1,0 +1,76 @@
+# 归朴配置 - 生产环境
+
+# 调试模式
+debug: false
+
+# 日志级别
+logging:
+  level: INFO
+  file: logs/prod.log
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+# 服务器配置
+server:
+  host: 0.0.0.0
+  port: 5000
+  reload: false  # 生产模式不自动重载
+
+# MiniMax API 配置
+minimax:
+  endpoint: https://api.minimaxi.com/v1/text/chatcompletion_v2
+  model: MiniMax-M2.7
+  temperature: 1.0
+  top_p: 0.95
+  max_tokens: 8192
+  timeout: 120
+  # API 密钥从环境变量读取
+  api_key: ${MINIMAX_API_KEY}
+  group_id: ${MINIMAX_GROUP_ID}
+
+# 飞书配置
+feishu:
+  app_id: ${FEISHU_APP_ID}
+  app_secret: ${FEISHU_APP_SECRET}
+  verification_token: ${FEISHU_VERIFICATION_TOKEN}
+  encrypt_key: ${FEISHU_ENCRYPT_KEY:-}
+
+# Mattermost 配置
+mattermost:
+  url: http://192.168.31.250:8065
+  token: ${MATTERMOST_TOKEN}
+  bot_username: system-bot
+
+# 频率限制（生产模式严格）
+rate_limit:
+  enabled: true
+  requests_per_minute: 100  # 每分钟最多 100 次
+  requests_per_hour: 1000   # 每小时最多 1000 次
+  burst: 20  # 允许突发 20 次
+
+# 数据库配置（如使用）
+database:
+  url: sqlite:///prod.db
+  echo: false  # 不打印 SQL 语句
+  pool_size: 10
+
+# 缓存配置
+cache:
+  enabled: true
+  backend: redis
+  redis_url: redis://localhost:6379/0
+  ttl: 600
+
+# 监控配置
+monitoring:
+  enabled: true
+  metrics: true
+  tracing: true
+  alerting: true  # 生产模式开启告警
+
+# 安全配置
+security:
+  cors_enabled: true
+  allowed_origins:
+    - https://your-domain.com
+  ssl_enabled: true
+  hsts_enabled: true

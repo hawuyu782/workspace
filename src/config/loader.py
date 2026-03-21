@@ -1,240 +1,186 @@
 """
-归朴 - 配置加载器
+归朴 - 配置加载模块（支持多环境）
 
-支持：
-1. YAML 配置文件
-2. 环境变量覆盖
-3. 配置验证
-4. 热重载
+从环境变量加载敏感配置，避免硬编码
 """
-
 import os
-import yaml
+import re
 from pathlib import Path
-from typing import Dict, Any, Optional, List
-from loguru import logger
-from datetime import datetime
+from typing import Optional, Dict, Any
+from dotenv import load_dotenv
+import yaml
+
+# 加载 .env 文件
+env_path = Path(__file__).parent.parent / '.env'
+if env_path.exists():
+    load_dotenv(env_path)
 
 
-class ConfigLoader:
+def interpolate_env_vars(config: Dict[str, Any]) -> Dict[str, Any]:
     """
-    配置加载器
+    递归替换配置中的环境变量
     
-    单例模式，管理所有配置。
+    支持格式：${ENV_VAR} 或 ${ENV_VAR:-default}
     """
+    def replace_value(value):
+        if isinstance(value, str):
+            # 匹配 ${VAR} 或 ${VAR:-default}
+            pattern = r'\$\{([^}:]+)(?::-([^}]*))?\}'
+            match = re.match(pattern, value)
+            if match and match.group(0) == value:
+                env_var = match.group(1)
+                default = match.group(2) or ''
+                return os.getenv(env_var, default)
+            return value
+        elif isinstance(value, dict):
+            return {k: replace_value(v) for k, v in value.items()}
+        elif isinstance(value, list):
+            return [replace_value(item) for item in value]
+        return value
     
-    _instance: Optional['ConfigLoader'] = None
-    _config: Dict[str, Any] = {}
-    _last_loaded: Optional[datetime] = None
+    return replace_value(config)
+
+
+class Config:
+    """配置管理类（支持多环境）"""
     
-    def __new__(cls) -> 'ConfigLoader':
+    _instance = None
+    _config = None
+    
+    def __new__(cls):
         if cls._instance is None:
             cls._instance = super().__new__(cls)
         return cls._instance
     
-    def load(self, config_file: Path) -> Dict[str, Any]:
-        """
-        加载配置文件
+    def __init__(self):
+        if self._config is None:
+            self._config = self._load_config()
+    
+    def _load_config(self) -> Dict[str, Any]:
+        """加载配置文件"""
+        # 从环境变量获取环境名称
+        env = os.getenv('GUIPU_ENV', 'development')
         
-        Args:
-            config_file: 配置文件路径
+        # 确定配置文件路径
+        config_dir = Path(__file__).parent.parent / 'config'
+        config_file = config_dir / f'{env}.yaml'
         
-        Returns:
-            配置字典
-        """
         if not config_file.exists():
-            logger.error(f"配置文件不存在：{config_file}")
-            return {}
+            # 如果环境配置文件不存在，使用默认配置
+            config_file = config_dir / 'default.yaml'
+            if not config_file.exists():
+                raise FileNotFoundError(f"配置文件不存在：{config_file}")
         
-        try:
-            with open(config_file, 'r', encoding='utf-8') as f:
-                self._config = yaml.safe_load(f)
-            
-            # 应用环境变量覆盖
-            self._apply_env_overrides()
-            
-            # 验证配置
-            self._validate()
-            
-            self._last_loaded = datetime.now()
-            logger.info(f"配置已加载：{config_file}")
-            logger.debug(f"可用通道：{self.get_enabled_channels()}")
-            
-            return self._config
+        # 加载 YAML 配置
+        with open(config_file, 'r', encoding='utf-8') as f:
+            config = yaml.safe_load(f)
         
-        except Exception as e:
-            logger.error(f"加载配置失败：{e}")
-            return {}
+        # 替换环境变量
+        config = interpolate_env_vars(config)
+        
+        return config
     
-    def _apply_env_overrides(self) -> None:
-        """
-        应用环境变量覆盖
-        
-        根据 env_mapping 将环境变量应用到配置中
-        """
-        env_mapping = self._config.get('env_mapping', {})
-        
-        for env_var, config_path in env_mapping.items():
-            env_value = os.getenv(env_var)
-            if env_value:
-                # 解析路径（如 "channels.mattermost.auth.password"）
-                keys = config_path.split('.')
-                
-                # 导航到目标位置
-                current = self._config
-                for key in keys[:-1]:
-                    if key not in current:
-                        current[key] = {}
-                    current = current[key]
-                
-                # 设置值
-                current[keys[-1]] = env_value
-                logger.debug(f"配置已覆盖：{config_path} = {env_var}")
-    
-    def _validate(self) -> None:
-        """
-        验证配置
-        
-        检查必需的配置项是否存在
-        """
-        # 检查 channels 部分
-        if 'channels' not in self._config:
-            logger.warning("配置中缺少 'channels' 部分")
-            return
-        
-        # 验证每个启用的通道
-        enabled = self.get_enabled_channels()
-        for channel_name in enabled:
-            if channel_name not in self._config['channels']:
-                logger.error(f"通道已启用但配置缺失：{channel_name}")
-    
-    def get(self, key: str, default: Any = None) -> Any:
-        """
-        获取配置值
-        
-        Args:
-            key: 配置键（支持点号分隔，如 "channels.mattermost.enabled"）
-            default: 默认值
-        
-        Returns:
-            配置值
-        """
+    def get(self, key: str, default=None) -> Any:
+        """获取配置项（支持点号分隔）"""
         keys = key.split('.')
-        current = self._config
-        
+        value = self._config
         for k in keys:
-            if isinstance(current, dict) and k in current:
-                current = current[k]
+            if isinstance(value, dict) and k in value:
+                value = value[k]
             else:
                 return default
-        
-        return current
+        return value
     
-    def get_channel_config(self, channel_name: str) -> Optional[Dict[str, Any]]:
-        """
-        获取通道配置
-        
-        Args:
-            channel_name: 通道名称
-        
-        Returns:
-            通道配置字典
-        """
-        channels = self._config.get('channels', {})
-        return channels.get(channel_name.lower())
+    def get_all(self) -> Dict[str, Any]:
+        """获取所有配置"""
+        return self._config.copy()
     
-    def get_enabled_channels(self) -> List[str]:
-        """
-        获取所有启用的通道
-        
-        Returns:
-            通道名称列表
-        """
-        global_config = self._config.get('global', {})
-        enabled = global_config.get('enabled_channels', [])
-        
-        # 过滤实际启用的通道
-        result = []
-        for name in enabled:
-            channel_config = self.get_channel_config(name)
-            if channel_config and channel_config.get('enabled', True):
-                result.append(name)
-        
-        return result
+    @property
+    def environment(self) -> str:
+        """获取当前环境"""
+        return os.getenv('GUIPU_ENV', 'development')
     
-    def get_default_channel(self) -> str:
-        """
-        获取默认通道
-        
-        Returns:
-            默认通道名称
-        """
-        global_config = self._config.get('global', {})
-        return global_config.get('default_channel', 'mattermost')
+    @property
+    def is_production(self) -> bool:
+        """判断是否为生产环境"""
+        return self.environment == 'production'
     
-    def reload(self) -> bool:
-        """
-        重新加载配置
-        
-        Returns:
-            是否成功
-        """
-        # 这里可以添加文件监控和自动重载
-        logger.info("配置重载功能待实现")
-        return False
+    @property
+    def is_development(self) -> bool:
+        """判断是否为开发环境"""
+        return self.environment == 'development'
     
-    def get_last_loaded(self) -> Optional[datetime]:
-        """
-        获取最后加载时间
+    # MiniMax API 配置
+    @property
+    def minimax_api_key(self) -> Optional[str]:
+        return self.get('minimax.api_key')
+    
+    @property
+    def minimax_group_id(self) -> Optional[str]:
+        return self.get('minimax.group_id')
+    
+    @property
+    def minimax_endpoint(self) -> str:
+        return self.get('minimax.endpoint', 'https://api.minimaxi.com/v1/text/chatcompletion_v2')
+    
+    @property
+    def minimax_model(self) -> str:
+        return self.get('minimax.model', 'MiniMax-M2.7')
+    
+    # 频率限制配置
+    @property
+    def rate_limit_enabled(self) -> bool:
+        return self.get('rate_limit.enabled', False)
+    
+    @property
+    def rate_limit_per_minute(self) -> int:
+        return self.get('rate_limit.requests_per_minute', 100)
+    
+    @property
+    def rate_limit_per_hour(self) -> int:
+        return self.get('rate_limit.requests_per_hour', 1000)
+    
+    # 日志配置
+    @property
+    def log_level(self) -> str:
+        return self.get('logging.level', 'INFO')
+    
+    @property
+    def log_file(self) -> str:
+        return self.get('logging.file', 'logs/app.log')
+    
+    # 服务器配置
+    @property
+    def server_host(self) -> str:
+        return self.get('server.host', 'localhost')
+    
+    @property
+    def server_port(self) -> int:
+        return self.get('server.port', 5000)
+    
+    def validate_api_keys(self) -> bool:
+        """验证必要的 API 密钥是否已配置"""
+        missing = []
         
-        Returns:
-            加载时间
-        """
-        return self._last_loaded
+        if not self.minimax_api_key:
+            missing.append('MINIMAX_API_KEY')
+        if not self.minimax_group_id:
+            missing.append('MINIMAX_GROUP_ID')
+        
+        if missing:
+            raise ValueError(f"缺少必要的 API 密钥：{', '.join(missing)}")
+        
+        return True
+    
+    def get_api_headers(self) -> dict:
+        """获取 API 请求头"""
+        self.validate_api_keys()
+        
+        return {
+            'Authorization': f'Bearer {self.minimax_api_key}',
+            'Content-Type': 'application/json'
+        }
 
 
-# 全局配置加载器实例
-config_loader = ConfigLoader()
-
-
-def load_config(config_file: Optional[Path] = None) -> Dict[str, Any]:
-    """
-    加载配置的便捷函数
-    
-    Args:
-        config_file: 配置文件路径，默认为 config/channels.yaml
-    
-    Returns:
-        配置字典
-    """
-    if config_file is None:
-        config_file = Path(__file__).parent.parent / 'config' / 'channels.yaml'
-    
-    return config_loader.load(config_file)
-
-
-def get_config(key: str, default: Any = None) -> Any:
-    """
-    获取配置的便捷函数
-    
-    Args:
-        key: 配置键
-        default: 默认值
-    
-    Returns:
-        配置值
-    """
-    return config_loader.get(key, default)
-
-
-def get_channel_config(channel_name: str) -> Optional[Dict[str, Any]]:
-    """
-    获取通道配置的便捷函数
-    
-    Args:
-        channel_name: 通道名称
-    
-    Returns:
-        通道配置字典
-    """
-    return config_loader.get_channel_config(channel_name)
+# 导出配置实例
+config = Config()

@@ -1,0 +1,64 @@
+# 归朴配置 - 开发环境
+
+# 调试模式
+debug: true
+
+# 日志级别
+logging:
+  level: DEBUG
+  file: logs/dev.log
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+# 服务器配置
+server:
+  host: localhost
+  port: 5000
+  reload: true  # 开发模式自动重载
+
+# MiniMax API 配置
+minimax:
+  endpoint: https://api.minimaxi.com/v1/text/chatcompletion_v2
+  model: MiniMax-M2.7
+  temperature: 1.0
+  top_p: 0.95
+  max_tokens: 8192
+  timeout: 120
+  # API 密钥从环境变量读取
+  api_key: ${MINIMAX_API_KEY}
+  group_id: ${MINIMAX_GROUP_ID}
+
+# 飞书配置
+feishu:
+  app_id: ${FEISHU_APP_ID}
+  app_secret: ${FEISHU_APP_SECRET}
+  verification_token: ${FEISHU_VERIFICATION_TOKEN}
+  encrypt_key: ${FEISHU_ENCRYPT_KEY:-}
+
+# Mattermost 配置
+mattermost:
+  url: http://192.168.31.250:8065
+  token: ${MATTERMOST_TOKEN}
+  bot_username: system-bot
+
+# 频率限制（开发模式放宽）
+rate_limit:
+  enabled: false  # 开发模式关闭限流
+  requests_per_minute: 1000
+  requests_per_hour: 10000
+
+# 数据库配置（如使用）
+database:
+  url: sqlite:///dev.db
+  echo: true  # 打印 SQL 语句
+
+# 缓存配置
+cache:
+  enabled: false
+  backend: memory
+  ttl: 300
+
+# 监控配置
+monitoring:
+  enabled: true
+  metrics: true
+  tracing: true
