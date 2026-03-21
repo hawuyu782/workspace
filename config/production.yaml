@@ -71,6 +71,8 @@ monitoring:
 security:
   cors_enabled: true
   allowed_origins:
-    - https://your-domain.com
-  ssl_enabled: true
-  hsts_enabled: true
+    - http://192.168.31.204:5000  # 本地访问
+    - http://192.168.31.250:5000  # 小爪服务器
+    - https://your-domain.com      # 生产域名（替换为你的实际域名）
+  ssl_enabled: false  # 内网暂时关闭
+  hsts_enabled: false

@@ -30,9 +30,27 @@ app.secret_key = 'guipu-webchat-secret-key-2026'  # WebChat 会话需要
 
 # P2 安全修复：CORS 配置
 if config.is_production:
-    CORS(app, resources={r"/api/*": {"origins": config.get('security.allowed_origins', [])}})
+    # 生产环境：严格限制允许的域名
+    allowed_origins = config.get('security.allowed_origins', [])
+    if not allowed_origins:
+        logger.warning("⚠️ 生产环境未配置 allowed_origins，使用默认列表")
+        allowed_origins = [
+            "http://192.168.31.204:5000",
+            "http://192.168.31.250:5000"
+        ]
+    
+    logger.info(f"🔒 CORS 已启用 - 允许的域名：{allowed_origins}")
+    CORS(
+        app,
+        resources={r"/api/*": {"origins": allowed_origins}},
+        supports_credentials=True,
+        allow_headers=["Content-Type", "Authorization"],
+        methods=["GET", "POST", "OPTIONS"]
+    )
 else:
-    CORS(app)  # 开发模式允许所有来源
+    # 开发环境：允许所有来源（方便调试）
+    logger.info("⚠️ 开发模式：CORS 允许所有来源")
+    CORS(app)
 
 # P2 频率限制：创建限流器
 limiter = get_limiter_from_config(config)
