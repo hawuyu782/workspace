@@ -354,38 +354,11 @@ def _call_api_stream(
     tools: Optional[List] = None
 ) -> Tuple[str, List[Dict], Dict]:
     """
-    流式调用 MiniMax API（核心改造）
-    
-    改造点：
-    1. stream=True（流式传输）
-    2. temperature=1.0（官方推荐）
-    3. 完整保存模型返回元数据
-    4. 详细日志记录
+    流式调用 MiniMax API
     
     Returns:
         (回复文本，工具调用列表，调用元数据)
     """
-    # P0 安全修复：使用配置模块读取 API 密钥
-    try:
-        headers = Config.get_api_headers()
-    except ValueError as e:
-        logger.error(f"❌ API 密钥配置错误：{e}")
-        return f"⚠️ 配置错误：{str(e)}", [], {}
-    
-    # 关键改造：官方推荐参数
-    payload = {
-        'model': 'MiniMax-M2.7',
-        'messages': messages,
-        'max_completion_tokens': 8192,
-        'temperature': 1.0,  # ✅ 官方推荐 1.0
-        'top_p': 0.95,
-        'stream': True  # ✅ 流式传输
-    }
-    
-    if tools:
-        payload['tools'] = tools
-        payload['tool_choice'] = 'auto'
-    
     # ✅ 重试机制
     max_retries = 3
     retry_delay = 1.0
@@ -394,9 +367,9 @@ def _call_api_stream(
     for attempt in range(max_retries):
         try:
             call_start = datetime.now()
-            logger.info(f"📡 开始流式调用 MiniMax API (尝试 {attempt+1}/{max_retries}) - messages={len(messages)}条")
+            logger.info(f"📡 开始流式调用 MiniMax API (尝试 {attempt+1}/{max_retries})")
             
-            # P1 错误处理：添加请求 ID 便于追踪
+            # P1 错误处理：添加请求 ID
             request_id = f"req_{datetime.now().strftime('%Y%m%d%H%M%S')}_{id(messages)}"
             logger.debug(f"📝 请求 ID: {request_id}")
             
@@ -404,160 +377,133 @@ def _call_api_stream(
                 'https://api.minimaxi.com/v1/text/chatcompletion_v2',
                 headers=headers,
                 json=payload,
-                stream=True,  # ✅ requests 流式
-                timeout=120  # 流式给更长时间
+                stream=True,
+                timeout=120
             )
             
             logger.info(f"📥 API 响应状态：{response.status_code}")
             
             # P1 错误处理：检查 HTTP 状态码
             if response.status_code == 401:
-                logger.error(f"❌ API 认证失败 (401) - 请求 ID: {request_id}")
+                logger.error(f"❌ API 认证失败 (401)")
                 return "❌ API 密钥无效，请检查配置", [], {}
             elif response.status_code == 429:
-                logger.warning(f"⚠️ 触发限流 (429) - 请求 ID: {request_id}")
+                logger.warning(f"⚠️ 触发限流 (429)")
                 if attempt < max_retries - 1:
-                    wait_time = retry_delay * (2 ** attempt)
-                    logger.info(f"⏱️ 等待 {wait_time}秒后重试...")
-                    time.sleep(wait_time)
+                    time.sleep(retry_delay * (2 ** attempt))
                     continue
                 return "⚠️ 触发限流，请稍后重试", [], {}
             elif response.status_code == 500:
-                logger.error(f"❌ 服务器内部错误 (500) - 请求 ID: {request_id}")
+                logger.error(f"❌ 服务器内部错误 (500)")
                 if attempt < max_retries - 1:
-                    wait_time = retry_delay * (2 ** attempt)
-                    logger.info(f"⏱️ 等待 {wait_time}秒后重试...")
-                    time.sleep(wait_time)
+                    time.sleep(retry_delay * (2 ** attempt))
                     continue
                 return "❌ 服务器错误，请稍后重试", [], {}
             elif response.status_code != 200:
-                logger.error(f"❌ MiniMax API 错误：{response.status_code} - 请求 ID: {request_id}")
+                logger.error(f"❌ MiniMax API 错误：{response.status_code}")
                 return f"⚠️ API 调用失败：{response.status_code}", [], {}
             
-            # ✅ 解析官方错误码（base_resp）
-            # 注意：流式响应需要在最后一个块中检查
-        
-        # 流式处理
-        full_content = ""
-        tool_calls = []
-        last_message = None
-        chunk_count = 0
-        reasoning_content = ""
-        
-        for line in response.iter_lines():
-            if line:
-                line_str = line.decode('utf-8')
-                
-                # SSE 数据格式：data: {...}
-                if line_str.startswith('data: '):
-                    data_str = line_str[6:]
-                    if data_str.strip() == '[DONE]':
-                        break
-                    
-                    try:
-                        data = json.loads(data_str)
-                        choice = data.get('choices', [{}])[0]
-                        
-                        # 流式块：delta
-                        if 'delta' in choice:
-                            delta = choice['delta']
-                            chunk_count += 1
-                            
-                            # 内容块
-                            if 'content' in delta and delta['content']:
-                                full_content += delta['content']
-                            
-                            # 思考过程（可选）
-                            if 'reasoning_content' in delta and delta['reasoning_content']:
-                                reasoning_content += delta['reasoning_content']
-                        
-                        # 最后一个块：完整 message 和 usage
-                        if 'message' in choice:
-                            last_message = choice['message']
-                            if 'tool_calls' in last_message and last_message['tool_calls']:
-                                for tc in last_message['tool_calls']:
-                                    tool_calls.append({
-                                        'id': tc['id'],
-                                        'type': 'function',
-                                        'function': {
-                                            'name': tc['function']['name'],
-                                            'arguments': tc['function']['arguments']
-                                        }
-                                    })
-                                logger.info(f"🔧 模型返回工具调用：{len(tool_calls)} 个")
-                            
-                            # ✅ 在循环内提取 usage（确保是最后一个块）
-                            if 'usage' in data:
-                                usage = data['usage']
-                                call_metadata['total_tokens'] = usage.get('total_tokens', 0)
-                                call_metadata['reasoning_tokens'] = usage.get(
-                                    'completion_tokens_details', {}
-                                ).get('reasoning_tokens', 0)
-                                logger.info(f"📊 Token 使用：总计{call_metadata['total_tokens']}, 推理{call_metadata['reasoning_tokens']}")
-                        
-                        # ✅ 检查官方错误码（base_resp）
-                        if 'base_resp' in data:
-                            base_resp = data['base_resp']
-                            status_code = base_resp.get('status_code', 0)
-                            if status_code != 0:
-                                status_msg = base_resp.get('status_msg', '未知错误')
-                                logger.error(f"❌ MiniMax 错误码 {status_code}: {status_msg}")
-                                
-                                # 针对性处理
-                                if status_code == 1008:
-                                    return "❌ 余额不足，请充值", [], {}
-                                elif status_code == 1002:
-                                    return "⚠️ 触发限流，请稍后重试", [], {}
-                                elif status_code == 1004:
-                                    return "❌ API Key 无效", [], {}
-                                elif status_code == 1039:
-                                    return "❌ Token 超出限制", [], {}
-                        
-                    except json.JSONDecodeError as e:
-                        logger.warning(f"⚠️ JSON 解析失败：{e}, data={data_str[:100]}")
-                        continue
-        
-        call_duration = (datetime.now() - call_start).total_seconds()
-        
-        # P1 日志记录：详细性能指标
-        logger.info(f"✅ 流式调用完成 - 耗时{call_duration:.2f}秒，chunks={chunk_count}, content={len(full_content)}字符")
-        logger.debug(f"📊 性能指标：{call_duration:.2f}s, {chunk_count} chunks, {len(full_content)} chars")
-        
-        # 完整元数据（思维链连续）
-        call_metadata = {
-            'duration_seconds': call_duration,
-            'chunk_count': chunk_count,
-            'reasoning_length': len(reasoning_content),
-            'content_length': len(full_content),
-            'tool_calls_count': len(tool_calls),
-            'full_message': last_message,  # ✅ 完整保存
-            'total_tokens': 0,
-            'reasoning_tokens': 0,
-            'request_id': request_id  # P1 日志：添加请求 ID
-        }
-        
-        # 空内容详细日志
-        if not full_content or len(full_content.strip()) < 5:
-            logger.warning(f"⚠️ 模型返回空内容或太短！")
-            logger.warning(f"📝 完整 last_message: {json.dumps(last_message, ensure_ascii=False)[:500]}")
-            logger.warning(f"📝 reasoning_content: {reasoning_content[:200] if reasoning_content else 'None'}")
+            # 流式处理
+            full_content = ""
+            tool_calls = []
+            last_message = None
+            chunk_count = 0
+            reasoning_content = ""
             
-            # ✅ 添加默认回复
-            full_content = "🦞 我收到你的消息了，但思考过程出了点问题～让我再试试！"
-            logger.info(f"✅ 使用默认回复")
-        
-        # 过滤 think 标签
-        full_content = filter_model_output(full_content)
-        
-        return full_content, tool_calls, call_metadata
-        
+            for line in response.iter_lines():
+                if line:
+                    line_str = line.decode('utf-8')
+                    
+                    if line_str.startswith('data: '):
+                        data_str = line_str[6:]
+                        if data_str.strip() == '[DONE]':
+                            break
+                        
+                        try:
+                            data = json.loads(data_str)
+                            choice = data.get('choices', [{}])[0]
+                            
+                            if 'delta' in choice:
+                                delta = choice['delta']
+                                chunk_count += 1
+                                
+                                if 'content' in delta and delta['content']:
+                                    full_content += delta['content']
+                                
+                                if 'reasoning_content' in delta and delta['reasoning_content']:
+                                    reasoning_content += delta['reasoning_content']
+                            
+                            if 'message' in choice:
+                                last_message = choice['message']
+                                if 'tool_calls' in last_message and last_message['tool_calls']:
+                                    for tc in last_message['tool_calls']:
+                                        tool_calls.append({
+                                            'id': tc['id'],
+                                            'type': 'function',
+                                            'function': {
+                                                'name': tc['function']['name'],
+                                                'arguments': tc['function']['arguments']
+                                            }
+                                        })
+                                    logger.info(f"🔧 模型返回工具调用：{len(tool_calls)} 个")
+                                
+                                if 'usage' in data:
+                                    usage = data['usage']
+                                    call_metadata['total_tokens'] = usage.get('total_tokens', 0)
+                                    call_metadata['reasoning_tokens'] = usage.get(
+                                        'completion_tokens_details', {}
+                                    ).get('reasoning_tokens', 0)
+                            
+                            if 'base_resp' in data:
+                                base_resp = data['base_resp']
+                                status_code = base_resp.get('status_code', 0)
+                                if status_code != 0:
+                                    status_msg = base_resp.get('status_msg', '未知错误')
+                                    logger.error(f"❌ MiniMax 错误码 {status_code}: {status_msg}")
+                                    
+                                    if status_code == 1008:
+                                        return "❌ 余额不足，请充值", [], {}
+                                    elif status_code == 1002:
+                                        return "⚠️ 触发限流，请稍后重试", [], {}
+                                    elif status_code == 1004:
+                                        return "❌ API Key 无效", [], {}
+                                    elif status_code == 1039:
+                                        return "❌ Token 超出限制", [], {}
+                        
+                        except json.JSONDecodeError as e:
+                            logger.warning(f"⚠️ JSON 解析失败：{e}")
+                            continue
+            
+            call_duration = (datetime.now() - call_start).total_seconds()
+            
+            logger.info(f"✅ 流式调用完成 - 耗时{call_duration:.2f}秒")
+            
+            call_metadata = {
+                'duration_seconds': call_duration,
+                'chunk_count': chunk_count,
+                'reasoning_length': len(reasoning_content),
+                'content_length': len(full_content),
+                'tool_calls_count': len(tool_calls),
+                'full_message': last_message,
+                'total_tokens': 0,
+                'reasoning_tokens': 0,
+                'request_id': request_id
+            }
+            
+            if not full_content or len(full_content.strip()) < 5:
+                logger.warning(f"⚠️ 模型返回空内容或太短！")
+                full_content = "🦞 我收到你的消息了，但思考过程出了点问题～让我再试试！"
+            
+            full_content = filter_model_output(full_content)
+            
+            return full_content, tool_calls, call_metadata
+            
         except requests.Timeout:
             last_error = "请求超时"
             logger.warning(f"⚠️ 请求超时 (尝试 {attempt+1}/{max_retries})")
             if attempt < max_retries - 1:
-                time.sleep(retry_delay * (2 ** attempt))  # 指数退避
+                time.sleep(retry_delay * (2 ** attempt))
                 continue
-            logger.error("⏱️ 模型调用超时（120 秒），重试耗尽")
             return "⏱️ 请求超时，请稍后再试", [], {}
         except requests.ConnectionError:
             last_error = "网络连接失败"
@@ -565,17 +511,15 @@ def _call_api_stream(
             if attempt < max_retries - 1:
                 time.sleep(retry_delay * (2 ** attempt))
                 continue
-            logger.error("❌ 网络连接失败，重试耗尽")
             return "🔌 网络连接失败，请检查网络", [], {}
         except Exception as e:
             last_error = str(e)
             logger.error(f"❌ 模型调用异常：{str(e)}", exc_info=True)
-            # 非网络错误不重试
             return f"⚠️ 模型调用异常：{str(e)}", [], {}
     
-    # 所有重试都失败
     logger.error(f"❌ 所有重试都失败：{last_error}")
     return f"⚠️ 服务暂时不可用：{last_error}", [], {}
+
 
 
 def _execute_tool(tool_call: Dict) -> Dict:
@@ -674,7 +618,7 @@ def call_minimax(message: str, context: List[Dict] = None, tool_result: Dict = N
     reply, _ = call_minimax_native(message, context)
     return reply or ""
 
-(text: str) -> str:
+def filter_model_output(text: str) -> str:
     """
     过滤模型输出中的标签（统一过滤逻辑）
     
