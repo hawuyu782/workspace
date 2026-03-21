@@ -513,7 +513,10 @@ def _call_api_stream(
                 'request_id': request_id
             }
             
-            if not full_content or len(full_content.strip()) < 5:
+            # 修复：有工具调用时，不检查内容长度（模型只返回工具调用是正常的）
+            if tool_calls:
+                logger.info(f"🔧 第{attempt+1}轮有工具调用，跳过内容检查")
+            elif not full_content or len(full_content.strip()) < 5:
                 logger.warning(f"⚠️ 模型返回空内容或太短！")
                 full_content = "🦞 我收到你的消息了，但思考过程出了点问题～让我再试试！"
             
