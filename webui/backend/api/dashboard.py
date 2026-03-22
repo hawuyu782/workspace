@@ -259,29 +259,20 @@ def get_milestones():
     })
 
 def get_milestones_from_memory():
-    """从 shared-memory/milestones 或 relationship.yaml 读取里程碑"""
+    """从 relationship.yaml 读取里程碑（主要数据源）"""
     milestones = []
     
-    # 1. 先尝试从 shared-memory/milestones 读取 YAML 文件
-    milestones_dir = GUIPU_DATA_DIR / 'milestones'
-    if milestones_dir.exists():
-        for f in sorted(milestones_dir.glob('*.yaml'), reverse=True):
-            try:
-                with open(f, 'r', encoding='utf-8') as file:
-                    data = yaml.safe_load(file)
-                    if data:
-                        milestones.append(data)
-            except Exception as e:
-                print(f"读取里程碑失败 {f}: {e}")
-    
-    # 2. 如果没有数据，从 relationship.yaml 读取
-    if not milestones:
-        config_file = CONFIG_DIR / 'relationship.yaml'
-        if config_file.exists():
+    # 直接从 relationship.yaml 读取
+    config_file = CONFIG_DIR / 'relationship.yaml'
+    if config_file.exists():
+        try:
             with open(config_file, 'r', encoding='utf-8') as f:
                 data = yaml.safe_load(f)
                 manual = data.get('manual', {})
                 milestones_raw = manual.get('milestones', [])
+                
+                print(f"📌 从 relationship.yaml 读取到 {len(milestones_raw)} 个原始里程碑")
+                
                 for ms in milestones_raw:
                     milestones.append({
                         'id': ms.get('event', 'milestone'),
@@ -293,6 +284,8 @@ def get_milestones_from_memory():
                         'process': '',
                         'result': ms.get('impact', '')
                     })
+        except Exception as e:
+            print(f"读取 relationship.yaml 失败：{e}")
     
-    print(f"📌 读取到 {len(milestones)} 个里程碑")
+    print(f"📌 最终返回 {len(milestones)} 个里程碑")
     return milestones
