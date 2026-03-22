@@ -15,9 +15,9 @@ sys.path.insert(0, str(Path('/归朴/return/src')))
 
 # 导入归朴核心
 try:
-    from core_integration import get_core
+    from core_integration import GuipuCore
     CORE_AVAILABLE = True
-    logger.info("✅ 归朴核心已加载")
+    logger.info("✅ 归朴核心类已加载")
 except Exception as e:
     logger.error(f"❌ 加载归朴核心失败：{e}")
     CORE_AVAILABLE = False
@@ -29,10 +29,11 @@ class WebSocketHandler:
         # 初始化归朴核心
         if CORE_AVAILABLE:
             try:
-                self.core = get_core(user_id='webchat_user')
+                self.core = GuipuCore()
                 logger.info("✅ 归朴核心初始化成功")
             except Exception as e:
                 logger.error(f"❌ 归朴核心初始化失败：{e}")
+                self.core = None
         
     async def register(self, websocket):
         """注册客户端连接"""
@@ -107,11 +108,31 @@ class WebSocketHandler:
             if self.core and CORE_AVAILABLE:
                 logger.info(f"🧠 调用归朴核心处理消息...")
                 
-                # 调用归朴核心（流式）
-                response = await self.core.process_message_stream(
+                # 调用归朴核心
+                result = self.core.process_message(
+                    user_id='webchat_user',
                     message=message,
-                    context=context[-50:] if context else []  # 最近 50 条对话
+                    session_history=context[-50:] if context else []  # 最近 50 条对话
                 )
+                
+                # 提取回复文本
+                response_text = result.get('reply', '🦞 我收到你的消息了～')
+                logger.info(f"📤 归朴核心回复：{response_text[:50]}...")
+                
+                # 流式发送响应（模拟打字机）
+                chunk_count = 0
+                for i in range(0, len(response_text), 2):
+                    chunk = response_text[i:i+2]
+                    await websocket.send(json.dumps({
+                        'type': 'chat.chunk',
+                        'runId': run_id,
+                        'content': chunk
+                    }))
+                    chunk_count += 1
+                    await asyncio.sleep(0.02)
+                
+                logger.info(f"✅ 已发送 {chunk_count} 个 chunk（归朴核心）")
+                return  # 已完成，跳过后面的模拟响应
                 
                 # 流式发送响应
                 chunk_count = 0
