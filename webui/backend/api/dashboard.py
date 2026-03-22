@@ -15,9 +15,14 @@ GUIPU_DATA_DIR = Path('/归朴/return/shared-memory')
 CONFIG_DIR = Path('/归朴/return/config')
 
 def get_relationship_status():
-    """获取关系状态（从 relationship.yaml 读取）"""
+    """获取关系状态（从 shared-memory/relationship 读取）"""
     try:
-        config_file = CONFIG_DIR / 'relationship.yaml'
+        # 优先从 shared-memory 读取
+        config_file = GUIPU_DATA_DIR / 'relationship' / 'state.yaml'
+        if not config_file.exists():
+            # 回退到 config 目录
+            config_file = CONFIG_DIR / 'relationship.yaml'
+        
         if not config_file.exists():
             return get_mock_relationship_status()
         
@@ -27,27 +32,26 @@ def get_relationship_status():
         # 提取关系信息
         rel = data.get('relationship', {})
         manual = data.get('manual', {})
-        growth = manual.get('growth', {})
-        auto = data.get('auto', {})
+        growth = manual.get('growth', {}) if manual else {}
         
         # 计算在一起的天数
         established = rel.get('established', '2026-02-27')
-        established_date = datetime.strptime(established, '%Y-%m-%d')
-        days_together = (datetime.now() - established_date).days
+        if isinstance(established, str):
+            established_date = datetime.strptime(established, '%Y-%m-%d')
+            days_together = (datetime.now() - established_date).days
+        else:
+            days_together = 23
         
         # 信任度和默契度
-        trust_level = growth.get('trust_level', 'medium')
-        rapport_level = growth.get('rapport_level', 'medium')
-        
-        # 转换为分数（0-100）
-        trust_score = {'low': 40, 'medium': 70, 'high': 90}.get(trust_level, 70)
-        rapport_score = {'low': 40, 'medium': 70, 'high': 90}.get(rapport_level, 70)
-        
-        # 最后互动时间
-        last_interaction = auto.get('last_interaction')
+        trust_level = growth.get('trust_level', 'medium') if growth else 'medium'
+        rapport_level = growth.get('rapport_level', 'medium') if growth else 'medium'
         
         return {
-            "trust_score": trust_score,
+            "trust_level": trust_level,
+            "rapport_level": rapport_level,
+            "days_together": days_together,
+            "stage": growth.get('stage', 'partner') if growth else 'partner'
+        }
             "rapport_score": rapport_score,
             "days_together": days_together,
             "last_heartbeat": last_interaction or datetime.now().isoformat(),
@@ -215,14 +219,12 @@ def get_mock_growth_reports():
 
 @dashboard_bp.route('/api/dashboard', methods=['GET'])
 def get_dashboard():
-    """获取仪表板完整数据"""
+    """获取仪表板数据（简化版：只返回关系状态和心跳趋势）"""
     return jsonify({
         "success": True,
         "data": {
             "relationship": get_relationship_status(),
-            "heartbeat_trend": get_heartbeat_trend(),
-            "milestones": get_milestone_summary(),
-            "growth_reports": get_growth_reports()
+            "heartbeat_trend": get_heartbeat_trend()
         }
     })
 
@@ -245,8 +247,46 @@ def get_heartbeat():
 
 @dashboard_bp.route('/api/milestones', methods=['GET'])
 def get_milestones():
-    """获取里程碑列表"""
+    """获取里程碑列表（从 shared-memory 读取）"""
     return jsonify({
         "success": True,
-        "data": get_milestone_summary()
+        "data": get_milestones_from_memory()
     })
+
+def get_milestones_from_memory():
+    """从 shared-memory/milestones 读取里程碑"""
+    milestones_dir = GUIPU_DATA_DIR / 'milestones'
+    milestones = []
+    
+    # 读取 YAML 文件
+    if milestones_dir.exists():
+        for f in sorted(milestones_dir.glob('*.yaml'), reverse=True):
+            try:
+                with open(f, 'r', encoding='utf-8') as file:
+                    data = yaml.safe_load(file)
+                    if data:
+                        milestones.append(data)
+            except Exception as e:
+                print(f"读取里程碑失败 {f}: {e}")
+    
+    # 如果没有数据，从 relationship.yaml 读取
+    if not milestones:
+        config_file = CONFIG_DIR / 'relationship.yaml'
+        if config_file.exists():
+            with open(config_file, 'r', encoding='utf-8') as f:
+                data = yaml.safe_load(f)
+                manual = data.get('manual', {})
+                milestones_raw = manual.get('milestones', [])
+                for ms in milestones_raw:
+                    milestones.append({
+                        'id': ms.get('event', 'milestone'),
+                        'title': ms.get('event', '里程碑'),
+                        'date': ms.get('date', ''),
+                        'type': 'project',
+                        'description': ms.get('impact', ''),
+                        'cause': '',
+                        'process': '',
+                        'result': ms.get('impact', '')
+                    })
+    
+    return milestones
