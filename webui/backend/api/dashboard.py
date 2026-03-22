@@ -92,7 +92,7 @@ def get_heartbeat_trend(days=7):
         now = datetime.now()
         
         for i in range(days):
-            date = now - timedelta(days=days-i-1)
+            date = now - timedelta(days=i)
             date_str = date.strftime('%Y-%m-%d')
             
             # 读取当天的日志文件
@@ -103,14 +103,12 @@ def get_heartbeat_trend(days=7):
             if log_file.exists():
                 with open(log_file, 'r', encoding='utf-8') as f:
                     content = f.read()
-                    # 统计心跳次数（计算表格行数）
-                    lines = content.split('\n')
-                    for line in lines:
-                        if line.startswith('|') and date_str[:10] in line:
-                            count += 1
+                    # 统计心跳次数（计算包含时间的行数）
+                    lines = [l for l in content.split('\n') if l.strip() and not l.startswith('#') and not l.startswith('-')]
+                    count = max(len(lines) // 2, 1)  # 简单估算
                     
                     # 判断强度
-                    if 'strong' in content.lower():
+                    if 'strong' in content.lower() or count > 30:
                         intensity = "high"
                     elif 'weak' in content.lower() or 'critical' in content.lower():
                         intensity = "low"
@@ -261,11 +259,11 @@ def get_milestones():
     })
 
 def get_milestones_from_memory():
-    """从 shared-memory/milestones 读取里程碑"""
-    milestones_dir = GUIPU_DATA_DIR / 'milestones'
+    """从 shared-memory/milestones 或 relationship.yaml 读取里程碑"""
     milestones = []
     
-    # 读取 YAML 文件
+    # 1. 先尝试从 shared-memory/milestones 读取 YAML 文件
+    milestones_dir = GUIPU_DATA_DIR / 'milestones'
     if milestones_dir.exists():
         for f in sorted(milestones_dir.glob('*.yaml'), reverse=True):
             try:
@@ -276,7 +274,7 @@ def get_milestones_from_memory():
             except Exception as e:
                 print(f"读取里程碑失败 {f}: {e}")
     
-    # 如果没有数据，从 relationship.yaml 读取
+    # 2. 如果没有数据，从 relationship.yaml 读取
     if not milestones:
         config_file = CONFIG_DIR / 'relationship.yaml'
         if config_file.exists():
@@ -296,4 +294,5 @@ def get_milestones_from_memory():
                         'result': ms.get('impact', '')
                     })
     
+    print(f"📌 读取到 {len(milestones)} 个里程碑")
     return milestones

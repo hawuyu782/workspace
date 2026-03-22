@@ -8,15 +8,13 @@ import { dashboardAPI } from '../api.js'
 export class GuipuDashboard extends LitElement {
     static properties = {
         dashboardData: { type: Object },
-        loading: { type: Boolean },
-        heartbeatChart: { type: Object }
+        loading: { type: Boolean }
     }
 
     constructor() {
         super()
         this.dashboardData = null
         this.loading = true
-        this.heartbeatChart = null
         this._loadData()
     }
 
@@ -99,38 +97,30 @@ export class GuipuDashboard extends LitElement {
             // 加载仪表板数据
             const statusData = await dashboardAPI.getStatus()
             
-            console.log('仪表板数据:', statusData)
+            console.log('📊 仪表板 API 响应:', statusData)
             
             if (statusData.success && statusData.data) {
                 this.dashboardData = statusData.data
+                console.log('💓 心跳数据:', statusData.data.heartbeat_trend)
                 
-                // 准备心跳图表数据
-                this._prepareHeartbeatChart(statusData.data.heartbeat_trend || [])
+                // 准备并渲染图表
+                this._renderHeartbeatChart(statusData.data.heartbeat_trend || [])
             } else {
-                // 使用模拟数据
+                console.warn('API 返回数据为空，使用模拟数据')
                 this.dashboardData = {
-                    relationship: {
-                        trust_level: 'high',
-                        rapport_level: 'high',
-                        days_together: 23
-                    },
+                    relationship: { trust_score: 8, rapport_score: 8, days_together: 23 },
                     heartbeat_trend: this._getMockHeartbeatData()
                 }
-                this._prepareHeartbeatChart(this.dashboardData.heartbeat_trend)
+                setTimeout(() => this._renderHeartbeatChart(this.dashboardData.heartbeat_trend), 100)
             }
             
         } catch (error) {
-            console.error('加载数据失败:', error)
-            // 使用模拟数据
+            console.error('❌ 加载数据失败:', error)
             this.dashboardData = {
-                relationship: {
-                    trust_level: 'high',
-                    rapport_level: 'high',
-                    days_together: 23
-                },
+                relationship: { trust_score: 8, rapport_score: 8, days_together: 23 },
                 heartbeat_trend: this._getMockHeartbeatData()
             }
-            this._prepareHeartbeatChart(this.dashboardData.heartbeat_trend)
+            setTimeout(() => this._renderHeartbeatChart(this.dashboardData.heartbeat_trend), 100)
         } finally {
             this.loading = false
         }
@@ -149,124 +139,83 @@ export class GuipuDashboard extends LitElement {
                 intensity: 'normal'
             })
         }
+        console.log('📈 模拟心跳数据:', data)
         return data
     }
 
-    _prepareHeartbeatChart(heartbeatData) {
-        console.log('心跳数据:', heartbeatData)
+    _renderHeartbeatChart(heartbeatData) {
+        console.log('📈 开始渲染图表，数据:', heartbeatData)
         
-        // 准备图表数据
-        const dates = heartbeatData.map(d => d.date.slice(5)) // MM-DD
-        const counts = heartbeatData.map(d => d.count || 0)
-        
-        console.log('图表数据 - 日期:', dates, '数值:', counts)
-        
-        this.heartbeatChart = { dates, counts }
-        
-        // 延迟渲染图表，确保 DOM 就绪
-        setTimeout(() => this._renderChart(), 100)
-    }
-
-    _renderChart() {
         setTimeout(() => {
             const chartContainer = this.shadowRoot?.querySelector('#heartbeatChart')
-            if (!chartContainer || !this.heartbeatChart) {
-                console.log('图表容器或数据不存在')
+            if (!chartContainer) {
+                console.error('❌ 图表容器不存在')
                 return
             }
             
-            console.log('开始渲染图表，容器:', chartContainer)
-            
-            // 使用 ECharts 渲染图表
-            if (typeof echarts !== 'undefined') {
-                // 销毁旧图表
-                const oldChart = echarts.getInstanceByDom(chartContainer)
-                if (oldChart) {
-                    oldChart.dispose()
-                }
-                
-                const chart = echarts.init(chartContainer)
-                chart.setOption({
-                    tooltip: {
-                        trigger: 'axis'
-                    },
-                    grid: {
-                        left: '5%',
-                        right: '5%',
-                        bottom: '10%',
-                        top: '15%',
-                        containLabel: true
-                    },
-                    xAxis: {
-                        type: 'category',
-                        data: this.heartbeatChart.dates,
-                        axisLine: {
-                            lineStyle: {
-                                color: '#e5e7eb'
-                            }
-                        },
-                        axisLabel: {
-                            color: '#6b7280',
-                            fontSize: 11
-                        }
-                    },
-                    yAxis: {
-                        type: 'value',
-                        axisLine: {
-                            lineStyle: {
-                                color: '#e5e7eb'
-                            }
-                        },
-                        axisLabel: {
-                            color: '#6b7280',
-                            fontSize: 11
-                        },
-                        splitLine: {
-                            lineStyle: {
-                                color: '#f3f4f6'
-                            }
-                        }
-                    },
-                    series: [{
-                        name: '心跳次数',
-                        data: this.heartbeatChart.counts,
-                        type: 'line',
-                        smooth: true,
-                        symbol: 'circle',
-                        symbolSize: 6,
-                        itemStyle: {
-                            color: '#7c3aed'
-                        },
-                        lineStyle: {
-                            width: 2,
-                            color: '#7c3aed'
-                        },
-                        areaStyle: {
-                            color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{
-                                offset: 0,
-                                color: 'rgba(124, 58, 237, 0.3)'
-                            }, {
-                                offset: 1,
-                                color: 'rgba(124, 58, 237, 0.05)'
-                            }])
-                        }
-                    }]
-                }, true)
-                
-                console.log('图表渲染完成')
-            } else {
-                console.log('ECharts 未加载')
+            if (!heartbeatData || heartbeatData.length === 0) {
+                console.warn('⚠️ 心跳数据为空')
+                chartContainer.innerHTML = '<div style="text-align:center;color:#9ca3af;padding:40px;">暂无心跳数据</div>'
+                return
             }
-        }, 200)
+            
+            // 准备数据
+            const dates = heartbeatData.map(d => d.date.slice(5))
+            const counts = heartbeatData.map(d => d.count || 0)
+            
+            console.log('📊 图表数据 - 日期:', dates, '数值:', counts)
+            
+            if (typeof echarts === 'undefined') {
+                console.error('❌ ECharts 未加载')
+                chartContainer.innerHTML = '<div style="text-align:center;color:#ef4444;padding:40px;">图表库加载失败</div>'
+                return
+            }
+            
+            // 销毁旧图表
+            const oldChart = echarts.getInstanceByDom(chartContainer)
+            if (oldChart) {
+                oldChart.dispose()
+            }
+            
+            // 创建新图表
+            const chart = echarts.init(chartContainer)
+            chart.setOption({
+                tooltip: { trigger: 'axis' },
+                grid: { left: '8%', right: '5%', bottom: '12%', top: '8%' },
+                xAxis: {
+                    type: 'category',
+                    data: dates,
+                    axisLabel: { color: '#6b7280', fontSize: 11 }
+                },
+                yAxis: {
+                    type: 'value',
+                    axisLabel: { color: '#6b7280', fontSize: 11 },
+                    splitLine: { lineStyle: { color: '#f3f4f6' } }
+                },
+                series: [{
+                    name: '心跳次数',
+                    type: 'line',
+                    smooth: true,
+                    data: counts,
+                    symbol: 'circle',
+                    symbolSize: 6,
+                    itemStyle: { color: '#7c3aed' },
+                    lineStyle: { width: 2, color: '#7c3aed' },
+                    areaStyle: {
+                        color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                            { offset: 0, color: 'rgba(124, 58, 237, 0.3)' },
+                            { offset: 1, color: 'rgba(124, 58, 237, 0.05)' }
+                        ])
+                    }
+                }]
+            }, true)
+            
+            console.log('✅ 图表渲染完成')
+        }, 300)
     }
 
     _getScoreDisplay(level) {
-        // 将等级转换为具体数值（1-10）
-        const scores = {
-            'low': 4,
-            'medium': 6,
-            'high': 8
-        }
+        const scores = { 'low': 4, 'medium': 6, 'high': 8 }
         return scores[level] || 5
     }
 
@@ -288,17 +237,16 @@ export class GuipuDashboard extends LitElement {
 
         return html`
             <div class="dashboard">
-                <!-- 关系状态 -->
                 <div class="stats-row">
                     <div class="stat-card">
                         <div class="stat-icon">💛</div>
-                        <div class="stat-value">${trustScore}</div>
+                        <div class="stat-value">${trustScore || 0}</div>
                         <div class="stat-label">信任度</div>
                     </div>
                     
                     <div class="stat-card">
                         <div class="stat-icon">🤝</div>
-                        <div class="stat-value">${rapportScore}</div>
+                        <div class="stat-value">${rapportScore || 0}</div>
                         <div class="stat-label">默契度</div>
                     </div>
                     
@@ -309,7 +257,6 @@ export class GuipuDashboard extends LitElement {
                     </div>
                 </div>
                 
-                <!-- 心跳图表 -->
                 <div class="chart-section">
                     <div class="chart-title">
                         <span>💓</span>
@@ -322,8 +269,8 @@ export class GuipuDashboard extends LitElement {
     }
 
     updated() {
-        if (this.heartbeatChart) {
-            this._renderChart()
+        if (this.dashboardData?.heartbeat_trend) {
+            this._renderHeartbeatChart(this.dashboardData.heartbeat_trend)
         }
     }
 }
