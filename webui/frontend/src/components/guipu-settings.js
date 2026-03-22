@@ -148,12 +148,14 @@ export class GuipuSettings extends LitElement {
                     bot: 'system-bot'
                 },
                 feishu: {
-                    enabled: false,
-                    appId: '',
-                    appSecret: ''
+                    enabled: true,
+                    status: '优化中',
+                    model: 'MiniMax-M2.7',
+                    lastFix: '2026-03-18',
+                    notes: '核心功能正常，飞书推送待排查'
                 },
                 model: {
-                    default: 'minimax-cn/MiniMax-M2.5',
+                    default: 'minimax-cn/MiniMax-M2.7',
                     fallback: 'bailian/qwen3.5-plus'
                 },
                 heartbeat: {
@@ -221,8 +223,25 @@ export class GuipuSettings extends LitElement {
                     
                     <div class="setting-item">
                         <span class="setting-label">飞书通道</span>
-                        <span class="setting-value">${this.settings?.feishu?.enabled ? '✅ 已启用' : '❌ 未启用'}</span>
+                        <span class="setting-value">${this.settings?.feishu?.enabled ? '✅ 优化中' : '❌ 未启用'}</span>
                     </div>
+                    
+                    ${this.settings?.feishu?.enabled ? html`
+                    <div class="setting-item">
+                        <span class="setting-label">飞书模型</span>
+                        <span class="setting-value">${this.settings?.feishu?.model || '-'}</span>
+                    </div>
+                    
+                    <div class="setting-item">
+                        <span class="setting-label">最后修复</span>
+                        <span class="setting-value">${this.settings?.feishu?.lastFix || '-'}</span>
+                    </div>
+                    
+                    <div class="setting-item">
+                        <span class="setting-label">状态说明</span>
+                        <span class="setting-value" style="font-size: 12px; color: #6b7280;">${this.settings?.feishu?.notes || '-'}</span>
+                    </div>
+                    ` : ''}
                     
                     <div class="setting-item">
                         <span class="setting-label">默认模型</span>
