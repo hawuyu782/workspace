@@ -358,7 +358,7 @@ export class GuipuChat extends LitElement {
             if (data.runId === this._currentRunId) {
                 if (data.type === 'chat.chunk') {
                     const lastMsg = this.messages[this.messages.length - 1]
-                    if (lastMsg && lastMsg.role === 'xiaozhua') {
+                    if (lastMsg && lastMsg.role === 'assistant') {
                         lastMsg.content += data.content
                         this.messages = [...this.messages]
                         this._scrollToBottom()
