@@ -1,4 +1,14 @@
+# 归朴 WebUI 2.0 依赖
+
+# Flask
 flask==3.0.0
 flask-cors==4.0.0
-requests==2.31.0
-pyyaml==6.0.1
+
+# WebSocket
+websockets==12.0
+
+# 日志
+loguru==0.7.2
+
+# 归朴核心依赖（如果还没安装）
+# -r ../../requirements.txt

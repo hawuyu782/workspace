@@ -1,0 +1,345 @@
+/**
+ * 归朴聊天组件 - 使用 WebSocket 实时通信
+ */
+import { LitElement, html, css } from 'lit'
+
+export class GuipuChat extends LitElement {
+    static properties = {
+        ws: { type: Object },
+        messages: { type: Array },
+        inputMessage: { type: String },
+        isStreaming: { type: Boolean },
+        autoScroll: { type: Boolean }
+    }
+
+    constructor() {
+        super()
+        this.messages = []
+        this.inputMessage = ''
+        this.isStreaming = false
+        this.autoScroll = true
+        this._currentRunId = null
+        this._loadHistory()
+    }
+
+    static styles = css`
+        :host {
+            display: flex;
+            flex-direction: column;
+            height: 600px;
+        }
+        
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .messages-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .message {
+            max-width: 70%;
+            padding: 14px 18px;
+            border-radius: 16px;
+            margin: 10px 0;
+            line-height: 1.8;
+            word-wrap: break-word;
+            white-space: pre-wrap;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .message.user {
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+        
+        .message.xiaozhua {
+            background: white;
+            color: #1f2937;
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+            border: 1px solid #e5e7eb;
+        }
+        
+        .message.system {
+            background: #f3f4f6;
+            color: #6b7280;
+            align-self: center;
+            font-size: 12px;
+            padding: 8px 16px;
+        }
+        
+        .typing-indicator {
+            display: flex;
+            gap: 4px;
+            padding: 8px;
+            align-self: flex-start;
+        }
+        
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #9ca3af;
+            animation: bounce 1.4s infinite ease-in-out both;
+        }
+        
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        
+        @keyframes bounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+        
+        .input-area {
+            border-top: 1px solid #e5e7eb;
+            padding: 20px;
+            background: #f9fafb;
+            border-radius: 0 0 12px 12px;
+        }
+        
+        .input-wrapper {
+            display: flex;
+            gap: 12px;
+            align-items: flex-end;
+        }
+        
+        textarea {
+            flex: 1;
+            padding: 12px 16px;
+            border: 1px solid #d1d5db;
+            border-radius: 12px;
+            resize: none;
+            font-family: inherit;
+            font-size: 14px;
+            line-height: 1.5;
+            transition: all 0.2s ease;
+            min-height: 44px;
+            max-height: 200px;
+        }
+        
+        textarea:focus {
+            outline: none;
+            border-color: #7c3aed;
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+        }
+        
+        button {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+        }
+        
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .quick-commands {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        
+        .quick-command {
+            padding: 6px 12px;
+            background: #f3e8ff;
+            color: #7c3aed;
+            border: 1px solid #e9d5ff;
+            border-radius: 8px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .quick-command:hover {
+            background: #e9d5ff;
+        }
+    `
+
+    async _loadHistory() {
+        try {
+            // TODO: 从 REST API 加载历史
+            // const response = await fetch('/api/chat/history')
+            // this.messages = response.data
+            
+            // 临时：从 localStorage 加载
+            const saved = localStorage.getItem('guipu_chat_history')
+            if (saved) {
+                this.messages = JSON.parse(saved)
+            }
+        } catch (error) {
+            console.error('加载历史失败:', error)
+        }
+    }
+
+    _saveHistory() {
+        localStorage.setItem('guipu_chat_history', JSON.stringify(this.messages))
+    }
+
+    async _sendMessage() {
+        const content = this.inputMessage.trim()
+        if (!content || !this.ws || !this.ws.isConnected) return
+
+        // 添加用户消息
+        const userMessage = {
+            role: 'user',
+            content: content,
+            timestamp: new Date().toISOString()
+        }
+        this.messages = [...this.messages, userMessage]
+        this._saveHistory()
+
+        // 清空输入框
+        this.inputMessage = ''
+
+        // 添加占位助手消息（用于流式更新）
+        const assistantMessage = {
+            role: 'xiaozhua',
+            content: '',
+            timestamp: new Date().toISOString(),
+            isStreaming: true
+        }
+        this.messages = [...this.messages, assistantMessage]
+        this.isStreaming = true
+        this._currentRunId = `run_${Date.now()}`
+
+        try {
+            // 通过 WebSocket 发送
+            await this.ws.sendMessage(content, this.messages.slice(-50))
+            
+            // 监听流式响应
+            const messageHandler = (data) => {
+                if (data.runId === this._currentRunId) {
+                    if (data.type === 'chat.chunk') {
+                        // 流式更新最后一条消息
+                        const lastMsg = this.messages[this.messages.length - 1]
+                        if (lastMsg && lastMsg.role === 'xiaozhua') {
+                            lastMsg.content += data.content
+                            this.messages = [...this.messages]
+                            this._scrollToBottom()
+                        }
+                    } else if (data.type === 'chat.done') {
+                        // 完成
+                        const lastMsg = this.messages[this.messages.length - 1]
+                        if (lastMsg) {
+                            lastMsg.isStreaming = false
+                            this.messages = [...this.messages]
+                        }
+                        this.isStreaming = false
+                        this.ws.off('message', messageHandler)
+                    }
+                }
+            }
+            
+            this.ws.on('message', messageHandler)
+            
+        } catch (error) {
+            console.error('发送消息失败:', error)
+            this.messages = this.messages.slice(0, -1) // 移除失败的消息
+            this.isStreaming = false
+        }
+    }
+
+    _scrollToBottom() {
+        if (!this.autoScroll) return
+        
+        requestAnimationFrame(() => {
+            const container = this.shadowRoot?.querySelector('.messages-container')
+            if (container) {
+                container.scrollTop = container.scrollHeight
+            }
+        })
+    }
+
+    _handleKeydown(event) {
+        if (event.key === 'Enter' && !event.shiftKey) {
+            event.preventDefault()
+            this._sendMessage()
+        }
+    }
+
+    render() {
+        return html`
+            <div class="chat-container">
+                <div class="messages-container">
+                    ${this.messages.length === 0 ? html`
+                        <div style="text-align: center; color: #9ca3af; margin-top: 100px;">
+                            <p>🦞 和小爪开始聊天吧！</p>
+                            <p style="font-size: 12px; margin-top: 8px;">试试说："你好" 或 "/心跳"</p>
+                        </div>
+                    ` : ''}
+                    
+                    ${this.messages.map((msg, index) => html`
+                        <div class="message ${msg.role}">
+                            ${msg.content}
+                            ${msg.isStreaming ? html`
+                                <div class="typing-indicator">
+                                    <span class="typing-dot"></span>
+                                    <span class="typing-dot"></span>
+                                    <span class="typing-dot"></span>
+                                </div>
+                            ` : ''}
+                        </div>
+                    `)}
+                </div>
+                
+                <div class="input-area">
+                    <div class="input-wrapper">
+                        <textarea
+                            .value=${this.inputMessage}
+                            @input=${(e) => this.inputMessage = e.target.value}
+                            @keydown=${this._handleKeydown}
+                            placeholder="和小爪聊天..."
+                            rows="1"
+                            ?disabled=${!this.ws?.isConnected}
+                        ></textarea>
+                        <button 
+                            @click=${() => this._sendMessage()}
+                            ?disabled=${!this.inputMessage.trim() || !this.ws?.isConnected || this.isStreaming}
+                        >
+                            ${this.isStreaming ? '发送中...' : '发送'}
+                        </button>
+                    </div>
+                    
+                    <div class="quick-commands">
+                        <span class="quick-command" @click=${() => this.inputMessage = '/心跳'}>/心跳</span>
+                        <span class="quick-command" @click=${() => this.inputMessage = '/里程碑'}>/里程碑</span>
+                        <span class="quick-command" @click=${() => this.inputMessage = '/报告'}>/报告</span>
+                    </div>
+                </div>
+            </div>
+        `
+    }
+
+    updated() {
+        this._scrollToBottom()
+    }
+}
+
+customElements.define('guipu-chat', GuipuChat)
