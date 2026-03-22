@@ -121,15 +121,15 @@ export class GuipuChat extends LitElement {
         
         textarea {
             flex: 1;
-            padding: 12px 16px;
+            padding: 10px 14px;
             border: 1px solid #d1d5db;
             border-radius: 12px;
             resize: none;
             font-family: inherit;
-            font-size: 14px;
+            font-size: 13px;
             line-height: 1.5;
             transition: all 0.2s ease;
-            min-height: 44px;
+            min-height: 40px;
             max-height: 200px;
         }
         
