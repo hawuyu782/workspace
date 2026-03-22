@@ -26,8 +26,8 @@ from loguru import logger
 GUIPU_BASE = Path('/归朴/return')
 MEMORY_BASE = GUIPU_BASE / 'shared-memory'
 
-# 导入模型调用器（Anthropic API 兼容）
-from src.model_caller_anthropic import call_minimax, call_minimax_stream
+# 导入模型调用器（Anthropic API 兼容 + 多轮工具调度）
+from src.model_caller_anthropic import call_minimax_with_tool_loop, call_minimax
 
 
 class GuipuCore:
@@ -202,7 +202,12 @@ class GuipuCore:
     
     def _call_model(self, user_id: str, message: str, context: str) -> str:
         """
-        调用模型生成响应（Anthropic API 兼容 - 简化版）
+        调用模型生成响应（多轮工具调度）
+        
+        官方指南核心：
+        1. 多轮循环调用
+        2. 完整回传 response.content
+        3. 保持思维链连续性
         
         Args:
             user_id: 用户 ID
@@ -213,7 +218,7 @@ class GuipuCore:
             模型响应文本
         """
         try:
-            logger.info("🧠 调用 MiniMax-M2.7（Anthropic SDK 原生工具调用）...")
+            logger.info("🧠 调用 MiniMax-M2.7（多轮工具调度）...")
             
             # 构建对话上下文
             messages = []
@@ -222,21 +227,20 @@ class GuipuCore:
                     if isinstance(msg, dict):
                         messages.append(msg)
             
-            # 调用模型（SDK 自动处理工具调用）
-            reply, tool_calls, metadata = call_minimax(
+            # 调用模型（多轮工具调度）
+            reply, tool_calls, metadata = call_minimax_with_tool_loop(
                 message=message,
                 context=messages,
-                use_tools=True,  # SDK 自动决定是否调用工具
-                stream=False
+                max_rounds=5  # 最大 5 轮工具调用
             )
             
-            # 记录工具调用（如果有）
+            # 记录工具调用
             if tool_calls:
-                logger.info(f"🛠️ SDK 触发工具调用：{len(tool_calls)} 个")
+                logger.info(f"🛠️ 工具调用：{len(tool_calls)} 个")
                 for tc in tool_calls:
                     logger.info(f"   - {tc.get('tool_name')}: {tc.get('tool_args')}")
             
-            logger.info(f"📊 Token: {metadata.get('total_tokens', 0)}")
+            logger.info(f"📊 Token: {metadata.get('total_tokens', 0)}, 轮数：{metadata.get('tool_call_rounds', 0)}")
             
             return reply or self._fallback_response(message, context)
             
