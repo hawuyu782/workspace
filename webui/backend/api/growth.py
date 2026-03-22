@@ -1,127 +1,68 @@
 """
-成长报告 API - 读取真实的归朴数据
+成长报告 API
 """
-from flask import Blueprint, jsonify
-import os
+from flask import Blueprint, jsonify, request
 import json
-from datetime import datetime, timedelta
+from datetime import datetime
+from pathlib import Path
 
 growth_bp = Blueprint('growth', __name__)
 
 # 归朴数据目录
-GUIPU_DATA_DIR = os.getenv('GUIPU_DATA_DIR', '/归朴/return/shared-memory')
+GUIPU_DATA_DIR = Path('/归朴/return/shared-memory')
 
-def read_growth_reports():
-    """读取真实的成长报告数据"""
-    reports_dir = os.path.join(GUIPU_DATA_DIR, 'growth-reports')
+@growth_bp.route('/api/reports', methods=['GET'])
+def get_reports():
+    """获取成长报告列表"""
+    report_type = request.args.get('type', 'weekly')
+    return jsonify({
+        "success": True,
+        "data": get_reports_from_memory(report_type)
+    })
+
+def get_reports_from_memory(report_type='weekly'):
+    """从 shared-memory/growth-reports/reports.json 读取报告"""
+    reports_dir = GUIPU_DATA_DIR / 'growth-reports'
     reports = []
     
+    if not reports_dir.exists():
+        print("⚠️ growth-reports 目录不存在")
+        return reports
+    
     # 读取 reports.json
-    reports_json_path = os.path.join(reports_dir, 'reports.json')
-    if os.path.exists(reports_json_path):
+    json_file = reports_dir / 'reports.json'
+    if json_file.exists():
         try:
-            with open(reports_json_path, 'r', encoding='utf-8') as f:
+            with open(json_file, 'r', encoding='utf-8') as f:
                 data = json.load(f)
-                reports = data.get('reports', [])
-        except Exception as e:
-            print(f"读取 reports.json 失败：{e}")
-    
-    # 读取所有周报文件
-    weekly_files = []
-    for filename in os.listdir(reports_dir):
-        if filename.startswith('weekly_') and filename.endswith('.md'):
-            weekly_files.append(filename)
-    
-    return {
-        'reports': reports,
-        'weekly_files': sorted(weekly_files, reverse=True)
-    }
-
-def read_heartbeat_data(days=7):
-    """读取心跳数据（模拟，因为 heartbeat 目录为空）"""
-    # TODO: 等 heartbeat 系统产生数据后对接真实文件
-    now = datetime.now()
-    trend = []
-    for i in range(days):
-        date = now - timedelta(days=days-i-1)
-        trend.append({
-            'date': date.strftime('%Y-%m-%d'),
-            'count': 20 + (i * 3) % 10,
-            'intensity': 'normal'
-        })
-    return trend
-
-def read_milestones():
-    """读取里程碑数据（从成长报告中提取）"""
-    milestones_dir = os.path.join(GUIPU_DATA_DIR, 'milestones')
-    milestones = []
-    
-    # 读取里程碑文件
-    if os.path.exists(milestones_dir):
-        for filename in os.listdir(milestones_dir):
-            if filename.endswith('.md'):
-                filepath = os.path.join(milestones_dir, filename)
-                try:
-                    with open(filepath, 'r', encoding='utf-8') as f:
-                        content = f.read()
-                        # 解析 Markdown 文件
-                        milestones.append({
-                            'filename': filename,
-                            'content': content
+                print(f"📊 reports.json 数据类型：{type(data)}")
+                
+                # 处理不同的数据结构
+                if isinstance(data, dict):
+                    data = data.get('reports', [data])
+                
+                if isinstance(data, list):
+                    for r in data:
+                        rtype = r.get('report_type', 'weekly')
+                        if report_type != 'all' and rtype != report_type:
+                            continue
+                        
+                        reports.append({
+                            'id': r.get('report_id', r.get('id', '')),
+                            'type': rtype,
+                            'title': f'{"周报" if rtype == "weekly" else "月报"}',
+                            'period': f'{r.get("period_start", "")[:10]} ~ {r.get("period_end", "")[:10]}',
+                            'generated_at': r.get('generated_at', ''),
+                            'metrics': r.get('metrics', {}),
+                            'insights': r.get('growth_insights', []),
+                            'suggestions': r.get('next_period_goals', []) + r.get('suggestions', [])
                         })
-                except Exception as e:
-                    print(f"读取里程碑文件失败：{e}")
+                    print(f"📊 从 reports.json 读取到 {len(reports)} 个报告")
+        except Exception as e:
+            print(f"❌ 读取 reports.json 失败：{e}")
+            import traceback
+            traceback.print_exc()
+    else:
+        print(f"⚠️ reports.json 文件不存在：{json_file}")
     
-    # 从成长报告中提取里程碑
-    reports_data = read_growth_reports()
-    for report in reports_data.get('reports', []):
-        for ms in report.get('milestones', []):
-            milestones.append(ms)
-    
-    return milestones
-
-@growth_bp.route('/api/growth/reports', methods=['GET'])
-def get_growth_reports():
-    """获取成长报告列表"""
-    try:
-        data = read_growth_reports()
-        return jsonify({
-            'success': True,
-            'data': data
-        })
-    except Exception as e:
-        return jsonify({
-            'success': False,
-            'error': str(e)
-        }), 500
-
-@growth_bp.route('/api/growth/heartbeat', methods=['GET'])
-def get_heartbeat():
-    """获取心跳数据"""
-    days = int(request.args.get('days', 7))
-    try:
-        data = read_heartbeat_data(days)
-        return jsonify({
-            'success': True,
-            'data': data
-        })
-    except Exception as e:
-        return jsonify({
-            'success': False,
-            'error': str(e)
-        }), 500
-
-@growth_bp.route('/api/growth/milestones', methods=['GET'])
-def get_milestones():
-    """获取里程碑列表"""
-    try:
-        data = read_milestones()
-        return jsonify({
-            'success': True,
-            'data': data
-        })
-    except Exception as e:
-        return jsonify({
-            'success': False,
-            'error': str(e)
-        }), 500
+    return reports
