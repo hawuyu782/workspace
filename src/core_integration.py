@@ -27,7 +27,7 @@ GUIPU_BASE = Path('/归朴/return')
 MEMORY_BASE = GUIPU_BASE / 'shared-memory'
 
 # 导入模型调用器（带工具调用能力）
-from src.model_caller import ModelCaller
+from src.model_caller import call_minimax, call_minimax_with_tools
 
 
 class GuipuCore:
@@ -213,25 +213,17 @@ class GuipuCore:
             模型响应文本
         """
         try:
-            # 使用 ModelCaller（带工具调用能力）
-            caller = ModelCaller()
+            # 使用 call_minimax_with_tools（带工具调用能力）
+            logger.info("🧠 调用 MiniMax（带工具能力）...")
             
-            # 构建消息
-            messages = [
-                {'role': 'system', 'content': '你是归朴 AI 助手小爪，一个温暖、实用、靠谱的伙伴。你依托归朴系统运行，擅长记录和维护与用户的关系。你可以调用工具来帮助用户完成任务。'},
-                {'role': 'user', 'content': message}
-            ]
+            # 构建上下文
+            full_context = f"对话历史：\n{context}\n\n" if context else ""
             
             # 调用模型（带工具调用）
-            logger.info("🧠 调用 ModelCaller（带工具能力）...")
-            reply, tool_calls, metadata = caller.call(messages)
-            
-            # 如果有工具调用，执行工具
-            if tool_calls:
-                logger.info(f"🛠️ 检测到 {len(tool_calls)} 个工具调用")
-                # TODO: 执行工具调用
-                for tool_call in tool_calls:
-                    logger.info(f"工具：{tool_call.get('tool_name')} - {tool_call.get('tool_args')}")
+            reply = call_minimax_with_tools(
+                message=message,
+                context=[{'role': 'user', 'content': full_context + message}]
+            )
             
             return reply or self._fallback_response(message, context)
             
