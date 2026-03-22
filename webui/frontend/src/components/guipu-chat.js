@@ -182,19 +182,26 @@ export class GuipuChat extends LitElement {
         }
     `
 
+    connectedCallback() {
+        super.connectedCallback()
+        // 组件连接到 DOM 时加载历史
+        this._loadHistory()
+        console.log('🔌 组件已连接')
+    }
+
     async _loadHistory() {
         try {
-            // TODO: 从 REST API 加载历史
-            // const response = await fetch('/api/chat/history')
-            // this.messages = response.data
-            
-            // 临时：从 localStorage 加载
             const saved = localStorage.getItem('guipu_chat_history')
             if (saved) {
-                this.messages = JSON.parse(saved)
+                const messages = JSON.parse(saved)
+                this.messages = messages
+                console.log('📚 从 localStorage 加载历史:', messages.length, '条')
+            } else {
+                console.log('📭 没有本地历史')
             }
         } catch (error) {
-            console.error('加载历史失败:', error)
+            console.error('❌ 加载历史失败:', error)
+            this.messages = []
         }
     }
 
