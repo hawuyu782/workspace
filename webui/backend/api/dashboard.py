@@ -42,13 +42,20 @@ def get_relationship_status():
         else:
             days_together = 23
         
-        # 信任度和默契度
+        # 信任度和默契度（转换为数值 1-10）
         trust_level = growth.get('trust_level', 'medium') if growth else 'medium'
         rapport_level = growth.get('rapport_level', 'medium') if growth else 'medium'
         
+        # 等级转数值
+        level_to_score = {'low': 4, 'medium': 6, 'high': 8}
+        trust_score = level_to_score.get(trust_level, 6)
+        rapport_score = level_to_score.get(rapport_level, 6)
+        
         return {
             "trust_level": trust_level,
+            "trust_score": trust_score,
             "rapport_level": rapport_level,
+            "rapport_score": rapport_score,
             "days_together": days_together,
             "stage": growth.get('stage', 'partner') if growth else 'partner'
         }

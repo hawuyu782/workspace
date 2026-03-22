@@ -123,16 +123,16 @@ export class GuipuChat extends LitElement {
         
         textarea {
             flex: 1;
-            padding: 8px 12px;
+            padding: 6px 10px;
             border: 1px solid #d1d5db;
-            border-radius: 10px;
+            border-radius: 8px;
             resize: none;
             font-family: inherit;
             font-size: 12px;
-            line-height: 1.5;
+            line-height: 1.4;
             transition: all 0.2s ease;
-            min-height: 36px;
-            max-height: 180px;
+            min-height: 32px;
+            max-height: 160px;
         }
         
         textarea:focus {

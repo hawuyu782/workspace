@@ -153,33 +153,48 @@ export class GuipuDashboard extends LitElement {
     }
 
     _prepareHeartbeatChart(heartbeatData) {
+        console.log('心跳数据:', heartbeatData)
+        
         // 准备图表数据
         const dates = heartbeatData.map(d => d.date.slice(5)) // MM-DD
-        const counts = heartbeatData.map(d => d.count)
+        const counts = heartbeatData.map(d => d.count || 0)
+        
+        console.log('图表数据 - 日期:', dates, '数值:', counts)
         
         this.heartbeatChart = { dates, counts }
         
-        // 渲染图表
-        this._renderChart()
+        // 延迟渲染图表，确保 DOM 就绪
+        setTimeout(() => this._renderChart(), 100)
     }
 
     _renderChart() {
-        requestAnimationFrame(() => {
+        setTimeout(() => {
             const chartContainer = this.shadowRoot?.querySelector('#heartbeatChart')
-            if (!chartContainer || !this.heartbeatChart) return
+            if (!chartContainer || !this.heartbeatChart) {
+                console.log('图表容器或数据不存在')
+                return
+            }
+            
+            console.log('开始渲染图表，容器:', chartContainer)
             
             // 使用 ECharts 渲染图表
             if (typeof echarts !== 'undefined') {
+                // 销毁旧图表
+                const oldChart = echarts.getInstanceByDom(chartContainer)
+                if (oldChart) {
+                    oldChart.dispose()
+                }
+                
                 const chart = echarts.init(chartContainer)
                 chart.setOption({
                     tooltip: {
                         trigger: 'axis'
                     },
                     grid: {
-                        left: '3%',
-                        right: '4%',
-                        bottom: '3%',
-                        top: '10%',
+                        left: '5%',
+                        right: '5%',
+                        bottom: '10%',
+                        top: '15%',
                         containLabel: true
                     },
                     xAxis: {
@@ -191,7 +206,8 @@ export class GuipuDashboard extends LitElement {
                             }
                         },
                         axisLabel: {
-                            color: '#6b7280'
+                            color: '#6b7280',
+                            fontSize: 11
                         }
                     },
                     yAxis: {
@@ -202,7 +218,8 @@ export class GuipuDashboard extends LitElement {
                             }
                         },
                         axisLabel: {
-                            color: '#6b7280'
+                            color: '#6b7280',
+                            fontSize: 11
                         },
                         splitLine: {
                             lineStyle: {
@@ -211,16 +228,17 @@ export class GuipuDashboard extends LitElement {
                         }
                     },
                     series: [{
+                        name: '心跳次数',
                         data: this.heartbeatChart.counts,
                         type: 'line',
                         smooth: true,
                         symbol: 'circle',
-                        symbolSize: 8,
+                        symbolSize: 6,
                         itemStyle: {
                             color: '#7c3aed'
                         },
                         lineStyle: {
-                            width: 3,
+                            width: 2,
                             color: '#7c3aed'
                         },
                         areaStyle: {
@@ -233,18 +251,23 @@ export class GuipuDashboard extends LitElement {
                             }])
                         }
                     }]
-                })
+                }, true)
+                
+                console.log('图表渲染完成')
+            } else {
+                console.log('ECharts 未加载')
             }
-        })
+        }, 200)
     }
 
-    _getLevelDisplay(level) {
-        const levels = {
-            'low': { text: '初级', emoji: '🌱' },
-            'medium': { text: '中级', emoji: '🌿' },
-            'high': { text: '高级', emoji: '🌳' }
+    _getScoreDisplay(level) {
+        // 将等级转换为具体数值（1-10）
+        const scores = {
+            'low': 4,
+            'medium': 6,
+            'high': 8
         }
-        return levels[level] || { text: level, emoji: '⭐' }
+        return scores[level] || 5
     }
 
     render() {
@@ -260,8 +283,8 @@ export class GuipuDashboard extends LitElement {
         }
 
         const { relationship } = this.dashboardData || {}
-        const trustDisplay = this._getLevelDisplay(relationship?.trust_level)
-        const rapportDisplay = this._getLevelDisplay(relationship?.rapport_level)
+        const trustScore = relationship?.trust_score || this._getScoreDisplay(relationship?.trust_level)
+        const rapportScore = relationship?.rapport_score || this._getScoreDisplay(relationship?.rapport_level)
 
         return html`
             <div class="dashboard">
@@ -269,14 +292,14 @@ export class GuipuDashboard extends LitElement {
                 <div class="stats-row">
                     <div class="stat-card">
                         <div class="stat-icon">💛</div>
-                        <div class="stat-value">${trustDisplay.emoji}</div>
-                        <div class="stat-label">信任度：${trustDisplay.text}</div>
+                        <div class="stat-value">${trustScore}</div>
+                        <div class="stat-label">信任度</div>
                     </div>
                     
                     <div class="stat-card">
                         <div class="stat-icon">🤝</div>
-                        <div class="stat-value">${rapportDisplay.emoji}</div>
-                        <div class="stat-label">默契度：${rapportDisplay.text}</div>
+                        <div class="stat-value">${rapportScore}</div>
+                        <div class="stat-label">默契度</div>
                     </div>
                     
                     <div class="stat-card">
