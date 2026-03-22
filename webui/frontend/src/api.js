@@ -32,10 +32,10 @@ export async function apiRequest(endpoint, options = {}) {
 
 // 仪表板 API
 export const dashboardAPI = {
-    getStatus: () => apiRequest('/dashboard/status'),
+    getStatus: () => apiRequest('/dashboard'),
     getRelationship: () => apiRequest('/relationship'),
     getHeartbeatTrend: () => apiRequest('/heartbeat/trend'),
-    getRecentMilestones: (limit = 5) => apiRequest(`/milestones/recent?limit=${limit}`)
+    getRecentMilestones: (limit = 5) => apiRequest(`/milestones?limit=${limit}`)
 }
 
 // 里程碑 API

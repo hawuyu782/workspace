@@ -164,7 +164,9 @@ export class GuipuDashboard extends LitElement {
             // 加载仪表板数据
             const statusData = await dashboardAPI.getStatus()
             
-            if (statusData.success) {
+            console.log('仪表板数据:', statusData)
+            
+            if (statusData.success && statusData.data) {
                 this.dashboardData = statusData.data
             } else {
                 // 使用模拟数据
