@@ -65,6 +65,7 @@ export class GuipuChat extends LitElement {
             color: white;
             align-self: flex-end;
             border-bottom-right-radius: 4px;
+            max-width: fit-content;
         }
         
         .message.xiaozhua {
@@ -73,6 +74,7 @@ export class GuipuChat extends LitElement {
             align-self: flex-start;
             border-bottom-left-radius: 4px;
             border: 1px solid #e5e7eb;
+            max-width: fit-content;
         }
         
         .message.system {
@@ -121,16 +123,16 @@ export class GuipuChat extends LitElement {
         
         textarea {
             flex: 1;
-            padding: 10px 14px;
+            padding: 8px 12px;
             border: 1px solid #d1d5db;
-            border-radius: 12px;
+            border-radius: 10px;
             resize: none;
             font-family: inherit;
-            font-size: 13px;
+            font-size: 12px;
             line-height: 1.5;
             transition: all 0.2s ease;
-            min-height: 40px;
-            max-height: 200px;
+            min-height: 36px;
+            max-height: 180px;
         }
         
         textarea:focus {
