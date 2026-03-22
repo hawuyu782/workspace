@@ -200,7 +200,10 @@ export class GuipuChat extends LitElement {
 
     _saveHistory() {
         try {
-            localStorage.setItem('guipu_chat_history', JSON.stringify(this.messages))
+            if (this.messages && this.messages.length > 0) {
+                localStorage.setItem('guipu_chat_history', JSON.stringify(this.messages))
+                console.log('💾 已保存历史:', this.messages.length, '条')
+            }
         } catch (error) {
             console.error('❌ 保存历史失败:', error)
         }
@@ -218,6 +221,9 @@ export class GuipuChat extends LitElement {
 
     disconnectedCallback() {
         super.disconnectedCallback()
+        console.log('🔌 组件断开连接')
+        // 保存历史
+        this._saveHistory()
         // 清理定时器
         if (this._sendMessageTimeout) {
             clearTimeout(this._sendMessageTimeout)
