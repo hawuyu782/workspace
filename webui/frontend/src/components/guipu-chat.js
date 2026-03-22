@@ -227,43 +227,56 @@ export class GuipuChat extends LitElement {
         }
         this.messages = [...this.messages, assistantMessage]
         this.isStreaming = true
-        this._currentRunId = `run_${Date.now()}`
+        this._currentRunId = `run_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`
 
-        try {
-            // 通过 WebSocket 发送
-            await this.ws.sendMessage(content, this.messages.slice(-50))
+        console.log('📤 发送消息:', content, 'runId:', this._currentRunId)
+
+        // 通过 WebSocket 发送
+        this.ws.send({
+            type: 'chat.send',
+            runId: this._currentRunId,
+            message: content,
+            context: this.messages.slice(-50).map(m => ({ role: m.role, content: m.content }))
+        })
+        
+        // 监听流式响应
+        const messageHandler = (data) => {
+            console.log('📩 收到响应:', data.type, data.runId, data.content?.substring(0, 20))
             
-            // 监听流式响应
-            const messageHandler = (data) => {
-                if (data.runId === this._currentRunId) {
-                    if (data.type === 'chat.chunk') {
-                        // 流式更新最后一条消息
-                        const lastMsg = this.messages[this.messages.length - 1]
-                        if (lastMsg && lastMsg.role === 'xiaozhua') {
-                            lastMsg.content += data.content
-                            this.messages = [...this.messages]
-                            this._scrollToBottom()
-                        }
-                    } else if (data.type === 'chat.done') {
-                        // 完成
-                        const lastMsg = this.messages[this.messages.length - 1]
-                        if (lastMsg) {
-                            lastMsg.isStreaming = false
-                            this.messages = [...this.messages]
-                        }
-                        this.isStreaming = false
-                        this.ws.off('message', messageHandler)
+            if (data.runId === this._currentRunId) {
+                if (data.type === 'chat.chunk') {
+                    // 流式更新最后一条消息
+                    const lastMsg = this.messages[this.messages.length - 1]
+                    if (lastMsg && lastMsg.role === 'xiaozhua') {
+                        lastMsg.content += data.content
+                        this.messages = [...this.messages]
+                        this._scrollToBottom()
                     }
+                } else if (data.type === 'chat.done') {
+                    // 完成
+                    const lastMsg = this.messages[this.messages.length - 1]
+                    if (lastMsg) {
+                        lastMsg.isStreaming = false
+                        this.messages = [...this.messages]
+                    }
+                    this.isStreaming = false
+                    this.ws.off('message', messageHandler)
+                    console.log('✅ 聊天完成')
+                } else if (data.type === 'chat.error') {
+                    console.error('❌ 聊天错误:', data.message)
+                    const lastMsg = this.messages[this.messages.length - 1]
+                    if (lastMsg) {
+                        lastMsg.content = '❌ 错误：' + data.message
+                        lastMsg.isStreaming = false
+                        this.messages = [...this.messages]
+                    }
+                    this.isStreaming = false
+                    this.ws.off('message', messageHandler)
                 }
             }
-            
-            this.ws.on('message', messageHandler)
-            
-        } catch (error) {
-            console.error('发送消息失败:', error)
-            this.messages = this.messages.slice(0, -1) // 移除失败的消息
-            this.isStreaming = false
         }
+        
+        this.ws.on('message', messageHandler)
     }
 
     _scrollToBottom() {

@@ -81,37 +81,18 @@ export class GuipuWebSocket {
         return true
     }
 
-    // 发送聊天消息
-    async sendMessage(message, context = []) {
+    // 发送聊天消息（不等待完成，由组件监听流式响应）
+    sendChatMessage(message, context = []) {
         const runId = `run_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`
         
-        return new Promise((resolve, reject) => {
-            const handler = (data) => {
-                if (data.runId === runId) {
-                    if (data.type === 'chat.ack') {
-                        resolve({ type: 'ack', data })
-                    } else if (data.type === 'chat.done') {
-                        this.off('message', handler)
-                        resolve({ type: 'done', data })
-                    }
-                }
-            }
-            
-            this.on('message', handler)
-            
-            this.send({
-                type: 'chat.send',
-                runId: runId,
-                message: message,
-                context: context.slice(-50) // 最近 50 条对话
-            })
-            
-            // 超时处理
-            setTimeout(() => {
-                this.off('message', handler)
-                reject(new Error('消息发送超时'))
-            }, 60000)
+        this.send({
+            type: 'chat.send',
+            runId: runId,
+            message: message,
+            context: context.slice(-50)
         })
+        
+        return runId
     }
 
     // 尝试重连
