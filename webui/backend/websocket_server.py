@@ -13,10 +13,26 @@ import sys
 # 添加归朴路径
 sys.path.insert(0, str(Path('/归朴/return/src')))
 
+# 导入归朴核心
+try:
+    from core_integration import get_core
+    CORE_AVAILABLE = True
+    logger.info("✅ 归朴核心已加载")
+except Exception as e:
+    logger.error(f"❌ 加载归朴核心失败：{e}")
+    CORE_AVAILABLE = False
+
 class WebSocketHandler:
     def __init__(self):
         self.clients = set()
         self.core = None
+        # 初始化归朴核心
+        if CORE_AVAILABLE:
+            try:
+                self.core = get_core(user_id='webchat_user')
+                logger.info("✅ 归朴核心初始化成功")
+            except Exception as e:
+                logger.error(f"❌ 归朴核心初始化失败：{e}")
         
     async def register(self, websocket):
         """注册客户端连接"""
@@ -87,25 +103,45 @@ class WebSocketHandler:
         }))
         
         try:
-            # TODO: 调用归朴核心处理消息
-            # 这里先模拟流式响应
-            response_text = self.get_mock_response(message)
-            
-            logger.info(f"📤 准备发送响应：{response_text[:50]}...")
-            
-            # 流式发送响应（按字符）
-            chunk_count = 0
-            for i in range(0, len(response_text), 2):
-                chunk = response_text[i:i+2]
-                await websocket.send(json.dumps({
-                    'type': 'chat.chunk',
-                    'runId': run_id,
-                    'content': chunk
-                }))
-                chunk_count += 1
-                await asyncio.sleep(0.05)  # 模拟打字延迟
-            
-            logger.info(f"✅ 已发送 {chunk_count} 个 chunk")
+            # 调用归朴核心处理消息
+            if self.core and CORE_AVAILABLE:
+                logger.info(f"🧠 调用归朴核心处理消息...")
+                
+                # 调用归朴核心（流式）
+                response = await self.core.process_message_stream(
+                    message=message,
+                    context=context[-50:] if context else []  # 最近 50 条对话
+                )
+                
+                # 流式发送响应
+                chunk_count = 0
+                async for chunk in response:
+                    await websocket.send(json.dumps({
+                        'type': 'chat.chunk',
+                        'runId': run_id,
+                        'content': chunk
+                    }))
+                    chunk_count += 1
+                    await asyncio.sleep(0.02)  # 打字机效果
+                
+                logger.info(f"✅ 已发送 {chunk_count} 个 chunk（归朴核心）")
+            else:
+                # 降级到模拟响应
+                logger.warning("⚠️ 归朴核心不可用，使用模拟响应")
+                response_text = self.get_mock_response(message)
+                
+                chunk_count = 0
+                for i in range(0, len(response_text), 2):
+                    chunk = response_text[i:i+2]
+                    await websocket.send(json.dumps({
+                        'type': 'chat.chunk',
+                        'runId': run_id,
+                        'content': chunk
+                    }))
+                    chunk_count += 1
+                    await asyncio.sleep(0.05)
+                
+                logger.info(f"✅ 已发送 {chunk_count} 个 chunk（模拟）")
             
             # 发送完成消息
             await websocket.send(json.dumps({
