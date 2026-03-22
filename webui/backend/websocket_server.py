@@ -89,10 +89,11 @@ class WebSocketHandler:
         try:
             # TODO: 调用归朴核心处理消息
             # 这里先模拟流式响应
-            response = await self.generate_response(message, context)
+            response_text = self.get_mock_response(message)
             
-            # 流式发送响应
-            for chunk in response:
+            # 流式发送响应（按字符）
+            for i in range(0, len(response_text), 2):
+                chunk = response_text[i:i+2]
                 await websocket.send(json.dumps({
                     'type': 'chat.chunk',
                     'runId': run_id,
@@ -116,6 +117,21 @@ class WebSocketHandler:
                 'message': str(e)
             }))
     
+    def get_mock_response(self, message):
+        """获取模拟响应"""
+        responses = {
+            '你好': '你好呀！我是小爪 🦞 很高兴和你聊天！',
+            '/心跳': '💓 心跳已记录！今天你已经和我互动了哦~',
+            '/里程碑': '🎯 要创建里程碑吗？告诉我发生了什么特别的事！',
+            '/报告': '📊 成长报告正在生成中... 想查看周报还是月报？',
+        }
+        
+        for key, value in responses.items():
+            if key in message:
+                return value
+        
+        return f'收到你的消息：" {message} " 我是归朴 AI，目前还在开发中，但我会认真听你说的每一句话！💜'
+    
     async def generate_response(self, message, context):
         """生成响应（模拟流式输出）"""
         # TODO: 集成归朴核心
@@ -138,7 +154,7 @@ async def main():
     """启动 WebSocket 服务器"""
     handler = WebSocketHandler()
     
-    async def handle_connection(websocket, path):
+    async def handle_connection(websocket):
         await handler.register(websocket)
         try:
             async for message in websocket:
