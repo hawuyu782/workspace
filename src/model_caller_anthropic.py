@@ -123,8 +123,11 @@ def call_minimax_with_tool_loop(
     # 构建消息历史
     messages = []
     if context:
+        # context 现在是 List[Dict] 格式（来自 core_integration._build_context）
         messages.extend(context)
     messages.append({"role": "user", "content": message})
+    
+    logger.info(f"📚 上下文消息数：{len(messages)}")
     
     logger.info(f"🧠 开始多轮工具调用（最大{max_rounds}轮）...")
     

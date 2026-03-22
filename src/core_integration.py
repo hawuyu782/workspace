@@ -74,8 +74,9 @@ class GuipuCore:
         # 3. 构建对话上下文
         context = self._build_context(session_history, saved_attachments)
         
-        # 4. 调用模型
+        # 4. 调用模型（传入消息列表）
         response_text = self._call_model(user_id, message, context)
+        # context 现在是 List[Dict] 格式，可直接用于模型调用
         
         # 5. 保存对话到 shared-memory
         self._save_conversation(user_id, message, response_text)
@@ -168,37 +169,42 @@ class GuipuCore:
         logger.info(f"保存 {len(saved)} 个附件")
         return saved
     
-    def _build_context(self, session_history: List[Dict], attachments: List[Dict]) -> str:
+    def _build_context(self, session_history: List[Dict], attachments: List[Dict]) -> List[Dict]:
         """
-        构建对话上下文
+        构建对话上下文（消息列表格式）
         
         Args:
             session_history: 会话历史
             attachments: 附件信息
         
         Returns:
-            上下文字符串
+            消息列表（可直接用于模型调用）
         """
-        context_parts = []
+        messages = []
         
         # 添加对话历史（最近 5 条）
         if session_history:
-            context_parts.append("【对话历史】")
             for msg in session_history[-5:]:
-                role = "用户" if msg.get('role') == 'user' else "助手"
-                content = msg.get('content', '')[:100]  # 限制长度
-                context_parts.append(f"{role}: {content}")
+                messages.append({
+                    'role': msg.get('role', 'user'),
+                    'content': msg.get('content', '')
+                })
         
-        # 添加附件信息
+        # 添加附件信息（作为系统消息）
         if attachments:
-            context_parts.append("\n【附件】")
+            attachment_text = "【附件内容】\n"
             for att in attachments:
-                if att['type'] == 'image':
-                    context_parts.append(f"- 图片：{att['name']} (需要视觉理解)")
+                if att.get('type') == 'image':
+                    attachment_text += f"- 图片：{att['name']} (需要视觉理解)\n"
                 else:
-                    context_parts.append(f"- 文件：{att['name']}")
+                    attachment_text += f"- 文件：{att['name']}\n{att.get('content', '')}\n"
+            
+            messages.append({
+                'role': 'system',
+                'content': attachment_text
+            })
         
-        return '\n'.join(context_parts)
+        return messages
     
     def _call_model(self, user_id: str, message: str, context: str) -> str:
         """
