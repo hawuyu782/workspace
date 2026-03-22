@@ -19,8 +19,8 @@ export class GuipuChat extends LitElement {
         this.isStreaming = false
         this.autoScroll = true
         this._currentRunId = null
-        this._messageHandler = null  // WebSocket 消息监听器引用
-        this._loadHistory()
+        this._messageHandler = null
+        this._sendMessageTimeout = null  // 发送超时定时器
     }
 
     static styles = css`
@@ -199,7 +199,33 @@ export class GuipuChat extends LitElement {
     }
 
     _saveHistory() {
-        localStorage.setItem('guipu_chat_history', JSON.stringify(this.messages))
+        try {
+            localStorage.setItem('guipu_chat_history', JSON.stringify(this.messages))
+        } catch (error) {
+            console.error('❌ 保存历史失败:', error)
+        }
+    }
+
+    _resetStreaming() {
+        // 重置流式状态
+        this.isStreaming = false
+        if (this._sendMessageTimeout) {
+            clearTimeout(this._sendMessageTimeout)
+            this._sendMessageTimeout = null
+        }
+        console.log('🔄 流式状态已重置')
+    }
+
+    disconnectedCallback() {
+        super.disconnectedCallback()
+        // 清理定时器
+        if (this._sendMessageTimeout) {
+            clearTimeout(this._sendMessageTimeout)
+        }
+        // 清理监听器
+        if (this._messageHandler) {
+            this.ws.off('message', this._messageHandler)
+        }
     }
 
     async _sendMessage() {
@@ -239,6 +265,8 @@ export class GuipuChat extends LitElement {
             context: this.messages.slice(-50).map(m => ({ role: m.role, content: m.content }))
         })
         
+        console.log('📡 消息已发送，等待响应...')
+        
         // 移除旧的监听器（避免重复处理）
         if (this._messageHandler) {
             this.ws.off('message', this._messageHandler)
@@ -246,11 +274,10 @@ export class GuipuChat extends LitElement {
         
         // 监听流式响应
         const messageHandler = (data) => {
-            console.log('📩 收到响应:', data.type, data.runId, data.content?.substring(0, 20))
+            console.log('📩 收到响应:', data.type, data.runId)
             
             if (data.runId === this._currentRunId) {
                 if (data.type === 'chat.chunk') {
-                    // 流式更新最后一条消息
                     const lastMsg = this.messages[this.messages.length - 1]
                     if (lastMsg && lastMsg.role === 'xiaozhua') {
                         lastMsg.content += data.content
@@ -258,26 +285,25 @@ export class GuipuChat extends LitElement {
                         this._scrollToBottom()
                     }
                 } else if (data.type === 'chat.done') {
-                    // 完成
+                    console.log('✅ 收到完成信号')
                     const lastMsg = this.messages[this.messages.length - 1]
                     if (lastMsg) {
                         lastMsg.isStreaming = false
                         this.messages = [...this.messages]
                     }
-                    this.isStreaming = false
+                    this._resetStreaming()
                     if (this._messageHandler) {
                         this.ws.off('message', this._messageHandler)
                     }
-                    console.log('✅ 聊天完成')
                 } else if (data.type === 'chat.error') {
-                    console.error('❌ 聊天错误:', data.message)
+                    console.error('❌ 收到错误:', data.message)
                     const lastMsg = this.messages[this.messages.length - 1]
                     if (lastMsg) {
                         lastMsg.content = '❌ 错误：' + data.message
                         lastMsg.isStreaming = false
                         this.messages = [...this.messages]
                     }
-                    this.isStreaming = false
+                    this._resetStreaming()
                     if (this._messageHandler) {
                         this.ws.off('message', this._messageHandler)
                     }
@@ -288,6 +314,15 @@ export class GuipuChat extends LitElement {
         // 保存监听器引用
         this._messageHandler = messageHandler
         this.ws.on('message', messageHandler)
+        
+        // 设置超时（30 秒后自动重置状态）
+        if (this._sendMessageTimeout) {
+            clearTimeout(this._sendMessageTimeout)
+        }
+        this._sendMessageTimeout = setTimeout(() => {
+            console.log('⏰ 响应超时，重置状态')
+            this._resetStreaming()
+        }, 30000)
     }
 
     _scrollToBottom() {
