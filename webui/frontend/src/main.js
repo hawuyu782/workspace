@@ -8,6 +8,7 @@ import './components/guipu-dashboard.js'
 import './components/guipu-milestones.js'
 import './components/guipu-reports.js'
 import './components/guipu-heart-to-heart.js'
+import './components/guipu-settings.js'
 
 export class GuipuApp extends LitElement {
     static properties = {
@@ -201,6 +202,12 @@ export class GuipuApp extends LitElement {
                                 >
                                     💛 谈心
                                 </button>
+                                <button 
+                                    class=${this.currentTab === 'settings' ? 'active' : ''}
+                                    @click=${() => this.currentTab = 'settings'}
+                                >
+                                    ⚙️ 设置
+                                </button>
                             </nav>
                             
                             <div class="connection-status ${this.isConnected ? 'connected' : 'disconnected'}">
@@ -217,6 +224,7 @@ export class GuipuApp extends LitElement {
                     ${this.currentTab === 'milestones' ? html`<guipu-milestones></guipu-milestones>` : ''}
                     ${this.currentTab === 'reports' ? html`<guipu-reports></guipu-reports>` : ''}
                     ${this.currentTab === 'heart-to-heart' ? html`<guipu-heart-to-heart></guipu-heart-to-heart>` : ''}
+                    ${this.currentTab === 'settings' ? html`<guipu-settings></guipu-settings>` : ''}
                 </main>
             </div>
         `
