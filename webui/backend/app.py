@@ -19,6 +19,7 @@ sys.path.insert(0, str(Path('/归朴/return/src')))
 from api.dashboard import dashboard_bp
 from api.chat import chat_bp
 from api.growth import growth_bp
+from api.heart_to_heart import heart_to_heart_bp
 
 app = Flask(__name__, static_folder='../frontend', static_url_path='')
 app.secret_key = 'guipu-webchat-secret-key-2026'  # WebChat 会话需要
@@ -28,6 +29,7 @@ CORS(app)
 app.register_blueprint(dashboard_bp)
 app.register_blueprint(chat_bp)
 app.register_blueprint(growth_bp)
+app.register_blueprint(heart_to_heart_bp)
 
 @app.route('/')
 def index():
