@@ -19,6 +19,7 @@ export class GuipuChat extends LitElement {
         this.isStreaming = false
         this.autoScroll = true
         this._currentRunId = null
+        this._messageHandler = null  // WebSocket 消息监听器引用
         this._loadHistory()
     }
 
@@ -238,6 +239,11 @@ export class GuipuChat extends LitElement {
             context: this.messages.slice(-50).map(m => ({ role: m.role, content: m.content }))
         })
         
+        // 移除旧的监听器（避免重复处理）
+        if (this._messageHandler) {
+            this.ws.off('message', this._messageHandler)
+        }
+        
         // 监听流式响应
         const messageHandler = (data) => {
             console.log('📩 收到响应:', data.type, data.runId, data.content?.substring(0, 20))
@@ -259,7 +265,9 @@ export class GuipuChat extends LitElement {
                         this.messages = [...this.messages]
                     }
                     this.isStreaming = false
-                    this.ws.off('message', messageHandler)
+                    if (this._messageHandler) {
+                        this.ws.off('message', this._messageHandler)
+                    }
                     console.log('✅ 聊天完成')
                 } else if (data.type === 'chat.error') {
                     console.error('❌ 聊天错误:', data.message)
@@ -270,11 +278,15 @@ export class GuipuChat extends LitElement {
                         this.messages = [...this.messages]
                     }
                     this.isStreaming = false
-                    this.ws.off('message', messageHandler)
+                    if (this._messageHandler) {
+                        this.ws.off('message', this._messageHandler)
+                    }
                 }
             }
         }
         
+        // 保存监听器引用
+        this._messageHandler = messageHandler
         this.ws.on('message', messageHandler)
     }
 
