@@ -162,7 +162,6 @@ export class GuipuApp extends LitElement {
                 <header>
                     <div class="header-content">
                         <div class="logo">
-                            <span class="logo-emoji">🦞</span>
                             <div class="logo-text">
                                 <h1>归朴</h1>
                                 <p>关系智能体 · 紫色主题</p>
