@@ -70,7 +70,7 @@ export class GuipuChat extends LitElement {
             align-self: flex-end;
         }
         
-        .message.xiaozhua {
+        .message.assistant {  /* 修复：使用 'assistant' 类名 */
             color: #1f2937;
             align-self: flex-start;
         }
@@ -308,7 +308,7 @@ export class GuipuChat extends LitElement {
 
         // 添加占位助手消息（用于流式更新）
         const assistantMessage = {
-            role: 'xiaozhua',
+            role: 'assistant',  // 修复：使用 'assistant' 而不是 'xiaozhua'
             content: '',
             timestamp: new Date().toISOString(),
             isStreaming: true
@@ -334,7 +334,11 @@ export class GuipuChat extends LitElement {
             type: 'chat.send',
             runId: this._currentRunId,
             message: messageWithAttachments,
-            context: this.messages.slice(-50).map(m => ({ role: m.role, content: m.content }))
+            // 修复：确保 role 是 'user' 或 'assistant'
+            context: this.messages.slice(-50).map(m => ({ 
+                role: m.role === 'xiaozhua' ? 'assistant' : m.role, 
+                content: m.content 
+            }))
         })
         
         // 清空附件
@@ -474,7 +478,7 @@ export class GuipuChat extends LitElement {
                     ` : ''}
                     
                     ${this.messages.map((msg, index) => html`
-                        <div class="message ${msg.role}">
+                        <div class="message ${msg.role === 'xiaozhua' ? 'assistant' : msg.role}">
                             ${msg.content}
                             ${msg.isStreaming && index === this.messages.length - 1 ? html`
                                 <div class="typing-indicator">
