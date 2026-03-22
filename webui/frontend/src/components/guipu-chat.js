@@ -20,7 +20,8 @@ export class GuipuChat extends LitElement {
         this.autoScroll = true
         this._currentRunId = null
         this._messageHandler = null
-        this._sendMessageTimeout = null  // 发送超时定时器
+        this._sendMessageTimeout = null
+        this.uploadAttachments = []  // 待上传的附件
     }
 
     static styles = css`
@@ -116,6 +117,54 @@ export class GuipuChat extends LitElement {
             display: flex;
             gap: 12px;
             align-items: flex-end;
+            position: relative;
+        }
+        
+        .attachment-btn {
+            padding: 8px 12px;
+            background: transparent;
+            color: #7c3aed;
+            border: 1px solid #7c3aed;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+        
+        .attachment-btn:hover {
+            background: #f3e8ff;
+        }
+        
+        .attachment-list {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+        }
+        
+        .attachment-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 10px;
+            background: #f3e8ff;
+            border-radius: 6px;
+            font-size: 12px;
+            color: #7c3aed;
+        }
+        
+        .attachment-remove {
+            cursor: pointer;
+            color: #9ca3af;
+            font-size: 14px;
+        }
+        
+        .attachment-remove:hover {
+            color: #ef4444;
+        }
+        
+        #fileInput {
+            display: none;
         }
         
         textarea {
@@ -270,13 +319,26 @@ export class GuipuChat extends LitElement {
 
         console.log('📤 发送消息:', content, 'runId:', this._currentRunId)
 
+        // 处理附件
+        let messageWithAttachments = content
+        if (this.uploadAttachments.length > 0) {
+            messageWithAttachments += '\n\n[附件内容]:'
+            for (let att of this.uploadAttachments) {
+                messageWithAttachments += `\n\n📎 ${att.name}:\n${att.content}`
+            }
+            console.log('📎 添加附件:', this.uploadAttachments.length, '个')
+        }
+        
         // 通过 WebSocket 发送
         this.ws.send({
             type: 'chat.send',
             runId: this._currentRunId,
-            message: content,
+            message: messageWithAttachments,
             context: this.messages.slice(-50).map(m => ({ role: m.role, content: m.content }))
         })
+        
+        // 清空附件
+        this.uploadAttachments = []
         
         console.log('📡 消息已发送，等待响应...')
         
@@ -299,10 +361,12 @@ export class GuipuChat extends LitElement {
                     }
                 } else if (data.type === 'chat.done') {
                     console.log('✅ 收到完成信号')
+                    // 重置最后一条消息的 isStreaming 状态
                     const lastMsg = this.messages[this.messages.length - 1]
                     if (lastMsg) {
                         lastMsg.isStreaming = false
                         this.messages = [...this.messages]
+                        console.log('📝 消息完成:', lastMsg.content.substring(0, 50))
                     }
                     this._resetStreaming()
                     if (this._messageHandler) {
@@ -310,6 +374,7 @@ export class GuipuChat extends LitElement {
                     }
                 } else if (data.type === 'chat.error') {
                     console.error('❌ 收到错误:', data.message)
+                    // 重置最后一条消息的 isStreaming 状态
                     const lastMsg = this.messages[this.messages.length - 1]
                     if (lastMsg) {
                         lastMsg.content = '❌ 错误：' + data.message
@@ -356,6 +421,39 @@ export class GuipuChat extends LitElement {
         }
     }
 
+    _handleFileSelect(event) {
+        const files = event.target.files
+        if (!files || files.length === 0) return
+        
+        for (let file of files) {
+            // 限制文件大小（最大 1MB）
+            if (file.size > 1024 * 1024) {
+                alert(`文件 ${file.name} 超过 1MB 限制`)
+                continue
+            }
+            
+            // 读取文件内容
+            const reader = new FileReader()
+            reader.onload = (e) => {
+                this.uploadAttachments.push({
+                    name: file.name,
+                    type: file.type,
+                    content: e.target.result
+                })
+                this.requestUpdate()
+            }
+            reader.readAsText(file)
+        }
+        
+        // 清空 input，允许重复选择同一文件
+        event.target.value = ''
+    }
+
+    _removeAttachment(index) {
+        this.uploadAttachments.splice(index, 1)
+        this.requestUpdate()
+    }
+
     render() {
         return html`
             <div class="chat-container">
@@ -370,7 +468,7 @@ export class GuipuChat extends LitElement {
                     ${this.messages.map((msg, index) => html`
                         <div class="message ${msg.role}">
                             ${msg.content}
-                            ${msg.isStreaming ? html`
+                            ${msg.isStreaming && index === this.messages.length - 1 ? html`
                                 <div class="typing-indicator">
                                     <span class="typing-dot"></span>
                                     <span class="typing-dot"></span>
@@ -382,20 +480,45 @@ export class GuipuChat extends LitElement {
                 </div>
                 
                 <div class="input-area">
+                    <!-- 附件列表 -->
+                    ${this.uploadAttachments.length > 0 ? html`
+                        <div class="attachment-list">
+                            ${this.uploadAttachments.map((att, index) => html`
+                                <div class="attachment-item">
+                                    <span>📎 ${att.name}</span>
+                                    <span class="attachment-remove" @click=${() => this._removeAttachment(index)}>×</span>
+                                </div>
+                            `)}
+                        </div>
+                    ` : ''}
+                    
                     <div class="input-wrapper">
+                        <input 
+                            type="file" 
+                            id="fileInput" 
+                            @change=${this._handleFileSelect}
+                            accept=".txt,.md,.json,.csv,.py,.js"
+                        />
+                        <button 
+                            class="attachment-btn"
+                            @click=${() => document.getElementById('fileInput').click()}
+                            title="上传附件"
+                        >
+                            📎
+                        </button>
                         <textarea
                             .value=${this.inputMessage}
                             @input=${(e) => this.inputMessage = e.target.value}
                             @keydown=${this._handleKeydown}
-                            placeholder="和小爪聊天..."
+                            placeholder="和小爪聊天...（支持上传 txt/md/json 等文本文件）"
                             rows="1"
                             ?disabled=${!this.ws?.isConnected}
                         ></textarea>
                         <button 
                             @click=${() => this._sendMessage()}
-                            ?disabled=${!this.inputMessage.trim() || !this.ws?.isConnected || this.isStreaming}
+                            ?disabled=${!this.inputMessage.trim() && this.uploadAttachments.length === 0 || !this.ws?.isConnected}
                         >
-                            ${this.isStreaming ? '发送中...' : '发送'}
+                            发送
                         </button>
                     </div>
                     
