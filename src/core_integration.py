@@ -26,8 +26,8 @@ from loguru import logger
 GUIPU_BASE = Path('/归朴/return')
 MEMORY_BASE = GUIPU_BASE / 'shared-memory'
 
-# 导入模型调用器（带工具调用能力）
-from src.model_caller import call_minimax, call_minimax_with_tools
+# 导入模型调用器（Anthropic API 兼容）
+from src.model_caller_anthropic import call_minimax, call_minimax_stream
 
 
 class GuipuCore:
@@ -202,7 +202,7 @@ class GuipuCore:
     
     def _call_model(self, user_id: str, message: str, context: str) -> str:
         """
-        调用模型生成响应（集成工具调用能力）
+        调用模型生成响应（Anthropic API 兼容）
         
         Args:
             user_id: 用户 ID
@@ -213,17 +213,31 @@ class GuipuCore:
             模型响应文本
         """
         try:
-            # 使用 call_minimax_with_tools（带工具调用能力）
-            logger.info("🧠 调用 MiniMax（带工具能力）...")
+            # 使用 Anthropic 兼容调用（带工具调用能力）
+            logger.info("🧠 调用 MiniMax-M2.7（Anthropic 兼容）...")
             
-            # 构建上下文
-            full_context = f"对话历史：\n{context}\n\n" if context else ""
+            # 构建对话上下文
+            messages = []
+            if context:
+                # 解析上下文为消息格式
+                for msg in context[-50:]:  # 最近 50 条
+                    if isinstance(msg, dict):
+                        messages.append(msg)
             
             # 调用模型（带工具调用）
-            reply = call_minimax_with_tools(
+            reply, tool_calls, metadata = call_minimax(
                 message=message,
-                context=[{'role': 'user', 'content': full_context + message}]
+                context=messages,
+                use_tools=True,
+                stream=False
             )
+            
+            # 记录工具调用
+            if tool_calls:
+                logger.info(f"🛠️ 检测到 {len(tool_calls)} 个工具调用")
+                # TODO: 执行工具调用
+            
+            logger.info(f"📊 Token 使用：{metadata.get('total_tokens', 0)}")
             
             return reply or self._fallback_response(message, context)
             
