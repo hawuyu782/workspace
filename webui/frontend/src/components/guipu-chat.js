@@ -421,6 +421,14 @@ export class GuipuChat extends LitElement {
         }
     }
 
+    _triggerFileSelect() {
+        // 在 Shadow DOM 中查找 file input
+        const fileInput = this.shadowRoot?.getElementById('fileInput')
+        if (fileInput) {
+            fileInput.click()
+        }
+    }
+
     _handleFileSelect(event) {
         const files = event.target.files
         if (!files || files.length === 0) return
@@ -501,7 +509,7 @@ export class GuipuChat extends LitElement {
                         />
                         <button 
                             class="attachment-btn"
-                            @click=${() => document.getElementById('fileInput').click()}
+                            @click=${this._triggerFileSelect}
                             title="上传附件"
                         >
                             📎
