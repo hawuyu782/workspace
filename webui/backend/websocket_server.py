@@ -91,7 +91,10 @@ class WebSocketHandler:
             # 这里先模拟流式响应
             response_text = self.get_mock_response(message)
             
+            logger.info(f"📤 准备发送响应：{response_text[:50]}...")
+            
             # 流式发送响应（按字符）
+            chunk_count = 0
             for i in range(0, len(response_text), 2):
                 chunk = response_text[i:i+2]
                 await websocket.send(json.dumps({
@@ -99,7 +102,10 @@ class WebSocketHandler:
                     'runId': run_id,
                     'content': chunk
                 }))
+                chunk_count += 1
                 await asyncio.sleep(0.05)  # 模拟打字延迟
+            
+            logger.info(f"✅ 已发送 {chunk_count} 个 chunk")
             
             # 发送完成消息
             await websocket.send(json.dumps({
@@ -108,6 +114,8 @@ class WebSocketHandler:
                 'status': 'completed',
                 'timestamp': datetime.now().isoformat()
             }))
+            
+            logger.info(f"🎉 聊天完成 (runId: {run_id})")
             
         except Exception as e:
             logger.error(f"生成响应失败：{e}", exc_info=True)
