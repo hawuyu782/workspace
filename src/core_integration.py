@@ -185,8 +185,12 @@ class GuipuCore:
         # 添加对话历史（最近 5 条）
         if session_history:
             for msg in session_history[-5:]:
+                # 确保 role 是 'user' 或 'assistant'
+                role = msg.get('role', 'user')
+                if role not in ['user', 'assistant']:
+                    role = 'user'
                 messages.append({
-                    'role': msg.get('role', 'user'),
+                    'role': role,
                     'content': msg.get('content', '')
                 })
         

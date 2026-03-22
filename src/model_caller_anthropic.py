@@ -166,14 +166,16 @@ def call_minimax_with_tool_loop(
             reply_text = ""
             
             for block in response.content:
-                if hasattr(block, 'type'):
-                    if block.type == "text":
+                # 安全获取 type 属性
+                block_type = getattr(block, 'type', None)
+                if block_type:
+                    if block_type == "text":
                         # 文本内容
                         if hasattr(block, 'text'):
                             reply_text += block.text
                             logger.debug(f"📝 文本：{block.text[:50]}...")
                     
-                    elif block.type == "tool_use":
+                    elif block_type == "tool_use":
                         # 工具调用
                         has_tool_use = True
                         tool_call = {
@@ -184,7 +186,7 @@ def call_minimax_with_tool_loop(
                         all_tool_calls.append(tool_call)
                         logger.info(f"🛠️ 工具调用：{tool_call['tool_name']} - {tool_call['tool_args']}")
                     
-                    elif block.type == "thinking":
+                    elif block_type == "thinking":
                         # 思考过程
                         if hasattr(block, 'thinking'):
                             logger.debug(f"💭 思考：{block.thinking[:100]}...")
