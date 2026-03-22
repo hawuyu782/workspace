@@ -50,27 +50,9 @@ def chat():
             message = data.get('message', '')
             # 获取前端传来的历史对话（可选）
             context = data.get('context', None)
-            # 获取附件（修复问题 2）
-            attachments = data.get('attachments', [])
-            
-            # 如果有附件，追加到消息中
-            if attachments:
-                att_descriptions = []
-                for att in attachments:
-                    att_type = '图片' if att.get('type') == 'image' else '文件'
-                    att_name = att.get('name', '未知文件')
-                    att_descriptions.append(f"[上传了{att_type}: {att_name}]")
-                
-                message = message + '
-
-' + '
-'.join(att_descriptions) if message else '
-'.join(att_descriptions)
-                logger.info(f"收到附件：{len(attachments)} 个 - {message[:100]}")
         else:
             message = request.form.get('message', '')
             context = None
-            attachments = []
         
         if not message:
             return jsonify({

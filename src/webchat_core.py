@@ -15,7 +15,7 @@ GUIPU_BASE = Path('/归朴/return')
 sys.path.insert(0, str(GUIPU_BASE / 'src'))
 
 # P3 类型提示：导入类型定义
-from src.types import (
+from guipu_types import (
     MessageDict, ToolCallDict, ModelResponse,
     ConversationContext, HeartbeatResult, ToolResultDict
 )

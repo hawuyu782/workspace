@@ -7,10 +7,15 @@ import os
 import sys
 from pathlib import Path
 
+# 配置（避免导入冲突）
+FLASK_PORT = int(os.getenv('FLASK_PORT', 5000))
+FLASK_HOST = os.getenv('FLASK_HOST', '0.0.0.0')
+DEBUG = os.getenv('DEBUG', 'true').lower() == 'true'
+GUIPU_DATA_DIR = os.getenv('GUIPU_DATA_DIR', '/归朴/return/shared-memory')
+
 # 添加归朴 src 到 Python 路径（用于导入 tools 模块）
 sys.path.insert(0, str(Path('/归朴/return/src')))
 
-from config import FLASK_PORT, FLASK_HOST, DEBUG, GUIPU_DATA_DIR
 from api.dashboard import dashboard_bp
 from api.chat import chat_bp
 from api.growth import growth_bp
