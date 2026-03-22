@@ -26,6 +26,9 @@ from loguru import logger
 GUIPU_BASE = Path('/归朴/return')
 MEMORY_BASE = GUIPU_BASE / 'shared-memory'
 
+# 导入模型调用器（带工具调用能力）
+from src.model_caller import ModelCaller
+
 
 class GuipuCore:
     """归朴核心集成（WebChat 通道专用）"""
@@ -199,7 +202,7 @@ class GuipuCore:
     
     def _call_model(self, user_id: str, message: str, context: str) -> str:
         """
-        调用模型生成响应
+        调用模型生成响应（集成工具调用能力）
         
         Args:
             user_id: 用户 ID
@@ -210,43 +213,27 @@ class GuipuCore:
             模型响应文本
         """
         try:
-            import requests
-            import json
+            # 使用 ModelCaller（带工具调用能力）
+            caller = ModelCaller()
             
-            # 构建完整的对话内容
-            full_prompt = context + "\n\n用户：" + message + "\n助手："
+            # 构建消息
+            messages = [
+                {'role': 'system', 'content': '你是归朴 AI 助手小爪，一个温暖、实用、靠谱的伙伴。你依托归朴系统运行，擅长记录和维护与用户的关系。你可以调用工具来帮助用户完成任务。'},
+                {'role': 'user', 'content': message}
+            ]
             
-            # 调用 MiniMax API
-            api_key = os.getenv('MINIMAX_API_KEY', '')
+            # 调用模型（带工具调用）
+            logger.info("🧠 调用 ModelCaller（带工具能力）...")
+            reply, tool_calls, metadata = caller.call(messages)
             
-            if not api_key:
-                # 没有 API Key，使用备用方案
-                logger.warning("未配置 MINIMAX_API_KEY，使用备用响应")
-                return self._fallback_response(message, context)
+            # 如果有工具调用，执行工具
+            if tool_calls:
+                logger.info(f"🛠️ 检测到 {len(tool_calls)} 个工具调用")
+                # TODO: 执行工具调用
+                for tool_call in tool_calls:
+                    logger.info(f"工具：{tool_call.get('tool_name')} - {tool_call.get('tool_args')}")
             
-            # 调用 MiniMax 官方 API（Anthropic 兼容格式）
-            headers = {
-                'Authorization': f'Bearer {api_key}',
-                'Content-Type': 'application/json'
-            }
-            
-            # MiniMax Anthropic 兼容格式
-            payload = {
-                'model': 'MiniMax-M2.5',
-                'messages': [
-                    {'role': 'system', 'content': '你是归朴 AI 助手小爪，一个温暖、实用、靠谱的伙伴。你依托归朴系统运行，擅长记录和维护与用户的关系。'},
-                    {'role': 'user', 'content': full_prompt}
-                ],
-                'max_tokens': 8192,
-                'temperature': 0.7
-            }
-            
-            response = requests.post(
-                'https://api.minimaxi.com/anthropic/v1/messages',
-                headers=headers,
-                json=payload,
-                timeout=30
-            )
+            return reply or self._fallback_response(message, context)
             
             if response.status_code == 200:
                 result = response.json()

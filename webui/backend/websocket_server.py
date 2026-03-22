@@ -119,17 +119,17 @@ class WebSocketHandler:
                 response_text = result.get('reply', '🦞 我收到你的消息了～')
                 logger.info(f"📤 归朴核心回复：{response_text[:50]}...")
                 
-                # 流式发送响应（模拟打字机）
+                # 流式发送响应（优化延迟）
                 chunk_count = 0
-                for i in range(0, len(response_text), 2):
-                    chunk = response_text[i:i+2]
+                for i in range(0, len(response_text), 3):  # 每次 3 个字符，更快
+                    chunk = response_text[i:i+3]
                     await websocket.send(json.dumps({
                         'type': 'chat.chunk',
                         'runId': run_id,
                         'content': chunk
                     }))
                     chunk_count += 1
-                    await asyncio.sleep(0.02)
+                    await asyncio.sleep(0.01)  # 10ms 延迟，更快
                 
                 logger.info(f"✅ 已发送 {chunk_count} 个 chunk（归朴核心）")
                 return  # 已完成，跳过后面的模拟响应
