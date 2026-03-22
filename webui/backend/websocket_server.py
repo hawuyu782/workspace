@@ -11,11 +11,11 @@ from pathlib import Path
 import sys
 
 # 添加归朴路径
-sys.path.insert(0, str(Path('/归朴/return/src')))
+sys.path.insert(0, str(Path('/归朴/return')))
 
 # 导入归朴核心
 try:
-    from core_integration import GuipuCore
+    from src.core_integration import GuipuCore
     CORE_AVAILABLE = True
     logger.info("✅ 归朴核心类已加载")
 except Exception as e:
