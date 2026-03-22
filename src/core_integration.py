@@ -202,7 +202,7 @@ class GuipuCore:
     
     def _call_model(self, user_id: str, message: str, context: str) -> str:
         """
-        调用模型生成响应（Anthropic API 兼容）
+        调用模型生成响应（Anthropic API 兼容 - 简化版）
         
         Args:
             user_id: 用户 ID
@@ -213,31 +213,30 @@ class GuipuCore:
             模型响应文本
         """
         try:
-            # 使用 Anthropic 兼容调用（带工具调用能力）
-            logger.info("🧠 调用 MiniMax-M2.7（Anthropic 兼容）...")
+            logger.info("🧠 调用 MiniMax-M2.7（Anthropic SDK 原生工具调用）...")
             
             # 构建对话上下文
             messages = []
             if context:
-                # 解析上下文为消息格式
-                for msg in context[-50:]:  # 最近 50 条
+                for msg in context[-50:]:
                     if isinstance(msg, dict):
                         messages.append(msg)
             
-            # 调用模型（带工具调用）
+            # 调用模型（SDK 自动处理工具调用）
             reply, tool_calls, metadata = call_minimax(
                 message=message,
                 context=messages,
-                use_tools=True,
+                use_tools=True,  # SDK 自动决定是否调用工具
                 stream=False
             )
             
-            # 记录工具调用
+            # 记录工具调用（如果有）
             if tool_calls:
-                logger.info(f"🛠️ 检测到 {len(tool_calls)} 个工具调用")
-                # TODO: 执行工具调用
+                logger.info(f"🛠️ SDK 触发工具调用：{len(tool_calls)} 个")
+                for tc in tool_calls:
+                    logger.info(f"   - {tc.get('tool_name')}: {tc.get('tool_args')}")
             
-            logger.info(f"📊 Token 使用：{metadata.get('total_tokens', 0)}")
+            logger.info(f"📊 Token: {metadata.get('total_tokens', 0)}")
             
             return reply or self._fallback_response(message, context)
             

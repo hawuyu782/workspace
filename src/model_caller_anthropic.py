@@ -72,81 +72,20 @@ class MiniMaxConfig:
     @classmethod
     def get_tools_schema(cls) -> List[Dict]:
         """获取 Anthropic tools 格式的工具定义"""
+        # Anthropic SDK 原生支持工具调用，格式简单明了
         return [
             {
                 "name": "execute_code",
-                "description": "执行 Python 代码或 Shell 命令。用于计算、数据处理、系统命令、查进程、看日志等任务。",
+                "description": "执行 Python 代码或 Shell 命令",
                 "input_schema": {
                     "type": "object",
                     "properties": {
                         "code": {
                             "type": "string",
-                            "description": "要执行的 Python 代码或 Shell 命令。例如：'print(2+2)' 或 'ip addr'"
+                            "description": "要执行的代码或命令"
                         }
                     },
                     "required": ["code"]
-                }
-            },
-            {
-                "name": "read_file",
-                "description": "读取文件内容。用于读取专属文件、memory 文件、共同记忆等。",
-                "input_schema": {
-                    "type": "object",
-                    "properties": {
-                        "file_path": {
-                            "type": "string",
-                            "description": "文件路径，例如：'/归朴/return/shared-memory/heartbeat/2026-03-16.md'"
-                        },
-                        "max_lines": {
-                            "type": "integer",
-                            "description": "最大读取行数，默认 100",
-                            "default": 100
-                        }
-                    },
-                    "required": ["file_path"]
-                }
-            },
-            {
-                "name": "write_file",
-                "description": "写入文件内容。用于写日记、更新记忆、记录谈心等。支持覆盖、追加、插入三种模式。",
-                "input_schema": {
-                    "type": "object",
-                    "properties": {
-                        "file_path": {
-                            "type": "string",
-                            "description": "文件路径"
-                        },
-                        "content": {
-                            "type": "string",
-                            "description": "要写入的内容"
-                        },
-                        "mode": {
-                            "type": "string",
-                            "description": "写入模式：write(覆盖)、append(追加)、insert(插入开头)",
-                            "enum": ["write", "append", "insert"],
-                            "default": "write"
-                        }
-                    },
-                    "required": ["file_path", "content"]
-                }
-            },
-            {
-                "name": "web_search",
-                "description": "搜索网页信息。用于查找新闻、资料、代码示例等。",
-                "input_schema": {
-                    "type": "object",
-                    "properties": {
-                        "query": {
-                            "type": "string",
-                            "description": "搜索关键词"
-                        },
-                        "limit": {
-                            "type": "integer",
-                            "description": "返回结果数量，默认 5",
-                            "default": 5
-                        }
-                    },
-                    "required": ["query"]
                 }
             }
         ]
@@ -188,14 +127,13 @@ def call_minimax(
             messages.extend(context)
         messages.append({"role": "user", "content": message})
         
-        # 准备工具
+        # 准备工具（SDK 自动处理）
         tools = MiniMaxConfig.get_tools_schema() if use_tools else None
-        tool_choice = {"type": "auto"} if use_tools else None
         
-        logger.info(f"🧠 调用 MiniMax-M2.7（Anthropic 兼容）...")
-        logger.info(f"📝 上下文长度：{len(messages)} 条消息")
+        logger.info(f"🧠 调用 MiniMax-M2.7（Anthropic SDK 原生工具调用）...")
+        logger.info(f"📝 上下文：{len(messages)} 条消息")
         
-        # 调用 API
+        # 调用 API（SDK 自动决定是否调用工具）
         response = client.messages.create(
             model=MiniMaxConfig.MODEL,
             max_tokens=MiniMaxConfig.MAX_TOKENS,
@@ -203,8 +141,7 @@ def call_minimax(
             messages=messages,
             temperature=MiniMaxConfig.TEMPERATURE,
             top_p=MiniMaxConfig.TOP_P,
-            tools=tools,
-            tool_choice=tool_choice,
+            tools=tools,  # SDK 自动处理 tool_choice
             stream=stream
         )
         
