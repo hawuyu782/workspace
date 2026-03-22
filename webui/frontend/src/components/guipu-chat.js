@@ -46,12 +46,12 @@ export class GuipuChat extends LitElement {
         .message {
             max-width: fit-content;
             padding: 4px 0;
-            margin: 3px 0;
-            line-height: 1.4;
+            margin: 4px 0;
+            line-height: 1.5;
             word-wrap: break-word;
             white-space: pre-wrap;
             animation: fadeIn 0.3s ease;
-            font-size: 11px;
+            font-size: 12px;
             background: transparent !important;
             box-shadow: none !important;
             border: none !important;
@@ -119,16 +119,16 @@ export class GuipuChat extends LitElement {
         
         textarea {
             flex: 1;
-            padding: 4px 8px;
+            padding: 6px 10px;
             border: 1px solid #e5e7eb;
-            border-radius: 6px;
+            border-radius: 8px;
             resize: none;
             font-family: inherit;
-            font-size: 11px;
-            line-height: 1.4;
+            font-size: 12px;
+            line-height: 1.5;
             transition: all 0.2s ease;
-            min-height: 28px;
-            max-height: 120px;
+            min-height: 32px;
+            max-height: 140px;
         }
         
         textarea:focus {
@@ -142,11 +142,11 @@ export class GuipuChat extends LitElement {
             background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
             color: white;
             border: none;
-            border-radius: 6px;
+            border-radius: 8px;
             cursor: pointer;
             font-weight: 500;
             transition: all 0.2s ease;
-            font-size: 11px;
+            font-size: 12px;
         }
         
         button:hover:not(:disabled) {
