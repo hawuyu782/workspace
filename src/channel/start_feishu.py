@@ -384,12 +384,12 @@ async def process_message_callback_streaming(
             reply = "🦞 我收到你的消息了，但思考过程出了点问题～让我再试试！"
             logger.warning(f"模型返回空回复，使用默认回复：{reply}")
         
-        # 流式更新卡片内容（模拟打字机效果）
-        chunk_size = 3  # 每次 3 个字符
+        # 流式更新卡片内容（模拟打字机效果）- 速度提升 2 倍
+        chunk_size = 6  # 每次 6 个字符（原 3 个）
         for i in range(0, len(reply), chunk_size):
             chunk = reply[i:i+chunk_size]
             await session.update(chunk)
-            await asyncio.sleep(0.02)  # 20ms 延迟，模拟打字机
+            await asyncio.sleep(0.01)  # 10ms 延迟（原 20ms）
         
         # 关闭流式
         await session.close(reply)

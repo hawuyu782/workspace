@@ -187,15 +187,15 @@ def execute_shell_command(command: str, timeout: int = 30) -> Dict[str, Any]:
             command,
             shell=True,
             stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            text=True
+            stderr=subprocess.PIPE
         )
         
         try:
             stdout, stderr = process.communicate(timeout=timeout)
-            result['output'] = stdout
+            # 使用 utf-8 解码，遇到错误字符用？替换
+            result['output'] = stdout.decode('utf-8', errors='replace')
             if stderr:
-                result['error'] = stderr
+                result['error'] = stderr.decode('utf-8', errors='replace')
             result['success'] = (process.returncode == 0)
             
         except subprocess.TimeoutExpired:
