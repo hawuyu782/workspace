@@ -309,6 +309,11 @@ def handle_message(data: P2ImMessageReceiveV1):
                     from model_caller import filter_model_output
                     reply = filter_model_output(reply)
                     
+                    # 空回复保护（工具调用场景下不检查长度）
+                    if not reply or (len(reply.strip()) < 5 and 'tool_calls' not in result):
+                        reply = "🦞 我收到你的消息了，但思考过程出了点问题～让我再试试！"
+                        logger.warning(f"模型返回空回复，使用默认回复：{reply}")
+                    
                     send_text_message(sender_open_id, reply, receive_id_type="open_id")
                 
                 logger.info(f"已回复：{reply[:100]}...")
@@ -379,8 +384,8 @@ async def process_message_callback_streaming(
         from model_caller import filter_model_output
         reply = filter_model_output(reply)
         
-        # 空回复保护
-        if not reply or len(reply.strip()) < 5:
+        # 空回复保护（工具调用场景下不检查长度，因为模型可能先返回短句再执行工具）
+        if not reply or (len(reply.strip()) < 5 and 'tool_calls' not in result):
             reply = "🦞 我收到你的消息了，但思考过程出了点问题～让我再试试！"
             logger.warning(f"模型返回空回复，使用默认回复：{reply}")
         
