@@ -27,21 +27,29 @@ class QueuedMessage:
     timestamp: datetime  # 接收时间
     retry_count: int = 0  # 重试次数
     max_retries: int = 3  # 最大重试次数
+    reply_to_message_id: Optional[str] = None  # 回复的消息 ID（用于流式）
 
 
 class MessageQueue:
     """消息队列（单会话版本）"""
     
-    def __init__(self, process_callback: Callable[[str, str], str]):
+    def __init__(
+        self, 
+        process_callback: Callable[[str, str], str],
+        async_process_callback: Optional[Callable[[str, str, Optional[str]], str]] = None
+    ):
         """
         初始化消息队列
         
         Args:
-            process_callback: 消息处理回调函数
+            process_callback: 消息处理回调函数（同步）
                            签名：(sender_open_id, content) -> reply
+            async_process_callback: 异步消息处理回调函数（用于流式）
+                           签名：(sender_open_id, content, reply_to_message_id) -> reply
         """
         self.queue = queue.Queue()
         self.process_callback = process_callback
+        self.async_process_callback = async_process_callback
         self.running = False
         self.worker_thread: Optional[threading.Thread] = None
         
@@ -122,8 +130,25 @@ class MessageQueue:
         logger.info(f"开始处理消息：{message.message_id}")
         
         try:
-            # 调用回调函数处理消息
-            reply = self.process_callback(message.sender_open_id, message.content)
+            # 优先使用异步回调（支持流式）
+            if self.async_process_callback:
+                logger.info(f"使用异步回调处理消息：{message.message_id}")
+                import asyncio
+                loop = asyncio.new_event_loop()
+                asyncio.set_event_loop(loop)
+                try:
+                    reply = loop.run_until_complete(
+                        self.async_process_callback(
+                            message.sender_open_id,
+                            message.content,
+                            message.reply_to_message_id
+                        )
+                    )
+                finally:
+                    loop.close()
+            else:
+                # 使用同步回调（兼容模式）
+                reply = self.process_callback(message.sender_open_id, message.content)
             
             # 发送回复（由回调函数负责）
             logger.info(f"消息处理完成：{message.message_id}")

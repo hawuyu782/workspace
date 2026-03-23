@@ -100,6 +100,10 @@ logger.add(
 # 导入消息队列
 from channel.message_queue import MessageQueue, QueuedMessage
 
+# 导入流式卡片模块
+from channel.streaming_card import FeishuStreamingSession, stream_feishu_message
+import asyncio
+
 # 全局变量
 feishu_config = {}
 message_queue: MessageQueue = None
@@ -253,14 +257,16 @@ def handle_message(data: P2ImMessageReceiveV1):
         logger.info(f"消息内容：{content[:100]}...")
         
         # 消息入队（异步处理）
-        global message_queue, core
+        global message_queue, core, ENABLE_STREAMING
+        
         if sender_open_id and message_queue:
-            # 创建队列消息
+            # 创建队列消息（添加 reply_to_message_id 用于流式回复）
             queued_msg = QueuedMessage(
                 message_id=message_id,
                 sender_open_id=sender_open_id,
                 content=content,
-                timestamp=datetime.now()
+                timestamp=datetime.now(),
+                reply_to_message_id=message_id if ENABLE_STREAMING else None  # 流式模式下回复原消息
             )
             
             # 入队
@@ -282,13 +288,31 @@ def handle_message(data: P2ImMessageReceiveV1):
                     core = WebChatCore(user_id='feishu_xiaoyun', channel='feishu')
                     logger.info("归朴核心已初始化（飞书通道）")
                 
-                result = core.process_message(message=content, context=None)
-                reply = result.get('reply', f'🦞 归朴收到：{content}')
+                # 支持流式处理
+                if ENABLE_STREAMING:
+                    logger.info("使用流式模式处理消息...")
+                    loop = asyncio.new_event_loop()
+                    asyncio.set_event_loop(loop)
+                    try:
+                        reply = loop.run_until_complete(
+                            process_message_callback_streaming(
+                                sender_open_id=sender_open_id,
+                                content=content,
+                                reply_to_message_id=message_id
+                            )
+                        )
+                    finally:
+                        loop.close()
+                else:
+                    # 普通文本模式
+                    result = core.process_message(message=content, context=None)
+                    reply = result.get('reply', f'🦞 归朴收到：{content}')
+                    
+                    from model_caller import filter_model_output
+                    reply = filter_model_output(reply)
+                    
+                    send_text_message(sender_open_id, reply, receive_id_type="open_id")
                 
-                from model_caller import filter_model_output
-                reply = filter_model_output(reply)
-                
-                send_text_message(sender_open_id, reply, receive_id_type="open_id")
                 logger.info(f"已回复：{reply[:100]}...")
             
     except Exception as e:
@@ -299,6 +323,99 @@ from datetime import datetime
 
 # 归朴核心单例
 core = None
+
+# 流式开关（可通过配置控制）
+ENABLE_STREAMING = True
+
+async def process_message_callback_streaming(
+    sender_open_id: str, 
+    content: str, 
+    reply_to_message_id: Optional[str] = None
+) -> str:
+    """
+    异步消息处理回调函数（支持流式输出）
+    
+    Args:
+        sender_open_id: 发送者 ID
+        content: 消息内容
+        reply_to_message_id: 回复的消息 ID（可选）
+    
+    Returns:
+        回复内容
+    """
+    global core, client, feishu_config
+    
+    try:
+        # 初始化归朴核心（如果还没初始化）
+        if core is None:
+            import sys
+            sys.path.insert(0, str(Path(__file__).parent))
+            sys.path.insert(0, str(Path(__file__).parent.parent))
+            from webchat_core import WebChatCore
+            core = WebChatCore(user_id='feishu_xiaoyun', channel='feishu')
+            logger.info("归朴核心已初始化（飞书通道）")
+        
+        # 创建流式会话
+        session = FeishuStreamingSession(
+            client=client,
+            app_id=feishu_config.get('app_id', ''),
+            app_secret=feishu_config.get('app_secret', ''),
+            domain='feishu'
+        )
+        
+        # 开始流式（发送"正在思考"卡片）
+        await session.start(
+            receive_id=sender_open_id,
+            receive_id_type="open_id",
+            reply_to_message_id=reply_to_message_id,
+            header_title="归朴助手 🦞"
+        )
+        
+        # 处理消息（同步调用，需要在线程池中运行）
+        loop = asyncio.get_event_loop()
+        result = await loop.run_in_executor(
+            None, 
+            lambda: core.process_message(message=content, context=None)
+        )
+        
+        reply = result.get('reply', f'🦞 归朴收到：{content}')
+        
+        # 过滤 think 标签
+        from model_caller import filter_model_output
+        reply = filter_model_output(reply)
+        
+        # 空回复保护
+        if not reply or len(reply.strip()) < 5:
+            reply = "🦞 我收到你的消息了，但思考过程出了点问题～让我再试试！"
+            logger.warning(f"模型返回空回复，使用默认回复：{reply}")
+        
+        # 流式更新卡片内容（模拟打字机效果）
+        chunk_size = 3  # 每次 3 个字符
+        for i in range(0, len(reply), chunk_size):
+            chunk = reply[i:i+chunk_size]
+            await session.update(chunk)
+            await asyncio.sleep(0.02)  # 20ms 延迟，模拟打字机
+        
+        # 关闭流式
+        await session.close(reply)
+        
+        logger.info(f"流式回复完成：{reply[:50]}...")
+        return reply
+        
+    except Exception as e:
+        logger.error(f"流式消息处理失败：{e}", exc_info=True)
+        # 降级到普通文本回复
+        try:
+            if 'session' in locals():
+                await session.close("❌ 出错了，请稍后再试～")
+        except:
+            pass
+        
+        # 使用普通文本回复
+        reply = f"🦞 归朴收到：{content}"
+        send_text_message(sender_open_id, reply, receive_id_type="open_id")
+        return reply
+
 
 def process_message_callback(sender_open_id: str, content: str) -> str:
     """
@@ -390,10 +507,13 @@ def main():
     logger.info(f"App ID: {app_id}")
     logger.info(f"DM 策略：{feishu_config.get('dm_policy')}")
     
-    # 2. 初始化消息队列（异步处理）
-    message_queue = MessageQueue(process_callback=process_message_callback)
+    # 2. 初始化消息队列（支持流式）
+    message_queue = MessageQueue(
+        process_callback=process_message_callback,
+        async_process_callback=process_message_callback_streaming
+    )
     message_queue.start()
-    logger.info("消息队列已启动（异步处理模式）")
+    logger.info(f"消息队列已启动（流式模式：{'启用' if ENABLE_STREAMING else '禁用'}）")
     
     # 3. 创建 API Client（官方示例方式）
     client = lark.Client.builder() \
