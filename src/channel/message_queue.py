@@ -140,8 +140,7 @@ class MessageQueue:
                     reply = loop.run_until_complete(
                         self.async_process_callback(
                             message.sender_open_id,
-                            message.content,
-                            message.reply_to_message_id
+                            message.content
                         )
                     )
                 finally:
