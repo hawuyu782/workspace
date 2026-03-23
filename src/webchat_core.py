@@ -282,7 +282,13 @@ class WebChatCore:
         messages = []
         
         # 1. 添加 system prompt
-        system_prompt = "你是一个有帮助的助手，可以使用工具来帮助用户。"
+        system_prompt = """你是一个有帮助的助手，可以使用工具来帮助用户。
+
+重要规则：
+1. 使用工具后，必须基于工具执行结果生成回复给用户
+2. 不要连续调用工具，每次调用工具后都要给用户回复
+3. 如果工具执行成功，立即告诉用户结果
+4. 如果工具执行失败，告诉用户发生了什么错误"""
         messages.append({"role": "system", "content": system_prompt})
         
         # 2. 添加历史对话
