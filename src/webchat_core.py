@@ -172,7 +172,7 @@ class WebChatCore:
             messages = self._build_messages_for_fc(message, context)
             
             # Function Calling 循环
-            max_iterations = 5
+            max_iterations = 2  # 最多 2 轮，防止无限调用工具
             iteration = 0
             final_reply = ""
             tool_calls_log = []
@@ -185,20 +185,21 @@ class WebChatCore:
                 reply, tool_calls = self._call_model_with_messages(messages)
                 logger.info(f"✅ 模型响应完成 - 回复长度：{len(reply) if reply else 0}, 工具调用：{len(tool_calls)}")
                 
-                # Step 2: 有文本回复且无工具调用，直接返回
-                if reply and not tool_calls:
+                # Step 2: 有文本回复，直接返回（即使有工具调用）
+                if reply:
                     final_reply = reply
                     messages.append({"role": "assistant", "content": reply})
+                    logger.info(f"✅ 有文本回复，停止迭代")
                     break
                 
-                # Step 3: 有工具调用
+                # Step 3: 无文本回复，有工具调用
                 if tool_calls:
                     logger.info(f"🔧 发现 {len(tool_calls)} 个工具调用")
                     
                     # 添加 assistant 消息（含 tool_calls）
                     assistant_msg = {
                         "role": "assistant",
-                        "content": reply if reply else "",
+                        "content": "",
                         "tool_calls": tool_calls
                     }
                     messages.append(assistant_msg)
