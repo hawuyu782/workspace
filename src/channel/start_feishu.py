@@ -309,6 +309,10 @@ def handle_message(data: P2ImMessageReceiveV1):
                     from model_caller import filter_model_output
                     reply = filter_model_output(reply)
                     
+                    # 空回复保护：如果模型返回空内容，显示一个默认回复
+                    if not reply or not reply.strip():
+                        reply = "🦞 我在呢！有什么可以帮你的吗？"
+                    
                     send_text_message(sender_open_id, reply, receive_id_type="open_id")
                 
                 logger.info(f"已回复：{reply[:100]}...")
@@ -378,6 +382,10 @@ async def process_message_callback_streaming(
         # 过滤 think 标签
         from model_caller import filter_model_output
         reply = filter_model_output(reply)
+        
+        # 空回复保护：如果模型返回空内容，显示一个默认回复
+        if not reply or not reply.strip():
+            reply = "🦞 我在呢！有什么可以帮你的吗？"
         
         # 流式更新卡片内容（模拟打字机效果）- 速度提升 2 倍
         chunk_size = 6  # 每次 6 个字符（原 3 个）
