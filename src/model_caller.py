@@ -18,7 +18,7 @@ import logging
 from typing import List, Dict, Optional, Any, Tuple, Generator
 from pathlib import Path
 from datetime import datetime
-from src.config import Config
+from config import Config
 
 # 初始化 logger
 logger = logging.getLogger(__name__)
