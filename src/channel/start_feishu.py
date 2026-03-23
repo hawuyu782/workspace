@@ -379,11 +379,6 @@ async def process_message_callback_streaming(
         from model_caller import filter_model_output
         reply = filter_model_output(reply)
         
-        # 空回复保护（工具调用场景下不检查长度，因为模型可能先返回短句再执行工具）
-        if not reply or (len(reply.strip()) < 5 and 'tool_calls' not in result):
-            reply = "🦞 我收到你的消息了，但思考过程出了点问题～让我再试试！"
-            logger.warning(f"模型返回空回复，使用默认回复：{reply}")
-        
         # 流式更新卡片内容（模拟打字机效果）- 速度提升 2 倍
         chunk_size = 6  # 每次 6 个字符（原 3 个）
         for i in range(0, len(reply), chunk_size):
@@ -442,11 +437,6 @@ def process_message_callback(sender_open_id: str, content: str) -> str:
         # 过滤 think 标签
         from model_caller import filter_model_output
         reply = filter_model_output(reply)
-        
-        # 空回复保护
-        if not reply or len(reply.strip()) < 5:
-            reply = "🦞 我收到你的消息了，但思考过程出了点问题～让我再试试！"
-            logger.warning(f"模型返回空回复，使用默认回复：{reply}")
         
         # 发送回复
         send_text_message(sender_open_id, reply, receive_id_type="open_id")
