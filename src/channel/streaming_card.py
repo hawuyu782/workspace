@@ -161,27 +161,21 @@ class FeishuStreamingSession:
             "data": {"card_id": self.card_id}
         })
         
+        # 构建 request_body
+        request_body_builder = CreateMessageRequestBody.builder() \
+            .receive_id(receive_id) \
+            .msg_type("interactive") \
+            .content(card_content)
+        
+        request_builder = CreateMessageRequest.builder() \
+            .receive_id_type(receive_id_type) \
+            .request_body(request_body_builder.build())
+        
+        # reply_id 设置在 request 级别，不是 request_body 级别
         if reply_to_message_id:
-            # 回复模式
-            request = CreateMessageRequest.builder() \
-                .receive_id_type(receive_id_type) \
-                .request_body(CreateMessageRequestBody.builder()
-                    .receive_id(receive_id)
-                    .msg_type("interactive")
-                    .content(card_content)
-                    .reply_id(reply_to_message_id)
-                    .build()) \
-                .build()
-        else:
-            # 普通模式
-            request = CreateMessageRequest.builder() \
-                .receive_id_type(receive_id_type) \
-                .request_body(CreateMessageRequestBody.builder()
-                    .receive_id(receive_id)
-                    .msg_type("interactive")
-                    .content(card_content)
-                    .build()) \
-                .build()
+            request_builder.reply_id(reply_to_message_id)
+        
+        request = request_builder.build()
         
         response = self.client.im.v1.message.create(request)
         if not response.success():
