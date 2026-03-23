@@ -167,43 +167,93 @@ class WebChatCore:
             context = self.get_history(limit=300)
             logger.info(f"自动加载历史对话：{len(context)} 条")
         
-        # 3. 调用模型（一次完成）
+        # 3. 构建完整 messages（Function Calling 循环）
         try:
-            logger.info(f"📡 调用模型...")
-            reply, tool_calls = self._call_model(message, context)
-            logger.info(f"✅ 模型响应完成 - 回复长度：{len(reply) if reply else 0}, 工具调用：{len(tool_calls)}")
+            messages = self._build_messages_for_fc(message, context)
             
-            # P1 日志记录：记录模型调用元数据
-            logger.debug(f"📊 模型调用详情：reply_len={len(reply) if reply else 0}, tools={len(tool_calls)}")
-        except Exception as e:
-            logger.error(f"❌ 模型调用失败：{e}", exc_info=True)
+            # Function Calling 循环
+            max_iterations = 5
+            iteration = 0
+            final_reply = ""
+            tool_calls_log = []
+            
+            while iteration < max_iterations:
+                iteration += 1
+                logger.info(f"🔄 第 {iteration} 轮对话")
+                
+                # Step 1: 调用模型
+                reply, tool_calls = self._call_model_with_messages(messages)
+                logger.info(f"✅ 模型响应完成 - 回复长度：{len(reply) if reply else 0}, 工具调用：{len(tool_calls)}")
+                
+                # Step 2: 有文本回复且无工具调用，直接返回
+                if reply and not tool_calls:
+                    final_reply = reply
+                    messages.append({"role": "assistant", "content": reply})
+                    break
+                
+                # Step 3: 有工具调用
+                if tool_calls:
+                    logger.info(f"🔧 发现 {len(tool_calls)} 个工具调用")
+                    
+                    # 添加 assistant 消息（含 tool_calls）
+                    assistant_msg = {
+                        "role": "assistant",
+                        "content": reply if reply else "",
+                        "tool_calls": tool_calls
+                    }
+                    messages.append(assistant_msg)
+                    
+                    # 执行工具
+                    for tc in tool_calls:
+                        tool_result = self._execute_tool_call(tc)
+                        tool_calls_log.append(tc)
+                        self._log_tool_call(message, tc, tool_result, reply)
+                        self._update_relationship(tool_result)
+                        
+                        # 添加工具结果消息（关键！）
+                        tool_msg = {
+                            "role": "tool",
+                            "tool_call_id": tc.get('id', ''),
+                            "name": tc['function']['name'],
+                            "content": str(tool_result.get('output', tool_result))
+                        }
+                        messages.append(tool_msg)
+                        logger.info(f"✅ 工具执行完成：{tc['function']['name']}")
+                    
+                    # 继续循环，让模型基于工具结果生成回复
+                    continue
+                
+                # Step 4: 既无回复也无工具，停止
+                logger.warning(f"⚠️ 模型返回空内容，停止迭代")
+                break
+            
+            # 空回复保护：如果最终回复为空，显示友好提示
+            if not final_reply or not final_reply.strip():
+                final_reply = "🦞 我在呢！有什么可以帮你的吗？"
+            
+            logger.info(f"模型响应：{final_reply[:50]}...")
+            
+            # 4. 保存对话 — 共同记忆
+            self._save_conversation(message, final_reply)
+            
             return {
-                'reply': f'❌ 模型调用失败：{str(e)}',
+                'reply': final_reply,
+                'timestamp': datetime.now().isoformat(),
+                'user_id': self.user_id,
+                'channel': self.channel,
+                'tool_calls': tool_calls_log
+            }
+            
+        except Exception as e:
+            logger.error(f"❌ Function Calling 循环失败：{e}", exc_info=True)
+            return {
+                'reply': f'❌ 处理失败：{str(e)}',
                 'timestamp': datetime.now().isoformat()
             }
-        
-        # 4. 执行工具并感知（如果有）
-        for tool_call in tool_calls:
-            tool_result = self._execute_tool_call(tool_call)
-            self._log_tool_call(message, tool_call, tool_result, reply)
-            self._update_relationship(tool_result)  # 关系核心：信任度更新
-        
-        logger.info(f"模型响应：{reply[:50] if reply else '...' }...")
-        
-        # 5. 保存对话 — 共同记忆
-        self._save_conversation(message, reply)
-        
-        return {
-            'reply': reply,
-            'timestamp': datetime.now().isoformat(),
-            'user_id': self.user_id,
-            'channel': self.channel,
-            'tool_calls': tool_calls
-        }
     
     def _call_model(self, message: str, context: List[Dict]) -> Tuple[str, List[Dict]]:
         """
-        调用 MiniMax 模型 — 原生 Function Calling
+        调用 MiniMax 模型 — 原生 Function Calling（旧接口，保留兼容）
         
         一次调用完成：
         - 模型判断是否需要工具
@@ -217,6 +267,64 @@ class WebChatCore:
             context=context,
             channel=self.channel
         )
+    
+    def _build_messages_for_fc(self, message: str, context: List[Dict]) -> List[Dict]:
+        """
+        构建 Function Calling 用的完整 messages
+        
+        Args:
+            message: 用户消息
+            context: 历史对话上下文
+        
+        Returns:
+            完整的 messages 列表
+        """
+        messages = []
+        
+        # 1. 添加 system prompt
+        system_prompt = "你是一个有帮助的助手，可以使用工具来帮助用户。"
+        messages.append({"role": "system", "content": system_prompt})
+        
+        # 2. 添加历史对话
+        if context:
+            for msg in context[-50:]:  # 最多 50 条历史
+                role = msg.get('role', 'user')
+                content = msg.get('content', '')
+                
+                # 转换角色名（xiaozhua → assistant）
+                if role == 'xiaozhua':
+                    role = 'assistant'
+                
+                messages.append({"role": role, "content": content})
+        
+        # 3. 添加当前用户消息
+        messages.append({"role": "user", "content": message})
+        
+        logger.info(f"📝 构建完成 messages：{len(messages)} 条")
+        
+        return messages
+    
+    def _call_model_with_messages(self, messages: List[Dict]) -> Tuple[str, List[Dict]]:
+        """
+        使用完整 messages 调用模型（Function Calling 循环专用）
+        
+        Args:
+            messages: 完整的消息历史
+        
+        Returns:
+            (reply, tool_calls)
+        """
+        from model_caller import call_minimax_with_messages, TOOLS_SCHEMA
+        
+        reply, tool_calls = call_minimax_with_messages(
+            messages=messages,
+            tools=TOOLS_SCHEMA,
+            max_tokens=8192,
+            temperature=1.0,
+            stream=False
+        )
+        
+        return reply, tool_calls
     
     def _execute_tool_call(self, tool_call: Dict) -> Dict:
         """执行工具调用"""

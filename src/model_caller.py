@@ -718,3 +718,116 @@ def validate_api_key(api_key: str) -> bool:
     if len(api_key) < 10:
         return False
     return True
+
+
+# ============================================
+# Function Calling 循环支持
+# ============================================
+
+def call_minimax_with_messages(
+    messages: List[Dict[str, Any]],
+    tools: Optional[List[Dict[str, Any]]] = None,
+    max_tokens: int = 8192,
+    temperature: float = 1.0,
+    stream: bool = False
+) -> Tuple[str, List[Dict]]:
+    """
+    支持完整 messages 的模型调用（Function Calling 循环专用）
+    
+    Args:
+        messages: 完整的消息历史（含 system/user/assistant/tool 消息）
+        tools: 工具定义列表
+        max_tokens: 最大 token 数
+        temperature: 温度参数
+        stream: 是否流式输出
+    
+    Returns:
+        (reply, tool_calls)
+        - reply: 文本回复（可能为空）
+        - tool_calls: 工具调用列表（可能为空）
+    """
+    import requests
+    import os
+    
+    # 获取 API 密钥
+    api_key = os.getenv('MINIMAX_API_KEY')
+    group_id = os.getenv('MINIMAX_GROUP_ID')
+    
+    if not api_key or not group_id:
+        logger.error("❌ 缺少 MiniMax API 密钥")
+        return "", []
+    
+    # 构建请求
+    url = "https://api.minimax.chat/v1/text/chatcompletion_v2"
+    headers = {
+        "Authorization": f"Bearer {api_key}",
+        "Content-Type": "application/json"
+    }
+    
+    # 准备消息（过滤空内容）
+    prepared_messages = []
+    for msg in messages:
+        prepared_msg = {"role": msg["role"]}
+        
+        # 处理 content
+        if "content" in msg:
+            prepared_msg["content"] = msg["content"] if msg["content"] else ""
+        
+        # 处理 tool_calls
+        if "tool_calls" in msg and msg["tool_calls"]:
+            prepared_msg["tool_calls"] = msg["tool_calls"]
+        
+        # 处理 tool_call_id
+        if "tool_call_id" in msg:
+            prepared_msg["tool_call_id"] = msg["tool_call_id"]
+        
+        # 处理 name
+        if "name" in msg:
+            prepared_msg["name"] = msg["name"]
+        
+        prepared_messages.append(prepared_msg)
+    
+    payload = {
+        "model": "MiniMax-M2.7",
+        "messages": prepared_messages,
+        "max_completion_tokens": max_tokens,
+        "temperature": temperature,
+        "stream": stream
+    }
+    
+    # 添加工具定义
+    if tools:
+        payload["tools"] = tools
+    
+    try:
+        logger.info(f"📡 调用 MiniMax API (messages 数量：{len(messages)}, tools: {len(tools) if tools else 0})")
+        
+        response = requests.post(url, headers=headers, json=payload, timeout=60)
+        response.raise_for_status()
+        
+        result = response.json()
+        
+        # 解析响应
+        choices = result.get("choices", [])
+        if not choices:
+            logger.warning("⚠️ MiniMax 返回空响应")
+            return "", []
+        
+        message = choices[0].get("message", {})
+        reply = message.get("content", "")
+        tool_calls = message.get("tool_calls", [])
+        
+        # 过滤 think 标签
+        if reply:
+            reply = filter_model_output(reply)
+        
+        logger.info(f"✅ MiniMax 响应完成 - 回复长度：{len(reply) if reply else 0}, 工具调用：{len(tool_calls)}")
+        
+        return reply, tool_calls
+        
+    except requests.Timeout:
+        logger.error("❌ MiniMax API 请求超时")
+        return "", []
+    except Exception as e:
+        logger.error(f"❌ MiniMax API 调用失败：{e}", exc_info=True)
+        return "", []
