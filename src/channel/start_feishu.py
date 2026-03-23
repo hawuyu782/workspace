@@ -296,8 +296,7 @@ def handle_message(data: P2ImMessageReceiveV1):
                         reply = loop.run_until_complete(
                             process_message_callback_streaming(
                                 sender_open_id=sender_open_id,
-                                content=content,
-                                reply_to_message_id=message_id
+                                content=content
                             )
                         )
                     finally:
@@ -336,7 +335,6 @@ async def process_message_callback_streaming(
     Args:
         sender_open_id: 发送者 ID
         content: 消息内容
-        reply_to_message_id: 回复的消息 ID（可选）
     
     Returns:
         回复内容
