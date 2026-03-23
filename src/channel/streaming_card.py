@@ -159,9 +159,9 @@ class FeishuStreamingSession:
         
         if reply_to_message_id:
             # 回复模式
-            request = self.client.CreateMessageRequest.builder() \
+            request = lark.CreateMessageRequest.builder() \
                 .receive_id_type(receive_id_type) \
-                .request_body(self.client.CreateMessageRequestBody.builder()
+                .request_body(lark.CreateMessageRequestBody.builder()
                     .receive_id(receive_id)
                     .msg_type("interactive")
                     .content(card_content)
@@ -170,9 +170,9 @@ class FeishuStreamingSession:
                 .build()
         else:
             # 普通模式
-            request = self.client.CreateMessageRequest.builder() \
+            request = lark.CreateMessageRequest.builder() \
                 .receive_id_type(receive_id_type) \
-                .request_body(self.client.CreateMessageRequestBody.builder()
+                .request_body(lark.CreateMessageRequestBody.builder()
                     .receive_id(receive_id)
                     .msg_type("interactive")
                     .content(card_content)
