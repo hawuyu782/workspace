@@ -13,9 +13,12 @@ import asyncio
 import time
 import json
 import aiohttp
-import lark_oapi as lark
 from typing import Optional, Callable, Any
 from loguru import logger
+
+# 导入飞书 SDK
+import lark_oapi as lark
+from lark_oapi.api.im.v1 import CreateMessageRequest, CreateMessageRequestBody
 
 
 class FeishuStreamingSession:
@@ -160,9 +163,9 @@ class FeishuStreamingSession:
         
         if reply_to_message_id:
             # 回复模式
-            request = lark.CreateMessageRequest.builder() \
+            request = CreateMessageRequest.builder() \
                 .receive_id_type(receive_id_type) \
-                .request_body(lark.CreateMessageRequestBody.builder()
+                .request_body(CreateMessageRequestBody.builder()
                     .receive_id(receive_id)
                     .msg_type("interactive")
                     .content(card_content)
@@ -171,9 +174,9 @@ class FeishuStreamingSession:
                 .build()
         else:
             # 普通模式
-            request = lark.CreateMessageRequest.builder() \
+            request = CreateMessageRequest.builder() \
                 .receive_id_type(receive_id_type) \
-                .request_body(lark.CreateMessageRequestBody.builder()
+                .request_body(CreateMessageRequestBody.builder()
                     .receive_id(receive_id)
                     .msg_type("interactive")
                     .content(card_content)
