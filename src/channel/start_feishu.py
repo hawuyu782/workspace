@@ -260,13 +260,12 @@ def handle_message(data: P2ImMessageReceiveV1):
         global message_queue, core, ENABLE_STREAMING
         
         if sender_open_id and message_queue:
-            # 创建队列消息（添加 reply_to_message_id 用于流式回复）
+            # 创建队列消息
             queued_msg = QueuedMessage(
                 message_id=message_id,
                 sender_open_id=sender_open_id,
                 content=content,
-                timestamp=datetime.now(),
-                reply_to_message_id=message_id if ENABLE_STREAMING else None  # 流式模式下回复原消息
+                timestamp=datetime.now()
             )
             
             # 入队
@@ -329,8 +328,7 @@ ENABLE_STREAMING = True
 
 async def process_message_callback_streaming(
     sender_open_id: str, 
-    content: str, 
-    reply_to_message_id: Optional[str] = None
+    content: str
 ) -> str:
     """
     异步消息处理回调函数（支持流式输出）
@@ -367,7 +365,6 @@ async def process_message_callback_streaming(
         await session.start(
             receive_id=sender_open_id,
             receive_id_type="open_id",
-            reply_to_message_id=reply_to_message_id,
             header_title="归朴助手 🦞"
         )
         
