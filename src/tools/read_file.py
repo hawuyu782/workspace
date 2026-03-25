@@ -2,30 +2,17 @@
 归朴 - 文件读取工具
 
 读取专属文件、memory 文件等
-
-配置：
-- GUIPU_WORKSPACE: 归朴工作区路径（默认：/归朴/workspace）
-- GUIPU_MEMORY_DIR: 归朴记忆目录（默认：/归朴/workspace/memory）
 """
 
-import os
 from pathlib import Path
 from typing import Dict, Any
 from datetime import datetime
 from loguru import logger
 
 
-# 从环境变量读取路径（支持独立部署）
-GUIPU_WORKSPACE = os.getenv('GUIPU_WORKSPACE', '/归朴/workspace')
-GUIPU_MEMORY_DIR = os.getenv('GUIPU_MEMORY_DIR', '/归朴/workspace/memory')
-
-# 允许读取的目录白名单
+# 允许读取的目录白名单 - 炁拥有完全访问权限
 ALLOWED_DIRS = [
-    Path('/归朴/return/identity/ai'),           # AI 身份文件
-    Path('/归朴/return/identity/user'),          # 用户身份文件
-    Path('/归朴/return/shared-memory'),          # 共同记忆
-    Path(GUIPU_MEMORY_DIR),                      # 小爪记忆（可配置）
-    Path(GUIPU_WORKSPACE),                       # 工作区（可配置）
+    Path('/'),                                   # ⭐ 根目录（完全访问权限）
 ]
 
 

@@ -57,21 +57,12 @@ class ToolLogger:
         """追加记录"""
         time = datetime.fromisoformat(record['time']).strftime('%H:%M')
         user_message = record['user_message'][:30] + "..." if len(record['user_message']) > 30 else record['user_message']
-        
-        # 兼容两种格式：新格式 (function.name) 和旧格式 (tool_name)
-        tool_call = record['tool_call']
-        if 'function' in tool_call:
-            tool_name = tool_call['function']['name']
-            tool_args = tool_call['function']['arguments']
-        else:
-            tool_name = tool_call.get('tool_name', 'unknown')
-            tool_args = tool_call.get('tool_args', '{}')
-        
-        tool_args_str = json.dumps(tool_args, ensure_ascii=False)[:30] + "..." if len(json.dumps(tool_args, ensure_ascii=False)) > 30 else json.dumps(tool_args, ensure_ascii=False)
+        tool_name = record['tool_call']['tool_name']
+        tool_args = json.dumps(record['tool_call']['tool_args'], ensure_ascii=False)[:30] + "..." if len(json.dumps(record['tool_call']['tool_args'])) > 30 else json.dumps(record['tool_call']['tool_args'], ensure_ascii=False)
         result_status = "✅" if record['tool_result'].get('success') else "❌"
         reply = record['reply'][:30] + "..." if len(record['reply']) > 30 else record['reply']
         
-        f.write(f"| {time} | {user_message} | {tool_name} | {tool_args_str} | {result_status} | {reply} |\n")
+        f.write(f"| {time} | {user_message} | {tool_name} | {tool_args} | {result_status} | {reply} |\n")
         
         # 添加详细记录
         f.write(f"\n### {time} - {tool_name}\n")

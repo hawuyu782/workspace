@@ -1,0 +1,320 @@
+[
+  {
+    "timestamp": "2026-03-23T00:04:46.055498",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "webchat_user"
+  },
+  {
+    "timestamp": "2026-03-23T00:05:07.046938",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "webchat_user"
+  },
+  {
+    "timestamp": "2026-03-23T00:05:18.208987",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "webchat_user"
+  },
+  {
+    "timestamp": "2026-03-23T00:05:36.026209",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "webchat_user"
+  },
+  {
+    "timestamp": "2026-03-23T00:07:13.819986",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "webchat_user"
+  },
+  {
+    "timestamp": "2026-03-23T00:08:07.375395",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "webchat_user"
+  },
+  {
+    "timestamp": "2026-03-23T00:08:36.457391",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "webchat_user"
+  },
+  {
+    "timestamp": "2026-03-23T00:09:44.982138",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "webchat_user"
+  },
+  {
+    "timestamp": "2026-03-23T00:10:23.261665",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "webchat_user"
+  },
+  {
+    "timestamp": "2026-03-23T00:11:03.606794",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "webchat_user"
+  },
+  {
+    "timestamp": "2026-03-23T00:11:27.057084",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "webchat_user"
+  },
+  {
+    "timestamp": "2026-03-23T00:11:52.862397",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "webchat_user"
+  },
+  {
+    "timestamp": "2026-03-23T00:29:37.831338",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "webchat_user"
+  },
+  {
+    "timestamp": "2026-03-23T00:30:58.625979",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "webchat_user"
+  },
+  {
+    "timestamp": "2026-03-23T00:40:10.772645",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "webchat_user"
+  },
+  {
+    "timestamp": "2026-03-23T00:40:40.979206",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "webchat_user"
+  },
+  {
+    "timestamp": "2026-03-23T00:41:05.249687",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "webchat_user"
+  },
+  {
+    "timestamp": "2026-03-23T00:42:50.005627",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "webchat_user"
+  },
+  {
+    "timestamp": "2026-03-23T00:43:24.002571",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "webchat_user"
+  },
+  {
+    "timestamp": "2026-03-23T00:44:03.324535",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "webchat_user"
+  },
+  {
+    "timestamp": "2026-03-23T00:51:09.620958",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "webchat_user"
+  },
+  {
+    "timestamp": "2026-03-23T00:51:25.083230",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "webchat_user"
+  },
+  {
+    "timestamp": "2026-03-23T00:53:08.199857",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "webchat_user"
+  },
+  {
+    "timestamp": "2026-03-23T00:53:33.493468",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "webchat_user"
+  },
+  {
+    "timestamp": "2026-03-23T00:53:46.702598",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "webchat_user"
+  },
+  {
+    "timestamp": "2026-03-23T00:54:13.122342",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "webchat_user"
+  },
+  {
+    "timestamp": "2026-03-23T00:54:55.107626",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "webchat_user"
+  },
+  {
+    "timestamp": "2026-03-23T00:55:10.365489",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "webchat_user"
+  },
+  {
+    "timestamp": "2026-03-23T00:55:34.531832",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "webchat_user"
+  },
+  {
+    "timestamp": "2026-03-23T00:58:42.641612",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "webchat_user"
+  },
+  {
+    "timestamp": "2026-03-23T00:58:56.363243",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "webchat_user"
+  },
+  {
+    "timestamp": "2026-03-23T01:00:15.621352",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "webchat_user"
+  },
+  {
+    "timestamp": "2026-03-23T19:46:29.374023",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "webchat_user"
+  },
+  {
+    "timestamp": "2026-03-23T19:46:43.709309",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "webchat_user"
+  },
+  {
+    "timestamp": "2026-03-23T19:47:10.026736",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "webchat_user"
+  },
+  {
+    "timestamp": "2026-03-23T20:14:31.716748",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "webchat_user"
+  },
+  {
+    "timestamp": "2026-03-23T20:15:05.611651",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "webchat_user"
+  },
+  {
+    "timestamp": "2026-03-23T20:17:32.652347",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "webchat_user"
+  },
+  {
+    "timestamp": "2026-03-23T20:18:19.354315",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "webchat_user"
+  },
+  {
+    "timestamp": "2026-03-23T20:19:56.635043",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "webchat_user"
+  },
+  {
+    "timestamp": "2026-03-23T20:20:33.396566",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "webchat_user"
+  },
+  {
+    "timestamp": "2026-03-23T20:21:21.525901",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "webchat_user"
+  },
+  {
+    "timestamp": "2026-03-23T20:30:12.883608",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "webchat_user"
+  },
+  {
+    "timestamp": "2026-03-23T20:30:55.380391",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "webchat_user"
+  },
+  {
+    "timestamp": "2026-03-23T20:31:26.611911",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "webchat_user"
+  },
+  {
+    "timestamp": "2026-03-23T20:31:54.977204",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "webchat_user"
+  },
+  {
+    "timestamp": "2026-03-23T20:32:11.361526",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "webchat_user"
+  },
+  {
+    "timestamp": "2026-03-23T20:42:43.175385",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "webchat_user"
+  },
+  {
+    "timestamp": "2026-03-23T20:43:13.281406",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "webchat_user"
+  },
+  {
+    "timestamp": "2026-03-23T20:45:36.129693",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "webchat_user"
+  },
+  {
+    "timestamp": "2026-03-23T21:10:28.355602",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "webchat_user"
+  },
+  {
+    "timestamp": "2026-03-23T21:10:41.014064",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "webchat_user"
+  },
+  {
+    "timestamp": "2026-03-23T21:13:05.399808",
+    "channel": "webchat",
+    "intensity": "normal",
+    "user_id": "webchat_user"
+  }
+]

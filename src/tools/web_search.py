@@ -69,32 +69,49 @@ def web_search(query: str, count: int = 5, freshness: str = None) -> Dict[str, A
 
 def _execute_web_search(query: str, count: int, freshness: str) -> Dict[str, Any]:
     """
-    执行网页搜索（直接调用 Brave Search API）
+    执行网页搜索（使用 OpenClaw web_search 工具）
     
-    独立部署方案：不依赖 openclaw 命令
+    由于在归朴环境中，我们通过 subprocess 调用 openclaw 命令
+    或者直接调用 web_search API
     """
+    import subprocess
+    import json
+    
     try:
-        # 直接使用 web_search 模块（归朴内置）
-        from web_search import web_search as brave_search
+        # 构建命令
+        cmd = ['openclaw', 'web_search', '--json', f'--count={count}']
         
-        search_result = brave_search(
-            query=query,
-            count=count,
-            freshness=freshness
+        if freshness:
+            cmd.append(f'--freshness={freshness}')
+        
+        cmd.append(query)
+        
+        # 执行命令
+        process = subprocess.run(
+            cmd,
+            capture_output=True,
+            text=True,
+            timeout=30
         )
         
-        return {
-            'results': search_result.get('results', []),
-            'total': search_result.get('total', 0)
-        }
+        if process.returncode == 0:
+            # 解析 JSON 输出
+            search_result = json.loads(process.stdout)
+            return {
+                'results': search_result.get('results', []),
+                'total': search_result.get('total', 0)
+            }
+        else:
+            logger.error(f"搜索命令失败：{process.stderr}")
+            return {'results': [], 'total': 0}
     
-    except ImportError:
-        # web_search 模块不存在，使用备用方案
-        logger.warning("web_search 模块不存在，使用备用搜索方案")
+    except FileNotFoundError:
+        # openclaw 命令不存在，使用备用方案
+        logger.warning("openclaw 命令不存在，使用备用搜索方案")
         return _fallback_search(query, count)
     
-    except Exception as e:
-        logger.error(f"搜索失败：{e}")
+    except subprocess.TimeoutExpired:
+        logger.error("搜索超时")
         return {'results': [], 'total': 0}
 
 

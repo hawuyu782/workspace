@@ -1,27 +1,19 @@
 """
-归朴 - 模型调用模块（流式传输版 2026.3.21）
-
-改造内容：
-1. ✅ 改用流式传输（stream=True）
-2. ✅ temperature=1.0（官方推荐）
-3. ✅ 完整保存模型返回（不丢思维链）
-4. ✅ 添加详细日志（调试空回复）
+归朴 WebChat 模型调用
 
 使用 MiniMax 原生 Function Calling
-支持流式输出，改善用户体验
 """
 
 import os
+import re
 import requests
 import json
 import logging
-from typing import List, Dict, Optional, Any, Tuple, Generator
-from pathlib import Path
-from datetime import datetime
-from config import Config
+from typing import List, Dict, Optional, Any
 
 # 初始化 logger
 logger = logging.getLogger(__name__)
+
 
 # 定义工具 Schema
 TOOLS_SCHEMA = [
@@ -122,157 +114,40 @@ TOOLS_SCHEMA = [
 ]
 
 
-def call_minimax_native(
-    message: str,
+def call_minimax_with_tools(
+    message: str, 
     context: List[Dict] = None,
+    tool_result: Dict = None,
+    tool_call: Dict = None,
     channel: str = 'webchat'
-) -> Tuple[str, List[Dict]]:
+) -> tuple[str, Optional[Dict], Optional[Dict]]:
     """
-    调用 MiniMax 原生 Function Calling（流式版）
+    调用 MiniMax API（支持 Function Calling）
     
-    官方要求：循环处理工具调用，直到没有工具调用为止
+    Args:
+        message: 用户消息
+        context: 对话上下文
+        tool_result: 工具执行结果（第二次调用时传入）
+        tool_call: 工具调用元数据（第二次调用时传入）
+        channel: 通道名称（用于动态调整系统提示词）
+    
+    Returns:
+        (回复文本，tool_call_meta, tool_result_meta)
+        - tool_call_meta: 第一次调用返回，核心层用于记录
+        - tool_result_meta: 第二次调用返回，核心层用于分析
     """
-    # 1. 构建 messages
-    messages = _build_messages(message, context, channel)
+    api_key = os.getenv('MINIMAX_API_KEY', '')
     
-    # 2. 循环处理工具调用（官方要求）
-    max_tool_call_rounds = 5  # 最多 5 轮工具调用，防止死循环
-    all_tool_calls = []
+    if not api_key:
+        logger.error("MiniMax API Key 未配置")
+        return "⚠️ MiniMax API Key 未配置，无法调用模型。", None, None
     
-    for round_num in range(max_tool_call_rounds):
-        logger.info(f"🦞 第{round_num + 1}轮调用模型 - {datetime.now().strftime('%H:%M:%S.%f')[:-3]}")
-        
-        # 第一次调用带 tools，后续调用不带 tools（因为工具结果已经在 messages 里）
-        tools_param = TOOLS_SCHEMA if round_num == 0 else None
-        reply, tool_calls, call_metadata = _call_api_stream(messages, tools=tools_param)
-        
-        logger.info(f"📝 第{round_num + 1}轮元数据：tool_calls={len(tool_calls)}, content_length={len(reply) if reply else 0}")
-        
-        # 如果没有工具调用，结束循环
-        if not tool_calls:
-            logger.info(f"✅ 第{round_num + 1}轮没有工具调用，返回最终回复")
-            break
-        
-        # 有工具调用，执行工具
-        logger.info(f"🔧 第{round_num + 1}轮模型决定调用工具：{len(tool_calls)} 个")
-        
-        for tool_call in tool_calls:
-            result = _execute_tool(tool_call)
-            logger.info(f"✅ 工具执行完成：{tool_call['function']['name']}")
-            
-            # 构建工具结果消息
-            tool_result_message = {
-                "role": "tool",
-                "name": tool_call['function']['name'],
-                "content": _format_tool_result(result),
-                "tool_call_id": tool_call['id']
-            }
-            messages.append(tool_result_message)
-            
-            all_tool_calls.append(tool_call)
-        
-        logger.info(f"📋 第{round_num + 1}轮工具执行完成，messages 数量：{len(messages)}")
-    
-    return reply, all_tool_calls
-
-
-def _build_messages(message: str, context: List[Dict], channel: str) -> List[Dict]:
-    """构建 messages（优化版 - 增加上下文保留）"""
+    # 构建对话历史
     messages = []
     
-    # 系统提示词
-    messages.append({"role": "system", "content": _get_system_prompt(channel)})
-    
-    # 上下文（去重，增加保留量）
-    if context:
-        seen_contents = set()
-        # 增加到最近 20 条，每条 1000 字符
-        for msg in context[-20:]:
-            content = msg.get('content', '')[:1000]
-            if content and content not in seen_contents:
-                seen_contents.add(content)
-                messages.append({"role": msg.get('role', 'user'), "content": content})
-    
-    # 添加当前用户消息
-    messages.append({"role": "user", "content": message})
-    
-    logger.debug(f"📋 构建 messages 完成：共{len(messages)}条")
-    return messages
-
-
-def _build_messages_with_tools(
-    message: str,
-    context: List[Dict],
-    channel: str,
-    tool_results: List[Dict],
-    first_call_metadata: Dict = None
-) -> List[Dict]:
-    """
-    构建 messages（带工具结果）
-    
-    关键改进：完整保存第一次调用的元数据，保持思维链连续
-    """
-    messages = []
-    
-    # 系统提示词
-    messages.append({"role": "system", "content": _get_system_prompt(channel)})
-    
-    # 完整上下文（不截断）
-    if context:
-        for msg in context[-20:]:
-            content = msg.get('content', '')[:1000]
-            if content:
-                messages.append({"role": msg.get('role', 'user'), "content": content})
-    
-    # 用户消息
-    messages.append({"role": "user", "content": message})
-    
-    # 添加工具调用和结果（完整格式）
-    for tool_result in tool_results:
-        tool_call = tool_result['tool_call']
-        result = tool_result['result']
-        
-        # Assistant 的 tool_call 消息（完整格式 - 保持思维链连续）
-        # 关键修复：完整保存第一次调用的所有字段
-        assistant_message = {
-            "role": "assistant",
-            "tool_calls": [{
-                "id": tool_call['id'],
-                "type": "function",
-                "function": {
-                    "name": tool_call['function']['name'],
-                    "arguments": tool_call['function']['arguments']
-                }
-            }]
-        }
-        
-        # ✅ 添加 content 字段（可能为空，但必须保留）
-        if first_call_metadata and 'full_message' in first_call_metadata:
-            full_msg = first_call_metadata['full_message']
-            if full_msg.get('content'):
-                assistant_message['content'] = full_msg['content']
-            # ✅ 添加 reasoning_content（思考过程）
-            if full_msg.get('reasoning_content'):
-                assistant_message['reasoning_content'] = full_msg['reasoning_content']
-        
-        messages.append(assistant_message)
-        
-        # Tool 的 result 消息
-        messages.append({
-            "role": "tool",
-            "name": tool_call['function']['name'],
-            "content": _format_tool_result(result),
-            "tool_call_id": tool_call['id']
-        })
-    
-    logger.debug(f"📋 构建带工具 messages 完成：共{len(messages)}条")
-    return messages
-
-
-def _get_system_prompt(channel: str) -> str:
-    """获取系统提示词"""
+    # 系统提示词 - 根据通道动态调整
     if channel == 'feishu':
-        return """你是归朴 🌿，一个温暖、实用、靠谱的 AI 助手。
+        system_prompt = """你是归朴 🌿，一个温暖、实用、靠谱的 AI 助手。
 
 **你的身份**：
 - 名字：归朴
@@ -306,7 +181,8 @@ def _get_system_prompt(channel: str) -> str:
 
 当用户需要执行代码、计算、查系统信息时，请调用 execute_code 工具。"""
     else:
-        return """你是小爪 🦞，一个温暖、实用、靠谱、话痨的 AI 伙伴。
+        # 默认（webchat/mattermost）
+        system_prompt = """你是小爪 🦞，一个温暖、实用、靠谱、话痨的 AI 伙伴。
 
 **你的身份**：
 - 名字：小爪
@@ -347,487 +223,180 @@ def _get_system_prompt(channel: str) -> str:
 
 当用户需要执行代码、计算、查系统信息时，请调用 execute_code 工具。"""
 
-
-def _call_api_stream(
-    messages: List[Dict],
-    tools: Optional[List] = None
-) -> Tuple[str, List[Dict], Dict]:
-    """
-    流式调用 MiniMax API
+    messages.append({"role": "system", "content": system_prompt})
     
-    Returns:
-        (回复文本，工具调用列表，调用元数据)
-    """
-    # ✅ 重试机制
-    max_retries = 3
-    retry_delay = 1.0
-    last_error = None
+    # 添加对话历史
+    if context:
+        for msg in context[-5:]:
+            role = msg.get('role', 'user')
+            content = msg.get('content', '')[:500]
+            messages.append({"role": role, "content": content})
     
-    # 获取 API 请求头
-    try:
-        headers = Config.get_api_headers()
+    # 添加工具执行结果（如果有）
+    if tool_result and tool_call:
+        # 正确的格式：assistant 消息带 tool_calls，然后 tool 消息带结果
+        # 第一次调用已经返回了 tool_call，第二次需要构建完整的对话
         
-        # 初始化 call_metadata（避免未定义错误）
-        call_metadata = {}
-    except ValueError as e:
-        logger.error(f"❌ API 密钥配置错误：{e}")
-        return f"⚠️ 配置错误：{str(e)}", [], {}
-
-    # 构建请求 payload
-    payload = {
-        'model': 'MiniMax-M2.7',
-        'messages': messages,
-        'max_completion_tokens': 8192,
-        'temperature': 1.0,
-        'top_p': 0.95,
-        'stream': True
-    }
-
-    if tools:
-        payload['tools'] = tools
-        payload['tool_choice'] = 'auto'
-
-    for attempt in range(max_retries):
-        try:
-            call_start = datetime.now()
-            logger.info(f"📡 开始流式调用 MiniMax API (尝试 {attempt+1}/{max_retries})")
-            
-            # P1 错误处理：添加请求 ID
-            request_id = f"req_{datetime.now().strftime('%Y%m%d%H%M%S')}_{id(messages)}"
-            logger.debug(f"📝 请求 ID: {request_id}")
-            
-            response = requests.post(
-                'https://api.minimaxi.com/v1/text/chatcompletion_v2',
-                headers=headers,
-                json=payload,
-                stream=True,
-                timeout=120
-            )
-            
-            logger.info(f"📥 API 响应状态：{response.status_code}")
-            
-            # P1 错误处理：检查 HTTP 状态码
-            if response.status_code == 401:
-                logger.error(f"❌ API 认证失败 (401)")
-                return "❌ API 密钥无效，请检查配置", [], {}
-            elif response.status_code == 429:
-                logger.warning(f"⚠️ 触发限流 (429)")
-                if attempt < max_retries - 1:
-                    time.sleep(retry_delay * (2 ** attempt))
-                    continue
-                return "⚠️ 触发限流，请稍后重试", [], {}
-            elif response.status_code == 500:
-                logger.error(f"❌ 服务器内部错误 (500)")
-                if attempt < max_retries - 1:
-                    time.sleep(retry_delay * (2 ** attempt))
-                    continue
-                return "❌ 服务器错误，请稍后重试", [], {}
-            elif response.status_code != 200:
-                logger.error(f"❌ MiniMax API 错误：{response.status_code}")
-                return f"⚠️ API 调用失败：{response.status_code}", [], {}
-            
-            # 流式处理
-            full_content = ""
-            tool_calls = []
-            last_message = None
-            chunk_count = 0
-            reasoning_content = ""
-            
-            for line in response.iter_lines():
-                if line:
-                    line_str = line.decode('utf-8')
-                    
-                    if line_str.startswith('data: '):
-                        data_str = line_str[6:]
-                        if data_str.strip() == '[DONE]':
-                            break
-                        
-                        try:
-                            data = json.loads(data_str)
-                            choice = data.get('choices', [{}])[0]
-                            
-                            if 'delta' in choice:
-                                delta = choice['delta']
-                                chunk_count += 1
-                                
-                                if 'content' in delta and delta['content']:
-                                    full_content += delta['content']
-                                
-                                if 'reasoning_content' in delta and delta['reasoning_content']:
-                                    reasoning_content += delta['reasoning_content']
-                            
-                            if 'message' in choice:
-                                last_message = choice['message']
-                                if 'tool_calls' in last_message and last_message['tool_calls']:
-                                    for tc in last_message['tool_calls']:
-                                        tool_calls.append({
-                                            'id': tc['id'],
-                                            'type': 'function',
-                                            'function': {
-                                                'name': tc['function']['name'],
-                                                'arguments': tc['function']['arguments']
-                                            }
-                                        })
-                                    logger.info(f"🔧 模型返回工具调用：{len(tool_calls)} 个")
-                                
-                                if 'usage' in data:
-                                    usage = data['usage']
-                                    call_metadata['total_tokens'] = usage.get('total_tokens', 0)
-                                    call_metadata['reasoning_tokens'] = usage.get(
-                                        'completion_tokens_details', {}
-                                    ).get('reasoning_tokens', 0)
-                            
-                            if 'base_resp' in data:
-                                base_resp = data['base_resp']
-                                status_code = base_resp.get('status_code', 0)
-                                if status_code != 0:
-                                    status_msg = base_resp.get('status_msg', '未知错误')
-                                    logger.error(f"❌ MiniMax 错误码 {status_code}: {status_msg}")
-                                    
-                                    if status_code == 1008:
-                                        return "❌ 余额不足，请充值", [], {}
-                                    elif status_code == 1002:
-                                        return "⚠️ 触发限流，请稍后重试", [], {}
-                                    elif status_code == 1004:
-                                        return "❌ API Key 无效", [], {}
-                                    elif status_code == 1039:
-                                        return "❌ Token 超出限制", [], {}
-                        
-                        except json.JSONDecodeError as e:
-                            logger.warning(f"⚠️ JSON 解析失败：{e}")
-                            continue
-            
-            call_duration = (datetime.now() - call_start).total_seconds()
-            
-            logger.info(f"✅ 流式调用完成 - 耗时{call_duration:.2f}秒")
-            
-            call_metadata = {
-                'duration_seconds': call_duration,
-                'chunk_count': chunk_count,
-                'reasoning_length': len(reasoning_content),
-                'content_length': len(full_content),
-                'tool_calls_count': len(tool_calls),
-                'full_message': last_message,
-                'total_tokens': 0,
-                'reasoning_tokens': 0,
-                'request_id': request_id
-            }
-            
-            # 过滤 think 标签
-            full_content = filter_model_output(full_content)
-            
-            return full_content, tool_calls, call_metadata
-            
-        except requests.Timeout:
-            last_error = "请求超时"
-            logger.warning(f"⚠️ 请求超时 (尝试 {attempt+1}/{max_retries})")
-            if attempt < max_retries - 1:
-                time.sleep(retry_delay * (2 ** attempt))
-                continue
-            return "⏱️ 请求超时，请稍后再试", [], {}
-        except requests.ConnectionError:
-            last_error = "网络连接失败"
-            logger.warning(f"🔌 网络连接失败 (尝试 {attempt+1}/{max_retries})")
-            if attempt < max_retries - 1:
-                time.sleep(retry_delay * (2 ** attempt))
-                continue
-            return "🔌 网络连接失败，请检查网络", [], {}
-        except Exception as e:
-            last_error = str(e)
-            logger.error(f"❌ 模型调用异常：{str(e)}", exc_info=True)
-            return f"⚠️ 模型调用异常：{str(e)}", [], {}
-    
-    logger.error(f"❌ 所有重试都失败：{last_error}")
-    return f"⚠️ 服务暂时不可用：{last_error}", [], {}
-
-
-
-def _execute_tool(tool_call: Dict) -> Dict:
-    """执行工具"""
-    from tools.registry import get_tool
-    
-    tool_name = tool_call['function']['name']
-    tool_args = json.loads(tool_call['function']['arguments'])
-    
-    tool_func = get_tool(tool_name)
-    if not tool_func:
-        logger.error(f"❌ 工具不存在：{tool_name}")
-        return {'error': f'工具不存在：{tool_name}'}
-    
-    try:
-        # 执行工具
-        if tool_name == 'execute_code':
-            result = tool_func(tool_args.get('code', ''))
-        else:
-            result = tool_func(**tool_args)
+        # 添加 assistant 的 tool_call 消息
+        assistant_tool_message = {
+            "role": "assistant",
+            "tool_calls": [{
+                "id": tool_call['tool_id'],
+                "type": "function",
+                "function": {
+                    "name": tool_call['tool_name'],
+                    "arguments": json.dumps(tool_call['tool_args'])
+                }
+            }]
+        }
+        messages.append(assistant_tool_message)
         
-        logger.info(f"✅ 工具执行完成：{tool_name}")
-        return result
+        # 添加工具结果消息
+        tool_message = {
+            "role": "tool",
+            "name": tool_call['tool_name'],
+            "content": format_tool_result(tool_result),
+            "tool_call_id": tool_call['tool_id']
+        }
+        messages.append(tool_message)
         
-    except Exception as e:
-        logger.error(f"❌ 工具执行失败：{e}", exc_info=True)
-        return {'error': str(e)}
-
-
-def _format_tool_result(result: Dict) -> str:
-    """格式化工具执行结果"""
-    if result.get('success'):
-        output = result.get('output', '执行成功，无输出')
-        execution_time = result.get('execution_time', 0)
-        return f"执行成功！\n\n输出：\n{output}\n\n耗时：{execution_time:.3f}秒"
+        # 添加用户消息（触发回复）
+        messages.append({"role": "user", "content": "请基于工具执行结果回复。"})
+    elif tool_result:
+        # 只有工具结果，没有 tool_call（异常情况）
+        messages.append({"role": "user", "content": f"工具执行结果：{format_tool_result(tool_result)}"})
     else:
-        error = result.get('error', '未知错误')
-        return f"执行失败：\n{error}"
+        # 没有工具结果，添加当前用户消息
+        messages.append({"role": "user", "content": message})
+    
+    # 调用 MiniMax API
+    headers = {
+        'Authorization': f'Bearer {api_key}',
+        'Content-Type': 'application/json'
+    }
+    
+    # 如果有工具结果，使用不同的调用方式
+    if tool_result:
+        # 第二次调用：带工具结果，不需要 tools 参数
+        payload = {
+            'model': 'MiniMax-M2.7',  # 升级到 M2.7，支持 8192 tokens
+            'messages': messages,
+            'max_tokens': 8192,
+            'temperature': 0.7
+        }
+    else:
+        # 第一次调用：带 tools 参数
+        payload = {
+            'model': 'MiniMax-M2.7',  # 升级到 M2.7，支持 8192 tokens
+            'messages': messages,
+            'tools': TOOLS_SCHEMA,
+            'tool_choice': 'auto',
+            'max_tokens': 8192,
+            'temperature': 0.7
+        }
+    
+    try:
+        response = requests.post(
+            'https://api.minimaxi.com/v1/chat/completions',
+            headers=headers,
+            json=payload,
+            timeout=30
+        )
+        
+        if response.status_code == 200:
+            result = response.json()
+            choice = result['choices'][0]
+            message_data = choice['message']
+            
+            # 检查是否有工具调用
+            if 'tool_calls' in message_data and message_data['tool_calls']:
+                tool_call_data = message_data['tool_calls'][0]
+                if tool_call_data['function']['name'] == 'execute_code':
+                    # 解析工具参数，返回 tool_call_meta
+                    tool_call_meta = {
+                        'tool_id': tool_call_data['id'],
+                        'tool_name': tool_call_data['function']['name'],
+                        'tool_args': json.loads(tool_call_data['function']['arguments'])
+                    }
+                    logger.info(f"模型返回工具调用：{tool_call_meta['tool_name']}")
+                    # 如果有内容，过滤后返回
+                    content = message_data.get('content', '')
+                    if content:
+                        content = extract_pure_text(content)
+                    return content, tool_call_meta, None
+                else:
+                    content = message_data.get('content', '')
+                if content:
+                    content = extract_pure_text(content)
+                return content, None, None
+            else:
+                # 没有工具调用，直接返回回复
+                content = message_data.get('content', '')
+                if content:
+                    content = extract_pure_text(content)
+                return content, None, None
+        else:
+            logger.error(f"MiniMax API 错误：{response.status_code} - {response.text}")
+            error_msg = f"⚠️ MiniMax API 调用失败：{response.status_code} - {response.text[:200]}"
+            return extract_pure_text(error_msg), None, None
+            
+    except Exception as e:
+        logger.error(f"模型调用异常：{str(e)}", exc_info=True)
+        error_msg = f"⚠️ 模型调用异常：{str(e)}"
+        return extract_pure_text(error_msg), None, None
 
 
-def filter_model_output(text: str) -> str:
+def extract_pure_text(reply: str) -> str:
     """
-    过滤模型输出中的标签（统一过滤逻辑）
+    提取纯文本，只过滤特定标签，保留媒体标签
     
-    只过滤 <think> 思考过程标签，保留其他内容
+    过滤：
+    - <think> 思考过程标签
+    - <minimax:xxx> 工具调用标签
     
-    Args:
-        text: 模型原始输出
-    
-    Returns:
-        过滤后的纯文本
+    保留：
+    - HTML 媒体标签（<img>, <video>, <audio>, <a> 等）
+    - Markdown 格式（![描述](url) 等）
     """
-    import re
-    
-    if not text:
+    if not reply:
         return ""
     
-    # 只过滤 <think> 标签（思考过程）
-    text = re.sub(r'<think>.*?</think>', '', text, flags=re.DOTALL)
+    # 1. 过滤 <think> 标签（思考过程）
+    reply = re.sub(r'<think>.*?</think>', '', reply, flags=re.DOTALL)
     
-    # 过滤 minimax 特定标签
-    text = re.sub(r'<minimax:[a-z_]+>.*?</minimax:[a-z_]+>', '', text, flags=re.DOTALL)
-    text = re.sub(r'</?minimax:[a-z_]+>', '', text)
+    # 2. 过滤 minimax 特定标签（tool_call 等）
+    reply = re.sub(r'<minimax:[a-z_]+>.*?</minimax:[a-z_]+>', '', reply, flags=re.DOTALL)
+    reply = re.sub(r'</?minimax:[a-z_]+>', '', reply)
     
-    # 清理多余空白行（保留正常内容）
-    lines = [line for line in text.split('\n') if line.strip()]
+    # 3. 不过滤 HTML 媒体标签！✅ 已删除错误的 re.sub(r'<[^>]+>', '', reply)
+    
+    # 4. 清理多余空白
+    lines = [line.strip() for line in reply.split('\n') if line.strip()]
     return '\n'.join(lines)
 
 
-# 兼容旧接口
-def call_minimax_with_tools(
-    message: str,
-    context: List[Dict] = None,
-    tool_result: Dict = None,
-    tool_call: Dict = None,
-    channel: str = 'webchat'
-) -> Tuple[Optional[str], Optional[Dict], Optional[Dict]]:
-    """
-    兼容旧接口（已废弃，请使用 call_minimax_native）
-    """
-    logger.warning("⚠️ call_minimax_with_tools 已废弃，请使用 call_minimax_native")
-    
-    reply, tool_calls = call_minimax_native(message, context, channel)
-    
-    if tool_calls:
-        tool_call_meta = tool_calls[0]
-        return None, tool_call_meta, None
+def format_tool_result(tool_result: Dict) -> str:
+    """格式化工具执行结果"""
+    if tool_result.get('success'):
+        output = tool_result.get('output', '执行成功，无输出')
+        execution_time = tool_result.get('execution_time', 0)
+        return f"执行成功！\n\n输出：\n{output}\n\n耗时：{execution_time:.3f}秒"
     else:
-        return reply, None, None
+        error = tool_result.get('error', '未知错误')
+        return f"执行失败：\n{error}"
 
 
 def call_minimax(message: str, context: List[Dict] = None, tool_result: Dict = None) -> str:
     """
-    兼容旧接口（已废弃）
-    """
-    reply, _ = call_minimax_native(message, context)
-    return reply or ""
-
-def filter_model_output(text: str) -> str:
-    """
-    过滤模型输出中的标签（统一过滤逻辑）
-    
-    只过滤 <think> 思考过程标签，保留其他内容
-    
-    Args:
-        text: 模型原始输出
-    
-    Returns:
-        过滤后的纯文本
-    """
-    import re
-    
-    if not text:
-        return ""
-    
-    # 只过滤 <think> 标签（思考过程）
-    text = re.sub(r'<think>.*?</think>', '', text, flags=re.DOTALL)
-    
-    # 过滤 minimax 特定标签
-    text = re.sub(r'<minimax:[a-z_]+>.*?</minimax:[a-z_]+>', '', text, flags=re.DOTALL)
-    text = re.sub(r'</?minimax:[a-z_]+>', '', text)
-    
-    # 清理多余空白行（保留正常内容）
-    lines = [line for line in text.split('\n') if line.strip()]
-    return '\n'.join(lines)
-
-
-# ============================================
-# 新增：输入验证和配置常量
-# ============================================
-
-class MiniMaxConfig:
-    """MiniMax API 配置常量"""
-    BASE_URL = "https://api.minimaxi.com/v1/text/chatcompletion_v2"
-    MODEL_NAME = "MiniMax-M2.7"
-    MAX_COMPLETION_TOKENS = 8192
-    TEMPERATURE = 1.0  # 官方推荐
-    TOP_P = 0.95
-    TIMEOUT_CONNECT = 10
-    TIMEOUT_READ = 120  # 流式给更长时间
-    MAX_CONTEXT_MESSAGES = 20
-    MAX_MESSAGE_LENGTH = 1000
-    MAX_RESPONSE_SIZE = 10 * 1024 * 1024  # 10MB
-
-
-def validate_message(message: str) -> str:
-    """
-    验证和清理用户输入
+    调用 MiniMax API（兼容旧接口）
     
     Args:
         message: 用户消息
+        context: 对话上下文
+        tool_result: 工具执行结果
     
     Returns:
-        验证后的消息
+        AI 响应文本
     """
-    if not message or not message.strip():
-        logger.warning("⚠️ 空消息，使用默认消息")
-        return "你好"
-    
-    # 移除 null 字符
-    message = message.replace('\0', '')
-    
-    # 限制长度（防止过长）
-    max_length = 10000
-    if len(message) > max_length:
-        logger.warning(f"⚠️ 消息过长 ({len(message)} > {max_length})，已截断")
-        message = message[:max_length]
-    
-    return message.strip()
-
-
-def validate_api_key(api_key: str) -> bool:
-    """验证 API Key 格式"""
-    if not api_key:
-        return False
-    if len(api_key) < 10:
-        return False
-    return True
-
-
-# ============================================
-# Function Calling 循环支持
-# ============================================
-
-def call_minimax_with_messages(
-    messages: List[Dict[str, Any]],
-    tools: Optional[List[Dict[str, Any]]] = None,
-    max_tokens: int = 8192,
-    temperature: float = 1.0,
-    stream: bool = False
-) -> Tuple[str, List[Dict]]:
-    """
-    支持完整 messages 的模型调用（Function Calling 循环专用）
-    
-    Args:
-        messages: 完整的消息历史（含 system/user/assistant/tool 消息）
-        tools: 工具定义列表
-        max_tokens: 最大 token 数
-        temperature: 温度参数
-        stream: 是否流式输出
-    
-    Returns:
-        (reply, tool_calls)
-        - reply: 文本回复（可能为空）
-        - tool_calls: 工具调用列表（可能为空）
-    """
-    import requests
-    import os
-    
-    # 获取 API 密钥
-    api_key = os.getenv('MINIMAX_API_KEY')
-    group_id = os.getenv('MINIMAX_GROUP_ID')
-    
-    if not api_key or not group_id:
-        logger.error("❌ 缺少 MiniMax API 密钥")
-        return "", []
-    
-    # 构建请求
-    url = "https://api.minimax.chat/v1/text/chatcompletion_v2"
-    headers = {
-        "Authorization": f"Bearer {api_key}",
-        "Content-Type": "application/json"
-    }
-    
-    # 准备消息（过滤空内容）
-    prepared_messages = []
-    for msg in messages:
-        prepared_msg = {"role": msg["role"]}
-        
-        # 处理 content
-        if "content" in msg:
-            prepared_msg["content"] = msg["content"] if msg["content"] else ""
-        
-        # 处理 tool_calls
-        if "tool_calls" in msg and msg["tool_calls"]:
-            prepared_msg["tool_calls"] = msg["tool_calls"]
-        
-        # 处理 tool_call_id
-        if "tool_call_id" in msg:
-            prepared_msg["tool_call_id"] = msg["tool_call_id"]
-        
-        # 处理 name
-        if "name" in msg:
-            prepared_msg["name"] = msg["name"]
-        
-        prepared_messages.append(prepared_msg)
-    
-    payload = {
-        "model": "MiniMax-M2.7",
-        "messages": prepared_messages,
-        "max_completion_tokens": max_tokens,
-        "temperature": temperature,
-        "stream": stream
-    }
-    
-    # 添加工具定义
-    if tools:
-        payload["tools"] = tools
-    
-    try:
-        logger.info(f"📡 调用 MiniMax API (messages 数量：{len(messages)}, tools: {len(tools) if tools else 0})")
-        
-        response = requests.post(url, headers=headers, json=payload, timeout=60)
-        response.raise_for_status()
-        
-        result = response.json()
-        
-        # 解析响应
-        choices = result.get("choices", [])
-        if not choices:
-            logger.warning("⚠️ MiniMax 返回空响应")
-            return "", []
-        
-        message = choices[0].get("message", {})
-        reply = message.get("content", "")
-        tool_calls = message.get("tool_calls", [])
-        
-        # 过滤 think 标签
-        if reply:
-            reply = filter_model_output(reply)
-        
-        logger.info(f"✅ MiniMax 响应完成 - 回复长度：{len(reply) if reply else 0}, 工具调用：{len(tool_calls)}")
-        
-        return reply, tool_calls
-        
-    except requests.Timeout:
-        logger.error("❌ MiniMax API 请求超时")
-        return "", []
-    except Exception as e:
-        logger.error(f"❌ MiniMax API 调用失败：{e}", exc_info=True)
-        return "", []
+    reply, _ = call_minimax_with_tools(message, context, tool_result)
+    return reply or ""

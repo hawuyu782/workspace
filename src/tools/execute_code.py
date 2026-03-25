@@ -28,39 +28,7 @@ def execute_code(code: str, timeout: int = 30) -> Dict[str, Any]:
     logger.info(f"执行代码/命令：{code[:100]}...")
     
     # 判断是 Shell 命令还是 Python 代码
-    code_stripped = code.strip()
-    
-    # Shell 命令特征（扩展列表）
-    shell_commands = [
-        # 系统命令
-        'ipconfig', 'ifconfig', 'ip addr', 'ip ', 'ping', 'curl', 'wget',
-        'ls ', 'cd ', 'pwd', 'cat ', 'echo ', 'find ', 'grep ', 'ps ', 'kill ',
-        'top', 'htop', 'df ', 'du ', 'free', 'uname', 'whoami', 'hostname',
-        'mkdir ', 'rm ', 'cp ', 'mv ', 'touch ', 'chmod ', 'chown ',
-        'head ', 'tail ', 'wc ', 'sort ', 'uniq ', 'cut ', 'awk ', 'sed ',
-        'ssh ', 'scp ', 'rsync ', 'git ', 'docker ', 'kubectl ',
-        'python ', 'python3 ', 'pip ', 'pip3 ', 'node ', 'npm ',
-        # Shell 特有符号
-        '|', '>', '<', '>>', '<<', '&&', '||', '&', ';', '`', '$(',
-    ]
-    
-    # Python 代码特征
-    python_keywords = ['import ', 'from ', 'def ', 'class ', 'if ', 'else:', 'elif ', 'for ', 'while ', 'try:', 'except ', 'with ', 'print(', 'return ']
-    
-    # 优先判断 Python 代码（有关键字）
-    is_python = any(kw in code_stripped for kw in python_keywords)
-    
-    # 判断 Shell 命令（有 shell 特征且不是明显 Python）
-    is_shell_command = any(cmd in code_stripped for cmd in shell_commands) and not is_python
-    
-    # 如果都没有，默认当 Python 执行（向后兼容）
-    if not is_python and not is_shell_command:
-        # 额外检查：如果是简单的单行命令，可能是 shell
-        if code_stripped and not any(c in code_stripped for c in ['=', '(', ')', '{', '}']):
-            # 没有赋值、括号等 Python 特征，可能是简单 shell 命令
-            is_shell_command = True
-    
-    logger.debug(f"代码类型判断：is_python={is_python}, is_shell_command={is_shell_command}")
+    is_shell_command = any(cmd in code.strip() for cmd in ['ipconfig', 'ifconfig', 'ip addr', 'ping', 'curl', 'wget', 'ls ', 'cd ', 'pwd', 'cat ', 'echo '])
     
     if is_shell_command:
         return execute_shell_command(code, timeout)
@@ -187,15 +155,15 @@ def execute_shell_command(command: str, timeout: int = 30) -> Dict[str, Any]:
             command,
             shell=True,
             stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE
+            stderr=subprocess.PIPE,
+            text=True
         )
         
         try:
             stdout, stderr = process.communicate(timeout=timeout)
-            # 使用 utf-8 解码，遇到错误字符用？替换
-            result['output'] = stdout.decode('utf-8', errors='replace')
+            result['output'] = stdout
             if stderr:
-                result['error'] = stderr.decode('utf-8', errors='replace')
+                result['error'] = stderr
             result['success'] = (process.returncode == 0)
             
         except subprocess.TimeoutExpired:

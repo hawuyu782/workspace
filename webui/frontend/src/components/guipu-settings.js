@@ -166,12 +166,13 @@ export class GuipuSettings extends LitElement {
             
             // 系统信息
             this.systemInfo = {
-                version: '2.0.0',
-                build: '2026-03-22',
+                version: '2.2 正式版',
+                build: '2026-03-23',
                 server: '飞爪服务器 (192.168.31.204)',
                 python: '3.14',
                 uptime: '3 天 5 小时',
-                dataDir: '/归朴/return/shared-memory'
+                dataDir: '/归朴/return/shared-memory',
+                status: '✅ 生产就绪 - 稳定版本'
             }
             
         } catch (error) {
@@ -286,6 +287,11 @@ export class GuipuSettings extends LitElement {
                         <div class="info-card">
                             <div class="info-label">数据目录</div>
                             <div class="info-value" style="font-size: 11px;">${this.systemInfo?.dataDir || '-'}</div>
+                        </div>
+                        
+                        <div class="info-card" style="grid-column: span 2;">
+                            <div class="info-label">状态</div>
+                            <div class="info-value" style="color: #10b981; font-weight: bold;">${this.systemInfo?.status || '-'}</div>
                         </div>
                     </div>
                 </div>

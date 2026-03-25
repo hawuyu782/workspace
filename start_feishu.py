@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """
 归朴 - 飞书通道启动脚本（参考官方指南重写版）
+
+修复记录 (2026-03-19)：
+- 删除消息去重机制（小云决定）
+- 修复通道耦合问题
 """
 
 import sys
@@ -86,17 +90,6 @@ def send_text_message(chat_id: str, text: str, receive_id_type: str = "open_id")
 def handle_message(data: P2ImMessageReceiveV1):
     """处理接收到的消息（官方示例方式）"""
     
-    # 提取 message_id 用于去重
-    event_data = getattr(data, 'event', None)
-    message_id = ""
-    if event_data and hasattr(event_data, 'message') and event_data.message:
-        message_id = getattr(event_data.message, 'message_id', '') or ""
-    
-    # 去重检查
-    if message_id and is_duplicate(message_id):
-        logger.info(f"跳过重复消息：{message_id}")
-        return
-    
     logger.info(f"===== 收到飞书消息 =====")
     
     try:
@@ -138,32 +131,17 @@ def handle_message(data: P2ImMessageReceiveV1):
         global core
         if sender_open_id:
             try:
-                # 初始化归朴核心单例（只初始化一次）
+                # 初始化归朴核心单例（只初始化一次）- 传入 channel='feishu'
                 if core is None:
                     from webchat_core import WebChatCore
-                    core = WebChatCore(user_id='feishu_xiaoyun')
-                    logger.info("归朴核心已初始化")
+                    core = WebChatCore(user_id='feishu_xiaoyun', channel='feishu')
+                    logger.info("归朴核心已初始化（飞书通道）")
                 
                 # 处理消息（带上会话历史）
                 result = core.process_message(message=content, context=None)
                 reply = result.get('reply', f'🦞 归朴收到：{content}')
                 
-                # 空回复保护
-                if not reply or len(reply.strip()) < 5:
-                    reply = "🦞 我收到你的消息了，但思考过程出了点问题～让我再试试！"
-                
-                # 过滤 <think> 标签和 tool_call 标签
-                import re
-                # 过滤 <think> 标签
-                reply = re.sub(r'<think>.*?</think>', '', reply, flags=re.DOTALL)
-                # 过滤 <minimax:tool_call> 标签
-                reply = re.sub(r'<minimax:tool_call>.*?</minimax:tool_call>', '', reply, flags=re.DOTALL)
-                # 过滤单独的 tool_call 标签
-                reply = re.sub(r'</?minimax:[a-z_]+>', '', reply)
-                lines = [line.strip() for line in reply.split(chr(10)) if line.strip()]
-                reply = chr(10).join(lines)
-                reply = reply.strip()
-                
+                # 核心层已经过滤了标签，这里直接发送
                 # 发送回复
                 send_text_message(sender_open_id, reply, receive_id_type="open_id")
                 logger.info(f"已回复：{reply[:100]}...")
