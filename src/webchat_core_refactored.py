@@ -182,15 +182,15 @@ class WebChatCore:
                 # ⭐ 关键修复：如果模型只调用工具而没有回复，使用工具结果生成回复
                 if not reply and tool_result:
                     # 生成总结性回复
-                    if tool_result.get('success'):
-                        output = tool_result.get('output', ''
-                        exec_time = tool_result.get('execution_time', 0)
+                    if tool_result.get("success"):
+                        output = tool_result.get("output", "")
+                        exec_time = tool_result.get("execution_time", 0)
                         if output:
                             final_reply = f"✅ 工具执行成功：\n\n{output}\n\n（耗时：{exec_time:.4f}秒）"
                         else:
                             final_reply = f"✅ {tool_call_meta['tool_name']} 执行完成"
                     else:
-                        error = tool_result.get('error', '未知错误')
+                        error = tool_result.get("error", "未知错误")
                         final_reply = f"❌ 工具执行失败：{error}"
                     
                     logger.info(f"✅ 使用工具结果生成回复：{len(final_reply)} 字符")
