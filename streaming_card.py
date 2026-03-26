@@ -48,7 +48,7 @@ class FeishuStreamingSession:
         
         # 流式配置
         self.frequency_ms = 1000  # 更新频率（毫秒）- 1 秒
-        self.step_size = 10  # 每次更新的字符数 - 10 个字符
+        self.step_size = 15  # 每次更新的字符数 - 15 个字符（1 秒 15 字符）
         
         # 流式更新序列号（用于 CardKit API）
         self.sequence = 0  # 每次更新前递增
