@@ -216,7 +216,7 @@ def handle_message(data: P2ImMessageReceiveV1):
                             logger.error(f"❌ 更新流式卡片失败：{err}")
                         time.sleep(0.05)  # 50ms 延迟
                     
-                    success, err = session.close(reply)
+                    success, err = session.close()
                     if not success:
                         logger.error(f"❌ 关闭流式会话失败：{err}")
                     logger.info(f"✅ 流式回复完成")
