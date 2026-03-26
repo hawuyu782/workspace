@@ -120,9 +120,11 @@ class FeishuStreamingSession:
         
         # 构建流式卡片内容（JSON 2.0 格式）
         card_content = {
+            "schema": "2.0",  # ⭐ 必须声明 JSON 2.0
             "config": {
                 "wide_screen_mode": True,
                 "enable_forward": True,
+                "update_multi": True,  # ⭐ 流式模式必须为 true
                 "streaming_mode": True,  # ⭐ 关键：启用流式模式
                 "streaming_config": {
                     "print_frequency_ms": {"default": self.frequency_ms},  # 更新频率（毫秒）
