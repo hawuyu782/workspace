@@ -207,14 +207,14 @@ def handle_message(data: P2ImMessageReceiveV1):
                     
                     # 流式更新（打字机效果）- 同步方式
                     logger.info(f"✅ 开始流式输出：{len(reply)} 字符")
-                    chunk_size = 15  # 1 秒 15 字符（50ms * 15 字符 = 约 1 秒）
+                    chunk_size = 12  # 1 秒 12 字符
                     for i in range(0, len(reply), chunk_size):
                         chunk = reply[i:i+chunk_size]
                         # 更新卡片内容（官方方式）
                         success, err = session.update(chunk)
                         if not success:
                             logger.error(f"❌ 更新流式卡片失败：{err}")
-                        time.sleep(0.067)  # 67ms 延迟（1 秒/15 字符）
+                        time.sleep(0.083)  # 83ms 延迟（1 秒/12 字符）
                     
                     success, err = session.close(reply)
                     if not success:
