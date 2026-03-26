@@ -217,10 +217,10 @@ class FeishuStreamingSession:
         if not self.message_id or self.closed:
             return False, Exception("流式会话未启动或已关闭")
         
-        # 合并文本
+        # 累积文本（调用方传入增量，我们负责累积）
         merged_text = self.current_text + text
         if not merged_text or merged_text == self.current_text:
-            return True, None
+            return True, None  # 没有新内容，跳过
         
         # 获取 access_token
         access_token, err = self._get_access_token()
@@ -271,6 +271,8 @@ class FeishuStreamingSession:
         """
         关闭流式会话（调用 CardKit API 关闭流式模式）
         
+        文档：https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/cardkit-v1/card/settings
+        
         Args:
             final_text: 最终文本内容
         
@@ -286,12 +288,23 @@ class FeishuStreamingSession:
             if not success:
                 return False, err
         
+        # 递增序列号（CardKit API 要求严格递增）
+        self.sequence += 1
+        
         # 调用 CardKit API 关闭流式模式
+        # URL: PATCH /cards/{card_id}/settings
         url = f"https://open.feishu.cn/open-apis/cardkit/v1/cards/{self.card_id}/settings"
-        settings_content = {
+        
+        # 请求体（官方格式）：settings 是 JSON 字符串
+        settings_payload = {
             "config": {
                 "streaming_mode": False  # 关闭流式模式
             }
+        }
+        
+        update_content = {
+            "settings": json.dumps(settings_payload, ensure_ascii=False),  # ⭐ JSON 字符串
+            "sequence": self.sequence  # ⭐ 必需：严格递增的序列号
         }
         
         # 获取 access_token
@@ -305,13 +318,22 @@ class FeishuStreamingSession:
         }
         
         try:
-            logger.debug(f"POST: {url}")
-            response = requests.post(url, json=settings_content, headers=headers)
+            logger.debug(f"PATCH: {url}")
+            logger.debug(f"Request body: {json.dumps(update_content, ensure_ascii=False)[:300]}...")
+            # ⭐ 使用 PATCH 方法（官方要求）
+            response = requests.patch(url, json=update_content, headers=headers)
             logger.debug(f"Response status: {response.status_code}")
+            logger.debug(f"Response body: {response.text[:500]}")
             response.raise_for_status()
+            result = response.json()
+            
+            if result.get("code", 0) != 0:
+                error = Exception(f"failed to close streaming card: {result.get('msg', 'unknown error')}")
+                logger.error(f"❌ 关闭流式卡片失败：{error}")
+                return False, error
             
             self.closed = True
-            logger.info(f"✅ 流式会话已关闭：{self.message_id}")
+            logger.info(f"✅ 流式会话已关闭：{self.message_id} (sequence={self.sequence})")
             return True, None
         except Exception as e:
             logger.error(f"❌ 关闭流式会话异常：{e}")
