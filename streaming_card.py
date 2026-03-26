@@ -276,7 +276,7 @@ class FeishuStreamingSession:
         文档：https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/cardkit-v1/card/settings
         
         Args:
-            final_text: 最终文本内容
+            final_text: 最终文本内容（如果提供，会在关闭前移除"正在思考"前缀）
         
         Returns:
             Tuple[bool, Optional[Exception]]: (success, error)
@@ -285,10 +285,28 @@ class FeishuStreamingSession:
             return False, Exception("流式会话未启动")
         
         if final_text:
-            # 最后一次更新
-            success, err = self.update(final_text)
-            if not success:
+            # 移除"正在思考"前缀，只保留实际回复
+            clean_text = final_text.replace("🦞 正在思考中...", "")
+            # 最后一次更新（使用干净的内容）
+            self.sequence += 1
+            url = f"https://open.feishu.cn/open-apis/cardkit/v1/cards/{self.card_id}/elements/markdown_1/content"
+            update_content = {
+                "content": clean_text,
+                "sequence": self.sequence
+            }
+            access_token, err = self._get_access_token()
+            if err:
                 return False, err
+            headers = {
+                "Authorization": f"Bearer {access_token}",
+                "Content-Type": "application/json; charset=utf-8"
+            }
+            try:
+                response = requests.put(url, json=update_content, headers=headers)
+                response.raise_for_status()
+                self.current_text = clean_text
+            except Exception as e:
+                logger.error(f"❌ 最后一次更新失败：{e}")
         
         # 递增序列号（CardKit API 要求严格递增）
         self.sequence += 1
