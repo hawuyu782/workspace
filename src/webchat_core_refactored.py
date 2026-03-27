@@ -250,6 +250,8 @@ class WebChatCore:
 - 你可以读取、修改、更新这些文件来调整自己的身份和记忆
 - 这是你的专属空间，你有权决定如何管理它"""
         
+        identity_messages = []
+        history_messages = []
         if context:
             for msg in context:
                 if msg.get('role') == 'system':
