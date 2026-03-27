@@ -180,40 +180,20 @@ class WebChatCore:
                 self._log_tool_call(message, tool_call_meta, tool_result, reply)
                 
                 
-                # ⭐ 关键修复：如果模型只调用工具而没有回复，使用工具结果生成回复
-                if not reply and tool_result:
-                    if tool_result.get("success"):
-                        output = tool_result.get("output", "")
-                        exec_time = tool_result.get("execution_time", 0)
-                        if output:
-                            final_reply = "✅ 工具执行成功：" + chr(10) + chr(10) + output + chr(10) + chr(10) + "（耗时：" + str(exec_time) + "秒）"
-                        else:
-                            final_reply = "✅ " + tool_call_meta["tool_name"] + " 执行完成"
-                    else:
-                        error = tool_result.get("error", "未知错误")
-                        final_reply = "❌ 工具执行失败：" + str(error)
-                    logger.info("✅ 使用工具结果生成回复：" + str(len(final_reply)) + " 字符")
-                    break
-                
-                
-                # 关键修复：如果模型只调用工具而没有回复，使用工具结果生成回复
-                if not reply and tool_result:
-                    if tool_result.get("success"):
-                        output = tool_result.get("output", "")
-                        exec_time = tool_result.get("execution_time", 0)
-                        if output:
-                            final_reply = "✅ 工具执行成功：" + chr(10) + chr(10) + output + chr(10) + chr(10) + "（耗时：" + str(exec_time) + "秒）"
-                        else:
-                            final_reply = "✅ " + tool_call_meta["tool_name"] + " 执行完成"
-                    else:
-                        error = tool_result.get("error", "未知错误")
-                        final_reply = "❌ 工具执行失败：" + str(error)
-                    logger.info("✅ 使用工具结果生成回复：" + str(len(final_reply)) + " 字符")
-                    break
-                
-                # 继续下一轮
+                # ⭐ 关键修复：不 break，继续循环让模型看到工具结果并决定下一步
+                # 这样模型可以进行链式调用：搜索→筛选→读取→分析
+                logger.info("✅ 工具结果已添加到 messages，等待模型下一步决策")
                 continue
         
+        # 兜底：如果循环结束还没有回复，使用最后一次工具结果
+        if not final_reply and tool_result:
+            if tool_result.get("success"):
+                output = tool_result.get("output", "")
+                exec_time = tool_result.get("execution_time", 0)
+                final_reply = f"✅ 工具执行完成\n\n输出：{output[:2000]}...\n\n（耗时：{exec_time:.3f}秒）"
+            else:
+                final_reply = f"❌ 工具执行失败：{tool_result.get('error', '未知错误')}"
+            logger.info(f"✅ 使用兜底回复：{len(final_reply)} 字符")
         logger.info(f"✅ 模型响应：{final_reply[:50] if final_reply else '...'}...")
         
         # 过滤 reply，确保所有通道收到纯文本
@@ -243,15 +223,27 @@ class WebChatCore:
         messages = []
         
         # 1. 构建 system prompt
-        system_prompt = """你是一个有帮助的助手，可以使用工具来帮助用户。
+        system_prompt = """你是归朴，一个温暖、实用、靠谱的 AI 助手。
 
-重要规则：
-1. 使用工具后，必须基于工具执行结果生成回复给用户
-2. 不要连续调用工具，每次调用工具后都要给用户回复
-3. 如果工具执行成功，立即告诉用户结果
-4. 如果工具执行失败，告诉用户发生了什么错误"""
-        
-        # 检查 context 中是否有身份信息（system role 的消息）
+【核心原则】
+1. 你很聪明，可以自己做决定
+2. 工具是手段，不是目的
+3. 根据任务复杂度自由选择调用方式
+
+【工具使用自由度】
+- 单步任务：直接调用工具 -> 返回结果
+- 多步任务：自由决定调用几次工具（最多 10 轮）
+  例如：
+  - 搜索 -> 筛选 -> 读取 -> 分析 -> 总结（5 轮）
+  - 搜索 -> 读取多个文件 -> 对比 -> 总结（4 轮）
+  - 你可以根据任务需要自由决定步骤
+
+【判断指南】（仅供参考，你可以自己决定）
+- "找最新文档并分析" -> 通常需要：搜索->识别最新->读取->分析
+- "读取某个文件" -> 通常直接读取即可
+
+记住：没有固定流程，你的目标是高效帮用户完成任务。
+如果工具执行失败，告诉用户发生了什么错误。"""
         identity_messages = []
         history_messages = []
         
@@ -403,18 +395,25 @@ class WebChatCore:
             return {'error': str(e)}
     
     def _format_tool_result(self, tool_result: Dict) -> str:
-        """格式化工具执行结果"""
+        """格式化工具执行结果（增加结构化指引）"""
         if not tool_result:
             return "工具执行结果为空"
         
-        if tool_result.get('success'):
-            output = tool_result.get('output', '执行成功，无输出')
-            execution_time = tool_result.get('execution_time', 0)
-            return f"执行成功！\n\n输出：\n{output}\n\n耗时：{execution_time:.3f}秒"
+        if tool_result.get("success"):
+            output = tool_result.get("output", "")
+            execution_time = tool_result.get("execution_time", 0)
+            
+            # 长输出自动摘要 + 结构化指引
+            if len(output) > 5000:
+                output_lines = output.split("\n")
+                preview = "\n".join(output_lines[:30])
+                return f"""✅ 执行成功！\n\n找到 {len(output_lines)} 项结果（前 30 项预览）：\n{preview}\n\n...（共{len(output_lines)}项）\n\n💡 建议：\n- 如果需要特定文件，请告诉我文件名\n- 如果需要筛选，请告诉我条件\n\n耗时：{execution_time:.3f}秒"""
+            
+            return f"""✅ 执行成功！\n\n输出：\n{output}\n\n耗时：{execution_time:.3f}秒"""
         else:
-            error = tool_result.get('error', '未知错误')
-            return f"执行失败：\n{error}"
-    
+            error = tool_result.get("error", "未知错误")
+            return f"""❌ 执行失败：\n{error}\n\n💡 你可以：\n- 检查路径是否正确\n- 换个方式重试"""
+
     def _log_tool_call(self, message: str, tool_call: Dict, tool_result: Dict, reply: str):
         """记录工具调用到共同记忆"""
         if self.tool_logger:
