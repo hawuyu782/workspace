@@ -119,7 +119,7 @@ class WebChatCore:
         messages = self._build_messages_for_fc(message, context)
         
         # 2. Function Calling 循环
-        max_iterations = 10  # 最多 10 轮，给模型更多机会生成回复
+        max_iterations = 20  # 最多 20 轮，完全相信模型的能力
         iteration = 0
         final_reply = ""
         tool_call_meta = None
@@ -232,7 +232,7 @@ class WebChatCore:
 
 【工具使用自由度】
 - 单步任务：直接调用工具 -> 返回结果
-- 多步任务：自由决定调用几次工具（最多 10 轮）
+- 多步任务：自由决定调用几次工具（最多 20 轮）
   例如：
   - 搜索 -> 筛选 -> 读取 -> 分析 -> 总结（5 轮）
   - 搜索 -> 读取多个文件 -> 对比 -> 总结（4 轮）
