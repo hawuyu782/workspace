@@ -3,8 +3,8 @@ auto:
   hot_topics: []
   last_interaction: null
   total_conversations: 0
-heartbeat: {beat_count: 2, last_beat: '2026-03-27T22:28:24.000882', last_change_reason: 关系深化：深度谈心,
-  last_change_time: '2026-03-27T18:46:14.569039', rhythm: hourly, strength: weak,
+heartbeat: {beat_count: 1, last_beat: '2026-03-28T07:19:17.204086', last_change_reason: 关系深化：深度谈心,
+  last_change_time: '2026-03-28T07:19:17.204086', rhythm: hourly, strength: weak,
   trend: rising}
 manual:
   contracts: []
