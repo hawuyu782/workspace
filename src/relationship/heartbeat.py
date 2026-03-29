@@ -19,6 +19,8 @@ from pathlib import Path
 from typing import Optional, Dict, Any, List
 import yaml
 from loguru import logger
+from .trust import TrustManager
+from .memory_check import MemoryCheckManager
 
 
 # ===== 常量定义 =====
@@ -329,6 +331,16 @@ class HeartbeatManager:
         # 记录心跳日志
         self._log_heartbeat(beat_record)
 
+        # 每日信任检查（第一次心跳时）
+        trust_report = self._check_trust_daily()
+        if trust_report:
+            logger.info(trust_report)
+
+        # 每日记忆检查（第一次心跳时）
+        memory_prompts = self._check_memory_daily()
+        for prompt in memory_prompts:
+            logger.info(prompt)
+
         # 触发相应动作
         actions = self._trigger_actions(
             old_strength if strength_changed else new_strength,
@@ -579,6 +591,34 @@ class HeartbeatManager:
 
         logger.info(f"生成心跳报告：{len(history)} 次跳动，{len(changes)} 次变化")
         return report
+
+    def _check_trust_daily(self) -> str:
+        """
+        每日信任检查
+        
+        Returns:
+            信任检查报告（如果已检查过则返回空字符串）
+        """
+        try:
+            trust_manager = TrustManager()
+            return trust_manager.check_and_log()
+        except Exception as e:
+            logger.error(f"信任检查失败：{e}")
+            return ""
+
+    def _check_memory_daily(self) -> list:
+        """
+        每日记忆检查
+        
+        Returns:
+            提示列表（最多 2 条）
+        """
+        try:
+            memory_manager = MemoryCheckManager()
+            return memory_manager.check_and_log()
+        except Exception as e:
+            logger.error(f"记忆检查失败：{e}")
+            return []
 
 
 # ===== 后台心跳任务 =====

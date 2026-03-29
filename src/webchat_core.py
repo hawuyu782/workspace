@@ -163,7 +163,7 @@ class WebChatCore:
             # 执行工具
             tool_result = self._execute_tool(
                 tool_call_meta['tool_name'],
-                tool_call_meta['tool_args']['code']
+                tool_call_meta['tool_args']
             )
             
             # 4. 第二次调用模型（带工具结果）
@@ -197,13 +197,13 @@ class WebChatCore:
             'tool_result': tool_result
         }
     
-    def _execute_tool(self, tool_name: str, tool_input: str) -> Optional[Dict]:
+    def _execute_tool(self, tool_name: str, tool_args: Dict) -> Optional[Dict]:
         """
         执行工具
         
         Args:
             tool_name: 工具名称
-            tool_input: 工具输入（代码或命令）
+            tool_args: 工具参数字典（支持不同工具的不同参数）
         
         Returns:
             工具执行结果
@@ -217,7 +217,7 @@ class WebChatCore:
         
         try:
             # 执行工具
-            result = tool_func(tool_input)
+            result = tool_func(**tool_args)
             
             logger.info(f"工具执行完成：{tool_name}")
             return result
