@@ -8,6 +8,7 @@
 """
 
 from typing import Optional, Dict, Any, List, Callable
+from .feishu_multimodal import FeishuMultimodalMixin
 from dataclasses import dataclass
 from datetime import datetime
 from loguru import logger
@@ -39,7 +40,7 @@ class Message:
     attachments: Optional[List[Dict]] = None
 
 
-class FeishuChannel:
+class FeishuChannel(FeishuMultimodalMixin):
     """
     飞书通道适配器
     

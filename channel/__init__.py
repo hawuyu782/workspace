@@ -65,3 +65,4 @@ __all__ = [
     "WebChatChannel",  # ⭐ 新增
     "create_channel",
 ]
+from .feishu_multimodal import FeishuMultimodalMixin
