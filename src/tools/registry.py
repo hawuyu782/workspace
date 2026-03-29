@@ -86,6 +86,7 @@ def init_tools():
     from tools.read_file import read_file, list_directory
     from tools.write_file import write_file, create_backup
     from tools.web_search import web_search, search_news, search_code
+    from tools.multimodal import register_multimodal_tools
     
     # 注册代码执行工具
     register_tool(
@@ -123,6 +124,7 @@ def init_tools():
         trust_threshold=0
     )
     
+    register_multimodal_tools()
     logger.info(f"工具注册完成，共 {len(tools_registry)} 个工具")
 
 
