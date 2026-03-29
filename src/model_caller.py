@@ -110,9 +110,41 @@ TOOLS_SCHEMA = [
                 "required": ["query"]
             }
         }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "speech_generate",
+            "description": "语音合成（Speech 2.8）- 将文本转换为语音，支持多种音色和情绪",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "text": {"type": "string", "description": "要合成的文本"},
+                    "voice_id": {"type": "string", "description": "音色 ID", "default": "female-chengshu"},
+                    "emotion": {"type": "string", "description": "情绪", "default": "calm"},
+                    "output_filename": {"type": "string", "description": "输出文件名", "default": None}
+                },
+                "required": ["text"]
+            }
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "image_generate",
+            "description": "图片生成（Image 01）- 根据文本描述生成图片，支持多种比例和画风",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "prompt": {"type": "string", "description": "图片描述"},
+                    "aspect_ratio": {"type": "string", "description": "宽高比", "default": "16:9"},
+                    "n": {"type": "integer", "description": "生成数量", "default": 1}
+                },
+                "required": ["prompt"]
+            }
+        }
     }
 ]
-
 
 def call_minimax_with_tools(
     message: str, 
