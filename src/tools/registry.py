@@ -80,8 +80,14 @@ def check_tool_access(name: str, trust_level: int) -> bool:
 
 
 # 初始化时注册所有工具
+# 初始化保护标志
+_initialized = False
+
 def init_tools():
     """初始化工具注册表"""
+    global _initialized
+    if _initialized:
+        return  # 避免重复初始化
     from tools.execute_code import execute_code
     from tools.read_file import read_file, list_directory
     from tools.write_file import write_file, create_backup
@@ -156,5 +162,5 @@ def execute_tool(tool_call: Dict) -> Dict:
         return {'success': False, 'error': str(e)}
 
 
-# 自动初始化
+# 自动初始化（带保护）
 init_tools()

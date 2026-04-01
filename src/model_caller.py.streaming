@@ -1,0 +1,213 @@
+"""
+归朴 WebChat 模型调用 - 流式版
+
+使用 MiniMax 流式 API + 重试机制
+"""
+
+import os
+import re
+import requests
+import json
+import logging
+import time
+from typing import List, Dict, Optional, Any, Generator
+
+# 初始化 logger
+logger = logging.getLogger(__name__)
+
+# 流式配置
+STREAM_BASE_URL = "https://api.minimaxi.com/v1/chat/completions"
+STREAM_TIMEOUT = 120  # 120 秒超时
+MAX_RETRIES = 3
+RETRY_DELAY = 2  # 指数退避基数
+
+# 定义工具 Schema
+TOOLS_SCHEMA = [
+    {
+        "type": "function",
+        "function": {
+            "name": "execute_code",
+            "description": "执行 Python 代码或 Shell 命令",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "code": {
+                        "type": "string",
+                        "description": "要执行的 Python 代码或 Shell 命令"
+                    }
+                },
+                "required": ["code"]
+            }
+        }
+    }
+]
+
+
+def parse_sse_line(line: str) -> Optional[Dict]:
+    """解析 SSE 流式行"""
+    if not line.startswith("data: "):
+        return None
+    data = line[6:]
+    if data == "[DONE]":
+        return {"done": True}
+    try:
+        return json.loads(data)
+    except json.JSONDecodeError:
+        logger.warning(f"SSE 解析失败：{data[:100]}")
+        return None
+
+
+def extract_pure_text(reply: str) -> str:
+    """提取纯文本"""
+    if not reply:
+        return ""
+    reply = re.sub(r"<think>.*?</think>", "", reply, flags=re.DOTALL)
+    reply = re.sub(r"<minimax:[a-z_]+>.*?</minimax:[a-z_]+>", "", reply, flags=re.DOTALL)
+    reply = re.sub(r"</?minimax:[a-z_]+>", "", reply)
+    lines = [line.strip() for line in reply.split("\n") if line.strip()]
+    return "\n".join(lines)
+
+
+def format_tool_result(tool_result: Dict) -> str:
+    """格式化工具执行结果"""
+    if tool_result.get("success"):
+        output = tool_result.get("output", "执行成功，无输出")
+        execution_time = tool_result.get("execution_time", 0)
+        return f"执行成功！\n\n输出：\n{output}\n\n耗时：{execution_time:.3f}秒"
+    else:
+        error = tool_result.get("error", "未知错误")
+        return f"执行失败：\n{error}"
+
+
+def call_minimax_streaming(
+    message: str,
+    context: List[Dict] = None,
+    tool_result: Dict = None,
+    tool_call: Dict = None,
+    channel: str = "webchat"
+) -> Generator[str, None, None]:
+    """
+    流式调用 MiniMax API
+    
+    Yields:
+        流式文本片段
+    """
+    api_key = os.getenv("MINIMAX_API_KEY")
+    if not api_key:
+        logger.error("MiniMax API Key 未配置")
+        yield "⚠️ MiniMax API Key 未配置，无法调用模型。"
+        return
+    
+    messages = []
+    
+    system_prompt = "你是归朴，一个温暖、实用、靠谱的 AI 助手。你有 execute_code 工具可用。"
+    messages.append({"role": "system", "content": system_prompt})
+    
+    if context:
+        for msg in context[-20:]:
+            role = msg.get("role", "user")
+            content_msg = msg.get("content", "")[:1000]
+            messages.append({"role": role, "content": content_msg})
+    
+    messages.append({"role": "user", "content": message})
+    
+    headers = {
+        "Authorization": f"Bearer {api_key}",
+        "Content-Type": "application/json"
+    }
+    
+    payload = {
+        "model": "MiniMax-M2.7",
+        "messages": messages,
+        "stream": True,
+        "max_tokens": 8192,
+        "temperature": 0.7
+    }
+    
+    for attempt in range(MAX_RETRIES):
+        try:
+            logger.info(f"流式调用 MiniMax API（第{attempt+1}次尝试）")
+            
+            response = requests.post(
+                STREAM_BASE_URL,
+                headers=headers,
+                json=payload,
+                stream=True,
+                timeout=STREAM_TIMEOUT
+            )
+            
+            response.raise_for_status()
+            
+            for line in response.iter_lines():
+                if line:
+                    try:
+                        line_str = line.decode("utf-8")
+                    except UnicodeDecodeError:
+                        continue
+                    
+                    chunk = parse_sse_line(line_str)
+                    if not chunk:
+                        continue
+                    
+                    if chunk.get("done"):
+                        break
+                    
+                    choices = chunk.get("choices", [])
+                    if not choices:
+                        continue
+                    
+                    delta = choices[0].get("delta", {})
+                    content_delta = delta.get("content", "")
+                    if content_delta:
+                        yield content_delta
+            
+            logger.info("流式调用完成")
+            return
+            
+        except requests.exceptions.Timeout:
+            logger.warning(f"第{attempt+1}次超时，重试中...")
+            if attempt == MAX_RETRIES - 1:
+                yield "⚠️ 模型响应超时，请稍后再试"
+                return
+            time.sleep(RETRY_DELAY ** (attempt + 1))
+            
+        except requests.exceptions.ChunkedEncodingError:
+            logger.warning(f"第{attempt+1}次连接中断，重试中...")
+            if attempt == MAX_RETRIES - 1:
+                yield "⚠️ 网络连接不稳定，请稍后再试"
+                return
+            time.sleep(RETRY_DELAY ** (attempt + 1))
+            
+        except Exception as e:
+            logger.error(f"流式调用异常：{str(e)}", exc_info=True)
+            if attempt == MAX_RETRIES - 1:
+                yield f"⚠️ 模型调用异常：{str(e)}"
+                return
+            time.sleep(RETRY_DELAY ** (attempt + 1))
+    
+    yield "⚠️ 模型调用失败，已达到最大重试次数"
+
+
+def call_minimax_with_tools(
+    message: str,
+    context: List[Dict] = None,
+    tool_result: Dict = None,
+    tool_call: Dict = None,
+    channel: str = "webchat"
+) -> tuple[str, Optional[Dict], Optional[Dict]]:
+    """
+    调用 MiniMax API（兼容旧接口，内部使用流式）
+    """
+    full_content = ""
+    for chunk in call_minimax_streaming(message, context, tool_result, tool_call, channel):
+        full_content += chunk
+    
+    return full_content, None, None
+
+
+def call_minimax(message: str, context: List[Dict] = None, tool_result: Dict = None) -> str:
+    """
+    调用 MiniMax API（兼容旧接口）
+    """
+    reply, _, _ = call_minimax_with_tools(message, context, tool_result)
+    return reply or ""
