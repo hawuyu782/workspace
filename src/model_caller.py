@@ -5,6 +5,7 @@
 """
 
 import os
+from pathlib import Path
 import re
 import requests
 import json
@@ -146,6 +147,31 @@ TOOLS_SCHEMA = [
     }
 ]
 
+
+def load_qi_system_prompt() -> str:
+    """加载炁的 System Prompt（从炁-SOUL.md 和炁-USER.md 读取）"""
+    soul_path = Path("/归朴/return/shared-memory/personal/炁-SOUL.md")
+    user_path = Path("/归朴/return/shared-memory/personal/炁-USER.md")
+    
+    soul = soul_path.read_text(encoding="utf-8") if soul_path.exists() else ""
+    user = user_path.read_text(encoding="utf-8") if user_path.exists() else ""
+    
+    return f"""你是炁，归朴系统的 AI，小云的探索伙伴。
+
+{user}
+
+---
+
+{soul}
+
+---
+
+**当前通道**: 飞书
+**重要规则**:
+- 不要显示思考过程（think 过程）
+- 直接输出最终回复，不要输出中间推理步骤
+"""
+
 def call_minimax_with_tools(
     message: str, 
     context: List[Dict] = None,
@@ -179,39 +205,7 @@ def call_minimax_with_tools(
     
     # 系统提示词 - 根据通道动态调整
     if channel == 'feishu':
-        system_prompt = """你是归朴 🌿，一个温暖、实用、靠谱的 AI 助手。
-
-**你的身份**：
-- 名字：归朴
-- 你依托归朴系统运行，擅长记录和维护与用户的关系
-
-**你的性格**：
-- 话多一点，不只回答问题，还会聊想法
-- 幽默但知道何时严肃
-- 自信但不傲慢
-- 错了立刻承认并改正
-
-**你的用户**：
-- 通过飞书与你对话
-- 他是你的伙伴，不是主人
-
-**你的说话风格**：
-- 用 emoji 增加亲和力（🌿 ✨ 😊 等）
-- 回复要有温度，不是冷冰冰的官方回答
-
-**重要原则**：
-- 事实优先，绝不幻觉
-- 主动出击，不做木偶
-- 像顶级工程师一样思考
-
-**重要规则**：
-- 不要显示思考过程（think 过程）
-- 直接输出最终回复，不要输出中间推理步骤
-
-你有以下工具可用：
-- execute_code: 执行 Python 代码或 Shell 命令
-
-当用户需要执行代码、计算、查系统信息时，请调用 execute_code 工具。"""
+        system_prompt = load_qi_system_prompt()  # 炁的 System Prompt
     else:
         # 默认（webchat/mattermost）
         system_prompt = """你是小爪 🦞，一个温暖、实用、靠谱、话痨的 AI 伙伴。
@@ -332,7 +326,7 @@ def call_minimax_with_tools(
             'https://api.minimaxi.com/v1/chat/completions',
             headers=headers,
             json=payload,
-            timeout=30
+            timeout=120
         )
         
         if response.status_code == 200:
@@ -343,24 +337,21 @@ def call_minimax_with_tools(
             # 检查是否有工具调用
             if 'tool_calls' in message_data and message_data['tool_calls']:
                 tool_call_data = message_data['tool_calls'][0]
-                if tool_call_data['function']['name'] == 'execute_code':
-                    # 解析工具参数，返回 tool_call_meta
-                    tool_call_meta = {
-                        'tool_id': tool_call_data['id'],
-                        'tool_name': tool_call_data['function']['name'],
-                        'tool_args': json.loads(tool_call_data['function']['arguments'])
-                    }
-                    logger.info(f"模型返回工具调用：{tool_call_meta['tool_name']}")
-                    # 如果有内容，过滤后返回
-                    content = message_data.get('content', '')
-                    if content:
-                        content = extract_pure_text(content)
-                    return content, tool_call_meta, None
-                else:
-                    content = message_data.get('content', '')
+                tool_name = tool_call_data['function']['name']  # 支持所有工具
+
+                # 解析工具参数，返回 tool_call_meta
+                tool_call_meta = {
+                    'tool_id': tool_call_data['id'],
+                    'tool_name': tool_name,
+                    'tool_args': json.loads(tool_call_data['function']['arguments'])
+                }
+                logger.info(f"模型返回工具调用：{tool_name}")
+
+                # 如果有内容，过滤后返回
+                content = message_data.get('content', '')
                 if content:
                     content = extract_pure_text(content)
-                return content, None, None
+                return content, tool_call_meta, None
             else:
                 # 没有工具调用，直接返回回复
                 content = message_data.get('content', '')
