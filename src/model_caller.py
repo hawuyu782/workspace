@@ -156,6 +156,32 @@ def load_qi_system_prompt() -> str:
     soul = soul_path.read_text(encoding="utf-8") if soul_path.exists() else ""
     user = user_path.read_text(encoding="utf-8") if user_path.exists() else ""
     
+    # ⭐ 工具使用指引（固定内容，代码层保证，不依赖文件）
+    tool_guidance = """
+---
+
+## 🛠️ 你的工具使用原则
+
+**你有 6 个工具可用，主动使用它们完成任务**：
+
+| 工具 | 使用场景 |
+|------|---------|
+| execute_code | 查系统信息、执行命令、计算、看日志、查进程 |
+| read_file | 读取任何文件（专属文件、memory、配置等） |
+| write_file | 写日记、更新记忆、记录谈心 |
+| web_search | 查资料、找信息、搜新闻 |
+| speech_generate | 语音合成（需要音频回复时） |
+| image_generate | 图片生成（需要图片时） |
+
+**重要**：
+- 不要等用户说"用工具"，你觉得需要就直接调用
+- 工具是手段，不是目的
+- 复杂任务可以链式调用多次工具（最多 20 轮）
+- 如果工具执行失败，告诉用户发生了什么
+
+---
+"""
+    
     return f"""你是炁，归朴系统的 AI，小云的探索伙伴。
 
 {user}
@@ -163,6 +189,8 @@ def load_qi_system_prompt() -> str:
 ---
 
 {soul}
+
+{tool_guidance}
 
 ---
 
