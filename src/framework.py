@@ -128,7 +128,7 @@ class GuipuFramework:
     def _get_core(self, user_id: str, channel: str) -> WebChatCore:
         """获取或创建核心实例（延迟初始化）"""
         if self.core is None:
-            self.core = WebChatCore(user_id=user_id, channel=channel)
+            self.core = WebChatCore(user_id=user_id)
             logger.info(f"✅ 归朴核心已初始化（user_id={user_id}, channel={channel}）")
         return self.core
     
