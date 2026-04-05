@@ -18,6 +18,7 @@ from enum import Enum
 from pathlib import Path
 from typing import Optional, Dict, Any, List
 import yaml
+import time
 from loguru import logger
 from .trust import TrustManager
 from .memory_check import MemoryCheckManager
@@ -104,6 +105,7 @@ class HeartbeatManager:
 
         self._ensure_dirs_exist()
         self._load_relationship()
+        self._load_heartbeat_state()
 
     def _ensure_dirs_exist(self):
         """确保目录存在"""
@@ -123,8 +125,53 @@ class HeartbeatManager:
         except Exception as e:
             logger.error(f"加载关系档案失败：{e}")
 
+    def _load_heartbeat_state(self):
+        """
+        从关系档案恢复心跳状态
+        
+        确保心跳状态连续，不是每次都重新初始化
+        """
+        if not self.relationship_config_path.exists():
+            return
+        
+        try:
+            # 关系数据应该已经加载了
+            if "heartbeat" not in self.relationship_data:
+                logger.debug("关系档案中没有心跳状态，使用默认值")
+                return
+            
+            hb = self.relationship_data["heartbeat"]
+            
+            # 恢复心跳状态
+            last_beat_str = hb.get("last_beat")
+            last_beat = datetime.fromisoformat(last_beat_str) if last_beat_str else datetime.now()
+            
+            strength_str = hb.get("strength", "normal")
+            strength = HeartbeatStrength(strength_str) if strength_str in [s.value for s in HeartbeatStrength] else HeartbeatStrength.NORMAL
+            
+            rhythm_str = hb.get("rhythm", "hourly")
+            rhythm = HeartbeatRhythm(rhythm_str) if rhythm_str in [r.value for r in HeartbeatRhythm] else HeartbeatRhythm.HOURLY
+            
+            trend_str = hb.get("trend", "stable")
+            trend = HeartbeatTrend(trend_str) if trend_str in [t.value for t in HeartbeatTrend] else HeartbeatTrend.STABLE
+            
+            self.state = HeartbeatState(
+                last_beat=last_beat,
+                strength=strength,
+                rhythm=rhythm,
+                trend=trend,
+                last_change_reason=hb.get("last_change_reason", ""),
+                last_change_time=datetime.fromisoformat(hb["last_change_time"]) if hb.get("last_change_time") else None,
+                beat_count=hb.get("beat_count", 0),
+                history=[],
+            )
+            logger.info(f"心跳状态已恢复：strength={strength.value}, beat_count={self.state.beat_count}")
+        except Exception as e:
+            logger.error(f"恢复心跳状态失败：{e}")
+            # 恢复失败不影响继续运行，使用默认状态
+
     def _save_heartbeat_state(self):
-        """保存心跳状态到关系档案"""
+        """保存心跳状态到关系档案（带重试机制）"""
         if not self.state:
             return
 
@@ -145,24 +192,33 @@ class HeartbeatManager:
         )
         hb["beat_count"] = self.state.beat_count
 
-        # 原子性保存：先写入临时文件，再原子替换
-        try:
-            temp_path = self.relationship_config_path.with_suffix(".tmp")
-            with open(temp_path, "w", encoding="utf-8") as f:
-                yaml.dump(
-                    self.relationship_data, f, allow_unicode=True, default_flow_style=None
-                )
-            # 原子替换
-            temp_path.replace(self.relationship_config_path)
-            logger.debug("心跳状态已保存")
-        except Exception as e:
-            logger.error(f"保存心跳状态失败：{e}")
-            # 清理临时文件（如果存在）
-            if temp_path.exists():
-                try:
-                    temp_path.unlink()
-                except:
-                    pass
+        # 原子性保存：先写入临时文件，再原子替换（带重试机制）
+        max_retries = 3
+        temp_path = None
+        for attempt in range(max_retries):
+            try:
+                temp_path = self.relationship_config_path.with_suffix(".tmp")
+                with open(temp_path, "w", encoding="utf-8") as f:
+                    yaml.dump(
+                        self.relationship_data, f, allow_unicode=True, default_flow_style=None
+                    )
+                # 原子替换
+                temp_path.replace(self.relationship_config_path)
+                logger.debug("心跳状态已保存")
+                return  # 成功，直接返回
+            except Exception as e:
+                logger.error(f"保存心跳状态失败（第{attempt+1}/{max_retries}次）：{e}")
+                if attempt < max_retries - 1:
+                    time.sleep(1)  # 等 1 秒再试
+                else:
+                    # 失败告警
+                    logger.error("💔 心跳状态保存失败，已重试 3 次，需要人工干预！")
+        # 清理临时文件（如果存在）
+        if temp_path and temp_path.exists():
+            try:
+                temp_path.unlink()
+            except:
+                pass
 
     def calculate_strength(self) -> HeartbeatStrength:
         """
@@ -259,6 +315,9 @@ class HeartbeatManager:
         Returns:
             心跳结果
         """
+        # 每次心跳前重新加载关系数据，确保用最新数据
+        self._load_relationship()
+        
         if not self.state:
             # 初始化心跳状态
             self.state = HeartbeatState(
@@ -510,6 +569,31 @@ class HeartbeatManager:
                 f"| {beat_record['time'][11:19]} | {beat_record['strength']} | "
                 + f"{beat_record['trend']} | {changed_mark} | {beat_record['reason'][:30]} |\n"
             )
+        
+        # 清理 30 天前的旧日志
+        self._cleanup_old_logs(days=30)
+
+    def _cleanup_old_logs(self, days: int = 30):
+        """
+        清理指定天数前的日志文件
+
+        Args:
+            days: 保留天数，默认 30 天
+        """
+        cutoff = datetime.now() - timedelta(days=days)
+        cleaned_count = 0
+        for log_file in self.heartbeat_log_dir.glob("*.md"):
+            try:
+                # 从文件名解析日期（格式：YYYY-MM-DD.md）
+                file_date = datetime.strptime(log_file.stem, "%Y-%m-%d")
+                if file_date < cutoff:
+                    log_file.unlink()
+                    cleaned_count += 1
+                    logger.info(f"清理旧心跳日志：{log_file.name}")
+            except ValueError:
+                pass  # 文件名格式不对，跳过
+        if cleaned_count > 0:
+            logger.info(f"共清理{cleaned_count}个旧心跳日志文件")
 
     def get_state(self) -> Optional[Dict[str, Any]]:
         """

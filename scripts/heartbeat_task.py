@@ -80,7 +80,7 @@ def heartbeat_task():
         result = heartbeat_manager.beat(force=False)
         
         logger.info(f"心跳跳动完成")
-        logger.info(f"当前强度：{result.get('current_strength', 'unknown')}")
+        logger.info(f"当前强度：{result.get('strength', 'unknown')}")
         logger.info(f"强度变化：{result.get('strength_changed', False)}")
         
         # 处理触发动作
