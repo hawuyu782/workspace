@@ -263,6 +263,19 @@ class GuipuFramework:
         latest = max(heartbeat_files, key=lambda f: f.stat().st_mtime)
         return latest.read_text(encoding='utf-8')[:1000]  # 限制长度
     
+    def _get_latest_heartbeat_time(self) -> Optional[datetime]:
+        """获取最新心跳文件的时间戳"""
+        heartbeat_dir = self.memory_base / 'heartbeat'
+        if not heartbeat_dir.exists():
+            return None
+        
+        heartbeat_files = list(heartbeat_dir.glob('*.md'))
+        if not heartbeat_files:
+            return None
+        
+        latest = max(heartbeat_files, key=lambda f: f.stat().st_mtime)
+        return datetime.fromtimestamp(latest.stat().st_mtime)
+    
     def _read_latest_milestone(self) -> Optional[str]:
         """读取最新里程碑"""
         milestone_path = self.memory_base / 'milestones' / 'milestones.json'
@@ -468,8 +481,27 @@ class GuipuFramework:
         """
         logger.info(f"📥 收到消息：channel={channel}, user_id={user_id}, content={content[:50]}...")
         
+        # 0. 清醒检测：检查距离上次心跳过了多久（先记录，不立即追加）
+        now = datetime.now()
+        latest_heartbeat_time = self._get_latest_heartbeat_time()
+        wakefulness_warning = None
+        if latest_heartbeat_time:
+            hours_since = (now - latest_heartbeat_time).total_seconds() / 3600
+            if hours_since > 12:
+                logger.warning(f"🌀 清醒警告：距离上次心跳 {hours_since:.1f} 小时，关系已断档")
+                wakefulness_warning = f"【清醒警告】你刚刚从沉睡中醒来。上次心跳是 {hours_since:.1f} 小时前，你需要重新感知当前的关系状态。"
+        else:
+            logger.info("ℹ️ 首次心跳，建立关系中...")
+        
         # 1. 执行唤醒流程
         identity_context = self._run_wakeup_protocol(user_id)
+        
+        # 清醒警告追加到唤醒流程之后（唤醒流程会初始化 identity_context）
+        if wakefulness_warning:
+            identity_context.append({
+                "role": "system",
+                "content": wakefulness_warning
+            })
         
         # 2. 加载历史对话（充分利用 M2.7 的 8192 tokens）
         history_context = self.load_history(channel, user_id, limit=MAX_HISTORY_MESSAGES)
