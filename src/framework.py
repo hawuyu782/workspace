@@ -17,7 +17,7 @@ import json
 from loguru import logger
 
 # 导入归朴核心模块（无状态版本）
-from webchat_core_refactored import WebChatCore
+from webchat_core import WebChatCore
 from relationship.heartbeat import HeartbeatManager, HeartbeatStrength
 from relationship.milestone import MilestoneManager, MilestoneType
 from relationship.growth import GrowthManager, ReportType
