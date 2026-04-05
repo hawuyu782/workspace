@@ -10,6 +10,7 @@
 4. 充分利用模型能力（MiniMax-M2.7 支持 8192 tokens）
 """
 
+import sys
 from pathlib import Path
 from datetime import datetime, timedelta
 from typing import Dict, List, Optional, Any
@@ -17,7 +18,8 @@ import json
 from loguru import logger
 
 # 导入归朴核心模块（无状态版本）
-from webchat_core import WebChatCore
+sys.path.insert(0, str(Path(__file__).parent.parent))
+from webchat_core import WebChatCore  # 根目录模块
 from relationship.heartbeat import HeartbeatManager, HeartbeatStrength
 from relationship.milestone import MilestoneManager, MilestoneType
 from relationship.growth import GrowthManager, ReportType
