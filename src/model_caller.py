@@ -231,7 +231,8 @@ def call_minimax_with_tools(
     # 构建对话历史
     messages = []
     
-    # 合并 context 中的所有 system message 为一个（MiniMax API 只允许一个 system message）
+    # MiniMax API 不支持 "system" role！
+    # 将所有 system 内容合并，作为第一条 user 消息（带特殊标识）
     if context:
         system_contents = []
         other_messages = []
@@ -241,11 +242,12 @@ def call_minimax_with_tools(
             else:
                 other_messages.append(msg)
         
-        # 合并所有 system message 内容为一个
+        # 合并所有 system message 内容，放在第一条 user 消息里
         if system_contents:
             merged_system = "\n\n---\n\n".join(system_contents)
-            messages.append({"role": "system", "content": merged_system})
-            logger.info(f"✅ 合并了 {len(system_contents)} 个 system message 为一个")
+            # 作为第一条 user 消息，告诉模型这是它的身份
+            messages.append({"role": "user", "content": f"[系统提示 - 这是你的身份设定，请记住]\n\n{merged_system}\n\n[系统提示结束]"})
+            logger.info(f"✅ 合并了 {len(system_contents)} 个 system message，转换为 user role")
         
         # 添加其他消息（user/assistant）
         messages.extend(other_messages[-5:])  # 只保留最近 5 条非 system 消息
