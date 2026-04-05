@@ -106,6 +106,9 @@ class WebChatCore:
         # 5. 保存对话到 shared-memory
         self._save_conversation(message, response_text)
         
+        # 更新最后互动时间
+        self._update_last_interaction()
+        
         return {
             'reply': response_text,
             'timestamp': datetime.now().isoformat(),
@@ -446,3 +449,42 @@ class WebChatCore:
         # ConversationManager 没有 get_history 方法，使用 get_recent_messages
         # 返回空列表作为临时方案
         return []
+
+    def _update_last_interaction(self):
+        """
+        更新最后互动时间到 relationship.yaml
+        
+        这会让心跳系统能准确计算互动频率
+        """
+        try:
+            from pathlib import Path
+            import yaml
+            
+            relationship_path = Path("/归朴/return/config/relationship.yaml")
+            if not relationship_path.exists():
+                logger.warning(f"关系档案不存在：{relationship_path}")
+                return
+            
+            # 加载关系档案
+            with open(relationship_path, "r", encoding="utf-8") as f:
+                relationship_data = yaml.safe_load(f)
+            
+            # 更新互动时间
+            if "auto" not in relationship_data:
+                relationship_data["auto"] = {}
+            
+            relationship_data["auto"]["last_interaction"] = datetime.now().isoformat()
+            
+            # 增加对话计数
+            current_count = relationship_data["auto"].get("total_conversations", 0)
+            relationship_data["auto"]["total_conversations"] = current_count + 1
+            
+            # 原子性保存
+            temp_path = relationship_path.with_suffix(".tmp")
+            with open(temp_path, "w", encoding="utf-8") as f:
+                yaml.dump(relationship_data, f, allow_unicode=True, default_flow_style=None)
+            temp_path.replace(relationship_path)
+            
+            logger.info(f"互动时间已更新：{relationship_data['auto']['last_interaction']}")
+        except Exception as e:
+            logger.error(f"更新互动时间失败：{e}")
