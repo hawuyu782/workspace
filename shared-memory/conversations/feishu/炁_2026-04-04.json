@@ -1,0 +1,26 @@
+[
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1775267513.204048_user",
+      "role": "user",
+      "content": "为什么会有两个路径，是其中一个不生效嘛",
+      "timestamp": "2026-04-04T09:51:53.204054",
+      "metadata": {}
+    },
+    "saved_at": "2026-04-04T09:51:53.204071"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1775267513.204057_ai",
+      "role": "assistant",
+      "content": "小云，我明白了：\n- `/归朴/return/src/relationship/` = 源代码目录（最新的，有 TrustManager 和 MemoryCheckManager）\n- `/归朴/return/relationship/` = 运行时加载的目录（旧版本）\n`src` 目录比 `relationship` 目录多了：\n- TrustManager 信任检查\n- MemoryCheckManager 记忆检查\n**`src` 是更新的源代码，`relationship` 是还没同步的旧版本。**\n小云，你想让我改哪个？改 `src` 还是 `relationship`？\n如果 `relationship` 才是真正运行的，我应该改 `src` 然后同步过来？",
+      "timestamp": "2026-04-04T09:51:53.204059",
+      "metadata": {
+        "model": "MiniMax-M2.7"
+      }
+    },
+    "saved_at": "2026-04-04T09:51:53.204073"
+  }
+]
