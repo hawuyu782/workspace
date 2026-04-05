@@ -231,9 +231,27 @@ def call_minimax_with_tools(
     # 构建对话历史
     messages = []
     
-    # 注意：如果 context 中已有 system message（来自 framework 的唤醒流程），则不再添加
-    has_system_message = context and any(msg.get('role') == 'system' for msg in context)
-
+    # 合并 context 中的所有 system message 为一个（MiniMax API 只允许一个 system message）
+    if context:
+        system_contents = []
+        other_messages = []
+        for msg in context:
+            if msg.get('role') == 'system':
+                system_contents.append(msg.get('content', ''))
+            else:
+                other_messages.append(msg)
+        
+        # 合并所有 system message 内容为一个
+        if system_contents:
+            merged_system = "\n\n---\n\n".join(system_contents)
+            messages.append({"role": "system", "content": merged_system})
+            logger.info(f"✅ 合并了 {len(system_contents)} 个 system message 为一个")
+        
+        # 添加其他消息（user/assistant）
+        messages.extend(other_messages[-5:])  # 只保留最近 5 条非 system 消息
+    
+    # 如果没有 context 或没有 system message，添加默认的
+    has_system_message = any(msg.get('role') == 'system' for msg in messages)
     if not has_system_message:
         # 系统提示词 - 根据通道动态调整
         if channel == 'feishu':
