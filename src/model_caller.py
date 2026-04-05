@@ -449,5 +449,5 @@ def call_minimax(message: str, context: List[Dict] = None, tool_result: Dict = N
     Returns:
         AI 响应文本
     """
-    reply, _ = call_minimax_with_tools(message, context, tool_result)
+    reply, _, _ = call_minimax_with_tools(message, context, tool_result)
     return reply or ""
