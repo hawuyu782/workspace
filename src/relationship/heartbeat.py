@@ -40,6 +40,17 @@ class HeartbeatStrength(Enum):
     NORMAL = "normal"  # 正常 - 日常状态
     WEAK = "weak"  # 弱 - 需要关注
     CRITICAL = "critical"  # 危急 - 需要立即修复
+    
+    @property
+    def level(self) -> int:
+        """获取强度级别（数字越大越强）"""
+        level_map = {
+            "strong": 4,
+            "normal": 3,
+            "weak": 2,
+            "critical": 1
+        }
+        return level_map.get(self.value, 0)
 
 
 class HeartbeatRhythm(Enum):
@@ -434,6 +445,13 @@ class HeartbeatManager:
         """
         分析心跳变化原因
 
+        基于多维度分析：
+        - 互动频率变化
+        - 谈心深度
+        - 信任度/默契度
+        - 里程碑
+        - 未解决冲突
+
         Args:
             old: 原强度
             new: 新强度
@@ -441,26 +459,49 @@ class HeartbeatManager:
         Returns:
             原因描述
         """
-        if new.value > old.value:
+        if new.level > old.level:
             # 强度上升
             reasons = []
 
-            # 检查最近谈心
+            # 1. 检查最近谈心
             h2h_dir = self.memory_dir / "heart-to-heart"
             if h2h_dir.exists():
                 recent_h2h = len(list(h2h_dir.glob("*.md")))
                 if recent_h2h > 0:
-                    reasons.append("深度谈心")
+                    reasons.append(f"深度谈心（{recent_h2h}次）")
 
-            # 检查里程碑
+            # 2. 检查里程碑
             milestones = self.relationship_data.get("manual", {}).get("milestones", [])
             if milestones and len(milestones) > 0:
-                reasons.append("关系里程碑")
+                reasons.append(f"关系里程碑（{len(milestones)}个）")
 
-            return "关系深化：" + "、".join(reasons) if reasons else "互动增加"
+            # 3. 检查信任度/默契度
+            growth = self.relationship_data.get("manual", {}).get("growth", {})
+            trust_level = growth.get("trust_level", "medium")
+            rapport_level = growth.get("rapport_level", "medium")
+            if trust_level == "high" or rapport_level == "high":
+                reasons.append("信任度提升")
 
-        else:
+            # 4. 检查互动频率
+            last_interaction = self.relationship_data.get("auto", {}).get(
+                "last_interaction"
+            )
+            if last_interaction:
+                try:
+                    last_dt = datetime.fromisoformat(last_interaction)
+                    hours = (datetime.now() - last_dt).total_seconds() / 3600
+                    if hours < 24:
+                        reasons.append("最近 24 小时有互动")
+                except ValueError:
+                    pass
+
+            return "关系深化：" + "、".join(reasons) if reasons else "互动频率增加"
+
+        elif new.level < old.level:
             # 强度下降
+            reasons = []
+
+            # 1. 检查互动时间
             last_interaction = self.relationship_data.get("auto", {}).get(
                 "last_interaction"
             )
@@ -468,14 +509,42 @@ class HeartbeatManager:
                 try:
                     last_dt = datetime.fromisoformat(last_interaction)
                     days = (datetime.now() - last_dt).days
+                    hours = (datetime.now() - last_dt).total_seconds() / 3600
+                    
                     if days > 7:
-                        return f"长时间未互动（{days}天）"
+                        reasons.append(f"超过 7 天未互动")
                     elif days > 3:
-                        return f"互动减少（{days}天）"
+                        reasons.append(f"超过 3 天未互动")
+                    elif hours > 72:
+                        reasons.append(f"互动间隔较长（{int(hours)}小时）")
                 except ValueError:
                     pass
+            else:
+                # last_interaction 为 null，使用默认值 168 小时
+                reasons.append("互动记录缺失")
 
-            return "关系需要关注"
+            # 2. 检查信任度/默契度
+            growth = self.relationship_data.get("manual", {}).get("growth", {})
+            trust_level = growth.get("trust_level", "medium")
+            if trust_level == "low":
+                reasons.append("信任度较低")
+
+            # 3. 检查是否有谈心
+            h2h_dir = self.memory_dir / "heart-to-heart"
+            if h2h_dir.exists():
+                recent_h2h = len(list(h2h_dir.glob("*.md")))
+                if recent_h2h == 0:
+                    reasons.append("近期无深度谈心")
+
+            # 组合原因
+            if reasons:
+                return "互动减少：" + "、".join(reasons)
+            else:
+                return "关系活跃度下降"
+        
+        else:
+            # 强度不变
+            return "关系状态稳定"
 
     def _trigger_actions(
         self, old: HeartbeatStrength, new: HeartbeatStrength, changed: bool
