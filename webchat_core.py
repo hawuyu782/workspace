@@ -24,7 +24,7 @@ from loguru import logger
 class WebChatCore:
     """WebChat 归朴核心"""
     
-    def __init__(self, user_id: str = 'default_user'):
+    def __init__(self, user_id: str = 'default_user', channel: str = 'webchat'):
         """
         初始化 WebChat 核心
         
@@ -32,6 +32,7 @@ class WebChatCore:
             user_id: 用户 ID
         """
         self.user_id = user_id
+        self.channel = channel  # 通道名称
         self.memory_base = GUIPU_BASE / 'shared-memory'
         self.config_base = GUIPU_BASE / 'config'
         
@@ -99,7 +100,7 @@ class WebChatCore:
         
         # 4. 调用模型（带上工具结果）
         from model_caller import call_minimax
-        response_text = call_minimax(message, context, tool_result)
+        response_text = call_minimax(message, context, tool_result, channel=self.channel)
         
         logger.info(f"模型响应：{response_text[:50]}...")
         

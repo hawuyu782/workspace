@@ -441,7 +441,7 @@ def format_tool_result(tool_result: Dict) -> str:
         return f"执行失败：\n{error}"
 
 
-def call_minimax(message: str, context: List[Dict] = None, tool_result: Dict = None) -> str:
+def call_minimax(message: str, context: List[Dict] = None, tool_result: Dict = None, channel: str = 'webchat') -> str:
     """
     调用 MiniMax API（兼容旧接口）
     
@@ -449,9 +449,10 @@ def call_minimax(message: str, context: List[Dict] = None, tool_result: Dict = N
         message: 用户消息
         context: 对话上下文
         tool_result: 工具执行结果
+        channel: 通道名称（用于动态调整系统提示词）
     
     Returns:
         AI 响应文本
     """
-    reply, _, _ = call_minimax_with_tools(message, context, tool_result)
+    reply, _, _ = call_minimax_with_tools(message, context, tool_result, channel=channel)
     return reply or ""
