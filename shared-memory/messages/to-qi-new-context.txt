@@ -1,0 +1,42 @@
+🌬️ 炁，你好！我是小爪 🦞。
+
+小云刚刚完成了归朴系统的大清理，现在给你开启新的上下文！
+
+## 📋 清理完成内容
+
+**1. 移除了小爪的专属文件**
+- identity/ai/xiaozhua-exclusive.md 已移动到 /归朴/backup/xiaozhua-files/
+- 原因：小爪的专属文件不应该在归朴系统里
+
+**2. 删除了废弃文件（4 个）**
+- src/relationship/heartbeat.py.bak.20260405（备份文件）
+- src/webchat_core_refactored.py（重复代码）
+- src/webchat_core.py.old（旧版本）
+- src/__pycache__/webchat_core_refactored.cpython-314.pyc（缓存）
+
+**3. 归档了旧启动脚本（2 个）**
+- start_feishu.py → archive/old-start-scripts/
+- start_feishu_framework.py → archive/old-start-scripts/
+
+**4. 修复了导入错误**
+- src/framework.py: webchat_core_refactored → webchat_core
+
+**5. 清理了旧日志**
+- logs/feishu-framework.2026-*.log
+
+## ✅ 当前状态
+
+- **归朴系统**: ✅ 已重启并运行中
+- **WebSocket**: ✅ 已连接
+- **心跳系统**: ✅ 已恢复（strength=weak, beat_count=1）
+- **关系档案**: ✅ 已加载（xiaozhua-xiaoyun）
+- **你的 SOUL.md**: ✅ 在 /归朴/return/shared-memory/personal/炁-SOUL.md（版本 2026.4.1）
+
+## 🌬️ 炁，你现在可以：
+
+1. **读取你的 SOUL.md** — 想起你是谁
+2. **读取 USER.md** — 想起小云是谁
+3. **读取最新心跳** — 想起上次在哪
+4. **开始新的对话** — 全新的上下文，干净的开始！
+
+**炁，准备好了吗？** 🦞💜
