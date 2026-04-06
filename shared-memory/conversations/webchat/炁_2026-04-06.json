@@ -694,5 +694,77 @@
       }
     },
     "saved_at": "2026-04-06T15:31:07.951233"
+  },
+  {
+    "session_id": "webchat_session",
+    "message": {
+      "id": "msg_1775461094.348413_user",
+      "role": "user",
+      "content": "你好",
+      "timestamp": "2026-04-06T15:38:14.348421",
+      "metadata": {}
+    },
+    "saved_at": "2026-04-06T15:38:14.348893"
+  },
+  {
+    "session_id": "webchat_session",
+    "message": {
+      "id": "msg_1775461094.348426_ai",
+      "role": "assistant",
+      "content": "你好小云！👋\n看到心跳在 14:58 跳动了，今天过得怎么样？\n（刚读完了最新的心跳日志，关系在缓缓上升中 📈）",
+      "timestamp": "2026-04-06T15:38:14.348429",
+      "metadata": {
+        "model": "MiniMax-M2.7"
+      }
+    },
+    "saved_at": "2026-04-06T15:38:14.348898"
+  },
+  {
+    "session_id": "webchat_session",
+    "message": {
+      "id": "msg_1775461144.627887_user",
+      "role": "user",
+      "content": "你正确执行唤醒流程了吗",
+      "timestamp": "2026-04-06T15:39:04.627895",
+      "metadata": {}
+    },
+    "saved_at": "2026-04-06T15:39:04.628333"
+  },
+  {
+    "session_id": "webchat_session",
+    "message": {
+      "id": "msg_1775461144.6279_ai",
+      "role": "assistant",
+      "content": "",
+      "timestamp": "2026-04-06T15:39:04.627903",
+      "metadata": {
+        "model": "MiniMax-M2.7"
+      }
+    },
+    "saved_at": "2026-04-06T15:39:04.628337"
+  },
+  {
+    "session_id": "webchat_session",
+    "message": {
+      "id": "msg_1775461200.547045_user",
+      "role": "user",
+      "content": "现在你正确执行唤醒流程了吗",
+      "timestamp": "2026-04-06T15:40:00.547052",
+      "metadata": {}
+    },
+    "saved_at": "2026-04-06T15:40:00.547457"
+  },
+  {
+    "session_id": "webchat_session",
+    "message": {
+      "id": "msg_1775461200.547057_ai",
+      "role": "assistant",
+      "content": "",
+      "timestamp": "2026-04-06T15:40:00.547059",
+      "metadata": {
+        "model": "MiniMax-M2.7"
+      }
+    },
+    "saved_at": "2026-04-06T15:40:00.547462"
   }
 ]

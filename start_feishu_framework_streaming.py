@@ -201,9 +201,6 @@ def handle_message(data: P2ImMessageReceiveV1):
                     )
                     reply = result.get('reply', '')
                     
-                    # 空回复保护
-                    if not reply or not reply.strip():
-                        reply = "🦞 我在呢！有什么可以帮你的吗？"
                     
                     # 流式更新（打字机效果）- 同步方式
                     logger.info(f"✅ 开始流式输出：{len(reply)} 字符")
