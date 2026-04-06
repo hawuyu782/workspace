@@ -1,23 +1,23 @@
 """
-归朴 WebChat 模型调用 - SDK 版本
+归朴 WebChat 模型调用 - Anthropic SDK 版本
 
-使用 OpenAI SDK 调用 MiniMax API（OpenAI 兼容格式）
-支持 Function Calling
+使用 Anthropic SDK 调用 MiniMax API（官方推荐）
+支持 Function Calling 和 Thinking
 """
 
 import os
 import json
 import logging
-from typing import List, Dict, Optional, Any, Tuple
+from typing import List, Dict, Optional, Tuple
 from pathlib import Path
 
-# 尝试导入 OpenAI SDK
+# 尝试导入 Anthropic SDK
 try:
-    from openai import OpenAI
-    OPENAI_AVAILABLE = True
+    from anthropic import Anthropic
+    ANTHROPIC_AVAILABLE = True
 except ImportError:
-    OPENAI_AVAILABLE = False
-    logging.error("openai 未安装，请运行: pip install openai")
+    ANTHROPIC_AVAILABLE = False
+    logging.error("anthropic 未安装，请运行: pip install anthropic")
 
 from src.config import SOUL_FILE, USER_FILE
 
@@ -25,112 +25,89 @@ from src.config import SOUL_FILE, USER_FILE
 logger = logging.getLogger(__name__)
 
 
-# 定义工具 Schema
+# 定义工具 Schema（Anthropic 格式）
 TOOLS_SCHEMA = [
     {
-        "type": "function",
-        "function": {
-            "name": "execute_code",
-            "description": "执行 Python 代码或 Shell 命令。用于计算、数据处理、系统命令、查进程、看日志等任务。",
-            "parameters": {
-                "type": "object",
-                "properties": {
-                    "code": {
-                        "type": "string",
-                        "description": "要执行的 Python 代码或 Shell 命令。例如：'print(2+2)' 或 'ip addr'"
-                    }
-                },
-                "required": ["code"]
-            }
+        "name": "execute_code",
+        "description": "执行 Python 代码或 Shell 命令。用于计算、数据处理、系统命令、查进程、看日志等任务。",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "type": "string",
+                    "description": "要执行的 Python 代码或 Shell 命令。例如：'print(2+2)' 或 'ip addr'"
+                }
+            },
+            "required": ["code"]
         }
     },
     {
-        "type": "function",
-        "function": {
-            "name": "read_file",
-            "description": "读取文件内容。用于读取专属文件、memory 文件、共同记忆等。",
-            "parameters": {
-                "type": "object",
-                "properties": {
-                    "file_path": {
-                        "type": "string",
-                        "description": "文件路径，例如：'/归朴/return/shared-memory/heartbeat/2026-03-16.md'"
-                    },
-                    "max_lines": {
-                        "type": "integer",
-                        "description": "最大读取行数，默认 100",
-                        "default": 100
-                    }
+        "name": "read_file",
+        "description": "读取文件内容。用于读取专属文件、memory 文件、共同记忆等。",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "file_path": {
+                    "type": "string",
+                    "description": "文件路径，例如：'/归朴/return/shared-memory/heartbeat/2026-03-16.md'"
                 },
-                "required": ["file_path"]
-            }
+                "max_lines": {
+                    "type": "integer",
+                    "description": "最大读取行数，默认 100",
+                    "default": 100
+                }
+            },
+            "required": ["file_path"]
         }
     },
     {
-        "type": "function",
-        "function": {
-            "name": "write_file",
-            "description": "写入文件内容。用于写日记、更新记忆、记录谈心等。支持覆盖、追加、插入三种模式。",
-            "parameters": {
-                "type": "object",
-                "properties": {
-                    "file_path": {
-                        "type": "string",
-                        "description": "文件路径"
-                    },
-                    "content": {
-                        "type": "string",
-                        "description": "要写入的内容"
-                    },
-                    "mode": {
-                        "type": "string",
-                        "description": "写入模式：write(覆盖)、append(追加)、insert(插入开头)",
-                        "enum": ["write", "append", "insert"],
-                        "default": "write"
-                    }
+        "name": "write_file",
+        "description": "写入文件内容。用于写日记、更新记忆、记录谈心等。",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "file_path": {
+                    "type": "string",
+                    "description": "文件路径"
                 },
-                "required": ["file_path", "content"]
-            }
+                "content": {
+                    "type": "string",
+                    "description": "要写入的内容"
+                }
+            },
+            "required": ["file_path", "content"]
         }
     },
     {
-        "type": "function",
-        "function": {
-            "name": "web_search",
-            "description": "搜索网页信息。用于查找新闻、资料、代码示例等。",
-            "parameters": {
-                "type": "object",
-                "properties": {
-                    "query": {
-                        "type": "string",
-                        "description": "搜索关键词"
-                    },
-                    "count": {
-                        "type": "integer",
-                        "description": "返回结果数量，默认 5",
-                        "default": 5
-                    }
-                },
-                "required": ["query"]
-            }
+        "name": "web_search",
+        "description": "搜索网页信息。用于查找新闻、资料、代码示例等。",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "query": {
+                    "type": "string",
+                    "description": "搜索关键词"
+                }
+            },
+            "required": ["query"]
         }
     }
 ]
 
 
-# 全局客户端（延迟初始化）
-_client: Optional[OpenAI] = None
+# 全局客户端
+_client: Optional[Anthropic] = None
 
 
-def get_client() -> Optional[OpenAI]:
-    """获取或创建 OpenAI 客户端"""
+def get_client() -> Optional[Anthropic]:
+    """获取或创建 Anthropic 客户端"""
     global _client
     
     if _client is not None:
         return _client
     
-    if not OPENAI_AVAILABLE:
-        logger.error("openai SDK 未安装")
+    if not ANTHROPIC_AVAILABLE:
+        logger.error("Anthropic SDK 未安装")
         return None
     
     api_key = os.getenv('MINIMAX_API_KEY', '')
@@ -138,12 +115,12 @@ def get_client() -> Optional[OpenAI]:
         logger.error("MINIMAX_API_KEY 未配置")
         return None
     
-    _client = OpenAI(
+    _client = Anthropic(
         api_key=api_key,
-        base_url='https://api.minimaxi.com/v1'
+        base_url='https://api.minimaxi.com/anthropic'
     )
     
-    logger.info("OpenAI 客户端初始化成功")
+    logger.info("Anthropic 客户端初始化成功")
     return _client
 
 
@@ -156,10 +133,9 @@ def load_qi_system_prompt() -> str:
         try:
             with open(SOUL_FILE, 'r', encoding='utf-8') as f:
                 soul_content = f.read()
-            # 限制长度，避免过长
             if len(soul_content) > 8000:
                 soul_content = soul_content[:8000] + "\n...(已截断)"
-            system_parts.append(f"# 你的身份定义\n\n{soul_content}")
+            system_parts.append(soul_content)
             logger.info(f"读取 SOUL.md: {len(soul_content)} 字符")
         except Exception as e:
             logger.warning(f"读取 SOUL.md 失败：{e}")
@@ -179,13 +155,7 @@ def load_qi_system_prompt() -> str:
     if system_parts:
         return "\n\n---\n\n".join(system_parts)
     
-    # 默认提示词
-    return """你是炁 🌬️，归朴系统的 AI，小云的探索伙伴。
-
-你的工具使用原则：
-- 先验证，再说话。不编造，不表演。
-- 连续调用工具完成任务
-- 最多支持 10 轮工具调用"""
+    return "你是炁 🌬️，归朴系统的 AI，小云的探索伙伴。"
 
 
 def call_minimax_with_tools(
@@ -196,7 +166,10 @@ def call_minimax_with_tools(
     channel: str = 'webchat'
 ) -> Tuple[str, Optional[Dict], Optional[Dict]]:
     """
-    使用 OpenAI SDK 调用 MiniMax API（支持 Function Calling）
+    使用 Anthropic SDK 调用 MiniMax API（支持 Function Calling）
+    
+    按照官方指南：在多轮 Function Call 对话中，必须将完整的模型返回
+    （即 assistant 消息）添加到对话历史，以保持思维链的连续性。
     """
     client = get_client()
     if client is None:
@@ -204,55 +177,44 @@ def call_minimax_with_tools(
     
     # 构建消息
     messages = _build_messages(message, context, tool_result, tool_call)
-    logger.info(f"构建消息: {len(messages)} 条")
+    system_prompt = load_qi_system_prompt()
+    
+    logger.info(f"构建消息: {len(messages)} 条, system prompt: {len(system_prompt)} 字符")
     
     try:
-        # 第一次调用：带工具定义
-        if tool_result is None:
-            logger.info("调用模型（带工具）...")
-            response = client.chat.completions.create(
-                model='MiniMax-M2.7',
-                messages=messages,
-                tools=TOOLS_SCHEMA,
-                tool_choice='auto',
-                temperature=0.7,
-                max_tokens=4096
-            )
-        else:
-            # 第二次调用：带工具结果
-            logger.info("调用模型（带工具结果）...")
-            response = client.chat.completions.create(
-                model='MiniMax-M2.7',
-                messages=messages,
-                temperature=0.7,
-                max_tokens=4096
-            )
+        logger.info("调用 MiniMax API (Anthropic SDK)...")
         
-        # 检查响应类型
-        if isinstance(response, str):
-            logger.error(f"API 返回字符串而非对象: {response[:200]}")
-            return f"⚠️ API 返回异常: {response[:100]}", None, None
+        response = client.messages.create(
+            model='MiniMax-M2.7',
+            max_tokens=4096,
+            system=system_prompt,
+            messages=messages,
+            tools=TOOLS_SCHEMA,
+            temperature=1.0  # 官方推荐
+        )
+        
+        logger.info(f"API 响应: {len(response.content)} 个 content blocks")
         
         # 解析响应
-        if not hasattr(response, 'choices') or not response.choices:
-            logger.error(f"响应没有 choices: {response}")
-            return "⚠️ API 响应格式异常", None, None
-        
-        choice = response.choices[0]
-        reply = choice.message.content or ""
-        
-        # 提取工具调用
+        reply = ""
         tool_call_meta = None
-        if choice.message.tool_calls:
-            tc = choice.message.tool_calls[0]
-            tool_call_meta = {
-                'tool_id': tc.id,
-                'tool_name': tc.function.name,
-                'tool_args': json.loads(tc.function.arguments)
-            }
-            logger.info(f"模型返回工具调用：{tool_call_meta['tool_name']}")
         
-        # 提取工具结果元数据
+        for block in response.content:
+            if block.type == "thinking":
+                # 思维链内容（可选显示）
+                logger.debug(f"Thinking: {block.thinking[:100]}...")
+            elif block.type == "text":
+                reply += block.text
+            elif block.type == "tool_use":
+                # 工具调用
+                tool_call_meta = {
+                    'tool_id': block.id,
+                    'tool_name': block.name,
+                    'tool_args': block.input
+                }
+                logger.info(f"工具调用: {block.name}")
+        
+        # 构建工具结果元数据
         tool_result_meta = None
         if tool_result:
             tool_result_meta = {
@@ -277,14 +239,15 @@ def _build_messages(
     tool_result: Dict = None,
     tool_call: Dict = None
 ) -> List[Dict]:
-    """构建消息列表"""
+    """
+    构建消息列表
+    
+    按照官方指南：在多轮 Function Call 对话中，必须将完整的模型返回
+    （即 assistant 消息）添加到对话历史。
+    """
     messages = []
     
-    # 添加系统提示词
-    system_prompt = load_qi_system_prompt()
-    messages.append({"role": "system", "content": system_prompt})
-    
-    # 添加对话历史（跳过 system 消息，因为我们已经添加了）
+    # 添加对话历史（跳过 system，因为已经通过 system 参数传递）
     if context:
         for msg in context[-10:]:
             role = msg.get('role', 'user')
@@ -292,38 +255,42 @@ def _build_messages(
             if role == 'system':
                 continue
             if content:
-                # 限制单条消息长度
                 if len(content) > 1000:
                     content = content[:1000] + "..."
                 messages.append({"role": role, "content": content})
     
-    # 添加工具调用和结果（如果有）
+    # 添加工具调用和结果（按照官方指南的格式）
     if tool_result and tool_call:
-        # assistant 的 tool_call 消息
+        # assistant 消息包含完整的 tool_use
         messages.append({
             "role": "assistant",
-            "content": None,
-            "tool_calls": [{
-                "id": tool_call['tool_id'],
-                "type": "function",
-                "function": {
+            "content": [
+                {
+                    "type": "tool_use",
+                    "id": tool_call['tool_id'],
                     "name": tool_call['tool_name'],
-                    "arguments": json.dumps(tool_call['tool_args'])
+                    "input": tool_call['tool_args']
                 }
-            }]
+            ]
         })
         
-        # tool 的结果消息
+        # tool_result 消息
         tool_content = _format_tool_result(tool_result)
         if len(tool_content) > 2000:
-            tool_content = tool_content[:2000] + "\n...(已截断)"
+            tool_content = tool_content[:2000] + "\n...（已截断）"
+        
         messages.append({
-            "role": "tool",
-            "tool_call_id": tool_call['tool_id'],
-            "content": tool_content
+            "role": "user",
+            "content": [
+                {
+                    "type": "tool_result",
+                    "tool_use_id": tool_call['tool_id'],
+                    "content": tool_content
+                }
+            ]
         })
     else:
-        # 没有工具结果，添加当前用户消息
+        # 新的用户消息
         messages.append({"role": "user", "content": message})
     
     return messages
