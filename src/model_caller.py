@@ -259,6 +259,8 @@ def call_minimax_with_tools(
     if context:
         for msg in context[-5:]:
             role = msg.get('role', 'user')
+            if role == "system":  # MiniMax API 不支持 system role
+                continue
             content = msg.get('content', '')[:500]
             messages.append({"role": role, "content": content})
     

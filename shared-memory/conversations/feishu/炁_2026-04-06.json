@@ -1,1 +1,50 @@
-
+[
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1775459746.032038_user",
+      "role": "user",
+      "content": "你好",
+      "timestamp": "2026-04-06T15:15:46.032044",
+      "metadata": {}
+    },
+    "saved_at": "2026-04-06T15:15:46.032217"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1775459746.032046_ai",
+      "role": "assistant",
+      "content": "⚠️ MiniMax API 调用失败：400 - {\"type\":\"error\",\"error\":{\"type\":\"bad_request_error\",\"message\":\"invalid params, chat content has invalid message role: system (2013)\",\"http_code\":\"400\"},\"request_id\":\"062290a1580540aa53663aa57f430d43\"}",
+      "timestamp": "2026-04-06T15:15:46.032049",
+      "metadata": {
+        "model": "MiniMax-M2.7"
+      }
+    },
+    "saved_at": "2026-04-06T15:15:46.032221"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1775459756.772103_user",
+      "role": "user",
+      "content": "在吗",
+      "timestamp": "2026-04-06T15:15:56.772108",
+      "metadata": {}
+    },
+    "saved_at": "2026-04-06T15:15:56.772170"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1775459756.772111_ai",
+      "role": "assistant",
+      "content": "⚠️ MiniMax API 调用失败：400 - {\"type\":\"error\",\"error\":{\"type\":\"bad_request_error\",\"message\":\"invalid params, chat content has invalid message role: system (2013)\",\"http_code\":\"400\"},\"request_id\":\"062290ac8c4c46aea573b195a7c7ad77\"}",
+      "timestamp": "2026-04-06T15:15:56.772113",
+      "metadata": {
+        "model": "MiniMax-M2.7"
+      }
+    },
+    "saved_at": "2026-04-06T15:15:56.772173"
+  }
+]
