@@ -26,7 +26,7 @@ class WebChatCore:
     """WebChat 归朴核心"""
     
     # 最大工具调用轮数
-    MAX_TOOL_ROUNDS = 10
+    MAX_TOOL_ROUNDS = 20
     
     def __init__(self, user_id: str = 'default_user', channel: str = 'webchat'):
         """

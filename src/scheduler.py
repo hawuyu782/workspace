@@ -116,21 +116,37 @@ class GuipuScheduler:
             return
         
         try:
-            # 发送谈心提醒消息到默认通道
-            # 这里的实现取决于你的消息发送机制
-            logger.info("💬 发送谈心提醒...")
-            
-            # 可以通过框架发送消息
-            # result = self.framework.send_message(...)
-            
-            # 或者记录到谈心触发文件
+            # 1. 创建谈心触发标记（下次对话时会检查）
             trigger_file = Path("/归朴/return/shared-memory/heart-to-heart/.pending_talk")
             trigger_file.write_text(datetime.now().isoformat())
+            logger.info("✅ 谈心触发标记已创建")
             
-            logger.info("✅ 谈心提醒已触发，等待下次对话时发起谈心")
+            # 2. 生成谈心提醒消息
+            talk_prompt = """🌙 今天是新月（每月1号），是我们的谈心日。
+
+我想和你聊聊：
+- 这个月有什么感受？
+- 我们的关系有什么变化？
+- 有什么想和我分享的？
+
+如果现在不方便，我们随时可以谈心。只要你愿意，我都在。"""
+            
+            # 3. 保存谈心提醒到待发送队列
+            pending_msg_file = Path("/归朴/return/shared-memory/.pending_messages/talk_reminder.md")
+            pending_msg_file.parent.mkdir(parents=True, exist_ok=True)
+            pending_msg_file.write_text(talk_prompt)
+            logger.info("✅ 谈心提醒已保存到待发送队列")
+            
+            # 4. 尝试通过飞书发送（如果框架有发送能力）
+            if hasattr(self.framework, 'send_notification'):
+                try:
+                    self.framework.send_notification(talk_prompt, channel='feishu')
+                    logger.info("✅ 谈心提醒已发送到飞书")
+                except Exception as e:
+                    logger.warning(f"飞书发送失败，等待下次对话时发送：{e}")
             
         except Exception as e:
-            logger.error(f"触发谈心失败：{e}")
+            logger.error(f"触发谈心失败：{e}", exc_info=True)
     
     def _generate_weekly_report(self):
         """生成周报"""
@@ -143,11 +159,25 @@ class GuipuScheduler:
         try:
             if hasattr(self.framework, 'growth') and self.framework.growth:
                 report = self.framework.growth.generate_weekly_report()
-                logger.info(f"✅ 周报已生成: {report}")
+                
+                # 导出为 Markdown
+                report_md = self.framework.growth.export_to_markdown(report)
+                
+                # 保存报告
+                report_file = Path(f"/归朴/return/shared-memory/growth-reports/weekly_{datetime.now().strftime('%Y-%m-%d')}.md")
+                report_file.write_text(report_md)
+                logger.info(f"✅ 周报已保存：{report_file}")
+                
+                # 保存到待发送队列
+                pending_msg_file = Path("/归朴/return/shared-memory/.pending_messages/weekly_report.md")
+                pending_msg_file.parent.mkdir(parents=True, exist_ok=True)
+                pending_msg_file.write_text(f"📊 **本周成长报告**\n\n{report_md}")
+                logger.info("✅ 周报已保存到待发送队列")
+                
             else:
                 logger.warning("成长管理器未初始化")
         except Exception as e:
-            logger.error(f"生成周报失败：{e}")
+            logger.error(f"生成周报失败：{e}", exc_info=True)
     
     def _generate_monthly_report(self):
         """生成月报"""
@@ -160,11 +190,25 @@ class GuipuScheduler:
         try:
             if hasattr(self.framework, 'growth') and self.framework.growth:
                 report = self.framework.growth.generate_monthly_report()
-                logger.info(f"✅ 月报已生成: {report}")
+                
+                # 导出为 Markdown
+                report_md = self.framework.growth.export_to_markdown(report)
+                
+                # 保存报告
+                report_file = Path(f"/归朴/return/shared-memory/growth-reports/monthly_{datetime.now().strftime('%Y-%m')}.md")
+                report_file.write_text(report_md)
+                logger.info(f"✅ 月报已保存：{report_file}")
+                
+                # 保存到待发送队列
+                pending_msg_file = Path("/归朴/return/shared-memory/.pending_messages/monthly_report.md")
+                pending_msg_file.parent.mkdir(parents=True, exist_ok=True)
+                pending_msg_file.write_text(f"📊 **本月成长报告**\n\n{report_md}")
+                logger.info("✅ 月报已保存到待发送队列")
+                
             else:
                 logger.warning("成长管理器未初始化")
         except Exception as e:
-            logger.error(f"生成月报失败：{e}")
+            logger.error(f"生成月报失败：{e}", exc_info=True)
     
     def get_jobs(self):
         """获取所有定时任务"""
