@@ -312,7 +312,7 @@ def call_minimax_with_tools(
             'model': 'MiniMax-M2.7',  # 升级到 M2.7，支持 8192 tokens
             'messages': messages,
             'max_tokens': 8192,
-            'temperature': 0.7
+            'temperature': 1.0
         }
     else:
         # 第一次调用：带 tools 参数
@@ -322,7 +322,7 @@ def call_minimax_with_tools(
             'tools': TOOLS_SCHEMA,
             'tool_choice': 'auto',
             'max_tokens': 8192,
-            'temperature': 0.7
+            'temperature': 1.0
         }
     
     try:

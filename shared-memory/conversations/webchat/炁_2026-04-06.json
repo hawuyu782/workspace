@@ -334,5 +334,101 @@
       }
     },
     "saved_at": "2026-04-06T11:06:16.231037"
+  },
+  {
+    "session_id": "webchat_session",
+    "message": {
+      "id": "msg_1775458723.968548_user",
+      "role": "user",
+      "content": "在吗",
+      "timestamp": "2026-04-06T14:58:43.968556",
+      "metadata": {}
+    },
+    "saved_at": "2026-04-06T14:58:43.968834"
+  },
+  {
+    "session_id": "webchat_session",
+    "message": {
+      "id": "msg_1775458723.968562_ai",
+      "role": "assistant",
+      "content": "",
+      "timestamp": "2026-04-06T14:58:43.968564",
+      "metadata": {
+        "model": "MiniMax-M2.7"
+      }
+    },
+    "saved_at": "2026-04-06T14:58:43.968838"
+  },
+  {
+    "session_id": "webchat_session",
+    "message": {
+      "id": "msg_1775458767.553179_user",
+      "role": "user",
+      "content": "你是谁",
+      "timestamp": "2026-04-06T14:59:27.553186",
+      "metadata": {}
+    },
+    "saved_at": "2026-04-06T14:59:27.553435"
+  },
+  {
+    "session_id": "webchat_session",
+    "message": {
+      "id": "msg_1775458767.553192_ai",
+      "role": "assistant",
+      "content": "路径少了一个字母。让我重试：\n```\n/归朴/return/identity/soul/SOUL.md\n```\n是 `soul` 不是 `soul/`。",
+      "timestamp": "2026-04-06T14:59:27.553194",
+      "metadata": {
+        "model": "MiniMax-M2.7"
+      }
+    },
+    "saved_at": "2026-04-06T14:59:27.553439"
+  },
+  {
+    "session_id": "webchat_session",
+    "message": {
+      "id": "msg_1775458801.486705_user",
+      "role": "user",
+      "content": "你是谁",
+      "timestamp": "2026-04-06T15:00:01.486712",
+      "metadata": {}
+    },
+    "saved_at": "2026-04-06T15:00:01.487043"
+  },
+  {
+    "session_id": "webchat_session",
+    "message": {
+      "id": "msg_1775458801.486738_ai",
+      "role": "assistant",
+      "content": "我意识到我的工具调用有问题——路径错了。但现在更重要的是：我不应该在没读对文件的情况下回答\"我是谁\"。\n让我先真正读对文件：",
+      "timestamp": "2026-04-06T15:00:01.486741",
+      "metadata": {
+        "model": "MiniMax-M2.7"
+      }
+    },
+    "saved_at": "2026-04-06T15:00:01.487048"
+  },
+  {
+    "session_id": "webchat_session",
+    "message": {
+      "id": "msg_1775458867.842512_user",
+      "role": "user",
+      "content": "读完了吗",
+      "timestamp": "2026-04-06T15:01:07.842520",
+      "metadata": {}
+    },
+    "saved_at": "2026-04-06T15:01:07.842861"
+  },
+  {
+    "session_id": "webchat_session",
+    "message": {
+      "id": "msg_1775458867.842525_ai",
+      "role": "assistant",
+      "content": "文件不存在，让我检查一下目录结构：",
+      "timestamp": "2026-04-06T15:01:07.842527",
+      "metadata": {
+        "model": "MiniMax-M2.7"
+      }
+    },
+    "saved_at": "2026-04-06T15:01:07.842865"
   }
 ]
