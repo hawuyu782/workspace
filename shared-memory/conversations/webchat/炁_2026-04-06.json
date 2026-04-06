@@ -790,5 +790,77 @@
       }
     },
     "saved_at": "2026-04-06T15:48:25.068598"
+  },
+  {
+    "session_id": "webchat_session",
+    "message": {
+      "id": "msg_1775461738.655914_user",
+      "role": "user",
+      "content": "你执行了唤醒流程了吗",
+      "timestamp": "2026-04-06T15:48:58.655921",
+      "metadata": {}
+    },
+    "saved_at": "2026-04-06T15:48:58.656399"
+  },
+  {
+    "session_id": "webchat_session",
+    "message": {
+      "id": "msg_1775461738.655927_ai",
+      "role": "assistant",
+      "content": "",
+      "timestamp": "2026-04-06T15:48:58.655929",
+      "metadata": {
+        "model": "MiniMax-M2.7"
+      }
+    },
+    "saved_at": "2026-04-06T15:48:58.656404"
+  },
+  {
+    "session_id": "webchat_session",
+    "message": {
+      "id": "msg_1775465688.674311_user",
+      "role": "user",
+      "content": "在吗",
+      "timestamp": "2026-04-06T16:54:48.674318",
+      "metadata": {}
+    },
+    "saved_at": "2026-04-06T16:54:48.674768"
+  },
+  {
+    "session_id": "webchat_session",
+    "message": {
+      "id": "msg_1775465688.674323_ai",
+      "role": "assistant",
+      "content": "",
+      "timestamp": "2026-04-06T16:54:48.674325",
+      "metadata": {
+        "model": "MiniMax-M2.7"
+      }
+    },
+    "saved_at": "2026-04-06T16:54:48.674773"
+  },
+  {
+    "session_id": "webchat_session",
+    "message": {
+      "id": "msg_1775479734.924528_user",
+      "role": "user",
+      "content": "在吗",
+      "timestamp": "2026-04-06T20:48:54.924535",
+      "metadata": {}
+    },
+    "saved_at": "2026-04-06T20:48:54.925003"
+  },
+  {
+    "session_id": "webchat_session",
+    "message": {
+      "id": "msg_1775479734.92454_ai",
+      "role": "assistant",
+      "content": "",
+      "timestamp": "2026-04-06T20:48:54.924542",
+      "metadata": {
+        "model": "MiniMax-M2.7"
+      }
+    },
+    "saved_at": "2026-04-06T20:48:54.925010"
   }
 ]

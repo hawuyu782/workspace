@@ -148,8 +148,12 @@ class GrowthManager:
                     data = json.load(f)
                     self.reports = [self._dict_to_report(r) for r in data.get("reports", [])]
                 logger.info(f"从 {report_file} 加载了 {len(self.reports)} 份报告")
+            except FileNotFoundError:
+                logger.info("报告文件不存在，从空开始")
+            except json.JSONDecodeError as e:
+                logger.error(f"报告文件 JSON 格式错误：{e}")
             except Exception as e:
-                logger.error(f"加载报告失败：{e}")
+                logger.exception(f"加载报告时发生未预期错误")
     
     def _dict_to_report(self, data: Dict[str, Any]) -> GrowthReport:
         """字典转报告对象"""
@@ -178,8 +182,12 @@ class GrowthManager:
             with open(report_file, "w", encoding="utf-8") as f:
                 json.dump(data, f, ensure_ascii=False, indent=2)
             logger.info(f"保存 {len(self.reports)} 份报告到 {report_file}")
-        except Exception as e:
+        except PermissionError as e:
+            logger.error(f"权限不足，无法保存报告：{e}")
+        except OSError as e:
             logger.error(f"保存报告失败：{e}")
+        except Exception as e:
+            logger.exception(f"保存报告时发生未预期错误")
     
     def collect_metrics(
         self,

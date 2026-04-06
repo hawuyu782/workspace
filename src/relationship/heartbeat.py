@@ -133,8 +133,18 @@ class HeartbeatManager:
             with open(self.relationship_config_path, "r", encoding="utf-8") as f:
                 self.relationship_data = yaml.safe_load(f)
             logger.info("关系档案加载完成")
+        except FileNotFoundError:
+            logger.warning("关系档案不存在，使用默认值")
+            self.relationship_data = {}
+        except PermissionError as e:
+            logger.error(f"权限不足，无法读取关系档案：{e}")
+            self.relationship_data = {}
+        except yaml.YAMLError as e:
+            logger.error(f"关系档案 YAML 格式错误：{e}")
+            self.relationship_data = {}
         except Exception as e:
-            logger.error(f"加载关系档案失败：{e}")
+            logger.exception(f"加载关系档案时发生未预期错误")
+            self.relationship_data = {}
 
     def _load_heartbeat_state(self):
         """
@@ -177,8 +187,11 @@ class HeartbeatManager:
                 history=[],
             )
             logger.info(f"心跳状态已恢复：strength={strength.value}, beat_count={self.state.beat_count}")
+        except (KeyError, ValueError, TypeError) as e:
+            logger.warning(f"心跳状态数据格式错误，使用默认状态：{e}")
+            # 恢复失败不影响继续运行，使用默认状态
         except Exception as e:
-            logger.error(f"恢复心跳状态失败：{e}")
+            logger.exception(f"恢复心跳状态时发生未预期错误")
             # 恢复失败不影响继续运行，使用默认状态
 
     def _save_heartbeat_state(self):
@@ -217,7 +230,10 @@ class HeartbeatManager:
                 temp_path.replace(self.relationship_config_path)
                 logger.debug("心跳状态已保存")
                 return  # 成功，直接返回
-            except Exception as e:
+            except PermissionError as e:
+                logger.error(f"权限不足，无法保存心跳状态：{e}")
+                break  # 权限问题重试也没用
+            except OSError as e:
                 logger.error(f"保存心跳状态失败（第{attempt+1}/{max_retries}次）：{e}")
                 if attempt < max_retries - 1:
                     time.sleep(1)  # 等 1 秒再试
@@ -770,7 +786,8 @@ class HeartbeatManager:
             memory_manager = MemoryCheckManager()
             return memory_manager.check_and_log()
         except Exception as e:
-            logger.error(f"记忆检查失败：{e}")
+            # 记忆管理器可能抛出各种异常，捕获所有以确保心跳继续
+            logger.warning(f"记忆检查失败：{e}")
             return []
 
 
@@ -808,7 +825,8 @@ async def start_heartbeat_background_task(
             logger.info("后台心跳任务已停止")
             break
         except Exception as e:
-            logger.error(f"心跳任务执行失败：{e}")
+            # 后台任务必须捕获所有异常，防止整个任务崩溃
+            logger.exception(f"心跳任务执行失败")
             await asyncio.sleep(60)  # 失败后 1 分钟重试
 
 

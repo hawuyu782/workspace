@@ -106,8 +106,14 @@ class RelationshipManager:
                 manual=data.get("manual", {}),
             )
             logger.info(f"关系档案加载成功：{self.relationship.id}")
+        except FileNotFoundError as e:
+            logger.error(f"关系档案不存在：{e}")
+            raise
+        except yaml.YAMLError as e:
+            logger.error(f"关系档案 YAML 格式错误：{e}")
+            raise
         except Exception as e:
-            logger.error(f"加载关系档案失败：{e}")
+            logger.exception(f"加载关系档案时发生未预期错误")
             raise
 
     def save(self):
@@ -130,8 +136,14 @@ class RelationshipManager:
             with open(self.config_path, "w", encoding="utf-8") as f:
                 yaml.dump(data, f, allow_unicode=True, default_flow_style=None)
             logger.info("关系档案已保存")
-        except Exception as e:
+        except PermissionError as e:
+            logger.error(f"权限不足，无法保存关系档案：{e}")
+            raise
+        except OSError as e:
             logger.error(f"保存关系档案失败：{e}")
+            raise
+        except Exception as e:
+            logger.exception(f"保存关系档案时发生未预期错误")
             raise
 
     # ===== 自动更新方法 =====
