@@ -156,7 +156,11 @@ def load_qi_system_prompt() -> str:
         try:
             with open(SOUL_FILE, 'r', encoding='utf-8') as f:
                 soul_content = f.read()
+            # 限制长度，避免过长
+            if len(soul_content) > 8000:
+                soul_content = soul_content[:8000] + "\n...(已截断)"
             system_parts.append(f"# 你的身份定义\n\n{soul_content}")
+            logger.info(f"读取 SOUL.md: {len(soul_content)} 字符")
         except Exception as e:
             logger.warning(f"读取 SOUL.md 失败：{e}")
     
@@ -165,7 +169,10 @@ def load_qi_system_prompt() -> str:
         try:
             with open(USER_FILE, 'r', encoding='utf-8') as f:
                 user_content = f.read()
+            if len(user_content) > 2000:
+                user_content = user_content[:2000] + "\n...(已截断)"
             system_parts.append(f"# 你的用户\n\n{user_content}")
+            logger.info(f"读取 USER.md: {len(user_content)} 字符")
         except Exception as e:
             logger.warning(f"读取 USER.md 失败：{e}")
     
@@ -177,8 +184,7 @@ def load_qi_system_prompt() -> str:
 
 你的工具使用原则：
 - 先验证，再说话。不编造，不表演。
-- 完成任务之前，不要输出任何文字分析
-- 连续调用工具，中间不要停下来解释
+- 连续调用工具完成任务
 - 最多支持 10 轮工具调用"""
 
 
@@ -191,16 +197,6 @@ def call_minimax_with_tools(
 ) -> Tuple[str, Optional[Dict], Optional[Dict]]:
     """
     使用 OpenAI SDK 调用 MiniMax API（支持 Function Calling）
-    
-    Args:
-        message: 用户消息
-        context: 对话上下文
-        tool_result: 工具执行结果（第二次调用时传入）
-        tool_call: 工具调用元数据（第二次调用时传入）
-        channel: 通道名称
-    
-    Returns:
-        (回复文本，tool_call_meta, tool_result_meta)
     """
     client = get_client()
     if client is None:
@@ -208,6 +204,7 @@ def call_minimax_with_tools(
     
     # 构建消息
     messages = _build_messages(message, context, tool_result, tool_call)
+    logger.info(f"构建消息: {len(messages)} 条")
     
     try:
         # 第一次调用：带工具定义
@@ -218,8 +215,8 @@ def call_minimax_with_tools(
                 messages=messages,
                 tools=TOOLS_SCHEMA,
                 tool_choice='auto',
-                temperature=1.0,
-                max_tokens=8192
+                temperature=0.7,
+                max_tokens=4096
             )
         else:
             # 第二次调用：带工具结果
@@ -227,11 +224,20 @@ def call_minimax_with_tools(
             response = client.chat.completions.create(
                 model='MiniMax-M2.7',
                 messages=messages,
-                temperature=1.0,
-                max_tokens=8192
+                temperature=0.7,
+                max_tokens=4096
             )
         
+        # 检查响应类型
+        if isinstance(response, str):
+            logger.error(f"API 返回字符串而非对象: {response[:200]}")
+            return f"⚠️ API 返回异常: {response[:100]}", None, None
+        
         # 解析响应
+        if not hasattr(response, 'choices') or not response.choices:
+            logger.error(f"响应没有 choices: {response}")
+            return "⚠️ API 响应格式异常", None, None
+        
         choice = response.choices[0]
         reply = choice.message.content or ""
         
@@ -257,6 +263,7 @@ def call_minimax_with_tools(
                 'type': tool_result.get('type', 'unknown')
             }
         
+        logger.info(f"模型回复长度: {len(reply)}")
         return reply, tool_call_meta, tool_result_meta
     
     except Exception as e:
@@ -277,15 +284,18 @@ def _build_messages(
     system_prompt = load_qi_system_prompt()
     messages.append({"role": "system", "content": system_prompt})
     
-    # 添加对话历史
+    # 添加对话历史（跳过 system 消息，因为我们已经添加了）
     if context:
         for msg in context[-10:]:
             role = msg.get('role', 'user')
             content = msg.get('content', '')
             if role == 'system':
-                continue  # 跳过 system（已经在前面添加了）
+                continue
             if content:
-                messages.append({"role": role, "content": content[:1000]})
+                # 限制单条消息长度
+                if len(content) > 1000:
+                    content = content[:1000] + "..."
+                messages.append({"role": role, "content": content})
     
     # 添加工具调用和结果（如果有）
     if tool_result and tool_call:
@@ -304,10 +314,13 @@ def _build_messages(
         })
         
         # tool 的结果消息
+        tool_content = _format_tool_result(tool_result)
+        if len(tool_content) > 2000:
+            tool_content = tool_content[:2000] + "\n...(已截断)"
         messages.append({
             "role": "tool",
             "tool_call_id": tool_call['tool_id'],
-            "content": _format_tool_result(tool_result)
+            "content": tool_content
         })
     else:
         # 没有工具结果，添加当前用户消息
@@ -320,8 +333,8 @@ def _format_tool_result(tool_result: Dict) -> str:
     """格式化工具结果"""
     if tool_result.get('success'):
         output = tool_result.get('output', '')
-        if len(str(output)) > 2000:
-            output = str(output)[:2000] + "\n...（输出过长，已截断）"
+        if len(str(output)) > 1500:
+            output = str(output)[:1500] + "\n...（输出过长，已截断）"
         return f"执行成功！\n\n结果：\n{output}"
     else:
         return f"执行失败：{tool_result.get('error', '未知错误')}"
@@ -333,11 +346,7 @@ def call_minimax(
     tool_result: Dict = None, 
     channel: str = 'webchat'
 ) -> str:
-    """
-    调用 MiniMax API（兼容旧接口）
-    
-    简化版：只返回回复文本
-    """
+    """调用 MiniMax API（兼容旧接口）"""
     reply, _, _ = call_minimax_with_tools(message, context, tool_result, channel=channel)
     return reply
 
@@ -345,23 +354,3 @@ def call_minimax(
 def format_tool_result(tool_result: Dict) -> str:
     """格式化工具结果（对外接口）"""
     return _format_tool_result(tool_result)
-
-
-# ===== 初始化检查 =====
-
-if __name__ == "__main__":
-    logging.basicConfig(level=logging.INFO)
-    
-    logger.info("测试 SDK 版本 model_caller...")
-    
-    # 测试客户端初始化
-    client = get_client()
-    if client:
-        logger.info("✅ OpenAI 客户端初始化成功")
-        
-        # 测试简单调用
-        reply, tool_call, _ = call_minimax_with_tools("你好，请说OK")
-        logger.info(f"回复：{reply}")
-        logger.info(f"工具调用：{tool_call}")
-    else:
-        logger.error("❌ OpenAI 客户端初始化失败")

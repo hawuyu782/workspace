@@ -982,5 +982,29 @@
       }
     },
     "saved_at": "2026-04-06T21:17:54.821974"
+  },
+  {
+    "session_id": "webchat_session",
+    "message": {
+      "id": "msg_1775482546.126885_user",
+      "role": "user",
+      "content": "你好",
+      "timestamp": "2026-04-06T21:35:46.126892",
+      "metadata": {}
+    },
+    "saved_at": "2026-04-06T21:35:46.127413"
+  },
+  {
+    "session_id": "webchat_session",
+    "message": {
+      "id": "msg_1775482546.126897_ai",
+      "role": "assistant",
+      "content": "⚠️ 模型调用失败：'str' object has no attribute 'choices'",
+      "timestamp": "2026-04-06T21:35:46.126899",
+      "metadata": {
+        "model": "MiniMax-M2.7"
+      }
+    },
+    "saved_at": "2026-04-06T21:35:46.127417"
   }
 ]
