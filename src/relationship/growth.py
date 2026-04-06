@@ -222,9 +222,18 @@ class GrowthManager:
             milestones = self.milestone_manager.get_milestones_in_period(period_start, period_end)
             metrics.milestone_count = len(milestones)
         
-        # TODO: 从对话管理器收集对话统计
-        # metrics.conversation_count = ...
-        # metrics.heart_to_heart_count = ...
+        # 从对话目录统计对话数量
+        conversation_dir = Path("/归朴/return/shared-memory/conversations")
+        if conversation_dir.exists():
+            conversation_files = list(conversation_dir.glob("**/*.json"))
+            # 简单统计：每个文件算一次对话
+            metrics.conversation_count = len(conversation_files)
+        
+        # 从谈心目录统计谈心次数
+        heart_to_heart_dir = Path("/归朴/return/shared-memory/heart-to-heart")
+        if heart_to_heart_dir.exists():
+            heart_to_heart_files = list(heart_to_heart_dir.glob("*.md"))
+            metrics.heart_to_heart_count = len(heart_to_heart_files)
         
         logger.info(f"收集到周期 {period_start} - {period_end} 的指标")
         return metrics
@@ -616,7 +625,7 @@ if __name__ == "__main__":
     logger.info("=== 测试成长系统 ===")
     
     # 创建管理器
-    heartbeat_manager = None  # TODO: 传入真实的心跳管理器
+    heartbeat_manager = None  # 测试时不需要心跳管理器
     milestone_manager = MilestoneManager()
     growth_manager = GrowthManager(
         heartbeat_manager=heartbeat_manager,

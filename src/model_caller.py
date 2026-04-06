@@ -6,6 +6,7 @@
 
 import os
 from pathlib import Path
+from src.config import SOUL_FILE, USER_FILE
 import re
 import requests
 import json
@@ -150,8 +151,8 @@ TOOLS_SCHEMA = [
 
 def load_qi_system_prompt() -> str:
     """加载炁的 System Prompt（从炁-SOUL.md 和炁-USER.md 读取）"""
-    soul_path = Path("/归朴/return/shared-memory/personal/炁-SOUL.md")
-    user_path = Path("/归朴/return/shared-memory/personal/炁-USER.md")
+    soul_path = SOUL_FILE
+    user_path = USER_FILE
     
     soul = soul_path.read_text(encoding="utf-8") if soul_path.exists() else ""
     user = user_path.read_text(encoding="utf-8") if user_path.exists() else ""
