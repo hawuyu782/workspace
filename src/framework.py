@@ -119,6 +119,14 @@ class GuipuFramework:
         # 关系管理器
         self.relationship = RelationshipManager(relationship_config)
         
+        # 启动定时任务调度器
+        try:
+            from scheduler import start_scheduler
+            start_scheduler(self)
+            logger.info("✅ 定时任务调度器已启动")
+        except Exception as e:
+            logger.warning(f"定时任务调度器启动失败：{e}")
+        
         # 对话管理器
         categories_config = self.config_base / 'categories.yaml'
         self.conversation = ConversationManager(categories_config)
