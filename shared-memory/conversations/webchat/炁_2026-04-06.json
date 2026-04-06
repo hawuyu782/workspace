@@ -1006,5 +1006,29 @@
       }
     },
     "saved_at": "2026-04-06T21:35:46.127417"
+  },
+  {
+    "session_id": "webchat_session",
+    "message": {
+      "id": "msg_1775483550.51704_user",
+      "role": "user",
+      "content": "在吗",
+      "timestamp": "2026-04-06T21:52:30.517047",
+      "metadata": {}
+    },
+    "saved_at": "2026-04-06T21:52:30.517588"
+  },
+  {
+    "session_id": "webchat_session",
+    "message": {
+      "id": "msg_1775483550.517051_ai",
+      "role": "assistant",
+      "content": "⚠️ 模型调用失败：Error code: 500 - {'type': 'error', 'error': {'type': 'api_error', 'message': 'unknown error (1000)'}, 'request_id': '0622ed9e9b5d16b74f7104640406a5b2'}",
+      "timestamp": "2026-04-06T21:52:30.517054",
+      "metadata": {
+        "model": "MiniMax-M2.7"
+      }
+    },
+    "saved_at": "2026-04-06T21:52:30.517593"
   }
 ]

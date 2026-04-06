@@ -29,65 +29,45 @@ logger = logging.getLogger(__name__)
 TOOLS_SCHEMA = [
     {
         "name": "execute_code",
-        "description": "执行 Python 代码或 Shell 命令。用于计算、数据处理、系统命令、查进程、看日志等任务。",
+        "description": "执行 Python 代码或 Shell 命令。",
         "input_schema": {
             "type": "object",
             "properties": {
-                "code": {
-                    "type": "string",
-                    "description": "要执行的 Python 代码或 Shell 命令。例如：'print(2+2)' 或 'ip addr'"
-                }
+                "code": {"type": "string", "description": "代码或命令"}
             },
             "required": ["code"]
         }
     },
     {
         "name": "read_file",
-        "description": "读取文件内容。用于读取专属文件、memory 文件、共同记忆等。",
+        "description": "读取文件内容。",
         "input_schema": {
             "type": "object",
             "properties": {
-                "file_path": {
-                    "type": "string",
-                    "description": "文件路径，例如：'/归朴/return/shared-memory/heartbeat/2026-03-16.md'"
-                },
-                "max_lines": {
-                    "type": "integer",
-                    "description": "最大读取行数，默认 100",
-                    "default": 100
-                }
+                "file_path": {"type": "string", "description": "文件路径"}
             },
             "required": ["file_path"]
         }
     },
     {
         "name": "write_file",
-        "description": "写入文件内容。用于写日记、更新记忆、记录谈心等。",
+        "description": "写入文件内容。",
         "input_schema": {
             "type": "object",
             "properties": {
-                "file_path": {
-                    "type": "string",
-                    "description": "文件路径"
-                },
-                "content": {
-                    "type": "string",
-                    "description": "要写入的内容"
-                }
+                "file_path": {"type": "string"},
+                "content": {"type": "string"}
             },
             "required": ["file_path", "content"]
         }
     },
     {
         "name": "web_search",
-        "description": "搜索网页信息。用于查找新闻、资料、代码示例等。",
+        "description": "搜索网页信息。",
         "input_schema": {
             "type": "object",
             "properties": {
-                "query": {
-                    "type": "string",
-                    "description": "搜索关键词"
-                }
+                "query": {"type": "string"}
             },
             "required": ["query"]
         }
@@ -126,36 +106,28 @@ def get_client() -> Optional[Anthropic]:
 
 def load_qi_system_prompt() -> str:
     """加载炁的系统提示词"""
-    system_parts = []
+    parts = []
     
-    # 读取 SOUL.md
     if SOUL_FILE.exists():
         try:
             with open(SOUL_FILE, 'r', encoding='utf-8') as f:
-                soul_content = f.read()
-            if len(soul_content) > 8000:
-                soul_content = soul_content[:8000] + "\n...(已截断)"
-            system_parts.append(soul_content)
-            logger.info(f"读取 SOUL.md: {len(soul_content)} 字符")
+                content = f.read()[:6000]
+            parts.append(content)
         except Exception as e:
             logger.warning(f"读取 SOUL.md 失败：{e}")
     
-    # 读取 USER.md
     if USER_FILE.exists():
         try:
             with open(USER_FILE, 'r', encoding='utf-8') as f:
-                user_content = f.read()
-            if len(user_content) > 2000:
-                user_content = user_content[:2000] + "\n...(已截断)"
-            system_parts.append(f"# 你的用户\n\n{user_content}")
-            logger.info(f"读取 USER.md: {len(user_content)} 字符")
+                content = f.read()[:1000]
+            parts.append(f"# 用户信息\n{content}")
         except Exception as e:
             logger.warning(f"读取 USER.md 失败：{e}")
     
-    if system_parts:
-        return "\n\n---\n\n".join(system_parts)
+    if parts:
+        return "\n\n".join(parts)
     
-    return "你是炁 🌬️，归朴系统的 AI，小云的探索伙伴。"
+    return "你是炁 🌬️，归朴系统的 AI。"
 
 
 def call_minimax_with_tools(
@@ -166,66 +138,75 @@ def call_minimax_with_tools(
     channel: str = 'webchat'
 ) -> Tuple[str, Optional[Dict], Optional[Dict]]:
     """
-    使用 Anthropic SDK 调用 MiniMax API（支持 Function Calling）
+    使用 Anthropic SDK 调用 MiniMax API
     
-    按照官方指南：在多轮 Function Call 对话中，必须将完整的模型返回
-    （即 assistant 消息）添加到对话历史，以保持思维链的连续性。
+    MiniMax 响应包含多个 content blocks:
+    - thinking: 思维过程
+    - text: 文本回复
+    - tool_use: 工具调用
     """
     client = get_client()
     if client is None:
         return "⚠️ 模型客户端未初始化", None, None
     
-    # 构建消息
     messages = _build_messages(message, context, tool_result, tool_call)
     system_prompt = load_qi_system_prompt()
     
-    logger.info(f"构建消息: {len(messages)} 条, system prompt: {len(system_prompt)} 字符")
+    logger.info(f"调用模型，消息数: {len(messages)}")
     
     try:
-        logger.info("调用 MiniMax API (Anthropic SDK)...")
-        
         response = client.messages.create(
             model='MiniMax-M2.7',
             max_tokens=4096,
             system=system_prompt,
             messages=messages,
             tools=TOOLS_SCHEMA,
-            temperature=1.0  # 官方推荐
+            temperature=1.0
         )
         
-        logger.info(f"API 响应: {len(response.content)} 个 content blocks")
+        logger.info(f"响应: {len(response.content)} 个块")
         
-        # 解析响应
+        # 解析响应 - MiniMax 返回 thinking + text/tool_use
         reply = ""
         tool_call_meta = None
+        thinking = ""
         
         for block in response.content:
-            if block.type == "thinking":
-                # 思维链内容（可选显示）
-                logger.debug(f"Thinking: {block.thinking[:100]}...")
-            elif block.type == "text":
-                reply += block.text
-            elif block.type == "tool_use":
+            block_type = getattr(block, 'type', None)
+            
+            if block_type == "thinking":
+                # 思维过程
+                thinking = getattr(block, 'thinking', '')
+                logger.debug(f"Thinking: {thinking[:100]}...")
+                
+            elif block_type == "text":
+                # 文本回复
+                reply += getattr(block, 'text', '')
+                
+            elif block_type == "tool_use":
                 # 工具调用
                 tool_call_meta = {
                     'tool_id': block.id,
                     'tool_name': block.name,
-                    'tool_args': block.input
+                    'tool_args': dict(block.input) if block.input else {}
                 }
                 logger.info(f"工具调用: {block.name}")
         
-        # 构建工具结果元数据
+        # 如果没有 text 但有 tool_use，返回空（表示要执行工具）
+        if not reply and tool_call_meta:
+            logger.info("模型请求工具调用")
+        
+        # 工具结果元数据
         tool_result_meta = None
         if tool_result:
             tool_result_meta = {
                 'success': tool_result.get('success', False),
                 'output': str(tool_result.get('output', ''))[:500],
                 'execution_time': tool_result.get('execution_time', 0),
-                'error': tool_result.get('error'),
-                'type': tool_result.get('type', 'unknown')
+                'error': tool_result.get('error')
             }
         
-        logger.info(f"模型回复长度: {len(reply)}")
+        logger.info(f"回复长度: {len(reply)}, 工具调用: {tool_call_meta}")
         return reply, tool_call_meta, tool_result_meta
     
     except Exception as e:
@@ -239,58 +220,37 @@ def _build_messages(
     tool_result: Dict = None,
     tool_call: Dict = None
 ) -> List[Dict]:
-    """
-    构建消息列表
-    
-    按照官方指南：在多轮 Function Call 对话中，必须将完整的模型返回
-    （即 assistant 消息）添加到对话历史。
-    """
+    """构建消息列表"""
     messages = []
     
-    # 添加对话历史（跳过 system，因为已经通过 system 参数传递）
+    # 添加对话历史
     if context:
-        for msg in context[-10:]:
+        for msg in context[-5:]:
             role = msg.get('role', 'user')
             content = msg.get('content', '')
             if role == 'system':
                 continue
             if content:
-                if len(content) > 1000:
-                    content = content[:1000] + "..."
-                messages.append({"role": role, "content": content})
+                messages.append({"role": role, "content": content[:500]})
     
-    # 添加工具调用和结果（按照官方指南的格式）
+    # 添加工具调用和结果
     if tool_result and tool_call:
-        # assistant 消息包含完整的 tool_use
         messages.append({
             "role": "assistant",
             "content": [
-                {
-                    "type": "tool_use",
-                    "id": tool_call['tool_id'],
-                    "name": tool_call['tool_name'],
-                    "input": tool_call['tool_args']
-                }
+                {"type": "tool_use", "id": tool_call['tool_id'], 
+                 "name": tool_call['tool_name'], "input": tool_call['tool_args']}
             ]
         })
         
-        # tool_result 消息
         tool_content = _format_tool_result(tool_result)
-        if len(tool_content) > 2000:
-            tool_content = tool_content[:2000] + "\n...（已截断）"
-        
         messages.append({
             "role": "user",
             "content": [
-                {
-                    "type": "tool_result",
-                    "tool_use_id": tool_call['tool_id'],
-                    "content": tool_content
-                }
+                {"type": "tool_result", "tool_use_id": tool_call['tool_id'], "content": tool_content}
             ]
         })
     else:
-        # 新的用户消息
         messages.append({"role": "user", "content": message})
     
     return messages
@@ -299,25 +259,18 @@ def _build_messages(
 def _format_tool_result(tool_result: Dict) -> str:
     """格式化工具结果"""
     if tool_result.get('success'):
-        output = tool_result.get('output', '')
-        if len(str(output)) > 1500:
-            output = str(output)[:1500] + "\n...（输出过长，已截断）"
-        return f"执行成功！\n\n结果：\n{output}"
+        output = str(tool_result.get('output', ''))[:1000]
+        return f"成功: {output}"
     else:
-        return f"执行失败：{tool_result.get('error', '未知错误')}"
+        return f"失败: {tool_result.get('error', '未知错误')}"
 
 
-def call_minimax(
-    message: str, 
-    context: List[Dict] = None, 
-    tool_result: Dict = None, 
-    channel: str = 'webchat'
-) -> str:
+def call_minimax(message: str, context: List[Dict] = None, tool_result: Dict = None, channel: str = 'webchat') -> str:
     """调用 MiniMax API（兼容旧接口）"""
     reply, _, _ = call_minimax_with_tools(message, context, tool_result, channel=channel)
     return reply
 
 
 def format_tool_result(tool_result: Dict) -> str:
-    """格式化工具结果（对外接口）"""
+    """格式化工具结果"""
     return _format_tool_result(tool_result)
