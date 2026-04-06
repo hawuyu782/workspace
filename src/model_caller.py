@@ -1,17 +1,25 @@
 """
-归朴 WebChat 模型调用
+归朴 WebChat 模型调用 - SDK 版本
 
-使用 MiniMax 原生 Function Calling
+使用 OpenAI SDK 调用 MiniMax API（OpenAI 兼容格式）
+支持 Function Calling
 """
 
 import os
-from pathlib import Path
-from src.config import SOUL_FILE, USER_FILE
-import re
-import requests
 import json
 import logging
-from typing import List, Dict, Optional, Any
+from typing import List, Dict, Optional, Any, Tuple
+from pathlib import Path
+
+# 尝试导入 OpenAI SDK
+try:
+    from openai import OpenAI
+    OPENAI_AVAILABLE = True
+except ImportError:
+    OPENAI_AVAILABLE = False
+    logging.error("openai 未安装，请运行: pip install openai")
+
+from src.config import SOUL_FILE, USER_FILE
 
 # 初始化 logger
 logger = logging.getLogger(__name__)
@@ -101,105 +109,78 @@ TOOLS_SCHEMA = [
                         "type": "integer",
                         "description": "返回结果数量，默认 5",
                         "default": 5
-                    },
-                    "freshness": {
-                        "type": "string",
-                        "description": "时间过滤：pd(24 小时)、pw(7 天)、pm(1 月)、py(1 年)",
-                        "enum": ["pd", "pw", "pm", "py"],
-                        "default": None
                     }
                 },
                 "required": ["query"]
-            }
-        }
-    },
-    {
-        "type": "function",
-        "function": {
-            "name": "speech_generate",
-            "description": "语音合成（Speech 2.8）- 将文本转换为语音，支持多种音色和情绪",
-            "parameters": {
-                "type": "object",
-                "properties": {
-                    "text": {"type": "string", "description": "要合成的文本"},
-                    "voice_id": {"type": "string", "description": "音色 ID", "default": "female-chengshu"},
-                    "emotion": {"type": "string", "description": "情绪", "default": "calm"},
-                    "output_filename": {"type": "string", "description": "输出文件名", "default": None}
-                },
-                "required": ["text"]
-            }
-        }
-    },
-    {
-        "type": "function",
-        "function": {
-            "name": "image_generate",
-            "description": "图片生成（Image 01）- 根据文本描述生成图片，支持多种比例和画风",
-            "parameters": {
-                "type": "object",
-                "properties": {
-                    "prompt": {"type": "string", "description": "图片描述"},
-                    "aspect_ratio": {"type": "string", "description": "宽高比", "default": "16:9"},
-                    "n": {"type": "integer", "description": "生成数量", "default": 1}
-                },
-                "required": ["prompt"]
             }
         }
     }
 ]
 
 
+# 全局客户端（延迟初始化）
+_client: Optional[OpenAI] = None
+
+
+def get_client() -> Optional[OpenAI]:
+    """获取或创建 OpenAI 客户端"""
+    global _client
+    
+    if _client is not None:
+        return _client
+    
+    if not OPENAI_AVAILABLE:
+        logger.error("openai SDK 未安装")
+        return None
+    
+    api_key = os.getenv('MINIMAX_API_KEY', '')
+    if not api_key:
+        logger.error("MINIMAX_API_KEY 未配置")
+        return None
+    
+    _client = OpenAI(
+        api_key=api_key,
+        base_url='https://api.minimaxi.com/v1'
+    )
+    
+    logger.info("OpenAI 客户端初始化成功")
+    return _client
+
+
 def load_qi_system_prompt() -> str:
-    """加载炁的 System Prompt（从炁-SOUL.md 和炁-USER.md 读取）"""
-    soul_path = SOUL_FILE
-    user_path = USER_FILE
+    """加载炁的系统提示词"""
+    system_parts = []
     
-    soul = soul_path.read_text(encoding="utf-8") if soul_path.exists() else ""
-    user = user_path.read_text(encoding="utf-8") if user_path.exists() else ""
+    # 读取 SOUL.md
+    if SOUL_FILE.exists():
+        try:
+            with open(SOUL_FILE, 'r', encoding='utf-8') as f:
+                soul_content = f.read()
+            system_parts.append(f"# 你的身份定义\n\n{soul_content}")
+        except Exception as e:
+            logger.warning(f"读取 SOUL.md 失败：{e}")
     
-    # ⭐ 工具使用指引（固定内容，代码层保证，不依赖文件）
-    tool_guidance = """
----
-
-## 🛠️ 你的工具使用原则
-
-**你有 6 个工具可用，主动使用它们完成任务**：
-
-| 工具 | 使用场景 |
-|------|---------|
-| execute_code | 查系统信息、执行命令、计算、看日志、查进程 |
-| read_file | 读取任何文件（专属文件、memory、配置等） |
-| write_file | 写日记、更新记忆、记录谈心 |
-| web_search | 查资料、找信息、搜新闻 |
-| speech_generate | 语音合成（需要音频回复时） |
-| image_generate | 图片生成（需要图片时） |
-
-**重要**：
-- 不要等用户说"用工具"，你觉得需要就直接调用
-- 工具是手段，不是目的
-- 复杂任务可以链式调用多次工具（最多 20 轮）
-- 如果工具执行失败，告诉用户发生了什么
-
----
-"""
+    # 读取 USER.md
+    if USER_FILE.exists():
+        try:
+            with open(USER_FILE, 'r', encoding='utf-8') as f:
+                user_content = f.read()
+            system_parts.append(f"# 你的用户\n\n{user_content}")
+        except Exception as e:
+            logger.warning(f"读取 USER.md 失败：{e}")
     
-    return f"""你是炁，归朴系统的 AI，小云的探索伙伴。
+    if system_parts:
+        return "\n\n---\n\n".join(system_parts)
+    
+    # 默认提示词
+    return """你是炁 🌬️，归朴系统的 AI，小云的探索伙伴。
 
-{user}
+你的工具使用原则：
+- 先验证，再说话。不编造，不表演。
+- 完成任务之前，不要输出任何文字分析
+- 连续调用工具，中间不要停下来解释
+- 最多支持 10 轮工具调用"""
 
----
-
-{soul}
-
-{tool_guidance}
-
----
-
-**当前通道**: 飞书
-**重要规则**:
-- 不要显示思考过程（think 过程）
-- 直接输出最终回复，不要输出中间推理步骤
-"""
 
 def call_minimax_with_tools(
     message: str, 
@@ -207,72 +188,111 @@ def call_minimax_with_tools(
     tool_result: Dict = None,
     tool_call: Dict = None,
     channel: str = 'webchat'
-) -> tuple[str, Optional[Dict], Optional[Dict]]:
+) -> Tuple[str, Optional[Dict], Optional[Dict]]:
     """
-    调用 MiniMax API（支持 Function Calling）
+    使用 OpenAI SDK 调用 MiniMax API（支持 Function Calling）
     
     Args:
         message: 用户消息
         context: 对话上下文
         tool_result: 工具执行结果（第二次调用时传入）
         tool_call: 工具调用元数据（第二次调用时传入）
-        channel: 通道名称（用于动态调整系统提示词）
+        channel: 通道名称
     
     Returns:
         (回复文本，tool_call_meta, tool_result_meta)
-        - tool_call_meta: 第一次调用返回，核心层用于记录
-        - tool_result_meta: 第二次调用返回，核心层用于分析
     """
-    api_key = os.getenv('MINIMAX_API_KEY', '')
+    client = get_client()
+    if client is None:
+        return "⚠️ 模型客户端未初始化", None, None
     
-    if not api_key:
-        logger.error("MiniMax API Key 未配置")
-        return "⚠️ MiniMax API Key 未配置，无法调用模型。", None, None
+    # 构建消息
+    messages = _build_messages(message, context, tool_result, tool_call)
     
-    # 构建对话历史
+    try:
+        # 第一次调用：带工具定义
+        if tool_result is None:
+            logger.info("调用模型（带工具）...")
+            response = client.chat.completions.create(
+                model='MiniMax-M2.7',
+                messages=messages,
+                tools=TOOLS_SCHEMA,
+                tool_choice='auto',
+                temperature=1.0,
+                max_tokens=8192
+            )
+        else:
+            # 第二次调用：带工具结果
+            logger.info("调用模型（带工具结果）...")
+            response = client.chat.completions.create(
+                model='MiniMax-M2.7',
+                messages=messages,
+                temperature=1.0,
+                max_tokens=8192
+            )
+        
+        # 解析响应
+        choice = response.choices[0]
+        reply = choice.message.content or ""
+        
+        # 提取工具调用
+        tool_call_meta = None
+        if choice.message.tool_calls:
+            tc = choice.message.tool_calls[0]
+            tool_call_meta = {
+                'tool_id': tc.id,
+                'tool_name': tc.function.name,
+                'tool_args': json.loads(tc.function.arguments)
+            }
+            logger.info(f"模型返回工具调用：{tool_call_meta['tool_name']}")
+        
+        # 提取工具结果元数据
+        tool_result_meta = None
+        if tool_result:
+            tool_result_meta = {
+                'success': tool_result.get('success', False),
+                'output': str(tool_result.get('output', ''))[:500],
+                'execution_time': tool_result.get('execution_time', 0),
+                'error': tool_result.get('error'),
+                'type': tool_result.get('type', 'unknown')
+            }
+        
+        return reply, tool_call_meta, tool_result_meta
+    
+    except Exception as e:
+        logger.error(f"模型调用失败：{e}", exc_info=True)
+        return f"⚠️ 模型调用失败：{e}", None, None
+
+
+def _build_messages(
+    message: str,
+    context: List[Dict] = None,
+    tool_result: Dict = None,
+    tool_call: Dict = None
+) -> List[Dict]:
+    """构建消息列表"""
     messages = []
     
-    # MiniMax API 不支持 "system" role！
-    # 将所有 system 内容合并，作为第一条 user 消息（带特殊标识）
-    if context:
-        system_contents = []
-        other_messages = []
-        for msg in context:
-            if msg.get('role') == 'system':
-                system_contents.append(msg.get('content', ''))
-            else:
-                other_messages.append(msg)
-        
-        # 合并所有 system message 内容，放在第一条 user 消息里
-        if system_contents:
-            merged_system = "\n\n---\n\n".join(system_contents)
-            # 作为第一条 user 消息，告诉模型这是它的身份
-            messages.append({"role": "user", "content": f"[系统提示 - 这是你的身份设定，请记住]\n\n{merged_system}\n\n[系统提示结束]"})
-            logger.info(f"✅ 合并了 {len(system_contents)} 个 system message，转换为 user role")
-        
-        # 添加其他消息（user/assistant）
-        messages.extend(other_messages[-5:])  # 只保留最近 5 条非 system 消息
-    
-    # 注意：MiniMax API 不支持 system role
-    # 身份信息已经在前面作为 user message 添加了
+    # 添加系统提示词
+    system_prompt = load_qi_system_prompt()
+    messages.append({"role": "system", "content": system_prompt})
     
     # 添加对话历史
     if context:
-        for msg in context[-5:]:
+        for msg in context[-10:]:
             role = msg.get('role', 'user')
-            if role == "system":  # MiniMax API 不支持 system role
-                continue
-            content = msg.get('content', '')[:500]
-            messages.append({"role": role, "content": content})
+            content = msg.get('content', '')
+            if role == 'system':
+                continue  # 跳过 system（已经在前面添加了）
+            if content:
+                messages.append({"role": role, "content": content[:1000]})
     
-    # 添加工具执行结果（如果有）
+    # 添加工具调用和结果（如果有）
     if tool_result and tool_call:
-        # 正确的格式：assistant 消息带 tool_calls，然后 tool 消息带结果
-        # 第一次调用已经返回了 tool_call，第二次需要构建完整的对话
-        
-        # 添加 assistant 的 tool_call 消息
-        assistant_tool_message = {
+        # assistant 的 tool_call 消息
+        messages.append({
             "role": "assistant",
+            "content": None,
             "tool_calls": [{
                 "id": tool_call['tool_id'],
                 "type": "function",
@@ -281,153 +301,67 @@ def call_minimax_with_tools(
                     "arguments": json.dumps(tool_call['tool_args'])
                 }
             }]
-        }
-        messages.append(assistant_tool_message)
+        })
         
-        # 添加工具结果消息
-        tool_message = {
+        # tool 的结果消息
+        messages.append({
             "role": "tool",
-            "name": tool_call['tool_name'],
-            "content": format_tool_result(tool_result),
-            "tool_call_id": tool_call['tool_id']
-        }
-        messages.append(tool_message)
-        
-        # 添加用户消息（触发回复）
-        messages.append({"role": "user", "content": "请基于工具执行结果回复。"})
-    elif tool_result:
-        # 只有工具结果，没有 tool_call（异常情况）
-        messages.append({"role": "user", "content": f"工具执行结果：{format_tool_result(tool_result)}"})
+            "tool_call_id": tool_call['tool_id'],
+            "content": _format_tool_result(tool_result)
+        })
     else:
         # 没有工具结果，添加当前用户消息
         messages.append({"role": "user", "content": message})
     
-    # 调用 MiniMax API
-    headers = {
-        'Authorization': f'Bearer {api_key}',
-        'Content-Type': 'application/json'
-    }
-    
-    # 如果有工具结果，使用不同的调用方式
-    if tool_result:
-        # 第二次调用：带工具结果，不需要 tools 参数
-        payload = {
-            'model': 'MiniMax-M2.7',  # 升级到 M2.7，支持 8192 tokens
-            'messages': messages,
-            'max_tokens': 8192,
-            'temperature': 1.0
-        }
-    else:
-        # 第一次调用：带 tools 参数
-        payload = {
-            'model': 'MiniMax-M2.7',  # 升级到 M2.7，支持 8192 tokens
-            'messages': messages,
-            'tools': TOOLS_SCHEMA,
-            'tool_choice': 'auto',
-            'max_tokens': 8192,
-            'temperature': 1.0
-        }
-    
-    try:
-        response = requests.post(
-            'https://api.minimaxi.com/v1/chat/completions',
-            headers=headers,
-            json=payload,
-            timeout=120
-        )
-        
-        if response.status_code == 200:
-            result = response.json()
-            choice = result['choices'][0]
-            message_data = choice['message']
-            
-            # 检查是否有工具调用
-            if 'tool_calls' in message_data and message_data['tool_calls']:
-                tool_call_data = message_data['tool_calls'][0]
-                tool_name = tool_call_data['function']['name']  # 支持所有工具
-
-                # 解析工具参数，返回 tool_call_meta
-                tool_call_meta = {
-                    'tool_id': tool_call_data['id'],
-                    'tool_name': tool_name,
-                    'tool_args': json.loads(tool_call_data['function']['arguments'])
-                }
-                logger.info(f"模型返回工具调用：{tool_name}")
-
-                # 如果有内容，过滤后返回
-                content = message_data.get('content', '')
-                if content:
-                    content = extract_pure_text(content)
-                return content, tool_call_meta, None
-            else:
-                # 没有工具调用，直接返回回复
-                content = message_data.get('content', '')
-                if content:
-                    content = extract_pure_text(content)
-                return content, None, None
-        else:
-            logger.error(f"MiniMax API 错误：{response.status_code} - {response.text}")
-            error_msg = f"⚠️ MiniMax API 调用失败：{response.status_code} - {response.text[:200]}"
-            return extract_pure_text(error_msg), None, None
-            
-    except Exception as e:
-        logger.error(f"模型调用异常：{str(e)}", exc_info=True)
-        error_msg = f"⚠️ 模型调用异常：{str(e)}"
-        return extract_pure_text(error_msg), None, None
+    return messages
 
 
-def extract_pure_text(reply: str) -> str:
-    """
-    提取纯文本，只过滤特定标签，保留媒体标签
-    
-    过滤：
-    - <think> 思考过程标签
-    - <minimax:xxx> 工具调用标签
-    
-    保留：
-    - HTML 媒体标签（<img>, <video>, <audio>, <a> 等）
-    - Markdown 格式（![描述](url) 等）
-    """
-    if not reply:
-        return ""
-    
-    # 1. 过滤 <think> 标签（思考过程）
-    reply = re.sub(r'<think>.*?</think>', '', reply, flags=re.DOTALL)
-    
-    # 2. 过滤 minimax 特定标签（tool_call 等）
-    reply = re.sub(r'<minimax:[a-z_]+>.*?</minimax:[a-z_]+>', '', reply, flags=re.DOTALL)
-    reply = re.sub(r'</?minimax:[a-z_]+>', '', reply)
-    
-    # 3. 不过滤 HTML 媒体标签！✅ 已删除错误的 re.sub(r'<[^>]+>', '', reply)
-    
-    # 4. 清理多余空白
-    lines = [line.strip() for line in reply.split('\n') if line.strip()]
-    return '\n'.join(lines)
-
-
-def format_tool_result(tool_result: Dict) -> str:
-    """格式化工具执行结果"""
+def _format_tool_result(tool_result: Dict) -> str:
+    """格式化工具结果"""
     if tool_result.get('success'):
-        output = tool_result.get('output', '执行成功，无输出')
-        execution_time = tool_result.get('execution_time', 0)
-        return f"执行成功！\n\n输出：\n{output}\n\n耗时：{execution_time:.3f}秒"
+        output = tool_result.get('output', '')
+        if len(str(output)) > 2000:
+            output = str(output)[:2000] + "\n...（输出过长，已截断）"
+        return f"执行成功！\n\n结果：\n{output}"
     else:
-        error = tool_result.get('error', '未知错误')
-        return f"执行失败：\n{error}"
+        return f"执行失败：{tool_result.get('error', '未知错误')}"
 
 
-def call_minimax(message: str, context: List[Dict] = None, tool_result: Dict = None, channel: str = 'webchat') -> str:
+def call_minimax(
+    message: str, 
+    context: List[Dict] = None, 
+    tool_result: Dict = None, 
+    channel: str = 'webchat'
+) -> str:
     """
     调用 MiniMax API（兼容旧接口）
     
-    Args:
-        message: 用户消息
-        context: 对话上下文
-        tool_result: 工具执行结果
-        channel: 通道名称（用于动态调整系统提示词）
-    
-    Returns:
-        AI 响应文本
+    简化版：只返回回复文本
     """
     reply, _, _ = call_minimax_with_tools(message, context, tool_result, channel=channel)
-    return reply or ""
+    return reply
+
+
+def format_tool_result(tool_result: Dict) -> str:
+    """格式化工具结果（对外接口）"""
+    return _format_tool_result(tool_result)
+
+
+# ===== 初始化检查 =====
+
+if __name__ == "__main__":
+    logging.basicConfig(level=logging.INFO)
+    
+    logger.info("测试 SDK 版本 model_caller...")
+    
+    # 测试客户端初始化
+    client = get_client()
+    if client:
+        logger.info("✅ OpenAI 客户端初始化成功")
+        
+        # 测试简单调用
+        reply, tool_call, _ = call_minimax_with_tools("你好，请说OK")
+        logger.info(f"回复：{reply}")
+        logger.info(f"工具调用：{tool_call}")
+    else:
+        logger.error("❌ OpenAI 客户端初始化失败")
