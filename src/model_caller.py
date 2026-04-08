@@ -305,14 +305,33 @@ def _build_messages(message, context=None, tool_history=None):
     """
     构建消息列表（支持工具调用历史累积）
     
-    关键改动：累积所有工具调用历史，让模型能看到完整的调用链
+    关键改动：
+    1. 累积所有工具调用历史，让模型能看到完整的调用链
+    2. 合并所有 system 消息为一条（MiniMax API 不接受多条 system 消息）
     """
     messages = []
     
     # 1. 框架构建的上下文
     if context:
-        messages.extend(context)
-        logger.info(f"📋 模型层接收上下文：{len(context)} 条")
+        # 🔄 合并所有 system 消息为一条（MiniMax API 限制）
+        system_contents = []
+        other_messages = []
+        
+        for msg in context:
+            if msg.get("role") == "system":
+                system_contents.append(msg.get("content", ""))
+            else:
+                other_messages.append(msg)
+        
+        # 将所有 system 内容合并为一条，放在最前面
+            merged_system = "\n\n".join(system_contents)
+        if system_contents:
+            merged_system = "\n\n".join(system_contents)
+            logger.info(f"📋 合并 system 消息：{len(system_contents)} 条 → 1 条")
+        
+        # 添加其他消息（非 system）
+        messages.extend(other_messages)
+        logger.info(f"📋 模型层接收上下文：{len(context)} 条（合并后 {len(messages)} 条）")
     
     # 2. 累积的工具调用历史（关键！）
     if tool_history:

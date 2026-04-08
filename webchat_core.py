@@ -97,10 +97,6 @@ class WebChatCore:
         except Exception as e:
             logger.error(f"心跳触发失败：{e}", exc_info=True)
         
-        # 🎯 效率提示：引导模型高效使用工具
-        efficiency_hint = "【效率提示】请高效使用工具：\n1. 如果问题简单，优先直接回答\n2. 如果需要工具，尽量一次调用就获取完整信息\n3. 如果工具结果已足够，立即回复用户，不要继续调用\n4. 避免重复搜索相同内容"
-        context.append({"role": "system", "content": efficiency_hint})
-        
         # 2. 多轮工具调用循环（支持工具历史累积）
         from model_caller import call_minimax_with_tools
         from tools.registry import get_tool
