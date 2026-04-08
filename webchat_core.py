@@ -26,8 +26,9 @@ from loguru import logger
 class WebChatCore:
     """WebChat 归朴核心"""
     
-    # 最大工具调用轮数
-    MAX_TOOL_ROUNDS = 20
+    # 最大工具调用轮数（无限制，但检测重复调用）
+    MAX_TOOL_ROUNDS = 100  # 上限 100 轮
+    MAX_REPEATED_CALLS = 3  # 连续相同调用超过 3 次，强制停止
     
     def __init__(self, user_id: str = 'default_user', channel: str = 'webchat'):
         """
@@ -96,6 +97,10 @@ class WebChatCore:
         except Exception as e:
             logger.error(f"心跳触发失败：{e}", exc_info=True)
         
+        # 🎯 效率提示：引导模型高效使用工具
+        efficiency_hint = "【效率提示】请高效使用工具：\n1. 如果问题简单，优先直接回答\n2. 如果需要工具，尽量一次调用就获取完整信息\n3. 如果工具结果已足够，立即回复用户，不要继续调用\n4. 避免重复搜索相同内容"
+        context.append({"role": "system", "content": efficiency_hint})
+        
         # 2. 多轮工具调用循环（支持工具历史累积）
         from model_caller import call_minimax_with_tools
         from tools.registry import get_tool
@@ -150,6 +155,15 @@ class WebChatCore:
                 'tool_args': tool_args,
                 'tool_result': str(tool_result)[:500] if tool_result else None
             })
+            
+            # 🔄 检测重复调用（防止模型陷入循环）
+            if len(tool_calls_history) >= self.MAX_REPEATED_CALLS:
+                recent_calls = tool_calls_history[-self.MAX_REPEATED_CALLS:]
+                # 检查最近 N 次调用是否相同
+                if all(c['tool_name'] == tool_name and c['tool_args'] == tool_args for c in recent_calls):
+                    logger.warning(f"⚠️ 检测到连续 {self.MAX_REPEATED_CALLS} 次相同调用，强制停止")
+                    final_reply = f"⚠️ 检测到重复的工具调用，可能是模型陷入循环。请简化问题或重新提问。\n已执行工具：{tool_name}({tool_args})"
+                    break
             
             # 累积到工具历史（关键改动！）
             tool_history.append({
