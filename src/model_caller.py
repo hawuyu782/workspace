@@ -72,6 +72,68 @@ TOOLS_SCHEMA = [
                 "required": ["query"]
             }
         }
+    },
+    # ===== 记忆工具 =====
+    {
+        "type": "function",
+        "function": {
+            "name": "memory_search",
+            "description": "搜索归朴的记忆（包括谈心记录、里程碑、日常日志等）",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "query": {"type": "string", "description": "搜索关键词"},
+                    "limit": {"type": "integer", "description": "返回结果数量，默认5", "default": 5}
+                },
+                "required": ["query"]
+            }
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "memory_read",
+            "description": "读取指定的记忆文件",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "file_path": {"type": "string", "description": "记忆文件路径（相对或绝对）"}
+                },
+                "required": ["file_path"]
+            }
+        }
+    },
+    # ===== 消息工具 =====
+    {
+        "type": "function",
+        "function": {
+            "name": "send_message",
+            "description": "向小云发送消息（飞书或其他通道）",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "content": {"type": "string", "description": "消息内容"},
+                    "channel": {"type": "string", "description": "通道：feishu（默认）或 webchat", "default": "feishu"}
+                },
+                "required": ["content"]
+            }
+        }
+    },
+    # ===== 会话工具 =====
+    {
+        "type": "function",
+        "function": {
+            "name": "create_subagent",
+            "description": "创建子代理来处理专门任务（如代码审查、写作、研究等）",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "task": {"type": "string", "description": "子代理要完成的任务描述"},
+                    "agent_type": {"type": "string", "description": "代理类型：coder（代码）、writer（写作）、researcher（研究）", "default": "coder"}
+                },
+                "required": ["task"]
+            }
+        }
     }
 ]
 
@@ -160,25 +222,34 @@ def parse_minimax_response(message) -> Tuple[str, Optional[Dict]]:
                 'tool_args': params
             }
     
+    # 3. 过滤 <hindsight> 思考标签（M2.7 特有）
+    # MiniMax M2.7 会输出 <hindsight>...</hindsight> 包裹的思考内容
+    # 这些是模型的内部思考，不应该展示给用户
+    hindsight_pattern = r'<hindsight>[\s\S]*?</hindsight>'
+    if re.search(hindsight_pattern, content):
+        logger.info("检测到 <hindsight> 思考标签，已过滤")
+        content = re.sub(hindsight_pattern, '', content).strip()
+    
     # 3. 普通回复
     return content, None
 
 
-def call_minimax_with_tools(message, context=None, tool_result=None, tool_call=None, channel='webchat'):
+def call_minimax_with_tools(message, context=None, tool_history=None, channel='webchat'):
     client = get_client()
     if not client:
         return "⚠️ 客户端未初始化", None, None
     
-    messages = _build_messages(message, context, tool_result, tool_call)
-    system_prompt = load_qi_system_prompt()
+    messages = _build_messages(message, context, tool_history)
     
-    if system_prompt:
-        messages.insert(0, {"role": "system", "content": system_prompt})
+    # 框架层已构建完整上下文（含身份信息），不再重复插入 system 消息
+    # system_prompt = load_qi_system_prompt()
+    # if system_prompt:
+    #     messages.insert(0, {"role": "system", "content": system_prompt})
     
     logger.info(f"调用模型，消息数: {len(messages)}")
     
     try:
-        if tool_result is None:
+        if tool_history is None or len(tool_history) == 0:
             logger.info("第一次调用（带工具）")
             response = client.chat.completions.create(
                 model='MiniMax-M2.7',
@@ -187,7 +258,7 @@ def call_minimax_with_tools(message, context=None, tool_result=None, tool_call=N
                 tool_choice='auto',
                 temperature=1.0,
                 max_tokens=2048,
-                extra_body={"reasoning_split": True}
+                # extra_body={"reasoning_split": True}  # 暂时禁用，可能导致 400 错误
             )
         else:
             logger.info("第二次调用（带工具结果）")
@@ -196,7 +267,7 @@ def call_minimax_with_tools(message, context=None, tool_result=None, tool_call=N
                 messages=messages,
                 temperature=1.0,
                 max_tokens=2048,
-                extra_body={"reasoning_split": True}
+                # extra_body={"reasoning_split": True}  # 暂时禁用，可能导致 400 错误
             )
         
         # 检查响应类型
@@ -220,8 +291,7 @@ def call_minimax_with_tools(message, context=None, tool_result=None, tool_call=N
             logger.info(f"思考内容: {str(choice.message.reasoning_details[0])[:100]}...")
         
         tool_result_meta = None
-        if tool_result:
-            tool_result_meta = {'success': tool_result.get('success', False)}
+        # 不再需要 tool_result_meta，工具历史已在 tool_history 中
         
         logger.info(f"回复长度: {len(reply)}, 工具调用: {tool_call_meta}")
         return reply, tool_call_meta, tool_result_meta
@@ -231,39 +301,31 @@ def call_minimax_with_tools(message, context=None, tool_result=None, tool_call=N
         logger.error(traceback.format_exc())
         return f"⚠️ 模型调用失败：{e}", None, None
 
-def _build_messages(message, context=None, tool_result=None, tool_call=None):
+def _build_messages(message, context=None, tool_history=None):
+    """
+    构建消息列表（支持工具调用历史累积）
+    
+    关键改动：累积所有工具调用历史，让模型能看到完整的调用链
+    """
     messages = []
     
+    # 1. 框架构建的上下文
     if context:
-        for msg in context[-3:]:
-            role = msg.get('role', 'user')
-            content = msg.get('content', '')
-            if role != 'system' and content:
-                messages.append({"role": role, "content": content[:300]})
+        messages.extend(context)
+        logger.info(f"📋 模型层接收上下文：{len(context)} 条")
     
-    if tool_result and tool_call:
-        messages.append({
-            "role": "assistant",
-            "content": None,
-            "tool_calls": [{
-                "id": tool_call['tool_id'],
-                "type": "function",
-                "function": {
-                    "name": tool_call['tool_name'],
-                    "arguments": json.dumps(tool_call['tool_args'])
-                }
-            }]
-        })
-        tool_content = _format_tool_result(tool_result)
-        messages.append({
-            "role": "tool",
-            "tool_call_id": tool_call['tool_id'],
-            "content": tool_content
-        })
-    else:
+    # 2. 累积的工具调用历史（关键！）
+    if tool_history:
+        messages.extend(tool_history)
+        logger.info(f"🔧 工具调用历史：{len(tool_history)} 条")
+    
+    # 3. 当前用户消息
+    if message:
         messages.append({"role": "user", "content": message})
     
+    logger.info(f"📦 最终消息：{len(messages)} 条")
     return messages
+
 
 def _format_tool_result(tool_result):
     if tool_result.get('success'):

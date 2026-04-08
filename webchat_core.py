@@ -5,6 +5,7 @@
 2026-04-06 修复 Function Calling 丢失问题
 """
 
+import json
 import sys
 from pathlib import Path
 from datetime import datetime
@@ -95,24 +96,25 @@ class WebChatCore:
         except Exception as e:
             logger.error(f"心跳触发失败：{e}", exc_info=True)
         
-        # 2. 多轮工具调用循环
+        # 2. 多轮工具调用循环（支持工具历史累积）
         from model_caller import call_minimax_with_tools
         from tools.registry import get_tool
         
-        tool_calls_history = []  # 记录所有工具调用
-        current_tool_result = None
-        current_tool_call = None
+        tool_history = []  # 累积所有工具调用和结果（关键改动！）
+        tool_calls_history = []  # 记录所有工具调用（用于日志）
         final_reply = ""
+        
+        # 首次调用（用户消息）
+        current_message = message
         
         for round_num in range(self.MAX_TOOL_ROUNDS):
             logger.info(f"🔄 第 {round_num + 1} 轮调用")
             
-            # 调用模型（带上上一轮的工具结果）
+            # 调用模型（传入累积的工具历史）
             reply, tool_call, _ = call_minimax_with_tools(
-                message, 
+                current_message, 
                 context, 
-                current_tool_result, 
-                current_tool_call,
+                tool_history=tool_history,  # ← 累积历史
                 channel=self.channel
             )
             
@@ -132,28 +134,47 @@ class WebChatCore:
             tool_func = get_tool(tool_name)
             if not tool_func:
                 logger.error(f"工具不存在：{tool_name}")
-                current_tool_result = {'success': False, 'error': f'工具 {tool_name} 不存在'}
+                tool_result = {'success': False, 'error': f'工具 {tool_name} 不存在'}
             else:
                 try:
-                    current_tool_result = tool_func(**tool_args)
+                    tool_result = tool_func(**tool_args)
                     logger.info(f"✅ 工具执行成功：{tool_name}")
                 except Exception as e:
                     logger.error(f"工具执行失败：{e}", exc_info=True)
-                    current_tool_result = {'success': False, 'error': str(e)}
+                    tool_result = {'success': False, 'error': str(e)}
             
-            # 记录到历史
+            # 记录到日志
             tool_calls_history.append({
                 'round': round_num + 1,
                 'tool_name': tool_name,
                 'tool_args': tool_args,
-                'tool_result': str(current_tool_result)[:500] if current_tool_result else None
+                'tool_result': str(tool_result)[:500] if tool_result else None
+            })
+            
+            # 累积到工具历史（关键改动！）
+            tool_history.append({
+                "role": "assistant",
+                "content": None,
+                "tool_calls": [{
+                    "id": tool_call['tool_id'],
+                    "type": "function",
+                    "function": {
+                        "name": tool_name,
+                        "arguments": json.dumps(tool_args)
+                    }
+                }]
+            })
+            tool_history.append({
+                "role": "tool",
+                "tool_call_id": tool_call['tool_id'],
+                "content": str(tool_result)[:1000] if tool_result else ""
             })
             
             # 保存工具执行结果到记忆
-            self._save_tool_result(tool_name, current_tool_result)
+            self._save_tool_result(tool_name, tool_result)
             
-            # 准备下一轮
-            current_tool_call = tool_call
+            # 后续调用不再需要用户消息
+            current_message = None
         else:
             # 超过最大轮数
             logger.warning(f"⚠️ 达到最大轮数 {self.MAX_TOOL_ROUNDS}，强制结束")

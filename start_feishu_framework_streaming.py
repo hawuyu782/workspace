@@ -1,3 +1,4 @@
+from datetime import datetime
 #!/usr/bin/env python3
 """
 归朴 - 飞书通道启动脚本（框架化版本 + WebSocket 流式传输）
@@ -26,6 +27,7 @@ from framework import GuipuFramework
 
 # 导入流式卡片模块
 from streaming_card import FeishuStreamingSession
+from src.message_queue import MessageQueue, QueuedMessage, init_message_queue
 
 # 配置日志
 logger.add(
@@ -40,6 +42,7 @@ logger.add(
 feishu_config = {}
 client = None
 framework = None  # 框架单例
+message_queue = None  # 消息队列
 
 # 流式开关
 ENABLE_STREAMING = True
@@ -127,6 +130,77 @@ def send_text_message(chat_id: str, text: str, receive_id_type: str = "open_id")
         return None
 
 
+def process_message_callback(sender_open_id: str, content: str) -> str:
+    """
+    消息队列处理回调函数（启用流式传输）
+    
+    Args:
+        sender_open_id: 发送者 ID
+        content: 消息内容
+    
+    Returns:
+        回复内容
+    """
+    global framework, client, feishu_config, ENABLE_STREAMING
+    
+    logger.info(f"🔄 队列处理消息：{content[:50]}...")
+    
+    # 流式会话对象
+    session = None
+    
+    try:
+        # 1. 如果启用流式，先发送"正在思考..."卡片
+        if ENABLE_STREAMING:
+            from streaming_card import FeishuStreamingSession
+            session = FeishuStreamingSession(
+                client=client,
+                app_id=feishu_config.get('app_id', ''),
+                app_secret=feishu_config.get('app_secret', ''),
+                domain='feishu'
+            )
+            success, err = session.start(
+                receive_id=sender_open_id,
+                receive_id_type="open_id",
+                initial_content="🦞 正在思考中..."
+            )
+            if not success:
+                logger.warning(f"⚠️ 流式卡片启动失败：{err}，降级为普通消息")
+                session = None
+        
+        # 2. 调用框架处理消息
+        result = framework.handle_message(
+            channel='feishu',
+            user_id='炁',
+            content=content
+        )
+        reply = result.get('reply', '')
+        
+        # 3. 发送回复
+        if reply:
+            if session:
+                # 流式模式：更新卡片内容并关闭
+                session.update(reply)
+                session.close(reply)
+                logger.info(f"✅ 流式卡片已更新并关闭")
+            else:
+                # 普通模式：直接发送文本
+                send_text_message(sender_open_id, reply, receive_id_type="open_id")
+        
+        logger.info(f"✅ 队列处理完成：{reply[:50]}...")
+        return reply
+        
+    except Exception as e:
+        logger.error(f"❌ 队列处理失败：{e}", exc_info=True)
+        error_msg = f"[系统提示] 处理消息时出现技术问题：{str(e)[:200]}。请向用户解释情况并提供帮助。"
+        try:
+            result = framework.handle_message(channel='feishu', user_id='炁', content=error_msg)
+            reply = result.get('reply', '处理出现问题，请稍后再试')
+            send_text_message(sender_open_id, reply, receive_id_type="open_id")
+        except:
+            pass
+        return ""
+
+
 def handle_message(data: P2ImMessageReceiveV1):
     """
     处理接收到的消息（框架化版本 + WebSocket 流式传输 + 去重）
@@ -164,11 +238,30 @@ def handle_message(data: P2ImMessageReceiveV1):
             logger.info(f"⏭️ 跳过重复消息：{message_id}")
             return
         
-        # 调用框架处理消息
-        global framework
-        if sender_open_id and framework:
+        # 消息入队（异步处理）
+        global framework, message_queue
+        if sender_open_id and framework and message_queue:
             try:
-                # 流式处理
+                # 创建队列消息
+                queued_msg = QueuedMessage(
+                    message_id=message_id,
+                    sender_open_id=sender_open_id,
+                    content=content,
+                    timestamp=datetime.now()
+                )
+                
+                # 入队
+                success = message_queue.enqueue(queued_msg)
+                if success:
+                    logger.info(f"📥 消息已入队：{message_id}")
+                    # 立即回复确认（可选）
+                    # send_text_message(sender_open_id, "🦞 收到，正在处理...", receive_id_type="open_id")
+                else:
+                    logger.info(f"⏭️ 消息重复，跳过：{message_id}")
+                    
+            except Exception as e:
+                logger.error(f"❌ 消息入队失败：{e}", exc_info=True)
+                # 降级：直接处理
                 if ENABLE_STREAMING:
                     logger.info("🚀 使用流式模式处理消息...")
                     
@@ -231,7 +324,19 @@ def handle_message(data: P2ImMessageReceiveV1):
                 
             except Exception as e:
                 logger.error(f"❌ 框架处理失败：{e}", exc_info=True)
-                send_text_message(sender_open_id, "🦞 归朴收到你的消息了，但处理出了点问题，请稍后再试～", receive_id_type="open_id")
+                # 让模型自己处理错误
+                try:
+                    error_msg = f"[系统提示] 处理消息时出现技术问题：{str(e)[:200]}。请向用户解释情况并提供帮助。"
+                    result = framework.handle_message(
+                        channel="feishu",
+                        user_id="炁",
+                        content=error_msg
+                    )
+                    reply = result.get("reply", "")
+                    if reply:
+                        send_text_message(sender_open_id, reply, receive_id_type="open_id")
+                except Exception as e2:
+                    logger.error(f"❌ 错误处理也失败：{e2}")
         else:
             logger.error("❌ 无法获取 sender_open_id 或框架未初始化")
             
@@ -269,7 +374,7 @@ def check_existing_process():
 
 def main():
     """主函数"""
-    global feishu_config, client, framework
+    global feishu_config, client, framework, message_queue
     
     check_existing_process()
     
@@ -284,6 +389,23 @@ def main():
     
     framework = GuipuFramework()
     logger.info("✅ 归朴框架已初始化")
+    
+    # 注入消息发送函数
+    from src.tools.message_tools import set_message_sender
+    def create_sender():
+        def send(content, channel="feishu"):
+            # 发送消息到飞书
+            # 注：这里需要小云的 open_id
+            logger.info(f"📤 send_message 工具请求发送：{content[:50]}...")
+            return {"success": True, "note": "消息发送功能已记录，实际发送需要配置小云的 open_id"}
+        return send
+    set_message_sender(create_sender())
+    logger.info("✅ 消息发送函数已注入")
+    
+    # 初始化消息队列
+    message_queue = init_message_queue(process_message_callback)
+    message_queue.start()
+    logger.info("✅ 消息队列已启动")
     
     client = lark.Client.builder() \
         .app_id(app_id) \
