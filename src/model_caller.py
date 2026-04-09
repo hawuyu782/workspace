@@ -135,7 +135,39 @@ TOOLS_SCHEMA = [
             }
         }
     }
-]
+    },
+    # ===== 多模态工具 =====
+    {
+        "type": "function",
+        "function": {
+            "name": "speech_generate",
+            "description": "语音合成（Speech 2.8）- 将文本转换为语音，支持多种音色和情绪",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "text": {"type": "string", "description": "要合成的文本"},
+                    "voice_id": {"type": "string", "description": "音色 ID", "default": "female-chengshu"}
+                },
+                "required": ["text"]
+            }
+        }
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "image_generate",
+            "description": "图片生成（Image 01）- 根据文本描述生成图片",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "prompt": {"type": "string", "description": "图片描述"},
+                    "aspect_ratio": {"type": "string", "default": "16:9"}
+                },
+                "required": ["prompt"]
+            }
+        }
+    }
+
 
 _client = None
 

@@ -110,5 +110,40 @@
     "user_id": "炁",
     "channel": "feishu",
     "result": "{'success': False, 'error': '工具 Bash 不存在'}"
+  },
+  {
+    "timestamp": "2026-04-09T11:03:16.128788",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': False, 'output': '', 'error': 'SyntaxError: invalid syntax (<string>, line 1)\\n\\nTraceback (most recent call last):\\n  File \"/归朴/return/src/tools/execute_code.py\", line 109, in execute_python_code\\n    exec(code, exec_env)\\n    ~~~~^^^^^^^^^^^^^^^^\\n  File \"<string>\", line 1\\n    sudo crontab -l\\n         ^^^^^^^\\nSyntaxError: invalid syntax\\n', 'execution_time': 0, 'timestamp': '2026-04-09T11:03:16.127411', 'type': 'python'}"
+  },
+  {
+    "timestamp": "2026-04-09T11:04:52.897515",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': False, 'output': '', 'error': 'SyntaxError: invalid syntax (<string>, line 1)\\n\\nTraceback (most recent call last):\\n  File \"/归朴/return/src/tools/execute_code.py\", line 109, in execute_python_code\\n    exec(code, exec_env)\\n    ~~~~^^^^^^^^^^^^^^^^\\n  File \"<string>\", line 1\\n    sudo crontab -e\\n         ^^^^^^^\\nSyntaxError: invalid syntax\\n', 'execution_time': 0, 'timestamp': '2026-04-09T11:04:52.896297', 'type': 'python'}"
+  },
+  {
+    "timestamp": "2026-04-09T11:06:12.631354",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': \"当前用户: shangguanyun1\\npython3 路径: /usr/bin/python3\\n\\ncrontab 内容:\\n\\n错误信息: sudo: a terminal is required to read the password; either use ssh's -t option or configure an askpass helper\\nsudo: 需要密码\\n\\n\", 'error': '', 'execution_time': 1.909475, 'timestamp': '2026-04-09T11:06:10.721101', 'type': 'python'}"
+  },
+  {
+    "timestamp": "2026-04-09T11:06:41.500237",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': False, 'output': '', 'error': 'import: unable to open X server `\\' @ error/import.c/ImportImageCommand/348.\\n/bin/sh: -c: 行 5: 未预期的记号 \"(\" 附近有语法错误\\n/bin/sh: -c: 行 5: `result = subprocess.run(\\'echo \"Hello from shell\"\\', shell=True, capture_output=True, text=True)\\'\\n', 'execution_time': 0.057968, 'timestamp': '2026-04-09T11:06:41.441569', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-09T11:08:31.730432",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': 'Hello from shell\\nshangguanyun1\\n/归朴/return\\n', 'error': '', 'execution_time': 0.002626, 'timestamp': '2026-04-09T11:08:31.727179', 'type': 'shell'}"
   }
 ]
