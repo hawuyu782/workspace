@@ -542,3 +542,44 @@ print(result[0]['text'])
 - **清空时间**: 2026-03-13 20:40
 - **清空原因**: 飞爪身份混淆问题，决定等新机器迎接新飞爪
 
+
+---
+
+## ⏰ 归朴内部定时器机制（2026-04-10）
+
+**重要**：归朴已有内部定时任务机制，不需要外部 crontab 或 systemd timer！
+
+### 文件位置
+- `/归朴/return/src/scheduler.py`
+
+### 使用技术
+- **APScheduler** - Python 定时任务库
+- `BackgroundScheduler` - 后台调度器
+
+### 已有定时任务
+| 任务 | 时间 | 功能 |
+|------|------|------|
+| 每月谈心提醒 | 每月1号 22:00 | 提醒谈心 |
+| 周报生成 | 每周日 22:00 | 生成本周成长报告 |
+| 月报生成 | 每月最后一天 22:00 | 生成本月成长报告 |
+
+### 添加新定时任务
+在 `_add_jobs()` 方法中添加：
+```python
+self.scheduler.add_job(
+    self._your_method,
+    CronTrigger(...),  # 定时规则
+    id=your_task_id,
+    name=任务名称,
+    replace_existing=True
+)
+```
+
+### 启动方式
+在 `framework.py` 中自动启动：
+```python
+from scheduler import start_scheduler
+start_scheduler(self)
+```
+
+**切记**：以后需要定时任务，优先使用归朴内部的 APScheduler！
