@@ -134,7 +134,6 @@ TOOLS_SCHEMA = [
                 "required": ["task"]
             }
         }
-    }
     },
     # ===== 多模态工具 =====
     {
@@ -167,7 +166,7 @@ TOOLS_SCHEMA = [
             }
         }
     }
-
+]
 
 _client = None
 
