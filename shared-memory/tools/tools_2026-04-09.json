@@ -145,5 +145,19 @@
     "user_id": "炁",
     "channel": "feishu",
     "result": "{'success': True, 'output': 'Hello from shell\\nshangguanyun1\\n/归朴/return\\n', 'error': '', 'execution_time': 0.002626, 'timestamp': '2026-04-09T11:08:31.727179', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-09T11:59:11.938870",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': False, 'output': '', 'error': 'SyntaxError: invalid syntax (<string>, line 1)\\n\\nTraceback (most recent call last):\\n  File \"/归朴/return/src/tools/execute_code.py\", line 109, in execute_python_code\\n    exec(code, exec_env)\\n    ~~~~^^^^^^^^^^^^^^^^\\n  File \"<string>\", line 1\\n    grep -i \"python3\" /var/spool/cron/crontabs/root 2>/dev/null || sudo crontab -l 2>/dev/null | grep -i python3\\n            ^^^^^^^^^\\nSyntaxError: invalid syntax\\n', 'execution_time': 0, 'timestamp': '2026-04-09T11:59:11.908200', 'type': 'python'}"
+  },
+  {
+    "timestamp": "2026-04-09T12:50:35.711491",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': False, 'output': '', 'error': 'SyntaxError: invalid syntax (<string>, line 1)\\n\\nTraceback (most recent call last):\\n  File \"/归朴/return/src/tools/execute_code.py\", line 109, in execute_python_code\\n    exec(code, exec_env)\\n    ~~~~^^^^^^^^^^^^^^^^\\n  File \"<string>\", line 1\\n    sudo crontab -e\\n         ^^^^^^^\\nSyntaxError: invalid syntax\\n', 'execution_time': 0, 'timestamp': '2026-04-09T12:50:35.710084', 'type': 'python'}"
   }
 ]

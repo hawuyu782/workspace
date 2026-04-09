@@ -14,6 +14,89 @@ from datetime import datetime
 from loguru import logger
 
 
+def is_shell_command(code: str) -> bool:
+    """
+    智能判断是 Shell 命令还是 Python 代码
+    
+    判断规则：
+    1. 以 $ 开头 → Shell
+    2. 包含 Shell 特有语法 → Shell
+    3. 不是有效 Python 语法 → Shell
+    4. 否则 → Python
+    """
+    code = code.strip()
+    
+    # 规则 1：以 $ 开头（明确的 shell 提示符）
+    if code.startswith('$'):
+        return True
+    
+    # 规则 2：Shell 特有命令和语法
+    shell_keywords = [
+        # Shell 命令
+        'sudo ', 'apt ', 'apt-get ', 'yum ', 'dnf ', 'pacman ',
+        'systemctl ', 'service ', 'journalctl ',
+        'crontab ', 'cron ',
+        'grep ', 'awk ', 'sed ', 'find ', 'xargs ',
+        'tar ', 'gzip ', 'gunzip ', 'zip ', 'unzip ',
+        'chmod ', 'chown ', 'ln ',
+        'ps ', 'kill ', 'killall ', 'top ', 'htop ',
+        'df ', 'du ', 'free ', 'mount ', 'umount ',
+        'netstat ', 'ss ', 'iptables ', 'ufw ',
+        'docker ', 'kubectl ', 'helm ',
+        'git ', 'npm ', 'yarn ', 'pip ', 'conda ',
+        'wget ', 'curl ', 'scp ', 'rsync ',
+        'ssh ', 'sshpass ',
+        'man ', 'which ', 'whereis ', 'type ',
+        # Shell 管道和重定向
+        '|', '>>', '>', '2>&1', '&&', '||', ';',
+        # Shell 变量和控制
+        '$(', '${', '`',  # 命令替换
+        'export ', 'source ', 'alias ',
+    ]
+    
+    for keyword in shell_keywords:
+        if keyword in code:
+            return True
+    
+    # 规则 3：常见 Shell 命令（不带参数的形式）
+    shell_commands_only = [
+        'ls', 'pwd', 'cd', 'cat', 'echo', 'mkdir', 'rm', 'cp', 'mv',
+        'touch', 'nano', 'vim', 'vi', 'less', 'more', 'head', 'tail',
+        'clear', 'exit', 'reboot', 'shutdown', 'whoami', 'hostname',
+        'date', 'cal', 'uptime', 'uname', 'id', 'groups',
+        'ifconfig', 'ip', 'ping', 'traceroute', 'dig', 'nslookup',
+        'env', 'printenv',
+    ]
+    
+    # 检查是否是单独的 shell 命令（第一行第一个词）
+    first_line = code.split('\n')[0].strip()
+    first_word = first_line.split()[0] if first_line.split() else ''
+    
+    if first_word in shell_commands_only:
+        # 但要排除 Python 中可能使用的词（如 print, id 等）
+        python_safe_words = {'print', 'id', 'type', 'input', 'format', 'range', 'list', 'dict', 'set'}
+        if first_word not in python_safe_words:
+            return True
+        # 如果在 python_safe_words 中，尝试解析 Python
+        try:
+            compile(code, '<string>', 'exec')
+            return False  # 是有效 Python
+        except SyntaxError:
+            return True   # 不是有效 Python，当作 Shell
+    
+    # 规则 4：尝试解析 Python 语法
+    try:
+        compile(code, '<string>', 'exec')
+        # 是有效 Python 语法
+        # 但还要检查是否有明显的 shell 特征
+        if any(kw in code for kw in ['sudo', 'apt', 'systemctl', 'crontab', '|', '>', '&&']):
+            return True
+        return False
+    except SyntaxError:
+        # 不是有效 Python，当作 Shell
+        return True
+
+
 def execute_code(code: str, timeout: int = 30) -> Dict[str, Any]:
     """
     执行 Python 代码或 Shell 命令
@@ -27,12 +110,12 @@ def execute_code(code: str, timeout: int = 30) -> Dict[str, Any]:
     """
     logger.info(f"执行代码/命令：{code[:100]}...")
     
-    # 判断是 Shell 命令还是 Python 代码
-    is_shell_command = any(cmd in code.strip() for cmd in ['ipconfig', 'ifconfig', 'ip addr', 'ping', 'curl', 'wget', 'ls ', 'cd ', 'pwd', 'cat ', 'echo '])
-    
-    if is_shell_command:
+    # 智能判断执行方式
+    if is_shell_command(code):
+        logger.info("检测为 Shell 命令")
         return execute_shell_command(code, timeout)
     else:
+        logger.info("检测为 Python 代码")
         return execute_python_code(code, timeout)
 
 
@@ -149,6 +232,11 @@ def execute_shell_command(command: str, timeout: int = 30) -> Dict[str, Any]:
     
     try:
         start_time = datetime.now()
+        
+        # 去掉开头的 $ 符号（如果有）
+        command = command.strip()
+        if command.startswith('$'):
+            command = command[1:].strip()
         
         # 执行命令
         process = subprocess.Popen(
