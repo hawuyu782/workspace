@@ -355,9 +355,9 @@ def _build_messages(message, context=None, tool_history=None):
                 other_messages.append(msg)
         
         # 将所有 system 内容合并为一条，放在最前面
-            merged_system = "\n\n".join(system_contents)
         if system_contents:
             merged_system = "\n\n".join(system_contents)
+            messages.insert(0, {"role": "system", "content": merged_system})
             logger.info(f"📋 合并 system 消息：{len(system_contents)} 条 → 1 条")
         
         # 添加其他消息（非 system）

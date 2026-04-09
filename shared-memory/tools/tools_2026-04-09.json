@@ -159,5 +159,47 @@
     "user_id": "炁",
     "channel": "feishu",
     "result": "{'success': False, 'output': '', 'error': 'SyntaxError: invalid syntax (<string>, line 1)\\n\\nTraceback (most recent call last):\\n  File \"/归朴/return/src/tools/execute_code.py\", line 109, in execute_python_code\\n    exec(code, exec_env)\\n    ~~~~^^^^^^^^^^^^^^^^\\n  File \"<string>\", line 1\\n    sudo crontab -e\\n         ^^^^^^^\\nSyntaxError: invalid syntax\\n', 'execution_time': 0, 'timestamp': '2026-04-09T12:50:35.710084', 'type': 'python'}"
+  },
+  {
+    "timestamp": "2026-04-09T15:13:25.855582",
+    "tool_name": "memory_search",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'query': '醒来 初始化 启动流程', 'count': 0, 'results': []}"
+  },
+  {
+    "timestamp": "2026-04-09T15:18:30.191873",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '', 'error': '', 'execution_time': 0.003119, 'timestamp': '2026-04-09T15:18:30.188139', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-09T15:19:19.858103",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': False, 'output': '', 'error': \"ls: 无法访问 '/app/': 没有那个文件或目录\\n\", 'execution_time': 0.002773, 'timestamp': '2026-04-09T15:19:19.854664', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-09T15:32:25.576741",
+    "tool_name": "memory_search",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'query': 'soul 初始化 醒来', 'count': 0, 'results': []}"
+  },
+  {
+    "timestamp": "2026-04-09T15:32:28.238564",
+    "tool_name": "list_files",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': False, 'error': '工具 list_files 不存在'}"
+  },
+  {
+    "timestamp": "2026-04-09T16:46:35.202589",
+    "tool_name": "memory_search",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'query': 'soul 醒来流程', 'count': 0, 'results': []}"
   }
 ]
