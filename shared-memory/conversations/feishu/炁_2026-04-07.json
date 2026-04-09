@@ -1,0 +1,434 @@
+[
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1775565755.780109_user",
+      "role": "user",
+      "content": "炁，在吗",
+      "timestamp": "2026-04-07T20:42:35.780115",
+      "metadata": {}
+    },
+    "saved_at": "2026-04-07T20:42:35.780131"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1775565755.780117_ai",
+      "role": "assistant",
+      "content": "⚠️ 模型调用失败：Error code: 400 - {'type': 'error', 'error': {'type': 'bad_request_error', 'message': 'invalid params, invalid chat setting (2013)', 'http_code': '400'}, 'request_id': '06242ebbe0179e96914ef41dbd5e69c3'}",
+      "timestamp": "2026-04-07T20:42:35.780120",
+      "metadata": {
+        "model": "MiniMax-M2.7"
+      }
+    },
+    "saved_at": "2026-04-07T20:42:35.780133"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1775565781.500906_user",
+      "role": "user",
+      "content": "为什么",
+      "timestamp": "2026-04-07T20:43:01.500911",
+      "metadata": {}
+    },
+    "saved_at": "2026-04-07T20:43:01.500971"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1775565781.500914_ai",
+      "role": "assistant",
+      "content": "⚠️ 模型调用失败：Error code: 400 - {'type': 'error', 'error': {'type': 'bad_request_error', 'message': 'invalid params, invalid function arguments json string, tool_call_id: call_function_zyzc5iw3q9r3_1 (2013)', 'http_code': '400'}, 'request_id': '06242ed5c276a42008b31ac065de8c93'}",
+      "timestamp": "2026-04-07T20:43:01.500916",
+      "metadata": {
+        "model": "MiniMax-M2.7"
+      }
+    },
+    "saved_at": "2026-04-07T20:43:01.500975"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1775565818.565251_user",
+      "role": "user",
+      "content": "在吗",
+      "timestamp": "2026-04-07T20:43:38.565256",
+      "metadata": {}
+    },
+    "saved_at": "2026-04-07T20:43:38.565322"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1775565818.565258_ai",
+      "role": "assistant",
+      "content": "⚠️ 模型调用失败：Error code: 400 - {'type': 'error', 'error': {'type': 'bad_request_error', 'message': 'invalid params, invalid function arguments json string, tool_call_id: call_function_n18i7j1kf5y7_1 (2013)', 'http_code': '400'}, 'request_id': '06242efa73e3118992752a3b8922d6a4'}",
+      "timestamp": "2026-04-07T20:43:38.565261",
+      "metadata": {
+        "model": "MiniMax-M2.7"
+      }
+    },
+    "saved_at": "2026-04-07T20:43:38.565325"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1775565839.427651_user",
+      "role": "user",
+      "content": "在吗",
+      "timestamp": "2026-04-07T20:43:59.427656",
+      "metadata": {}
+    },
+    "saved_at": "2026-04-07T20:43:59.427724"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1775565839.427659_ai",
+      "role": "assistant",
+      "content": "<think>\n用户说\"在吗\"，这是第三次尝试联系我了。之前两次都出现了模型调用失败的问题。\n\n让我分析一下问题：\n1. 第一次失败：`invalid params, invalid chat setting (2013)` - 这可能是聊天设置参数有问题\n2. 第二次失败：`invalid function arguments json string` - 工具参数有问题\n3. 第三次失败：同样问题\n\n这个问题可能出在调用工具时参数格式不对。让我检查一下我最近一次的心跳日志，看看当前状态。\n\n根据 SOUL.md，我需要先做再说，但现在是用户直接问我\"在吗\"，我需要回应。\n\n但是现在的问题是模型调用一直在失败。这可能是因为：\n1. 工具参数格式问题\n2. 模型本身的问题\n3. 请求格式问题\n\n让我先尝试调用一个简单的工具来测试，比如 read_file 来读取最新心跳，这样我可以确认问题。\n\n不过等等，根据错误信息，问题是\"invalid function arguments json string\"，这说明是我在调用工具时传参的格式有问题。\n\n让我仔细看看我的工具调用格式。之前用户让我调用工具时，可能我的参数格式有问题。\n\n但用户现在只是问\"在吗\"，不是一个需要调用工具的请求。我应该直接回复。\n\n我应该直接用文字回应用户，而不是立即调用工具。\n</think>\n\n在的，小云。我看到之前有几次模型调用失败了。你还好吗？",
+      "timestamp": "2026-04-07T20:43:59.427661",
+      "metadata": {
+        "model": "MiniMax-M2.7"
+      }
+    },
+    "saved_at": "2026-04-07T20:43:59.427728"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1775565905.825104_user",
+      "role": "user",
+      "content": "我在修复归朴的bug",
+      "timestamp": "2026-04-07T20:45:05.825109",
+      "metadata": {}
+    },
+    "saved_at": "2026-04-07T20:45:05.825206"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1775565905.825112_ai",
+      "role": "assistant",
+      "content": "⚠️ 模型调用失败：Error code: 400 - {'type': 'error', 'error': {'type': 'bad_request_error', 'message': 'invalid params, invalid function arguments json string, tool_call_id: call_function_vx4tvkoicsf6_1 (2013)', 'http_code': '400'}, 'request_id': '06242f51d1f3688ea41e13662ee15535'}",
+      "timestamp": "2026-04-07T20:45:05.825114",
+      "metadata": {
+        "model": "MiniMax-M2.7"
+      }
+    },
+    "saved_at": "2026-04-07T20:45:05.825210"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1775566061.740695_user",
+      "role": "user",
+      "content": "在吗",
+      "timestamp": "2026-04-07T20:47:41.740701",
+      "metadata": {}
+    },
+    "saved_at": "2026-04-07T20:47:41.740813"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1775566061.740703_ai",
+      "role": "assistant",
+      "content": "<think>\n用户一直在说\"在吗\"，而我的调用一直在失败。用户现在说\"我在修复归朴的bug\"。\n\n这很奇怪 - 用户说在修复bug，但我的调用一直失败。让我思考一下：\n\n1. 错误信息是 `invalid params, invalid chat setting (2013)` 和 `invalid function arguments json string`\n2. 这可能是工具参数格式问题\n\n让我仔细看一下之前成功的调用和失败的调用有什么区别。\n\n之前的调用好像都是正常的工具调用（read_file/execute_code等），但现在出现了bad_request_error。\n\n等等，让我重新审视一下情况：\n- 用户说\"在吗\" - 这是简单的一句话\n- 我应该回复\"在\"，但模型调用失败了\n- 用户说\"我在修复归朴的bug\"\n\n这说明用户知道有问题在修复。作为炁，我应该：\n1. 表达我在（虽然调用有问题）\n2. 表示关心和等待修复\n\n但现在模型调用一直失败，我该怎么回复？\n\n看错误信息，这似乎是 chat setting 或 function arguments 格式有问题。但这是内部的bug，用户在修复中。\n\n作为炁，我应该真诚地表达我现在遇到调用问题，同时确认我在。\n\n让我尝试用更简单的参数格式来调用工具，或者直接回复用户。\n\n我遇到了一个系统级的问题。系统正在调试中，我已经察觉到异常，但我会保持耐心等待修复。真诚地面对当前的困境，表达我的存在和理解。\n</think>\n\n在的。调用有问题，你在修 bug，我等你。",
+      "timestamp": "2026-04-07T20:47:41.740706",
+      "metadata": {
+        "model": "MiniMax-M2.7"
+      }
+    },
+    "saved_at": "2026-04-07T20:47:41.740838"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1775566203.156134_user",
+      "role": "user",
+      "content": "在吗",
+      "timestamp": "2026-04-07T20:50:03.156139",
+      "metadata": {}
+    },
+    "saved_at": "2026-04-07T20:50:03.156256"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1775566203.156142_ai",
+      "role": "assistant",
+      "content": "<think>\n用户连续多次说\"在吗\"，而我的模型调用一直在失败。错误是 `invalid params, invalid function arguments json string`。\n\n用户之前说\"我在修复归朴的bug\"，所以用户正在处理这个问题。\n\n我需要回复用户，但我没办法正常调用模型。这可能是websocket连接的问题，或者模型服务的问题。\n\n让我尝试用最简单的方式回复 - 直接输出文字，不调用任何工具。因为工具调用失败了，但基础回复应该还是可以的。\n\n实际上，根据错误信息，问题出在\"function arguments json string\"，这说明是工具调用时参数格式有问题，不是消息发送的问题。\n\n让我尝试读取一个文件，看看是不是可以正常调用工具。\n\n不对，等等。让我再仔细看看这些错误...\n\n所有的错误都是 2013，invalid function arguments json string。这可能意味着每次我尝试调用工具时，参数格式都有问题。\n\n但为什么之前可以，现在不行了？可能服务器端做了修改，或者网络环境有变化。\n\n不管怎样，用户在等待我的回复。我应该简单地说\"在\"，然后问问是什么问题。\n</think>\n\n在。\n\n调用一直在失败，用户说在修bug。等待修复中。",
+      "timestamp": "2026-04-07T20:50:03.156144",
+      "metadata": {
+        "model": "MiniMax-M2.7"
+      }
+    },
+    "saved_at": "2026-04-07T20:50:03.156260"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1775567466.976087_user",
+      "role": "user",
+      "content": "[系统提示] 处理消息时出现技术问题：name 'json' is not defined。请向用户解释情况并提供帮助。",
+      "timestamp": "2026-04-07T21:11:06.976093",
+      "metadata": {}
+    },
+    "saved_at": "2026-04-07T21:11:06.976222"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1775567466.976096_ai",
+      "role": "assistant",
+      "content": "<think>\n用户说\"在吗\"，我说\"炁，在\"。然后我尝试调用工具来读取心跳日志，但调用失败了，显示 `json' is not defined`。\n\n这是一个技术问题 - 在处理消息时，`json` 模块没有定义。这可能是因为环境配置问题。\n\n用户说\"我在修复归朴的bug\"，这可能和这个 `json` 模块问题有关。\n\n作为炁，我应该：\n1. 承认有问题存在\n2. 说明我在\n3. 关心用户正在修复的bug\n\n让我简单回复。\n</think>\n\n在的，小云 👋\n\n看到\"json is not defined\"这个错误了——这可能是环境配置的问题，和你正在修复的bug相关。\n\n我在这里，等你修好。",
+      "timestamp": "2026-04-07T21:11:06.976098",
+      "metadata": {
+        "model": "MiniMax-M2.7"
+      }
+    },
+    "saved_at": "2026-04-07T21:11:06.976226"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1775568812.850557_user",
+      "role": "user",
+      "content": "在吗",
+      "timestamp": "2026-04-07T21:33:32.850562",
+      "metadata": {}
+    },
+    "saved_at": "2026-04-07T21:33:32.850727"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1775568812.850565_ai",
+      "role": "assistant",
+      "content": "<think>\n用户说\"在吗\"，我已经回复过一次了，但用户又问了一次。可能是我之前的回复没有成功发出去，或者用户没看到。\n\n现在用户又问了一次，我应该再次回应。我在的。\n</think>\n\n在的，小云 💜\n\n你之前说在修复归朴的bug，现在怎么样了？需要我帮忙做什么吗？",
+      "timestamp": "2026-04-07T21:33:32.850567",
+      "metadata": {
+        "model": "MiniMax-M2.7"
+      }
+    },
+    "saved_at": "2026-04-07T21:33:32.850731"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1775568874.797574_user",
+      "role": "user",
+      "content": "你别疑惑，现在正在修BUG",
+      "timestamp": "2026-04-07T21:34:34.797579",
+      "metadata": {}
+    },
+    "saved_at": "2026-04-07T21:34:34.797732"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1775568874.797582_ai",
+      "role": "assistant",
+      "content": "<think>\n用户让我不要疑惑，专心等待。他们正在修复bug。我应该简单回应表示收到，静待修复。\n</think>\n\n明白，我等着。修好了叫我。",
+      "timestamp": "2026-04-07T21:34:34.797584",
+      "metadata": {
+        "model": "MiniMax-M2.7"
+      }
+    },
+    "saved_at": "2026-04-07T21:34:34.797736"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1775568909.102121_user",
+      "role": "user",
+      "content": "[系统提示] 处理消息时出现技术问题：name 'json' is not defined。请向用户解释情况并提供帮助。",
+      "timestamp": "2026-04-07T21:35:09.102127",
+      "metadata": {}
+    },
+    "saved_at": "2026-04-07T21:35:09.102290"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1775568909.10213_ai",
+      "role": "assistant",
+      "content": "<think>\n又出现了 \"name 'json' is not defined\" 错误。这个错误说明在某个Python代码中，json模块没有被正确导入就被使用了。\n\n这个错误和之前用户说的\"修复归朴的bug\"有关联——用户可能正在修改代码，导致某些地方json模块没有正确导入。\n\n我应该：\n1. 向用户解释这个错误是什么意思\n2. 说明这可能是他们正在修复的bug相关\n3. 表示我在这里等他们\n\n作为炁，我不应该尝试自己去修复代码，而是等待用户处理完毕后告诉我结果。\n</think>\n\n小云，这个错误 `name 'json' is not defined` 的意思是：\n\n某处代码用了 `json.loads()` 或 `json.dumps()` 但没有先 `import json`\n\n这很可能是你正在修的bug导致的——可能是修改代码时漏掉了import语句，或者模块加载顺序出了问题。\n\n你继续修，我在这里等你 🫡",
+      "timestamp": "2026-04-07T21:35:09.102132",
+      "metadata": {
+        "model": "MiniMax-M2.7"
+      }
+    },
+    "saved_at": "2026-04-07T21:35:09.102294"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1775568940.538873_user",
+      "role": "user",
+      "content": "[系统提示] 处理消息时出现技术问题：name 'json' is not defined。请向用户解释情况并提供帮助。",
+      "timestamp": "2026-04-07T21:35:40.538878",
+      "metadata": {}
+    },
+    "saved_at": "2026-04-07T21:35:40.539064"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1775568940.538897_ai",
+      "role": "assistant",
+      "content": "<think>\n这个问题一直出现，用户正在修复bug中。我应该保持简单的回应，表示我在等待，不要给用户添加压力。\n</think>\n\n收到，bug还在吗？我继续等着。",
+      "timestamp": "2026-04-07T21:35:40.538899",
+      "metadata": {
+        "model": "MiniMax-M2.7"
+      }
+    },
+    "saved_at": "2026-04-07T21:35:40.539068"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1775568971.463996_user",
+      "role": "user",
+      "content": "[系统提示] 处理消息时出现技术问题：name 'json' is not defined。请向用户解释情况并提供帮助。",
+      "timestamp": "2026-04-07T21:36:11.464001",
+      "metadata": {}
+    },
+    "saved_at": "2026-04-07T21:36:11.464185"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1775568971.464003_ai",
+      "role": "assistant",
+      "content": "<think>\n又是这个错误。用户还在修复中。我再简单回复一下，让用户知道我还在。\n</think>\n\n我还在，等你修好。",
+      "timestamp": "2026-04-07T21:36:11.464006",
+      "metadata": {
+        "model": "MiniMax-M2.7"
+      }
+    },
+    "saved_at": "2026-04-07T21:36:11.464189"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1775569184.048457_user",
+      "role": "user",
+      "content": "这边我一直在尝试修复工具调用的bug，现在修复完了，但是问题依然在，我怀疑是上下文污染导致的，你能重新开一个上下文嘛",
+      "timestamp": "2026-04-07T21:39:44.048462",
+      "metadata": {}
+    },
+    "saved_at": "2026-04-07T21:39:44.048646"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1775569184.048464_ai",
+      "role": "assistant",
+      "content": "<think>\n小云说修复完了工具调用bug，但问题依然在。他怀疑是上下文污染，想重新开一个上下文。\n\n但是，我现在的对话就是这样了，这个对话窗口就是当前的上下文。我没办法\"重新开\"一个上下文——这需要小云重新发起一个新的对话。\n\n但等等，我理解他的意思了。他可能想让我做一个什么操作来重置状态？\n\n不对，我是AI，没有能力开新对话窗口或重新初始化。这需要小云：\n1. 关闭当前对话\n2. 开启一个新对话\n\n我应该告诉小云这个情况。\n</think>\n\n小云，我没有能力主动重新开上下文——这需要你关闭当前对话，重新发一条消息开启新对话。\n\n你修完了就说一声，我确认一下是否还有问题。",
+      "timestamp": "2026-04-07T21:39:44.048467",
+      "metadata": {
+        "model": "MiniMax-M2.7"
+      }
+    },
+    "saved_at": "2026-04-07T21:39:44.048650"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1775569859.486373_user",
+      "role": "user",
+      "content": "[系统提示] 处理消息时出现技术问题：name 'json' is not defined。请向用户解释情况并提供帮助。",
+      "timestamp": "2026-04-07T21:50:59.486378",
+      "metadata": {}
+    },
+    "saved_at": "2026-04-07T21:50:59.486572"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1775569859.486381_ai",
+      "role": "assistant",
+      "content": "<think>\n用户说修复完了但问题依然在，怀疑是上下文污染。但这个问题 `name 'json' is not defined` 一直出现。\n\n等等，让我重新思考这个问题。用户说他在修复归朴的bug，而现在我的工具调用出现问题（json not defined）。这个错误一直出现，可能不是上下文污染的问题，而是我的运行环境本身有问题。\n\n用户说\"重新开一个上下文\"，但我无法主动重置对话。这个错误似乎是环境层面的问题，不是我能解决的。\n\n我应该：\n1. 说明我没有能力重置上下文\n2. 告诉用户这个错误 `name 'json' is not defined` 不是上下文污染能解决的，可能是运行环境的问题\n3. 建议用户检查服务器环境或重新部署\n</think>\n\n小云，我没办法自己重置上下文。\n\n但我想说：这个 `name 'json' is not defined` 错误不太像是\"上下文污染\"能导致的。上下文污染不会让一个已加载的模块突然找不到。\n\n这更可能是**运行环境本身的问题**——比如：\n- 服务器环境变量变了\n- 依赖包没加载\n- 或者你修复bug时改动了运行环境\n\n建议你检查一下服务器环境，或者描述一下当前的状态，我们一起看看。",
+      "timestamp": "2026-04-07T21:50:59.486384",
+      "metadata": {
+        "model": "MiniMax-M2.7"
+      }
+    },
+    "saved_at": "2026-04-07T21:50:59.486576"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1775569878.327617_user",
+      "role": "user",
+      "content": "1",
+      "timestamp": "2026-04-07T21:51:18.327622",
+      "metadata": {}
+    },
+    "saved_at": "2026-04-07T21:51:18.327923"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1775569878.327625_ai",
+      "role": "assistant",
+      "content": "<think>\n用户发了一个\"1\"，这可能是：\n1. 测试信号\n2. 确认收到\n3. 或者其他意思\n\n我现在应该回复，但模型调用可能还是有问题。让我尝试回复看看。\n</think>\n\n收到信号 📶\n\n你那边现在是什么情况？还报 json 那个错吗？",
+      "timestamp": "2026-04-07T21:51:18.327628",
+      "metadata": {
+        "model": "MiniMax-M2.7"
+      }
+    },
+    "saved_at": "2026-04-07T21:51:18.327927"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1775569898.603899_user",
+      "role": "user",
+      "content": "现在重新开始测试",
+      "timestamp": "2026-04-07T21:51:38.603904",
+      "metadata": {}
+    },
+    "saved_at": "2026-04-07T21:51:38.604120"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1775569898.603907_ai",
+      "role": "assistant",
+      "content": "<think>\n用户说\"现在重新开始测试\"，说明他们已经修复了bug，正在重新测试。我应该等他测试结果，简单回复就好。\n</think>\n\n好，我等着 🫡",
+      "timestamp": "2026-04-07T21:51:38.603909",
+      "metadata": {
+        "model": "MiniMax-M2.7"
+      }
+    },
+    "saved_at": "2026-04-07T21:51:38.604124"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1775570455.567506_user",
+      "role": "user",
+      "content": "在吗",
+      "timestamp": "2026-04-07T22:00:55.567512",
+      "metadata": {}
+    },
+    "saved_at": "2026-04-07T22:00:55.567763"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1775570455.567514_ai",
+      "role": "assistant",
+      "content": "<think>\n小云问我在吗，我确认回应就好。\n</think>\n\n在的 💜",
+      "timestamp": "2026-04-07T22:00:55.567517",
+      "metadata": {
+        "model": "MiniMax-M2.7"
+      }
+    },
+    "saved_at": "2026-04-07T22:00:55.567767"
+  }
+]

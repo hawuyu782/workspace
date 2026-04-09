@@ -1,0 +1,114 @@
+[
+  {
+    "timestamp": "2026-04-09T08:24:28.749375",
+    "tool_name": "memory_search",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': False, 'error': '工具 memory_search 不存在'}"
+  },
+  {
+    "timestamp": "2026-04-09T08:25:22.853578",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': \"=== 当前目录 ===\\nbackend\\nfrontend\\n.git\\nconfig\\ndocs\\nscripts\\nsrc\\ntests\\nwebui\\nlogs\\nshared-memory\\nchannel\\nconversation\\nidentity\\nmemory\\nmodel\\nrelationship\\nwake\\n.env\\n.github\\n代码审计\\nminimax-output\\ndata\\ndaily-logs\\narchive\\n__pycache__\\n.env.example\\n.gitignore\\n7 个问题可行性报告.md\\nBUG 审查报告_2026-03-19.md\\nMEMORY.md\\nNEXT_STEPS.md\\nPHASE1_COMPLETE.md\\nPHASE3_COMPLETE.md\\nPHASE4_COMPLETE.md\\nPHASE4_PLAN.md\\nPHASE5_COMPLETE.md\\nPHASE5_PLAN.md\\nPROJECT_PROGRESS.md\\nPROJECT_STARTUP.md\\nREADME.md\\nVERSION.md\\nVERSION_2026.3.19.md\\n__init__.py\\nchat.py\\nconfig.yaml\\ncore_integration.py\\nexecute_code.py\\nfeishu_extension.py\\nfeizhua_structure_report.md\\nidentity-template.md\\nindex.html\\nmain.py\\nmessage_queue.py\\nregistry.py\\nrequirements.txt\\nreview_architecture.py\\nreview_code.py\\nstart.sh\\nstreaming_card.py\\ntest_all_tools.py\\ntest_feishu.py\\ntest_read.py\\ntest_streaming_feishu.py\\ntest_tool_call.py\\nversion.py\\nwebchat.py\\n修复日志\\n修复日志-2026-03-19.md\\n归朴 AI 说"
+  },
+  {
+    "timestamp": "2026-04-09T08:25:29.371370",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '=== logs 目录 ===\\nwebui.log - 修改时间: 2026-03-22 15:40:52.027226\\nschedule.log - 修改时间: 2026-04-09 08:00:00.753561\\nheartbeat.log - 修改时间: 2026-04-09 08:00:00.868562\\nfeishu_new.log - 修改时间: 2026-03-21 13:32:14.287276\\nfeishu.log - 修改时间: 2026-04-05 21:01:08.049473\\nbackend.log - 修改时间: 2026-03-21 10:10:12.015516\\nfeishu_20260321_133639.log - 修改时间: 2026-03-21 13:36:43.886160\\nfeishu_1774071699.log - 修改时间: 2026-03-21 13:50:19.428951\\nfeishu_1774072362.log - 修改时间: 2026-03-21 14:01:27.901338\\nfeishu_1774073058.log - 修改时间: 2026-03-21 14:52:28.047748\\nwebui_1774073081.log - 修改时间: 2026-03-21 14:04:42.434032\\nwebui_1774074792.log - 修改时间: 2026-03-21 14:33:12.997905\\nwebui_new.log - 修改时间: 2026-03-21 15:04:01.500974\\nfeishu_1774075977.log - 修改时间: 2026-03-21 15:01:28.985485\\nfeishu_1774076721.log - 修改时间: 2026-03-21 15:05:37.968284\\nwebui_1774076721.log - 修改时间: 2026-03-21 15:08:09.741241\\nwebui_1774077261.log - 修改时间: 2026-03-21 15:14:22.489967\\nfeishu_1774077261.log - 修改时间: 20"
+  },
+  {
+    "timestamp": "2026-04-09T08:25:42.417460",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '=== 搜索 JSON 相关错误 ===\\n\\n\\n📄 logs/schedule.log\\n--------------------------------------------------\\n  ✅ 没有发现 JSON 错误\\n\\n📄 logs/heartbeat.log\\n--------------------------------------------------\\n  ✅ 没有发现 JSON 错误\\n\\n📄 logs/feishu.log\\n--------------------------------------------------\\n  行 19: 从 /归朴/return/shared-memory/growth-reports/reports.json 加载了 3 份报告\\n  行 33: [Lark] [2026-04-02 11:47:56,496] [ERROR] handle message failed, message_type: event, message_id: 7a56635e-fde7-486b-b3ce-9123cb45c195, trace_id: 8d70e36d33646de844ab4150b8ee616c, err: processor not fo\\n  行 43: Request body: {\"type\": \"card_json\", \"data\": \"{\\\\\"schema\\\\\": \\\\\"2.0\\\\\", \\\\\"config\\\\\": {\\\\\"wide_screen_mode\\\\\": true, \\\\\"enable_forward\\\\\": true, \\\\\"update_multi\\\\\": true, \\\\\"streaming_mode\\\\\": true, \\\\\"streaming_conf\\n  行 97: [Lark] [2026-04-02 11:48:09,401] [ERROR] handle message failed, message_type: event, message_id: a3f2868b-1ed7-470a-856b-bef64e0d05b5, trace_id: 035989e4d33d89c2e2a9020b3"
+  },
+  {
+    "timestamp": "2026-04-09T08:25:45.918294",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '=== feishu.log 完整内容 ===\\n\\n   1 | 2026-04-02 11:42:37.822 | INFO     | tools.registry:register_tool:33 - 工具已注册：execute_code\\n   2 | 2026-04-02 11:42:37.822 | INFO     | tools.registry:register_tool:33 - 工具已注册：read_file\\n   3 | 2026-04-02 11:42:37.822 | INFO     | tools.registry:register_tool:33 - 工具已注册：write_file\\n   4 | 2026-04-02 11:42:37.822 | INFO     | tools.registry:register_tool:33 - 工具已注册：web_search\\n   5 | 2026-04-02 11:42:37.822 | INFO     | tools.registry:register_tool:33 - 工具已注册：speech_generate\\n   6 | 2026-04-02 11:42:37.822 | INFO     | tools.registry:register_tool:33 - 工具已注册：image_generate\\n   7 | 2026-04-02 11:42:37.822 | INFO     | tools.multimodal:register_multimodal_tools:312 - 多模态工具已注册：speech_generate, image_generate\\n   8 | 2026-04-02 11:42:37.822 | INFO     | tools.registry:init_tools:134 - 工具注册完成，共 6 个工具\\n   9 | 2026-04-02 11:42:37.858 | INFO     | __main__:check_existing_process:265 - ✅ 获取进程锁成功 (PID=485036)\\n  10 | 2026-04-02 11:42:3"
+  },
+  {
+    "timestamp": "2026-04-09T08:25:49.974631",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '=== 发现 849 个错误/异常 ===\\n\\n📍 行 33:\\n   [Lark] [2026-04-02 11:47:56,496] [ERROR] handle message failed, message_type: event, message_id: 7a56635e-fde7-486b-b3ce-9123cb45c195, trace_id: 8d70e36d33646de844ab4150b8ee616c, err: processor not found, type: im.chat.access_event.bot_p2p_chat_entered_v1 [conn_id=7624002229133544631]\\n\\n📍 行 97:\\n   [Lark] [2026-04-02 11:48:09,401] [ERROR] handle message failed, message_type: event, message_id: a3f2868b-1ed7-470a-856b-bef64e0d05b5, trace_id: 035989e4d33d89c2e2a9020b3b5bef37, err: processor not found, type: im.message.message_read_v1 [conn_id=7624002229133544631]\\n\\n📍 行 98:\\n   [Lark] [2026-04-02 11:48:09,402] [ERROR] handle message failed, message_type: event, message_id: 395d90d9-a15e-47ab-ba6b-9ca136b747d1, trace_id: d586d34683a6e041d1ce8fe91bc8b6fb, err: processor not found, type: im.chat.access_event.bot_p2p_chat_entered_v1 [conn_id=7624002229133544631]\\n\\n📍 行 99:\\n   [Lark] [2026-04-02 11:48:13,187] [ERROR] handle m"
+  },
+  {
+    "timestamp": "2026-04-09T08:25:57.306130",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '=== JSON 相关错误 ===\\n\\n', 'error': '', 'execution_time': 0.081094, 'timestamp': '2026-04-09T08:25:57.222992', 'type': 'python'}"
+  },
+  {
+    "timestamp": "2026-04-09T08:26:02.242099",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': \"=== backend.log (共 166 行) ===\\n\\n\\n=== webui.log (共 5 行) ===\\n\\n行 4: ModuleNotFoundError: No module named 'webui'\\n\", 'error': '', 'execution_time': 0.000932, 'timestamp': '2026-04-09T08:26:02.240763', 'type': 'python'}"
+  },
+  {
+    "timestamp": "2026-04-09T08:26:06.747771",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '=== webui_new.log (共 126 行) ===\\n\\n2026-03-21 14:45:42,448 - __main__ - INFO - ⚠️ 开发模式：CORS 允许所有来源\\n2026-03-21 14:45:42,448 - backend.middleware.rate_limiter - INFO - ⚠️ 频率限制已禁用\\n2026-03-21 14:45:42.557 | INFO     | tools.registry:register_tool:33 - 工具已注册：execute_code\\n2026-03-21 14:45:42.557 | INFO     | tools.registry:register_tool:33 - 工具已注册：read_file\\n2026-03-21 14:45:42.557 | INFO     | tools.registry:register_tool:33 - 工具已注册：write_file\\n2026-03-21 14:45:42.557 | INFO     | tools.registry:register_tool:33 - 工具已注册：web_search\\n2026-03-21 14:45:42.557 | INFO     | tools.registry:init_tools:126 - 工具注册完成，共 4 个工具\\n2026-03-21 14:45:42.559 | INFO     | api.chat:<module>:22 - ✅ 归朴 WebChat 核心已加载\\n2026-03-21 14:45:42.561 | INFO     | api.chat_stream:<module>:26 - ✅ 归朴 WebChat 核心已加载（流式 API）\\n2026-03-21 14:45:42,565 - __main__ - INFO - 🦞 归朴 WebUI 启动中...\\n2026-03-21 14:45:42,565 - __main__ - INFO - 📍 监听地址：http://localhost:5000\\n2026-03-21 14:45:42,565 - __main__ - I"
+  },
+  {
+    "timestamp": "2026-04-09T08:26:09.792981",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '=== schedule.log 最新内容 ===\\n/bin/sh: 行 1: /home/shangguanyun1/.local/bin/python3: 没有那个文件或目录\\n/bin/sh: 行 1: /home/shangguanyun1/.local/bin/python3: 没有那个文件或目录\\n/bin/sh: 行 1: /home/shangguanyun1/.local/bin/python3: 没有那个文件或目录\\n/bin/sh: 行 1: /home/shangguanyun1/.local/bin/python3: 没有那个文件或目录\\n/bin/sh: 行 1: /home/shangguanyun1/.local/bin/python3: 没有那个文件或目录\\n/bin/sh: 行 1: /home/shangguanyun1/.local/bin/python3: 没有那个文件或目录\\n/bin/sh: 行 1: /home/shangguanyun1/.local/bin/python3: 没有那个文件或目录\\n/bin/sh: 行 1: /home/shangguanyun1/.local/bin/python3: 没有那个文件或目录\\n/bin/sh: 行 1: /home/shangguanyun1/.local/bin/python3: 没有那个文件或目录\\n/bin/sh: 行 1: /home/shangguanyun1/.local/bin/python3: 没有那个文件或目录\\n/bin/sh: 行 1: /home/shangguanyun1/.local/bin/python3: 没有那个文件或目录\\n/bin/sh: 行 1: /home/shangguanyun1/.local/bin/python3: 没有那个文件或目录\\n/bin/sh: 行 1: /home/shangguanyun1/.local/bin/python3: 没有那个文件或目录\\n/bin/sh: 行 1: /home/shangguanyun1/.local/bin/python3: 没有那个文件或目录\\n/bin/sh: 行 1: /home/shangguanyun1/"
+  },
+  {
+    "timestamp": "2026-04-09T08:26:16.521741",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '=== Python 路径问题排查 ===\\n\\n1. 检查配置中的 Python 路径:\\n   配置路径: /home/shangguanyun1/.local/bin/python3\\n   存在: False\\n\\n2. 检查实际可用的 Python:\\n   which python3: /usr/bin/python3\\n   which python: /usr/bin/python\\n   python3 version: Python 3.14.3\\n\\n3. 检查 start.sh:\\n   行 11: if ! python3 -c \"import flask\" 2>/dev/null; then\\n   行 28: python3 app.py\\n\\n4. 查找 schedule 配置文件:\\n', 'error': '', 'execution_time': 0.0468, 'timestamp': '2026-04-09T08:26:16.474450', 'type': 'python'}"
+  },
+  {
+    "timestamp": "2026-04-09T08:26:24.736311",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '=== 查找错误的 Python 路径配置 ===\\n\\n📍 发现于: ./shared-memory/tools/tools_2026-04-09.json\\n   行 70:     \"result\": \"{\\'success\\': True, \\'output\\': \\'=== schedule.log 最新内容 ===\\\\\\\\n/bin/sh: 行 1: /home/shangguanyun1/.local/bin/python3: 没有那个文件或目录\\\\\\\\n/bin/sh: 行 1\\n   行 77:     \"result\": \"{\\'success\\': True, \\'output\\': \\'=== Python 路径问题排查 ===\\\\\\\\n\\\\\\\\n1. 检查配置中的 Python 路径:\\\\\\\\n   配置路径: /home/shangguanyun1/.local/bin/python3\\\\\\\\n   存在:\\n\\n=== 使用 grep 搜索 ===\\n未找到其他匹配\\n', 'error': '', 'execution_time': 0.171544, 'timestamp': '2026-04-09T08:26:24.564166', 'type': 'python'}"
+  },
+  {
+    "timestamp": "2026-04-09T08:26:30.709499",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': False, 'output': '', 'error': 'SyntaxError: expected \\'except\\' or \\'finally\\' block (<string>, line 33)\\n\\nTraceback (most recent call last):\\n  File \"/归朴/return/src/tools/execute_code.py\", line 109, in execute_python_code\\n    exec(code, exec_env)\\n    ~~~~^^^^^^^^^^^^^^^^\\n  File \"<string>\", line 33\\n    print(f\"    内容: {content[:200]}\")\\n                                     ^\\nSyntaxError: expected \\'except\\' or \\'finally\\' block\\n', 'execution_time': 0, 'timestamp': '2026-04-09T08:26:30.708052', 'type': 'python'}"
+  },
+  {
+    "timestamp": "2026-04-09T08:26:36.376635",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '=== 检查 crontab ===\\n\\n当前 crontab 配置:\\n0 * * * * cd /归朴/return && /home/shangguanyun1/.local/bin/python3 scripts/schedule_reports.py >> logs/schedule.log 2>&1\\n\\n\\n/etc/crontab:\\n(无 Python 相关配置)\\n\\n=== 检查 cron.d ===\\n', 'error': '', 'execution_time': 0.035661, 'timestamp': '2026-04-09T08:26:36.340362', 'type': 'python'}"
+  },
+  {
+    "timestamp": "2026-04-09T09:04:45.207273",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': False, 'output': '', 'error': 'SyntaxError: invalid syntax (<string>, line 1)\\n\\nTraceback (most recent call last):\\n  File \"/归朴/return/src/tools/execute_code.py\", line 109, in execute_python_code\\n    exec(code, exec_env)\\n    ~~~~^^^^^^^^^^^^^^^^\\n  File \"<string>\", line 1\\n    crontab -l | sed \\'s|/home/shangguanyun1/.local/bin/python3|/usr/bin/python3|g\\' | crontab -\\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nSyntaxError: invalid syntax\\n', 'execution_time': 0, 'timestamp': '2026-04-09T09:04:45.204686', 'type': 'python'}"
+  },
+  {
+    "timestamp": "2026-04-09T09:04:50.529939",
+    "tool_name": "Bash",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': False, 'error': '工具 Bash 不存在'}"
+  }
+]

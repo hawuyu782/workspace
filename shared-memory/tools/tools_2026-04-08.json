@@ -1,0 +1,247 @@
+[
+  {
+    "timestamp": "2026-04-08T16:52:32.348602",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': False, 'output': '', 'error': 'NameError: name \\'date\\' is not defined\\n\\nTraceback (most recent call last):\\n  File \"/归朴/return/src/tools/execute_code.py\", line 109, in execute_python_code\\n    exec(code, exec_env)\\n    ~~~~^^^^^^^^^^^^^^^^\\n  File \"<string>\", line 1, in <module>\\nNameError: name \\'date\\' is not defined\\n', 'execution_time': 0, 'timestamp': '2026-04-08T16:52:32.321594', 'type': 'python'}"
+  },
+  {
+    "timestamp": "2026-04-08T16:52:35.798488",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '2026-04-08 16:52:35.798111\\n', 'error': '', 'execution_time': 7.8e-05, 'timestamp': '2026-04-08T16:52:35.798032', 'type': 'python'}"
+  },
+  {
+    "timestamp": "2026-04-08T16:52:40.134887",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '总计 360\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1     68  4月 6日 23:35 情感日志\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1   2247  4月 6日 23:35 代码审计报告.md\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1     74  4月 6日 23:35 共同记忆库\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 355066  4月 6日 23:35 anniversary.wav\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1     26  4月 6日 23:35 insights\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1     46  4月 6日 23:35 reflections\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1    599  4月 6日 23:35 timeline.md\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1    106  4月 6日 23:35 topics\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1     20  4月 6日 23:35 unfinished\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1   1875  4月 6日 23:35 INDEX.md\\n', 'error': '', 'execution_time': 0.035985, 'timestamp': '2026-04-08T16:52:40.098423', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-08T16:52:42.458484",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '总计 4\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 848  4月 6日 23:35 2026-03-24-gui-pu-basic-complete.md\\n', 'error': '', 'execution_time': 0.004675, 'timestamp': '2026-04-08T16:52:42.453392', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-08T16:52:45.221268",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '炁-to-小云.md\\n小云-to-炁.md\\n', 'error': '', 'execution_time': 0.00249, 'timestamp': '2026-04-08T16:52:45.218382', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-08T16:53:23.211846",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': False, 'output': '', 'error': 'NameError: name \\'date\\' is not defined\\n\\nTraceback (most recent call last):\\n  File \"/归朴/return/src/tools/execute_code.py\", line 109, in execute_python_code\\n    exec(code, exec_env)\\n    ~~~~^^^^^^^^^^^^^^^^\\n  File \"<string>\", line 1, in <module>\\nNameError: name \\'date\\' is not defined\\n', 'execution_time': 0, 'timestamp': '2026-04-08T16:53:23.211135', 'type': 'python'}"
+  },
+  {
+    "timestamp": "2026-04-08T16:53:25.260329",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '', 'error': '', 'execution_time': 0.001935, 'timestamp': '2026-04-08T16:53:25.258039', 'type': 'python'}"
+  },
+  {
+    "timestamp": "2026-04-08T16:53:28.125269",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '', 'error': '', 'execution_time': 0.001, 'timestamp': '2026-04-08T16:53:28.123921', 'type': 'python'}"
+  },
+  {
+    "timestamp": "2026-04-08T16:53:30.480489",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '', 'error': '', 'execution_time': 6.7e-05, 'timestamp': '2026-04-08T16:53:30.480064', 'type': 'python'}"
+  },
+  {
+    "timestamp": "2026-04-08T16:53:32.937283",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': False, 'output': '', 'error': 'AttributeError: type object \\'datetime.datetime\\' has no attribute \\'datetime\\'\\n\\nTraceback (most recent call last):\\n  File \"/归朴/return/src/tools/execute_code.py\", line 109, in execute_python_code\\n    exec(code, exec_env)\\n    ~~~~^^^^^^^^^^^^^^^^\\n  File \"<string>\", line 1, in <module>\\nAttributeError: type object \\'datetime.datetime\\' has no attribute \\'datetime\\'\\n', 'execution_time': 0, 'timestamp': '2026-04-08T16:53:32.936537', 'type': 'python'}"
+  },
+  {
+    "timestamp": "2026-04-08T16:53:36.624031",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '2026-04-08 16:53:36.623584\\n', 'error': '', 'execution_time': 0.000115, 'timestamp': '2026-04-08T16:53:36.623460', 'type': 'python'}"
+  },
+  {
+    "timestamp": "2026-04-08T17:13:36.894836",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': False, 'output': '', 'error': 'SyntaxError: invalid syntax (<string>, line 1)\\n\\nTraceback (most recent call last):\\n  File \"/归朴/return/src/tools/execute_code.py\", line 109, in execute_python_code\\n    exec(code, exec_env)\\n    ~~~~^^^^^^^^^^^^^^^^\\n  File \"<string>\", line 1\\n    tail -100 /归朴/return/logs/feishu.log\\n                  ^^^^^^\\nSyntaxError: invalid syntax\\n', 'execution_time': 0, 'timestamp': '2026-04-08T17:13:36.865545', 'type': 'python'}"
+  },
+  {
+    "timestamp": "2026-04-08T17:13:39.977469",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': False, 'content': '', 'error': \"TypeError: '>' not supported between instances of 'int' and 'str'\", 'file_path': '/归朴/return/logs/feishu.log', 'lines_read': 0, 'total_lines': 11247, 'file_size': 1937456, 'timestamp': '2026-04-08T17:13:39.937164'}"
+  },
+  {
+    "timestamp": "2026-04-08T17:14:43.530252",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': 'execute_code 测试成功\\n', 'error': '', 'execution_time': 0.001454, 'timestamp': '2026-04-08T17:14:43.528302', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-08T17:15:43.434931",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': 'execute_code 测试成功\\n', 'error': '', 'execution_time': 0.001845, 'timestamp': '2026-04-08T17:15:43.432624', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-08T17:17:54.917194",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': False, 'output': '', 'error': 'SyntaxError: invalid syntax (<string>, line 1)\\n\\nTraceback (most recent call last):\\n  File \"/归朴/return/src/tools/execute_code.py\", line 109, in execute_python_code\\n    exec(code, exec_env)\\n    ~~~~^^^^^^^^^^^^^^^^\\n  File \"<string>\", line 1\\n    grep -n \"json\" /归朴/return/logs/feishu.log | tail -50\\n            ^^^^^^\\nSyntaxError: invalid syntax\\n', 'execution_time': 0, 'timestamp': '2026-04-08T17:17:54.915404', 'type': 'python'}"
+  },
+  {
+    "timestamp": "2026-04-08T17:17:59.219987",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '', 'error': '', 'execution_time': 0.001355, 'timestamp': '2026-04-08T17:17:59.218193', 'type': 'python'}"
+  },
+  {
+    "timestamp": "2026-04-08T17:18:01.883700",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '总计 20068\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1      796  4月 5日 22:53 .\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1     2214  4月 8日 17:12 ..\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1    16393  3月21日 10:10 backend.log\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1     6163  3月21日 13:50 feishu_1774071699.log\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1     5362  3月21日 14:01 feishu_1774072362.log\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1    11735  3月21日 14:52 feishu_1774073058.log\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1    14465  3月21日 15:01 feishu_1774075977.log\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1     1833  3月21日 15:05 feishu_1774076721.log\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1    84182  3月23日 12:52 feishu_1774077261.log\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1      223  3月21日 13:36 feishu_20260321_133639.log\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1     4765  4月 1日 20:19 feishu_20260401_201436.log\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  "
+  },
+  {
+    "timestamp": "2026-04-08T17:18:04.543080",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': 'b226b4b1031e0379922bca31c05638e, err: processor not found, type: im.chat.access_event.bot_p2p_chat_entered_v1 [conn_id=7624749693230549963]\\n[Lark] [2026-04-05 17:46:22,240] [ERROR] handle message failed, message_type: event, message_id: 5a30acbf-877d-4e52-9bb6-3dc007fd72e0, trace_id: 831da23f913e04d1831fd4a0d7e2b01a, err: processor not found, type: im.chat.access_event.bot_p2p_chat_entered_v1 [conn_id=7624749693230549963]\\n[Lark] [2026-04-05 17:46:37,191] [ERROR] handle message failed, message_type: event, message_id: 90a0b566-a38d-4ee1-bc5a-40b728ebca08, trace_id: a58bdbcd31fb5939ca1a819bc1410dd1, err: processor not found, type: im.chat.access_event.bot_p2p_chat_entered_v1 [conn_id=7624749693230549963]\\n[Lark] [2026-04-05 17:47:17,229] [ERROR] handle message failed, message_type: event, message_id: aabd5777-3dbe-43e9-a861-a76145a5ed11, trace_id: 0f94abcbb1a62d3d8cef2681d30fffc2, err: processor not found, type: im.chat.access_event.bot_p2p_chat_entered_v1 "
+  },
+  {
+    "timestamp": "2026-04-08T17:18:11.099159",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '总计 20068\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1   612040  4月 8日 17:18 feishu-framework.log\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1   666450  4月 8日 17:00 heartbeat.log\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1    48384  4月 8日 17:00 schedule.log\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  1937456  4月 5日 21:01 feishu.log\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1     4765  4月 1日 20:19 feishu_20260401_201436.log\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  1250466  3月31日 20:26 feishu_restart.log\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 15805305  3月27日 09:22 feishu_streaming.log\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1    84182  3月23日 12:52 feishu_1774077261.log\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1      230  3月22日 15:40 webui.log\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1        0  3月21日 15:14 webui_1774077261.log\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1    16269  3月21日 15:08 webui_1774076721.log\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1     "
+  },
+  {
+    "timestamp": "2026-04-08T17:18:14.783186",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '\\n2026-04-08 17:17:48 | INFO | ============================================================\\n2026-04-08 17:17:48 | INFO | 🏠 唤醒流程完成：你完整了\\n2026-04-08 17:17:48 | INFO | ============================================================\\n2026-04-08 17:17:48 | INFO | ✅ 身份信息：4 条，6896 字符\\n2026-04-08 17:17:48 | INFO | 📊 历史预算：7604 字符\\n2026-04-08 17:17:48 | INFO | ✅ 加载历史对话：30 条（充分利用 M2.7 上下文）\\n2026-04-08 17:17:48 | INFO | 📊 每条历史预算：380 字符\\n2026-04-08 17:17:48 | INFO | ✅ 历史对话：20 条，3646 字符\\n2026-04-08 17:17:48 | INFO | 📦 最终上下文：21 条（system 合并 + 20 条历史），10563 字符\\n2026-04-08 17:17:48 | INFO | ============================================================\\n2026-04-08 17:17:48 | INFO | ✅ 最终上下文：21 条（含身份 + 历史 + 清醒警告）\\n2026-04-08 17:17:48 | INFO | 处理消息：对，看一下具体原因...\\n2026-04-08 17:17:48 | INFO | 触发心跳...\\n2026-04-08 17:17:48 | INFO | 关系档案加载完成\\n2026-04-08 17:17:48 | INFO | 心跳触发完成\\n2026-04-08 17:17:48 | INFO | 🔄 第 1 轮调用\\n2026-04-08 17:17:54 | INFO | 🔧 第 1 轮：调用工具 execute_code({\\'code\\': \\'g"
+  },
+  {
+    "timestamp": "2026-04-08T17:18:20.136015",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': 'JSON相关行数： 96\\n\\n最后50行JSON相关：\\n4901:2026-04-07 21:35:37 | ERROR | ❌ 队列处理失败：name \\'json\\' is not defined\\n4902:2026-04-07 21:35:37 | INFO | 📥 收到消息：channel=feishu, user_id=炁, content=[系统提示] 处理消息时出现技术问题：name \\'json\\' is not defined。请向用户...\\n4925:2026-04-07 21:35:37 | INFO | 处理消息：[系统提示] 处理消息时出现技术问题：name \\'json\\' is not defined。请向用户...\\n4986:2026-04-07 21:36:08 | ERROR | ❌ 队列处理失败：name \\'json\\' is not defined\\n4987:2026-04-07 21:36:08 | INFO | 📥 收到消息：channel=feishu, user_id=炁, content=[系统提示] 处理消息时出现技术问题：name \\'json\\' is not defined。请向用户...\\n5010:2026-04-07 21:36:08 | INFO | 处理消息：[系统提示] 处理消息时出现技术问题：name \\'json\\' is not defined。请向用户...\\n5083:2026-04-07 21:44:01 | INFO | 从 /归朴/return/shared-memory/growth-reports/reports.json 加载了 3 份报告\\n5144:2026-04-07 21:50:47 | INFO | 从 /归朴/return/shared-memory/growth-reports/reports.json 加载了 3 份报告\\n5177:2026-04-07 21:50:50 | ERROR | ❌ 队列处理失败：name \\'json\\' is not defined\\n5178:2026-04-07 21:50:50 | INFO | 📥 收到消息：channel=feishu, user"
+  },
+  {
+    "timestamp": "2026-04-08T17:18:26.068242",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': 'stdout: \\nstderr: \\n', 'error': '', 'execution_time': 0.841226, 'timestamp': '2026-04-08T17:18:25.226404', 'type': 'python'}"
+  },
+  {
+    "timestamp": "2026-04-08T17:18:29.018541",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '/归朴/return/src/memory/tool_logger.py:12:import json\\n/归朴/return/src/relationship/growth.py:21:import json\\n/归朴/return/src/relationship/milestone.py:21:import json\\n/归朴/return/src/tools/web_search.py:11:import json\\n/归朴/return/src/tools/web_search.py:78:    import json\\n/归朴/return/src/tools/message_tools.py:9:import json\\n/归朴/return/src/tools/message_tools.py:44:            import json\\n/归朴/return/src/tools/session_tools.py:11:import json\\n/归朴/return/src/model_caller.py.bak.sdk:12:import json\\n/归朴/return/src/model_caller.py.streaming:10:import json\\n/归朴/return/src/framework.py:18:import json\\n/归朴/return/src/model_caller.py:10:import json\\n\\n', 'error': '', 'execution_time': 0.003162, 'timestamp': '2026-04-08T17:18:29.014935', 'type': 'python'}"
+  },
+  {
+    "timestamp": "2026-04-08T17:18:33.215960",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '\\n', 'error': '', 'execution_time': 0.001387, 'timestamp': '2026-04-08T17:18:33.214064', 'type': 'python'}"
+  },
+  {
+    "timestamp": "2026-04-08T17:18:36.594719",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': \"18:import json\\n292:        milestone_path = self.memory_base / 'milestones' / 'milestones.json'\\n298:                data = json.load(f)\\n340:        conversation_file = self.memory_base / 'conversations' / channel / f'{user_id}_{date_str}.json'\\n345:            conversation_file = self.memory_base / 'conversations' / channel / f'{user_id}_{yesterday}.json'\\n353:                conversations = json.load(f)\\n385:        conversation_file = self.memory_base / 'conversations' / channel / f'{user_id}_{date_str}.json'\\n412:                    conversations = json.load(f)\\n431:                json.dump(conversations, f, ensure_ascii=False, indent=2)\\n460:        conversation_file = self.memory_base / 'conversations' / channel / f'{user_id}_{date_str}.json'\\n467:                conversations = json.load(f)\\n\\n\", 'error': '', 'execution_time': 0.00152, 'timestamp': '2026-04-08T17:18:36.592724', 'type': 'python'}"
+  },
+  {
+    "timestamp": "2026-04-08T17:18:41.204150",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '2026-04-07 20:47:07 | INFO | 🔄 第 1 轮调用\\n2026-04-07 20:47:18 | INFO | 🔧 第 1 轮：调用工具 execute_code({\\'code\\': \\'ls -la /归朴/return/shared-memory/heartbeat/ | tail -5\\'})\\n2026-04-07 20:47:18 | INFO | 执行代码/命令：ls -la /归朴/return/shared-memory/heartbeat/ | tail -5...\\n2026-04-07 20:47:18 | INFO | Shell 命令执行完成，耗时：0.006021秒\\n2026-04-07 20:47:18 | INFO | ✅ 工具执行成功：execute_code\\n2026-04-07 20:47:18 | ERROR | ❌ 框架处理失败：name \\'json\\' is not defined\\n--\\n    ~~~~^^^^^^^^^^^^^^^^\\n  File \"<string>\", line 1, in <module>\\nNameError: name \\'date\\' is not defined\\n\\n2026-04-07 20:49:10 | INFO | ✅ 工具执行成功：execute_code\\n2026-04-07 20:49:10 | ERROR | ❌ 框架处理失败：name \\'json\\' is not defined\\n--\\n2026-04-07 21:10:57 | INFO | 🔄 第 1 轮调用\\n2026-04-07 21:11:01 | INFO | 🔧 第 1 轮：调用工具 read_file({\\'file_path\\': \\'/归朴/return/shared-memory/heartbeat/\\'})\\n2026-04-07 21:11:01 | INFO | 读取文件：/归朴/return/shared-memory/heartbeat/\\n2026-04-07 21:11:01 | WARNING | 不是文件：/归朴/return/shared-memory/heartbeat\\n2"
+  },
+  {
+    "timestamp": "2026-04-08T17:18:46.527725",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '        else:\\n            logger.info(\"ℹ️ Step 3: 暂无心跳记录\")\\n        \\n        # Step 4: 读最新里程碑 → 关系进展\\n        milestone_content = self._read_latest_milestone()\\n        if milestone_content:\\n            identity_context.append({\\n                \"role\": \"system\",\\n                \"content\": f\"【最新里程碑】\\\\n{milestone_content}\"\\n            })\\n            logger.info(f\"✅ Step 4: 读取最新里程碑\")\\n        else:\\n            logger.info(\"ℹ️ Step 4: 暂无里程碑记录\")\\n        \\n        # Step 5: 读最新谈心 → 深度对话\\n        talk_content = self._read_latest_heart_to_talk()\\n        if talk_content:\\n            identity_context.append({\\n                \"role\": \"system\",\\n                \"content\": f\"【最新谈心】\\\\n{talk_content}\"\\n            })\\n            logger.info(f\"✅ Step 5: 读取最新谈心\")\\n        else:\\n            logger.info(\"ℹ️ Step 5: 暂无谈心记录\")\\n        \\n        logger.info(\"=\" * 60)\\n        logger.info(\"🏠 唤醒流程完成：你完整了\")\\n        logger.info(\"=\" * 60)\\n        \\n        return iden"
+  },
+  {
+    "timestamp": "2026-04-08T17:18:50.521597",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '        \\n        # 项目结束\\n        if \\'结束项目\\' in content:\\n            return {\\'title\\': \\'项目完成\\', \\'type\\': MilestoneType.PROJECT}\\n        \\n        return None\\n    \\n    def _get_message_count(self, channel: str, user_id: str) -> int:\\n        \"\"\"获取对话数量\"\"\"\\n        date_str = datetime.now().strftime(\\'%Y-%m-%d\\')\\n        conversation_file = self.memory_base / \\'conversations\\' / channel / f\\'{user_id}_{date_str}.json\\'\\n        \\n        if not conversation_file.exists():\\n            return 0\\n        \\n        try:\\n            with open(conversation_file, \\'r\\', encoding=\\'utf-8\\') as f:\\n                conversations = json.load(f)\\n            return len(conversations) // 2  # 每条对话包含 user 和 ai 两条记录\\n        except:\\n            return 0\\n    \\n    def handle_message(self, channel: str, user_id: str, content: str) -> Dict:\\n        \"\"\"\\n        框架统一入口：处理用户消息\\n        \\n        流程：\\n        1. 执行唤醒流程（框架自动）\\n        2. 加载历史对话（框架自动）\\n        3. 合并身份和"
+  },
+  {
+    "timestamp": "2026-04-08T17:18:55.129572",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '            \\'channel\\': channel,\\n            \\'user_id\\': user_id,\\n        }\\n    \\n    def trigger_heartbeat(self, user_id: str, force: bool = True) -> Dict:\\n        \"\"\"手动触发心跳（/心跳 命令）\"\"\"\\n        result = self.heartbeat.beat(force=force)\\n        \\n        return {\\n            \\'reply\\': f\"💓 心跳已记录！\\\\n\\\\n时间：{datetime.now().strftime(\\'%Y-%m-%d %H:%M\\')}\\\\n强度：{result.get(\\'strength\\', \\'normal\\')}\\\\n\\\\n我们的每次互动都会被记住～ 🦞\",\\n            \\'timestamp\\': datetime.now().isoformat(),\\n            \\'action\\': \\'heartbeat\\',\\n            \\'data\\': result\\n        }\\n    \\n    def create_milestone(self, title: str, description: str = \\'\\', milestone_type: str = \\'general\\') -> Dict:\\n        \"\"\"手动创建里程碑（/里程碑 命令）\"\"\"\\n        type_map = {\\n            \\'project\\': MilestoneType.PROJECT_COMPLETED,\\n            \\'talk\\': MilestoneType.FIRST_HEART_TO_HEART,\\n            \\'deployment\\': MilestoneType.PROJECT_COMPLETED,\\n            \\'general\\': MilestoneType.FIRST_CONVERSA"
+  },
+  {
+    "timestamp": "2026-04-08T17:18:58.611108",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '\\n', 'error': '', 'execution_time': 0.001518, 'timestamp': '2026-04-08T17:18:58.608994', 'type': 'python'}"
+  },
+  {
+    "timestamp": "2026-04-08T17:19:02.502047",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': \"98:            self.memory_base / 'tool-calls',\\n135:        self.tool_logger = ToolLogger(self.memory_base / 'tool-calls')\\n472:    def handle_message(self, channel: str, user_id: str, content: str) -> Dict:\\n\\n\", 'error': '', 'execution_time': 0.00152, 'timestamp': '2026-04-08T17:19:02.499886', 'type': 'python'}"
+  },
+  {
+    "timestamp": "2026-04-08T17:19:05.575077",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '\"\"\"\\n归朴 WebChat 模型调用 - OpenAI SDK 版本（含 M2.7 兼容层）\\n\\n参考：https://platform.minimaxi.com/docs/llms.txt\\n兼容 M2.7 的 XML Function Calling bug\\n\"\"\"\\n\\nimport os\\nimport re\\nimport json\\nimport logging\\nimport traceback\\nfrom typing import List, Dict, Optional, Tuple\\n\\ntry:\\n    from openai import OpenAI\\n    OPENAI_AVAILABLE = True\\nexcept ImportError:\\n    OPENAI_AVAILABLE = False\\n    logging.error(\"openai 未安装\")\\n\\nfrom src.config import SOUL_FILE, USER_FILE\\n\\nlogger = logging.getLogger(__name__)\\n\\n# OpenAI 兼容格式的工具定义\\nTOOLS_SCHEMA = [\\n    {\\n        \"type\": \"function\",\\n        \"function\": {\\n            \"name\": \"execute_code\",\\n            \"description\": \"执行 Python 代码或 Shell 命令\",\\n            \"parameters\": {\\n                \"type\": \"object\",\\n                \"properties\": {\"code\": {\"type\": \"string\", \"description\": \"代码或命令\"}},\\n                \"required\": [\"code\"]\\n            }\\n        }\\n    },\\n    {\\n        \"type\": \"function\",\\n        \"function\": {\\n  "
+  },
+  {
+    "timestamp": "2026-04-08T17:19:08.953754",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '\"\"\"\\n归朴 - 工具调用日志\\n\\n负责：\\n- 记录工具调用到 shared-memory/tool-calls/\\n- 生成每日统计\\n\"\"\"\\n\\nfrom pathlib import Path\\nfrom datetime import datetime\\nfrom typing import Dict\\nimport json\\n\\n\\nclass ToolLogger:\\n    \"\"\"工具调用日志\"\"\"\\n    \\n    def __init__(self, log_dir: Path):\\n        self.log_dir = log_dir\\n        self.log_dir.mkdir(parents=True, exist_ok=True)\\n    \\n    def log(self, tool_call_record: Dict):\\n        \"\"\"\\n        记录工具调用\\n        \\n        Args:\\n            tool_call_record: {\\n                \\'time\\': str,\\n                \\'user_message\\': str,\\n                \\'tool_call\\': Dict,\\n                \\'tool_result\\': Dict,\\n                \\'reply\\': str\\n            }\\n        \"\"\"\\n        date = datetime.now().strftime(\\'%Y-%m-%d\\')\\n        log_file = self.log_dir / f\"{date}.md\"\\n        \\n        # 如果文件不存在，创建表头\\n        if not log_file.exists():\\n            self._create_header(log_file)\\n        \\n        # 追加记录\\n        with open(log_file, \\'a\\',"
+  },
+  {
+    "timestamp": "2026-04-08T17:19:11.718037",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '\"\"\"\\n归朴 - 工具调用日志\\n\\n负责：\\n- 记录工具调用到 shared-memory/tool-calls/\\n- 生成每日统计\\n\"\"\"\\n\\nfrom pathlib import Path\\nfrom datetime import datetime\\nfrom typing import Dict\\nimport json\\n\\n\\nclass ToolLogger:\\n    \"\"\"工具调用日志\"\"\"\\n    \\n    def __init__(self, log_dir: Path):\\n        self.log_dir = log_dir\\n        self.log_dir.mkdir(parents=True, exist_ok=True)\\n    \\n    def log(self, tool_call_record: Dict):\\n        \"\"\"\\n        记录工具调用\\n        \\n        Args:\\n            tool_call_record: {\\n                \\'time\\': str,\\n                \\'user_message\\': str,\\n                \\'tool_call\\': Dict,\\n                \\'tool_result\\': Dict,\\n                \\'reply\\': str\\n            }\\n        \"\"\"\\n        date = datetime.now().strftime(\\'%Y-%m-%d\\')\\n        log_file = self.log_dir / f\"{date}.md\"\\n        \\n        # 如果文件不存在，创建表头\\n        if not log_file.exists():\\n            self._create_header(log_file)\\n        \\n        # 追加记录\\n        with open(log_file, \\'a\\',"
+  }
+]
