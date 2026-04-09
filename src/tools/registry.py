@@ -22,7 +22,7 @@ def register_tool(name: str, func: Callable, description: str,
         func: 工具函数
         description: 工具描述
         requires_trust: 是否需要信任度门槛
-        trust_threshold: 信任度门槛（1-10）
+        trust_threshold: 信任度门槛(1-10)
     """
     tools_registry[name] = {
         'func': func,
@@ -64,7 +64,7 @@ def check_tool_access(name: str, trust_level: int) -> bool:
     
     Args:
         name: 工具名称
-        trust_level: 当前信任度（1-10）
+        trust_level: 当前信任度(1-10)
     
     Returns:
         是否有权限
@@ -92,6 +92,9 @@ def init_tools():
     from tools.read_file import read_file, list_directory
     from tools.write_file import write_file, create_backup
     from tools.web_search import web_search, search_news, search_code
+    from tools.memory_tools import memory_search, memory_read
+    from tools.message_tools import send_message
+    from tools.session_tools import create_subagent
     from tools.multimodal import register_multimodal_tools
     
     # 注册代码执行工具
@@ -130,6 +133,41 @@ def init_tools():
         trust_threshold=0
     )
     
+    # 注册记忆工具
+    register_tool(
+        name='memory_search',
+        func=memory_search,
+        description='搜索归朴的记忆，包括谈心记录、里程碑、日常日志等',
+        requires_trust=False,
+        trust_threshold=0
+    )
+    
+    register_tool(
+        name='memory_read',
+        func=memory_read,
+        description='读取指定的记忆文件',
+        requires_trust=False,
+        trust_threshold=0
+    )
+    
+    # 注册消息工具
+    register_tool(
+        name='send_message',
+        func=send_message,
+        description='向小云发送消息',
+        requires_trust=False,
+        trust_threshold=0
+    )
+    
+    # 注册会话工具
+    register_tool(
+        name='create_subagent',
+        func=create_subagent,
+        description='创建子代理来处理专门任务',
+        requires_trust=True,
+        trust_threshold=5
+    )
+    
     register_multimodal_tools()
     logger.info(f"工具注册完成，共 {len(tools_registry)} 个工具")
 
@@ -162,5 +200,5 @@ def execute_tool(tool_call: Dict) -> Dict:
         return {'success': False, 'error': str(e)}
 
 
-# 自动初始化（带保护）
+# 自动初始化(带保护)
 init_tools()
