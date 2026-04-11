@@ -1,8 +1,11 @@
 """
-归朴 WebChat 核心集成 - 修复版 v2
+归朴 WebChat 核心集成 - 修复版 v3（支持 Interleaved Thinking）
 
 支持多轮工具调用循环（最多 10 轮）
-2026-04-06 修复 Function Calling 丢失问题
+关键改动（2026-04-11）：
+1. 启用 reasoning_split=True
+2. 完整保留 response_message 到 tool_history（而不是手动构建）
+3. 不再过滤思考内容
 """
 
 import json
@@ -80,6 +83,11 @@ class WebChatCore:
         """
         处理用户消息（支持多轮工具调用）
         
+        关键改动（2026-04-11）：
+        - 完整保留 response_message 到 tool_history（官方要求）
+        - 不再手动构建 tool_calls
+        - 保留 reasoning_details 以支持 Interleaved Thinking
+        
         Args:
             message: 用户消息
             context: 对话上下文
@@ -101,7 +109,7 @@ class WebChatCore:
         from model_caller import call_minimax_with_tools
         from tools.registry import get_tool
         
-        tool_history = []  # 累积所有工具调用和结果（关键改动！）
+        tool_history = []  # ✅ 累积所有工具调用和结果（关键改动！）
         tool_calls_history = []  # 记录所有工具调用（用于日志）
         final_reply = ""
         
@@ -111,8 +119,9 @@ class WebChatCore:
         for round_num in range(self.MAX_TOOL_ROUNDS):
             logger.info(f"🔄 第 {round_num + 1} 轮调用")
             
-            # 调用模型（传入累积的工具历史）
-            reply, tool_call, _ = call_minimax_with_tools(
+            # ✅ 调用模型（传入累积的工具历史）
+            # 现在返回 3 个值：reply, tool_call, response_message
+            reply, tool_call, response_message = call_minimax_with_tools(
                 current_message, 
                 context, 
                 tool_history=tool_history,  # ← 累积历史
@@ -161,19 +170,14 @@ class WebChatCore:
                     final_reply = f"⚠️ 检测到重复的工具调用，可能是模型陷入循环。请简化问题或重新提问。\n已执行工具：{tool_name}({tool_args})"
                     break
             
-            # 累积到工具历史（关键改动！）
-            tool_history.append({
-                "role": "assistant",
-                "content": None,
-                "tool_calls": [{
-                    "id": tool_call['tool_id'],
-                    "type": "function",
-                    "function": {
-                        "name": tool_name,
-                        "arguments": json.dumps(tool_args)
-                    }
-                }]
-            })
+            # ✅ 关键改动：完整保留 response_message 到 tool_history
+            # 不再手动构建，直接使用 response_message
+            # 这样 reasoning_details 会被完整保留，支持 Interleaved Thinking
+            if response_message:
+                tool_history.append(response_message)
+                logger.info(f"🔧 保留 response_message 到历史（reasoning_details 完整保留）")
+            
+            # 添加工具执行结果
             tool_history.append({
                 "role": "tool",
                 "tool_call_id": tool_call['tool_id'],
