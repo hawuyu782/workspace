@@ -122,9 +122,28 @@ class WebChatCore:
                     final_reply = f"⚠️ 检测到重复的工具调用，可能是模型陷入循环。"
                     break
             
-            # ✅ 关键：完整保留 response_message 对象（官方要求）
+            # ✅ 关键：保留 response_message 为可序列化字典（官方要求）
             if response_message:
-                tool_history.append(response_message)
+                # 将 response_message 转换为字典格式，确保可序列化
+                msg_dict = {
+                    "role": "assistant",
+                    "content": response_message.content
+                }
+                # 如果有 tool_calls，保留它们
+                if hasattr(response_message, 'tool_calls') and response_message.tool_calls:
+                    tc_list = []
+                    for tc in response_message.tool_calls:
+                        tc_dict = {
+                            "id": tc.id,
+                            "type": "function",
+                            "function": {
+                                "name": tc.function.name,
+                                "arguments": tc.function.arguments
+                            }
+                        }
+                        tc_list.append(tc_dict)
+                    msg_dict["tool_calls"] = tc_list
+                tool_history.append(msg_dict)
                 logger.info(f"🔧 保留 response_message 到历史")
             
             # ✅ 添加工具执行结果（标准格式）
