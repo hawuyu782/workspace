@@ -1,8 +1,8 @@
 """
-归朴 WebChat 模型调用 - OpenAI SDK 版本（M2.7 兼容 + Interleaved Thinking 支持）
+归朴 WebChat 模型调用 - OpenAI SDK 版本（严格按官方指南实现）
 
 参考：https://platform.minimaxi.com/docs/llms.txt
-官方要求：完整保留 response_message 以支持 Interleaved Thinking
+官方要求：始终传 tools，完整保留 response_message
 """
 
 import os
@@ -73,7 +73,6 @@ TOOLS_SCHEMA = [
             }
         }
     },
-    # ===== 记忆工具 =====
     {
         "type": "function",
         "function": {
@@ -103,7 +102,6 @@ TOOLS_SCHEMA = [
             }
         }
     },
-    # ===== 消息工具 =====
     {
         "type": "function",
         "function": {
@@ -119,7 +117,6 @@ TOOLS_SCHEMA = [
             }
         }
     },
-    # ===== 会话工具 =====
     {
         "type": "function",
         "function": {
@@ -135,7 +132,6 @@ TOOLS_SCHEMA = [
             }
         }
     },
-    # ===== 多模态工具 =====
     {
         "type": "function",
         "function": {
@@ -207,14 +203,13 @@ def load_qi_system_prompt():
 
 def parse_minimax_response(message) -> Tuple[str, Optional[Dict]]:
     """
-    兼容 M2.7 的 XML Function Calling bug
+    解析 MiniMax 响应
     
-    返回: (reply, tool_call_meta, response_message)
-    - reply: 过滤后的回复文本（展示给用户）
+    返回: (reply, tool_call_meta)
+    - reply: 展示给用户的文本
     - tool_call_meta: 工具调用信息（如果有）
-    - response_message: 完整的 response_message 对象（用于保留到历史）
     """
-    # 1. SDK 已解析的标准格式
+    # 1. SDK 已解析的标准格式（tool_calls）
     if message.tool_calls:
         tc = message.tool_calls[0]
         logger.info(f"标准 Function Calling: {tc.function.name}")
@@ -222,9 +217,9 @@ def parse_minimax_response(message) -> Tuple[str, Optional[Dict]]:
             'tool_id': tc.id,
             'tool_name': tc.function.name,
             'tool_args': json.loads(tc.function.arguments)
-        }, message
+        }
     
-    # 2. 解析 content 中的 XML 格式（兼容 M2.7 XML bug）
+    # 2. 解析 XML 格式（兼容 M2.7 XML bug）
     content = message.content or ""
     
     # 匹配 <minimax:tool_call> XML 格式
@@ -233,12 +228,10 @@ def parse_minimax_response(message) -> Tuple[str, Optional[Dict]]:
     if re.search(pattern, content):
         logger.info("检测到 XML 格式的 Function Calling")
         
-        # 提取工具名
         name_match = re.search(r'<invoke name="(\w+)">', content)
         if name_match:
             tool_name = name_match.group(1)
             
-            # 提取所有参数
             params = {}
             param_pattern = r'<parameter name="(\w+)">([\s\S]*?)</parameter>'
             for match in re.finditer(param_pattern, content):
@@ -246,32 +239,28 @@ def parse_minimax_response(message) -> Tuple[str, Optional[Dict]]:
                 param_value = match.group(2).strip()
                 params[param_name] = param_value
             
-            # 清理 content 中的 XML（用于展示）
+            # 清理 XML
             clean_content = re.sub(pattern, '', content).strip()
             
             logger.info(f"XML 解析: {tool_name}({params})")
-            
-            # 返回完整 message 对象用于保留历史
             return clean_content, {
                 'tool_id': f'xml_{tool_name}',
                 'tool_name': tool_name,
                 'tool_args': params
-            }, message
+            }
     
-    # 3. 普通回复（保留完整 message 对象）
-    # 不再过滤 <hindsight> 标签，因为启用了 reasoning_split=True
-    # 思考内容已经在 reasoning_details 中，不再需要从 content 解析
-    return content, None, message
+    # 3. 普通回复
+    return content, None
 
 
 def call_minimax_with_tools(message, context=None, tool_history=None, channel='webchat'):
     """
-    调用 MiniMax M2.7 模型（支持 Interleaved Thinking）
+    调用 MiniMax M2.7 模型（严格按官方指南实现）
     
-    关键改动（2026-04-11）：
-    1. 启用 reasoning_split=True
-    2. 返回完整 response_message，调用方完整保留到历史
-    3. 不再过滤思考内容
+    官方指南核心：
+    1. 始终传 tools=TOOLS_SCHEMA（让模型自己判断）
+    2. 完整保留 response_message 到消息历史
+    3. 启用 reasoning_split=True
     """
     client = get_client()
     if not client:
@@ -282,7 +271,7 @@ def call_minimax_with_tools(message, context=None, tool_history=None, channel='w
     logger.info(f"调用模型，消息数: {len(messages)}")
     
     try:
-        # ✅ 第一次调用（带工具）
+        # ✅ 关键：始终传 tools=TOOLS_SCHEMA（官方要求）
         response = client.chat.completions.create(
             model='MiniMax-M2.7',
             messages=messages,
@@ -290,32 +279,28 @@ def call_minimax_with_tools(message, context=None, tool_history=None, channel='w
             tool_choice='auto',
             temperature=1.0,
             max_tokens=8192,
-            extra_body={"reasoning_split": True}  # ✅ 启用 Interleaved Thinking
+            extra_body={"reasoning_split": True}
         )
-        
-        # 检查响应类型
-        logger.info(f"响应类型: {type(response)}")
         
         if isinstance(response, str):
             logger.error(f"API 返回字符串: {response[:200]}")
-            return f"⚠️ API 返回异常: {response[:100]}", None, None
+            return f"⚠️ API 返回异常: {response[:100]}", None
         
         if not hasattr(response, 'choices'):
             logger.error(f"响应没有 choices 属性: {response}")
-            return "⚠️ API 响应格式异常", None, None
+            return "⚠️ API 响应格式异常", None
         
         choice = response.choices[0]
+        reply, tool_call_meta = parse_minimax_response(choice.message)
         
-        # ✅ 使用兼容层解析响应，返回完整 response_message
-        reply, tool_call_meta, response_message = parse_minimax_response(choice.message)
-        
-        # 记录 reasoning_details（用于日志）
+        # 记录 reasoning_details
         if hasattr(choice.message, 'reasoning_details') and choice.message.reasoning_details:
             logger.info(f"思考内容长度: {len(str(choice.message.reasoning_details))}")
         
-        # ✅ 返回完整 response_message，让调用方完整保留
         logger.info(f"回复长度: {len(reply)}, 工具调用: {tool_call_meta}")
-        return reply, tool_call_meta, response_message
+        
+        # ✅ 返回完整 response_message，让调用方完整保留
+        return reply, tool_call_meta, choice.message
     
     except Exception as e:
         logger.error(f"API 调用失败: {e}")
@@ -324,18 +309,11 @@ def call_minimax_with_tools(message, context=None, tool_history=None, channel='w
 
 
 def _build_messages(message, context=None, tool_history=None):
-    """
-    构建消息列表（支持工具调用历史累积）
-    
-    关键改动（2026-04-11）：
-    - 累积所有工具调用历史，让模型能看到完整的调用链
-    - 合并所有 system 消息为一条（MiniMax API 不接受多条 system 消息）
-    """
+    """构建消息列表"""
     messages = []
     
     # 1. 框架构建的上下文
     if context:
-        # 🔄 合并所有 system 消息为一条（MiniMax API 限制）
         system_contents = []
         other_messages = []
         
@@ -345,18 +323,13 @@ def _build_messages(message, context=None, tool_history=None):
             else:
                 other_messages.append(msg)
         
-        # 将所有 system 内容合并为一条，放在最前面
         if system_contents:
             merged_system = "\n\n".join(system_contents)
             messages.insert(0, {"role": "system", "content": merged_system})
-            logger.info(f"📋 合并 system 消息：{len(system_contents)} 条 → 1 条")
         
-        # 添加其他消息（非 system）
         messages.extend(other_messages)
-        logger.info(f"📋 模型层接收上下文：{len(context)} 条（合并后 {len(messages)} 条）")
     
-    # 2. 累积的工具调用历史（关键改动！）
-    # ✅ 现在 tool_history 中应该包含完整的 response_message 对象
+    # 2. 累积的工具调用历史
     if tool_history:
         messages.extend(tool_history)
         logger.info(f"🔧 工具调用历史：{len(tool_history)} 条")
@@ -365,7 +338,6 @@ def _build_messages(message, context=None, tool_history=None):
     if message:
         messages.append({"role": "user", "content": message})
     
-    logger.info(f"📦 最终消息：{len(messages)} 条")
     return messages
 
 
