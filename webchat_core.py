@@ -138,7 +138,7 @@ class WebChatCore:
                             "type": "function",
                             "function": {
                                 "name": tc.function.name,
-                                "arguments": tc.function.arguments
+                                "arguments": json.loads(tc.function.arguments) if isinstance(tc.function.arguments, str) else tc.function.arguments
                             }
                         }
                         tc_list.append(tc_dict)
