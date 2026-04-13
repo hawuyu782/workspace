@@ -275,7 +275,7 @@ def call_minimax_with_tools(message, context=None, tool_history=None, channel='w
     try:
         # ✅ 关键：始终传 tools=TOOLS_SCHEMA（官方要求）
         response = client.chat.completions.create(
-            model="deepseek-chat"',
+            model="deepseek-chat",
             messages=messages,
             tools=TOOLS_SCHEMA,
             tool_choice='auto',
