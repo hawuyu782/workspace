@@ -26,8 +26,8 @@ from loguru import logger
 class WebChatCore:
     """WebChat 归朴核心"""
     
-    MAX_TOOL_ROUNDS = 100
-    MAX_REPEATED_CALLS = 3
+    MAX_TOOL_ROUNDS = 10
+    MAX_REPEATED_CALLS = 2
     
     def __init__(self, user_id: str = 'default_user', channel: str = 'webchat'):
         self.user_id = user_id
