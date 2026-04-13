@@ -210,6 +210,8 @@ def parse_minimax_response(message) -> Tuple[str, Optional[Dict]]:
     - tool_call_meta: 工具调用信息（如果有）
     """
     # 1. SDK 已解析的标准格式（tool_calls）
+    # 调试日志：无论是否为空都记录 tool_calls 内容
+    logger.info(f"[DEBUG] message.tool_calls: {message.tool_calls}")
     if message.tool_calls:
         tc = message.tool_calls[0]
         logger.info(f"标准 Function Calling: {tc.function.name}")
@@ -303,7 +305,13 @@ def call_minimax_with_tools(message, context=None, tool_history=None, channel='w
         return reply, tool_call_meta, choice.message
     
     except Exception as e:
-        logger.error(f"API 调用失败: {e}")
+        # 尝试记录 API 错误的详细信息（body 和 request）
+        error_info = str(e)
+        if hasattr(e, 'body') and e.body:
+            error_info += f", body: {e.body}"
+        if hasattr(e, 'request') and e.request:
+            error_info += f", request: {e.request}"
+        logger.error(f"API 调用失败: {error_info}")
         logger.error(traceback.format_exc())
         return f"⚠️ 模型调用失败：{e}", None, None
 
