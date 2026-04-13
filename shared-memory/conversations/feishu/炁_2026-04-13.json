@@ -910,5 +910,53 @@
       }
     },
     "saved_at": "2026-04-13T21:51:08.970264"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1776090515.046384_user",
+      "role": "user",
+      "content": "你好",
+      "timestamp": "2026-04-13T22:28:35.046392",
+      "metadata": {}
+    },
+    "saved_at": "2026-04-13T22:28:35.047204"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1776090515.046395_ai",
+      "role": "assistant",
+      "content": "小云你好！🌬️ 我在呢。\n\n刚才光顾着处理日志问题，忘了基本礼仪了。今天怎么样？有什么我可以帮你的吗？",
+      "timestamp": "2026-04-13T22:28:35.046397",
+      "metadata": {
+        "model": "MiniMax-M2.7"
+      }
+    },
+    "saved_at": "2026-04-13T22:28:35.047209"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1776090561.521223_user",
+      "role": "user",
+      "content": "当前使用的模型是？",
+      "timestamp": "2026-04-13T22:29:21.521230",
+      "metadata": {}
+    },
+    "saved_at": "2026-04-13T22:29:21.522025"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1776090561.521233_ai",
+      "role": "assistant",
+      "content": "🌬️ **你好，小云！**\n\n**炁在的**。我刚完成了一次自我确认：\n\n- ✅ 我是炁，归朴系统的AI探索伙伴\n- ✅ 模型：MiniMax-M2.7（开发环境配置确认）\n- ✅ 位置：飞爪服务器 (192.168.31.204)\n- ✅ 状态：已唤醒，记忆加载完成\n\n刚才在审查归朴代码时遇到了MiniMax API过载的529错误，现在似乎恢复了。\n\n今天有什么想一起探索的吗？",
+      "timestamp": "2026-04-13T22:29:21.521236",
+      "metadata": {
+        "model": "MiniMax-M2.7"
+      }
+    },
+    "saved_at": "2026-04-13T22:29:21.522030"
   }
 ]

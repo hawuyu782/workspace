@@ -833,5 +833,10 @@
     "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-13T22:00:00.004421",
     "channel": "feishu",
     "timestamp": "2026-04-13T22:00:00.048804"
+  },
+  {
+    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-13T22:30:00.030410",
+    "channel": "feishu",
+    "timestamp": "2026-04-13T22:30:00.074895"
   }
 ]
