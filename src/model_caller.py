@@ -172,12 +172,12 @@ def get_client():
         return _client
     if not OPENAI_AVAILABLE:
         return None
-    api_key = os.getenv('MINIMAX_API_KEY', '')
+    api_key = 'DEEPSEEK_API_KEY_REMOVED'
     if not api_key:
         return None
     _client = OpenAI(
         api_key=api_key,
-        base_url='https://api.minimaxi.com/v1'
+        base_url='https://api.deepseek.com'
     )
     logger.info("OpenAI 客户端初始化成功")
     return _client
@@ -275,7 +275,7 @@ def call_minimax_with_tools(message, context=None, tool_history=None, channel='w
     try:
         # ✅ 关键：始终传 tools=TOOLS_SCHEMA（官方要求）
         response = client.chat.completions.create(
-            model='MiniMax-M2.7',
+            model='deepseek-reasoner',
             messages=messages,
             tools=TOOLS_SCHEMA,
             tool_choice='auto',

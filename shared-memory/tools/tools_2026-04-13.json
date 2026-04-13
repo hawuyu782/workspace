@@ -1,0 +1,702 @@
+[
+  {
+    "timestamp": "2026-04-13T15:45:09.083140",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '', 'error': '', 'execution_time': 0.002212, 'timestamp': '2026-04-13T15:45:09.079914', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-13T15:45:10.414566",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '137 /归朴/return/backend/api/chat_stream.py\\n', 'error': '', 'execution_time': 0.003642, 'timestamp': '2026-04-13T15:45:10.409701', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-13T15:45:12.665831",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '                \\n                # 调用模型（流式版）\\n                full_reply = \"\"\\n                tool_calls = []\\n                \\n                # 归朴核心调用（会调用流式 model_caller）\\n                result = core.process_message(message, context=context)\\n                full_reply = result.get(\\'reply\\', \\'\\')\\n                tool_calls = result.get(\\'tool_calls\\', [])\\n                \\n                # 如果有工具调用，发送状态\\n                if tool_calls:\\n                    yield f\"data: {json.dumps({\\'type\\': \\'status\\', \\'text\\': \\'正在执行工具...\\', \\'timestamp\\': datetime.now().isoformat()})}\\\\n\\\\n\"\\n                    time.sleep(0.1)\\n                \\n                # 逐字发送回复（模拟打字效果）\\n                # 注意：实际流式在 model_caller 里，这里只是逐字推送给前端\\n                for char in full_reply:\\n                    yield f\"data: {json.dumps({\\'type\\': \\'content\\', \\'text\\': char, \\'timestamp\\': datetime.now().isoformat()})}\\\\n\\\\n\"\\n                    time.sleep(0.02)  # 50 TPS 左右"
+  },
+  {
+    "timestamp": "2026-04-13T15:45:15.652274",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '/归朴/return/webchat_core.py\\n', 'error': '', 'execution_time': 0.018752, 'timestamp': '2026-04-13T15:45:15.632381', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-13T15:45:17.786618",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '55:    def process_message(self, message: str, context: List[Dict] = None) -> Dict:\\n70:        tool_calls_history = []\\n101:                tool_result = {\\'success\\': False, \\'error\\': f\\'工具 {tool_name} 不存在\\'}\\n104:                    tool_result = tool_func(**tool_args)\\n108:                    tool_result = {\\'success\\': False, \\'error\\': str(e)}\\n110:            tool_calls_history.append({\\n114:                \\'tool_result\\': str(tool_result)[:500] if tool_result else None\\n118:            if len(tool_calls_history) >= self.MAX_REPEATED_CALLS:\\n119:                recent_calls = tool_calls_history[-self.MAX_REPEATED_CALLS:]\\n132:                # 如果有 tool_calls，保留它们\\n133:                if hasattr(response_message, \\'tool_calls\\') and response_message.tool_calls:\\n135:                    for tc in response_message.tool_calls:\\n145:                    msg_dict[\"tool_calls\"] = tc_list\\n153:                \"content\": str(tool_result)[:1000] if tool_resul"
+  },
+  {
+    "timestamp": "2026-04-13T15:45:21.164723",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '    def process_message(self, message: str, context: List[Dict] = None) -> Dict:\\n        \"\"\"处理用户消息（严格按官方指南实现）\"\"\"\\n        logger.info(f\"处理消息：{message[:50]}...\")\\n        \\n        # 1. 触发心跳\\n        try:\\n            self.heartbeat.beat(force=False)\\n        except Exception as e:\\n            logger.error(f\"心跳触发失败：{e}\")\\n        \\n        # 2. 多轮工具调用\\n        from model_caller import call_minimax_with_tools\\n        from tools.registry import get_tool\\n        \\n        tool_history = []  # ✅ 累积消息历史\\n        tool_calls_history = []\\n        final_reply = \"\"\\n        current_message = message\\n        \\n        for round_num in range(self.MAX_TOOL_ROUNDS):\\n            logger.info(f\"🔄 第 {round_num + 1} 轮调用\")\\n            \\n            # ✅ 调用模型（始终传 tools，保留完整 response_message）\\n            reply, tool_call, response_message = call_minimax_with_tools(\\n                current_message, \\n                context, \\n                tool_history=tool_history,\\n "
+  },
+  {
+    "timestamp": "2026-04-13T15:45:23.521405",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '                context, \\n                tool_history=tool_history,\\n                channel=self.channel\\n            )\\n            \\n            # 没有工具调用 → 返回最终回复\\n            if not tool_call:\\n                logger.info(f\"✅ 第 {round_num + 1} 轮结束，模型直接回复\")\\n                final_reply = reply\\n                break\\n            \\n            # 有工具调用 → 执行\\n            tool_name = tool_call[\\'tool_name\\']\\n            tool_args = tool_call[\\'tool_args\\']\\n            tool_id = tool_call[\\'tool_id\\']\\n            \\n            logger.info(f\"🔧 第 {round_num + 1} 轮：调用工具 {tool_name}({tool_args})\")\\n            \\n            tool_func = get_tool(tool_name)\\n            if not tool_func:\\n                logger.error(f\"工具不存在：{tool_name}\")\\n                tool_result = {\\'success\\': False, \\'error\\': f\\'工具 {tool_name} 不存在\\'}\\n            else:\\n                try:\\n                    tool_result = tool_func(**tool_args)\\n                    logger.info(f\"✅ 工"
+  },
+  {
+    "timestamp": "2026-04-13T15:45:28.435387",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '350:def _format_tool_result(tool_result):\\n351:    if tool_result.get(\\'success\\'):\\n352:        return f\"成功: {str(tool_result.get(\\'output\\', \\'\\'))[:500]}\"\\n353:    return f\"失败: {tool_result.get(\\'error\\', \\'未知\\')}\"\\n355:def call_minimax(message, context=None, tool_result=None, channel=\\'webchat\\'):\\n356:    reply, _, _ = call_minimax_with_tools(message, context, tool_result, channel=channel)\\n359:def format_tool_result(tool_result):\\n360:    return _format_tool_result(tool_result)\\n', 'error': '', 'execution_time': 0.00257, 'timestamp': '2026-04-13T15:45:28.431671', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-13T15:45:30.586645",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '256:def call_minimax_with_tools(message, context=None, tool_history=None, channel=\\'webchat\\'):\\n269:    messages = _build_messages(message, context, tool_history)\\n317:def _build_messages(message, context=None, tool_history=None):\\n339:    if tool_history:\\n340:        messages.extend(tool_history)\\n341:        logger.info(f\"🔧 工具调用历史：{len(tool_history)} 条\")\\n350:def _format_tool_result(tool_result):\\n351:    if tool_result.get(\\'success\\'):\\n352:        return f\"成功: {str(tool_result.get(\\'output\\', \\'\\'))[:500]}\"\\n353:    return f\"失败: {tool_result.get(\\'error\\', \\'未知\\')}\"\\n355:def call_minimax(message, context=None, tool_result=None, channel=\\'webchat\\'):\\n356:    reply, _, _ = call_minimax_with_tools(message, context, tool_result, channel=channel)\\n359:def format_tool_result(tool_result):\\n360:    return _format_tool_result(tool_result)\\n', 'error': '', 'execution_time': 0.002735, 'timestamp': '2026-04-13T15:45:30.582737', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-13T15:45:33.146069",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '            tool_calls_history.append({\\n                \\'round\\': round_num + 1,\\n                \\'tool_name\\': tool_name,\\n                \\'tool_args\\': tool_args,\\n                \\'tool_result\\': str(tool_result)[:500] if tool_result else None\\n            })\\n            \\n            # 检测重复调用\\n            if len(tool_calls_history) >= self.MAX_REPEATED_CALLS:\\n                recent_calls = tool_calls_history[-self.MAX_REPEATED_CALLS:]\\n                if all(c[\\'tool_name\\'] == tool_name and c[\\'tool_args\\'] == tool_args for c in recent_calls):\\n                    logger.warning(f\"⚠️ 检测到连续 {self.MAX_REPEATED_CALLS} 次相同调用\")\\n                    final_reply = f\"⚠️ 检测到重复的工具调用，可能是模型陷入循环。\"\\n                    break\\n            \\n            # ✅ 关键：保留 response_message 为可序列化字典（官方要求）\\n            if response_message:\\n                # 将 response_message 转换为字典格式，确保可序列化\\n                msg_dict = {\\n                    \"role\": \"assistant\",\\n           "
+  },
+  {
+    "timestamp": "2026-04-13T15:45:35.092897",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '            # ✅ 关键：保留 response_message 为可序列化字典（官方要求）\\n            if response_message:\\n                # 将 response_message 转换为字典格式，确保可序列化\\n                msg_dict = {\\n                    \"role\": \"assistant\",\\n                    \"content\": response_message.content\\n                }\\n                # 如果有 tool_calls，保留它们\\n                if hasattr(response_message, \\'tool_calls\\') and response_message.tool_calls:\\n                    tc_list = []\\n                    for tc in response_message.tool_calls:\\n                        tc_dict = {\\n                            \"id\": tc.id,\\n                            \"type\": \"function\",\\n                            \"function\": {\\n                                \"name\": tc.function.name,\\n                                \"arguments\": tc.function.arguments\\n                            }\\n                        }\\n                        tc_list.append(tc_dict)\\n                    msg_dict[\"tool_calls\"] = tc_l"
+  },
+  {
+    "timestamp": "2026-04-13T15:45:40.518983",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '                    \"content\": response_message.content\\n                }\\n                # 如果有 tool_calls，保留它们\\n                if hasattr(response_message, \\'tool_calls\\') and response_message.tool_calls:\\n                    tc_list = []\\n                    for tc in response_message.tool_calls:\\n                        tc_dict = {\\n                            \"id\": tc.id,\\n                            \"type\": \"function\",\\n                            \"function\": {\\n                                \"name\": tc.function.name,\\n                                \"arguments\": tc.function.arguments\\n                            }\\n                        }\\n                        tc_list.append(tc_dict)\\n                    msg_dict[\"tool_calls\"] = tc_list\\n                tool_history.append(msg_dict)\\n                logger.info(f\"🔧 保留 response_message 到历史\")\\n            \\n            # ✅ 添加工具执行结果（标准格式）\\n            tool_history.append({\\n                \"role"
+  },
+  {
+    "timestamp": "2026-04-13T15:45:42.937944",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '            \\n            # ✅ 添加工具执行结果（标准格式）\\n            tool_history.append({\\n                \"role\": \"tool\",\\n                \"tool_call_id\": tool_id,\\n                \"content\": str(tool_result)[:1000] if tool_result else \"\"\\n            })\\n            \\n            self._save_tool_result(tool_name, tool_result)\\n            current_message = None\\n        else:\\n            if not final_reply:\\n                final_reply = \"⚠️ 任务执行过程中，达到了最大工具调用轮数限制。\"\\n        \\n        self._save_conversation(message, final_reply)\\n        self._update_last_interaction()\\n        \\n        return {\\n', 'error': '', 'execution_time': 0.002108, 'timestamp': '2026-04-13T15:45:42.934626', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-13T15:46:03.149746",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '                    msg_dict[\"tool_calls\"] = tc_list\\n                tool_history.append(msg_dict)\\n                logger.info(f\"🔧 保留 response_message 到历史\")\\n            \\n            # ✅ 添加工具执行结果（标准格式）\\n            tool_history.append({\\n                \"role\": \"tool\",\\n                \"tool_call_id\": tool_id,\\n                \"content\": str(tool_result)[:1000] if tool_result else \"\"\\n            })\\n            \\n', 'error': '', 'execution_time': 0.002192, 'timestamp': '2026-04-13T15:46:03.146411', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-13T15:46:05.812065",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '    \\n    # 1. 框架构建的上下文\\n    if context:\\n        system_contents = []\\n        other_messages = []\\n        \\n        for msg in context:\\n            if msg.get(\"role\") == \"system\":\\n                system_contents.append(msg.get(\"content\", \"\"))\\n            else:\\n                other_messages.append(msg)\\n        \\n        if system_contents:\\n            merged_system = \"\\\\n\\\\n\".join(system_contents)\\n            messages.insert(0, {\"role\": \"system\", \"content\": merged_system})\\n        \\n        messages.extend(other_messages)\\n    \\n    # 2. 累积的工具调用历史\\n    if tool_history:\\n        messages.extend(tool_history)\\n        logger.info(f\"🔧 工具调用历史：{len(tool_history)} 条\")\\n    \\n    # 3. 当前用户消息\\n    if message:\\n        messages.append({\"role\": \"user\", \"content\": message})\\n    \\n    return messages\\n\\n\\ndef _format_tool_result(tool_result):\\n    if tool_result.get(\\'success\\'):\\n        return f\"成功: {str(tool_result.get(\\'output\\', \\'\\'))[:500]}\"\\n    ret"
+  },
+  {
+    "timestamp": "2026-04-13T15:46:23.220688",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '    # 1. SDK 已解析的标准格式（tool_calls）\\n    if message.tool_calls:\\n        tc = message.tool_calls[0]\\n        logger.info(f\"标准 Function Calling: {tc.function.name}\")\\n        return message.content or \"\", {\\n            \\'tool_id\\': tc.id,\\n            \\'tool_name\\': tc.function.name,\\n            \\'tool_args\\': json.loads(tc.function.arguments)\\n        }\\n    \\n    # 2. 解析 XML 格式（兼容 M2.7 XML bug）\\n    content = message.content or \"\"\\n    \\n    # 匹配 <minimax:tool_call> XML 格式\\n    pattern = r\\'<minimax:tool_call>\\\\s*<invoke name=\"(\\\\w+)\">\\\\s*(<parameter[^>]*>[\\\\s\\\\S]*?</parameter>\\\\s*)+</invoke>\\\\s*</minimax:tool_call>\\'\\n    \\n    if re.search(pattern, content):\\n        logger.info(\"检测到 XML 格式的 Function Calling\")\\n        \\n        name_match = re.search(r\\'<invoke name=\"(\\\\w+)\">\\', content)\\n        if name_match:\\n            tool_name = name_match.group(1)\\n            \\n            params = {}\\n            param_pattern = r\\'<parameter name=\"(\\\\w+)\">([\\"
+  },
+  {
+    "timestamp": "2026-04-13T15:46:28.954926",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': 'def call_minimax_with_tools(message, context=None, tool_history=None, channel=\\'webchat\\'):\\n    \"\"\"\\n    调用 MiniMax M2.7 模型（严格按官方指南实现）\\n    \\n    官方指南核心：\\n    1. 始终传 tools=TOOLS_SCHEMA（让模型自己判断）\\n    2. 完整保留 response_message 到消息历史\\n    3. 启用 reasoning_split=True\\n    \"\"\"\\n    client = get_client()\\n    if not client:\\n        return \"⚠️ 客户端未初始化\", None, None\\n    \\n    messages = _build_messages(message, context, tool_history)\\n    \\n    logger.info(f\"调用模型，消息数: {len(messages)}\")\\n    \\n    try:\\n        # ✅ 关键：始终传 tools=TOOLS_SCHEMA（官方要求）\\n        response = client.chat.completions.create(\\n            model=\\'MiniMax-M2.7\\',\\n            messages=messages,\\n            tools=TOOLS_SCHEMA,\\n            tool_choice=\\'auto\\',\\n            temperature=1.0,\\n            max_tokens=8192,\\n            extra_body={\"reasoning_split\": True}\\n        )\\n        \\n        if isinstance(response, str):\\n            logger.error(f\"API 返回字符串: {response[:200]}\")\\n         "
+  },
+  {
+    "timestamp": "2026-04-13T15:46:37.966792",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '144:                    \"voice_id\": {\"type\": \"string\", \"description\": \"音色 ID\", \"default\": \"female-chengshu\"}\\n217:            \\'tool_id\\': tc.id,\\n247:                \\'tool_id\\': f\\'xml_{tool_name}\\',\\n', 'error': '', 'execution_time': 0.002675, 'timestamp': '2026-04-13T15:46:37.962838', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-13T15:46:48.923112",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '            for match in re.finditer(param_pattern, content):\\n                param_name = match.group(1)\\n                param_value = match.group(2).strip()\\n                params[param_name] = param_value\\n            \\n            # 清理 XML\\n            clean_content = re.sub(pattern, \\'\\', content).strip()\\n            \\n            logger.info(f\"XML 解析: {tool_name}({params})\")\\n            return clean_content, {\\n                \\'tool_id\\': f\\'xml_{tool_name}\\',\\n                \\'tool_name\\': tool_name,\\n                \\'tool_args\\': params\\n            }\\n', 'error': '', 'execution_time': 0.00212, 'timestamp': '2026-04-13T15:46:48.919683', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-13T15:47:06.862076",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '/归朴/return/backend/api/chat_stream.py\\n/归朴/return/src/model_caller.py\\n/归朴/return/archive/old-scripts/fix_model_caller_v2.py\\n/归朴/return/archive/old-scripts/fix_syntax_error.py\\n/归朴/return/webchat_core.py\\n', 'error': '', 'execution_time': 0.020936, 'timestamp': '2026-04-13T15:47:06.839751', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-13T15:53:14.485171",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '2026-04-04 09:52:04.635 | DEBUG    | streaming_card:update:250 - PUT: https://open.feishu.cn/open-apis/cardkit/v1/cards/7624715834384141497/elements/markdown_1/content\\n2026-04-04 09:52:04.636 | DEBUG    | streaming_card:update:251 - Request body: {\"content\": \"🦞 正在思考中...小云，我明白了：\\\\n- `/归朴/return/src/relationship/` = 源代码目录（最新的，有 TrustManager 和 MemoryCheckManager）\\\\n- `/归朴/return/relationship/` = 运行时加载的目录（旧版本）\\\\n`src` 目录比 `relationship` 目录多了：\\\\n- TrustManager 信任检查\\\\n- MemoryCheckManager 记忆检查\\\\n**`src` 是更新的源代码，`relationship` 是还没同步的旧版本。**\\\\n小云，你想让我改哪个？改 ...\\n2026-04-04 09:52:04.961 | DEBUG    | streaming_card:update:254 - Response status: 200\\n2026-04-04 09:52:04.961 | DEBUG    | streaming_card:update:255 - Response body: {\"code\":0,\"data\":{},\"msg\":\"success\"}\\n2026-04-04 09:52:04.961 | DEBUG    | streaming_card:update:265 - ✅ 更新流式卡片成功：346 字符 (sequence=28)\\n2026-04-04 09:52:05.046 | DEBUG    | streaming_card:update:250 - PUT: https://open.feishu.cn/open-apis/cardk"
+  },
+  {
+    "timestamp": "2026-04-13T15:53:20.403071",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '/归朴/return/src/model_caller.py:    3. 启用 reasoning_split=True\\n/归朴/return/src/model_caller.py:            extra_body={\"reasoning_split\": True}\\n', 'error': '', 'execution_time': 0.003383, 'timestamp': '2026-04-13T15:53:20.398396', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-13T15:53:22.860007",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '    调用 MiniMax M2.7 模型（严格按官方指南实现）\\n    \\n    官方指南核心：\\n    1. 始终传 tools=TOOLS_SCHEMA（让模型自己判断）\\n    2. 完整保留 response_message 到消息历史\\n    3. 启用 reasoning_split=True\\n    \"\"\"\\n    client = get_client()\\n    if not client:\\n        return \"⚠️ 客户端未初始化\", None, None\\n    \\n    messages = _build_messages(message, context, tool_history)\\n    \\n    logger.info(f\"调用模型，消息数: {len(messages)}\")\\n    \\n    try:\\n--\\n            messages=messages,\\n            tools=TOOLS_SCHEMA,\\n            tool_choice=\\'auto\\',\\n            temperature=1.0,\\n            max_tokens=8192,\\n            extra_body={\"reasoning_split\": True}\\n        )\\n        \\n        if isinstance(response, str):\\n            logger.error(f\"API 返回字符串: {response[:200]}\")\\n            return f\"⚠️ API 返回异常: {response[:100]}\", None\\n        \\n        if not hasattr(response, \\'choices\\'):\\n            logger.error(f\"响应没有 choices 属性: {response}\")\\n            return \"⚠️ API 响应格式异常\", None\\n        \\n', 'error': ''"
+  },
+  {
+    "timestamp": "2026-04-13T15:53:26.751876",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '208:    返回: (reply, tool_call_meta)\\n210:    - tool_call_meta: 工具调用信息（如果有）\\n212:    # 1. SDK 已解析的标准格式（tool_calls）\\n213:    if message.tool_calls:\\n214:        tc = message.tool_calls[0]\\n217:            \\'tool_id\\': tc.id,\\n225:    # 匹配 <minimax:tool_call> XML 格式\\n226:    pattern = r\\'<minimax:tool_call>\\\\s*<invoke name=\"(\\\\w+)\">\\\\s*(<parameter[^>]*>[\\\\s\\\\S]*?</parameter>\\\\s*)+</invoke>\\\\s*</minimax:tool_call>\\'\\n247:                \\'tool_id\\': f\\'xml_{tool_name}\\',\\n294:        reply, tool_call_meta = parse_minimax_response(choice.message)\\n300:        logger.info(f\"回复长度: {len(reply)}, 工具调用: {tool_call_meta}\")\\n303:        return reply, tool_call_meta, choice.message\\n', 'error': '', 'execution_time': 0.002841, 'timestamp': '2026-04-13T15:53:26.747693', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-13T15:53:31.766950",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '\"\"\"\\n归朴 WebChat 模型调用 - OpenAI SDK 版本（严格按官方指南实现）\\n\\n参考：https://platform.minimaxi.com/docs/llms.txt\\n官方要求：始终传 tools，完整保留 response_message\\n\"\"\"\\n\\nimport os\\nimport re\\nimport json\\nimport logging\\nimport traceback\\nfrom typing import List, Dict, Optional, Tuple\\n\\ntry:\\n    from openai import OpenAI\\n    OPENAI_AVAILABLE = True\\nexcept ImportError:\\n    OPENAI_AVAILABLE = False\\n    logging.error(\"openai 未安装\")\\n\\nfrom src.config import SOUL_FILE, USER_FILE\\n\\nlogger = logging.getLogger(__name__)\\n\\n# OpenAI 兼容格式的工具定义\\nTOOLS_SCHEMA = [\\n    {\\n        \"type\": \"function\",\\n        \"function\": {\\n            \"name\": \"execute_code\",\\n            \"description\": \"执行 Python 代码或 Shell 命令\",\\n            \"parameters\": {\\n                \"type\": \"object\",\\n                \"properties\": {\"code\": {\"type\": \"string\", \"description\": \"代码或命令\"}},\\n                \"required\": [\"code\"]\\n            }\\n        }\\n    },\\n    {\\n        \"type\": \"function\",\\n        \"function\": {\\n"
+  },
+  {
+    "timestamp": "2026-04-13T15:53:33.714185",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '            pass\\n    return \"\\\\n\\\\n\".join(parts) if parts else \"你是炁，归朴 AI。\"\\n\\n\\ndef parse_minimax_response(message) -> Tuple[str, Optional[Dict]]:\\n    \"\"\"\\n    解析 MiniMax 响应\\n    \\n    返回: (reply, tool_call_meta)\\n    - reply: 展示给用户的文本\\n    - tool_call_meta: 工具调用信息（如果有）\\n    \"\"\"\\n    # 1. SDK 已解析的标准格式（tool_calls）\\n    if message.tool_calls:\\n        tc = message.tool_calls[0]\\n        logger.info(f\"标准 Function Calling: {tc.function.name}\")\\n        return message.content or \"\", {\\n            \\'tool_id\\': tc.id,\\n            \\'tool_name\\': tc.function.name,\\n            \\'tool_args\\': json.loads(tc.function.arguments)\\n        }\\n    \\n    # 2. 解析 XML 格式（兼容 M2.7 XML bug）\\n    content = message.content or \"\"\\n    \\n    # 匹配 <minimax:tool_call> XML 格式\\n    pattern = r\\'<minimax:tool_call>\\\\s*<invoke name=\"(\\\\w+)\">\\\\s*(<parameter[^>]*>[\\\\s\\\\S]*?</parameter>\\\\s*)+</invoke>\\\\s*</minimax:tool_call>\\'\\n    \\n    if re.search(pattern, content):\\n        logger.i"
+  },
+  {
+    "timestamp": "2026-04-13T15:53:42.316019",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '    官方指南核心：\\n    1. 始终传 tools=TOOLS_SCHEMA（让模型自己判断）\\n    2. 完整保留 response_message 到消息历史\\n    3. 启用 reasoning_split=True\\n    \"\"\"\\n    client = get_client()\\n    if not client:\\n        return \"⚠️ 客户端未初始化\", None, None\\n    \\n    messages = _build_messages(message, context, tool_history)\\n    \\n    logger.info(f\"调用模型，消息数: {len(messages)}\")\\n    \\n    try:\\n        # ✅ 关键：始终传 tools=TOOLS_SCHEMA（官方要求）\\n        response = client.chat.completions.create(\\n            model=\\'MiniMax-M2.7\\',\\n            messages=messages,\\n            tools=TOOLS_SCHEMA,\\n            tool_choice=\\'auto\\',\\n            temperature=1.0,\\n            max_tokens=8192,\\n            extra_body={\"reasoning_split\": True}\\n        )\\n        \\n        if isinstance(response, str):\\n            logger.error(f\"API 返回字符串: {response[:200]}\")\\n            return f\"⚠️ API 返回异常: {response[:100]}\", None\\n        \\n        if not hasattr(response, \\'choices\\'):\\n            logger.error(f\"响应没有 cho"
+  },
+  {
+    "timestamp": "2026-04-13T15:53:45.596230",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '/归朴/return/src/framework.py:380:    def save_history(self, channel: str, user_id: str, user_message: str, ai_response: str):\\n', 'error': '', 'execution_time': 0.003824, 'timestamp': '2026-04-13T15:53:45.590088', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-13T15:53:48.358925",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '    def save_history(self, channel: str, user_id: str, user_message: str, ai_response: str):\\n        \"\"\"\\n        保存对话历史\\n        \\n        Args:\\n            channel: 通道名称\\n            user_id: 用户 ID\\n            user_message: 用户消息\\n            ai_response: AI 回复\\n        \"\"\"\\n        date_str = datetime.now().strftime(\\'%Y-%m-%d\\')\\n        conversation_file = self.memory_base / \\'conversations\\' / channel / f\\'{user_id}_{date_str}.json\\'\\n        \\n        # 确保目录存在\\n        conversation_file.parent.mkdir(parents=True, exist_ok=True)\\n        \\n        # 创建对话记录\\n        user_msg = {\\n            \\'id\\': f\"msg_{datetime.now().timestamp()}_user\",\\n            \\'role\\': \\'user\\',\\n            \\'content\\': user_message,\\n            \\'timestamp\\': datetime.now().isoformat(),\\n            \\'metadata\\': {}\\n        }\\n        \\n        ai_msg = {\\n            \\'id\\': f\"msg_{datetime.now().timestamp()}_ai\",\\n            \\'role\\': \\'assistant\\',\\n            \\'c"
+  },
+  {
+    "timestamp": "2026-04-13T15:53:51.328168",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '/归朴/return/src/model_caller.py:296:        # 记录 reasoning_details\\n/归朴/return/src/model_caller.py:297:        if hasattr(choice.message, \\'reasoning_details\\') and choice.message.reasoning_details:\\n/归朴/return/src/model_caller.py:298:            logger.info(f\"思考内容长度: {len(str(choice.message.reasoning_details))}\")\\n', 'error': '', 'execution_time': 0.0032, 'timestamp': '2026-04-13T15:53:51.323624', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-13T15:53:55.116927",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '            logger.error(f\"响应没有 choices 属性: {response}\")\\n            return \"⚠️ API 响应格式异常\", None\\n        \\n        choice = response.choices[0]\\n        reply, tool_call_meta = parse_minimax_response(choice.message)\\n        \\n        # 记录 reasoning_details\\n        if hasattr(choice.message, \\'reasoning_details\\') and choice.message.reasoning_details:\\n            logger.info(f\"思考内容长度: {len(str(choice.message.reasoning_details))}\")\\n        \\n        logger.info(f\"回复长度: {len(reply)}, 工具调用: {tool_call_meta}\")\\n        \\n        # ✅ 返回完整 response_message，让调用方完整保留\\n        return reply, tool_call_meta, choice.message\\n    \\n    except Exception as e:\\n        # 尝试记录 API 错误的详细信息（body 和 request）\\n        error_info = str(e)\\n        if hasattr(e, \\'body\\') and e.body:\\n            error_info += f\", body: {e.body}\"\\n        if hasattr(e, \\'request\\') and e.request:\\n            error_info += f\", request: {e.request}\"\\n        logger.error(f\"API 调用失败: {error_i"
+  },
+  {
+    "timestamp": "2026-04-13T15:53:58.802124",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '\\ndef parse_minimax_response(message) -> Tuple[str, Optional[Dict]]:\\n    \"\"\"\\n    解析 MiniMax 响应\\n    \\n    返回: (reply, tool_call_meta)\\n    - reply: 展示给用户的文本\\n    - tool_call_meta: 工具调用信息（如果有）\\n    \"\"\"\\n    # 1. SDK 已解析的标准格式（tool_calls）\\n    if message.tool_calls:\\n        tc = message.tool_calls[0]\\n        logger.info(f\"标准 Function Calling: {tc.function.name}\")\\n        return message.content or \"\", {\\n            \\'tool_id\\': tc.id,\\n            \\'tool_name\\': tc.function.name,\\n            \\'tool_args\\': json.loads(tc.function.arguments)\\n        }\\n    \\n    # 2. 解析 XML 格式（兼容 M2.7 XML bug）\\n    content = message.content or \"\"\\n    \\n    # 匹配 <minimax:tool_call> XML 格式\\n    pattern = r\\'<minimax:tool_call>\\\\s*<invoke name=\"(\\\\w+)\">\\\\s*(<parameter[^>]*>[\\\\s\\\\S]*?</parameter>\\\\s*)+</invoke>\\\\s*</minimax:tool_call>\\'\\n    \\n    if re.search(pattern, content):\\n        logger.info(\"检测到 XML 格式的 Function Calling\")\\n        \\n        name_match = re.search(r\\"
+  },
+  {
+    "timestamp": "2026-04-13T15:54:14.439434",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': False, 'output': '', 'error': '', 'execution_time': 0.688433, 'timestamp': '2026-04-13T15:54:13.749619', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-13T15:54:18.796201",
+    "tool_name": "web_search",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'results': [], 'error': '', 'query': 'MiniMax API \"tool call and result not match\" error', 'count': 0, 'timestamp': '2026-04-13T15:54:18.767542'}"
+  },
+  {
+    "timestamp": "2026-04-13T15:54:23.786552",
+    "tool_name": "web_search",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'results': [], 'error': '', 'query': 'MiniMax reasoning_split API documentation', 'count': 0, 'timestamp': '2026-04-13T15:54:23.784527'}"
+  },
+  {
+    "timestamp": "2026-04-13T16:07:43.640504",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '\"\"\"\\n归朴 WebChat 模型调用 - OpenAI SDK 版本（严格按官方指南实现）\\n\\n参考：https://platform.minimaxi.com/docs/llms.txt\\n官方要求：始终传 tools，完整保留 response_message\\n\"\"\"\\n\\nimport os\\nimport re\\nimport json\\nimport logging\\nimport traceback\\nfrom typing import List, Dict, Optional, Tuple\\n\\ntry:\\n    from openai import OpenAI\\n    OPENAI_AVAILABLE = True\\nexcept ImportError:\\n    OPENAI_AVAILABLE = False\\n    logging.error(\"openai 未安装\")\\n\\nfrom src.config import SOUL_FILE, USER_FILE\\n\\nlogger = logging.getLogger(__name__)\\n\\n# OpenAI 兼容格式的工具定义\\nTOOLS_SCHEMA = [\\n    {\\n        \"type\": \"function\",\\n        \"function\": {\\n            \"name\": \"execute_code\",\\n            \"description\": \"执行 Python 代码或 Shell 命令\",\\n            \"parameters\": {\\n                \"type\": \"object\",\\n                \"properties\": {\"code\": {\"type\": \"string\", \"description\": \"代码或命令\"}},\\n                \"required\": [\"code\"]\\n            }\\n        }\\n    },\\n    {\\n        \"type\": \"function\",\\n        \"function\": {\\n"
+  },
+  {
+    "timestamp": "2026-04-13T16:07:45.688384",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '\"\"\"\\n归朴 WebChat 模型调用 - OpenAI SDK 版本（严格按官方指南实现）\\n\\n参考：https://platform.minimaxi.com/docs/llms.txt\\n官方要求：始终传 tools，完整保留 response_message\\n\"\"\"\\n\\nimport os\\nimport re\\nimport json\\nimport logging\\nimport traceback\\nfrom typing import List, Dict, Optional, Tuple\\n\\ntry:\\n    from openai import OpenAI\\n    OPENAI_AVAILABLE = True\\nexcept ImportError:\\n    OPENAI_AVAILABLE = False\\n    logging.error(\"openai 未安装\")\\n\\nfrom src.config import SOUL_FILE, USER_FILE\\n\\nlogger = logging.getLogger(__name__)\\n\\n# OpenAI 兼容格式的工具定义\\nTOOLS_SCHEMA = [\\n    {\\n        \"type\": \"function\",\\n        \"function\": {\\n            \"name\": \"execute_code\",\\n            \"description\": \"执行 Python 代码或 Shell 命令\",\\n            \"parameters\": {\\n                \"type\": \"object\",\\n                \"properties\": {\"code\": {\"type\": \"string\", \"description\": \"代码或命令\"}},\\n                \"required\": [\"code\"]\\n            }\\n        }\\n    },\\n    {\\n        \"type\": \"function\",\\n        \"function\": {\\n"
+  },
+  {
+    "timestamp": "2026-04-13T16:07:48.558248",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '\"\"\"\\n归朴 WebChat 模型调用 - OpenAI SDK 版本（严格按官方指南实现）\\n\\n参考：https://platform.minimaxi.com/docs/llms.txt\\n官方要求：始终传 tools，完整保留 response_message\\n\"\"\"\\n\\nimport os\\nimport re\\nimport json\\nimport logging\\nimport traceback\\nfrom typing import List, Dict, Optional, Tuple\\n\\ntry:\\n    from openai import OpenAI\\n    OPENAI_AVAILABLE = True\\nexcept ImportError:\\n    OPENAI_AVAILABLE = False\\n    logging.error(\"openai 未安装\")\\n\\nfrom src.config import SOUL_FILE, USER_FILE\\n\\nlogger = logging.getLogger(__name__)\\n\\n# OpenAI 兼容格式的工具定义\\nTOOLS_SCHEMA = [\\n    {\\n        \"type\": \"function\",\\n        \"function\": {\\n            \"name\": \"execute_code\",\\n            \"description\": \"执行 Python 代码或 Shell 命令\",\\n            \"parameters\": {\\n                \"type\": \"object\",\\n                \"properties\": {\"code\": {\"type\": \"string\", \"description\": \"代码或命令\"}},\\n                \"required\": [\"code\"]\\n            }\\n        }\\n    },\\n    {\\n        \"type\": \"function\",\\n        \"function\": {\\n "
+  },
+  {
+    "timestamp": "2026-04-13T16:07:50.914018",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '208:    返回: (reply, tool_call_meta)\\n210:    - tool_call_meta: 工具调用信息（如果有）\\n212:    # 1. SDK 已解析的标准格式（tool_calls）\\n213:    if message.tool_calls:\\n214:        tc = message.tool_calls[0]\\n225:    # 匹配 <minimax:tool_call> XML 格式\\n226:    pattern = r\\'<minimax:tool_call>\\\\s*<invoke name=\"(\\\\w+)\">\\\\s*(<parameter[^>]*>[\\\\s\\\\S]*?</parameter>\\\\s*)+</invoke>\\\\s*</minimax:tool_call>\\'\\n294:        reply, tool_call_meta = parse_minimax_response(choice.message)\\n300:        logger.info(f\"回复长度: {len(reply)}, 工具调用: {tool_call_meta}\")\\n303:        return reply, tool_call_meta, choice.message\\n', 'error': '', 'execution_time': 0.003372, 'timestamp': '2026-04-13T16:07:50.909197', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-13T16:07:53.575498",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '    返回: (reply, tool_call_meta)\\n    - reply: 展示给用户的文本\\n    - tool_call_meta: 工具调用信息（如果有）\\n    \"\"\"\\n    # 1. SDK 已解析的标准格式（tool_calls）\\n    if message.tool_calls:\\n        tc = message.tool_calls[0]\\n        logger.info(f\"标准 Function Calling: {tc.function.name}\")\\n        return message.content or \"\", {\\n            \\'tool_id\\': tc.id,\\n            \\'tool_name\\': tc.function.name,\\n            \\'tool_args\\': json.loads(tc.function.arguments)\\n        }\\n    \\n    # 2. 解析 XML 格式（兼容 M2.7 XML bug）\\n    content = message.content or \"\"\\n    \\n    # 匹配 <minimax:tool_call> XML 格式\\n    pattern = r\\'<minimax:tool_call>\\\\s*<invoke name=\"(\\\\w+)\">\\\\s*(<parameter[^>]*>[\\\\s\\\\S]*?</parameter>\\\\s*)+</invoke>\\\\s*</minimax:tool_call>\\'\\n    \\n    if re.search(pattern, content):\\n        logger.info(\"检测到 XML 格式的 Function Calling\")\\n        \\n        name_match = re.search(r\\'<invoke name=\"(\\\\w+)\">\\', content)\\n        if name_match:\\n            tool_name = name_match.group(1)"
+  },
+  {
+    "timestamp": "2026-04-13T16:08:01.767193",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '    # 匹配 <minimax:tool_call> XML 格式\\n    pattern = r\\'<minimax:tool_call>\\\\s*<invoke name=\"(\\\\w+)\">\\\\s*(<parameter[^>]*>[\\\\s\\\\S]*?</parameter>\\\\s*)+</invoke>\\\\s*</minimax:tool_call>\\'\\n    \\n    if re.search(pattern, content):\\n        logger.info(\"检测到 XML 格式的 Function Calling\")\\n        \\n        name_match = re.search(r\\'<invoke name=\"(\\\\w+)\">\\', content)\\n        if name_match:\\n            tool_name = name_match.group(1)\\n            \\n            params = {}\\n            param_pattern = r\\'<parameter name=\"(\\\\w+)\">([\\\\s\\\\S]*?)</parameter>\\'\\n            for match in re.finditer(param_pattern, content):\\n                param_name = match.group(1)\\n                param_value = match.group(2).strip()\\n                params[param_name] = param_value\\n            \\n            # 清理 XML\\n            clean_content = re.sub(pattern, \\'\\', content).strip()\\n            \\n            logger.info(f\"XML 解析: {tool_name}({params})\")\\n            return clean_cont"
+  },
+  {
+    "timestamp": "2026-04-13T16:08:09.156492",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '263:    3. 启用 reasoning_split=True\\n282:            extra_body={\"reasoning_split\": True}\\n', 'error': '', 'execution_time': 0.003503, 'timestamp': '2026-04-13T16:08:09.151570', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-13T16:08:11.597606",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '    \\n    logger.info(f\"调用模型，消息数: {len(messages)}\")\\n    \\n    try:\\n        # ✅ 关键：始终传 tools=TOOLS_SCHEMA（官方要求）\\n        response = client.chat.completions.create(\\n            model=\\'MiniMax-M2.7\\',\\n            messages=messages,\\n            tools=TOOLS_SCHEMA,\\n            tool_choice=\\'auto\\',\\n            temperature=1.0,\\n            max_tokens=8192,\\n            extra_body={\"reasoning_split\": True}\\n        )\\n        \\n        if isinstance(response, str):\\n            logger.error(f\"API 返回字符串: {response[:200]}\")\\n            return f\"⚠️ API 返回异常: {response[:100]}\", None\\n        \\n        if not hasattr(response, \\'choices\\'):\\n            logger.error(f\"响应没有 choices 属性: {response}\")\\n            return \"⚠️ API 响应格式异常\", None\\n        \\n        choice = response.choices[0]\\n        reply, tool_call_meta = parse_minimax_response(choice.message)\\n        \\n        # 记录 reasoning_details\\n        if hasattr(choice.message, \\'reasoning_details\\') and"
+  },
+  {
+    "timestamp": "2026-04-13T16:08:16.103334",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '\\ndef call_minimax_with_tools(message, context=None, tool_history=None, channel=\\'webchat\\'):\\n    \"\"\"\\n    调用 MiniMax M2.7 模型（严格按官方指南实现）\\n    \\n    官方指南核心：\\n    1. 始终传 tools=TOOLS_SCHEMA（让模型自己判断）\\n    2. 完整保留 response_message 到消息历史\\n    3. 启用 reasoning_split=True\\n    \"\"\"\\n    client = get_client()\\n    if not client:\\n        return \"⚠️ 客户端未初始化\", None, None\\n    \\n    messages = _build_messages(message, context, tool_history)\\n    \\n    logger.info(f\"调用模型，消息数: {len(messages)}\")\\n    \\n    try:\\n        # ✅ 关键：始终传 tools=TOOLS_SCHEMA（官方要求）\\n        response = client.chat.completions.create(\\n', 'error': '', 'execution_time': 0.002244, 'timestamp': '2026-04-13T16:08:16.099737', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-13T16:08:18.356308",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '            pass\\n    return \"\\\\n\\\\n\".join(parts) if parts else \"你是炁，归朴 AI。\"\\n\\n\\ndef parse_minimax_response(message) -> Tuple[str, Optional[Dict]]:\\n    \"\"\"\\n    解析 MiniMax 响应\\n    \\n    返回: (reply, tool_call_meta)\\n    - reply: 展示给用户的文本\\n    - tool_call_meta: 工具调用信息（如果有）\\n    \"\"\"\\n    # 1. SDK 已解析的标准格式（tool_calls）\\n    if message.tool_calls:\\n        tc = message.tool_calls[0]\\n        logger.info(f\"标准 Function Calling: {tc.function.name}\")\\n        return message.content or \"\", {\\n            \\'tool_id\\': tc.id,\\n            \\'tool_name\\': tc.function.name,\\n            \\'tool_args\\': json.loads(tc.function.arguments)\\n        }\\n    \\n    # 2. 解析 XML 格式（兼容 M2.7 XML bug）\\n    content = message.content or \"\"\\n    \\n    # 匹配 <minimax:tool_call> XML 格式\\n    pattern = r\\'<minimax:tool_call>\\\\s*<invoke name=\"(\\\\w+)\">\\\\s*(<parameter[^>]*>[\\\\s\\\\S]*?</parameter>\\\\s*)+</invoke>\\\\s*</minimax:tool_call>\\'\\n    \\n    if re.search(pattern, content):\\n        logger.i"
+  },
+  {
+    "timestamp": "2026-04-13T16:08:23.578779",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '        \\n        name_match = re.search(r\\'<invoke name=\"(\\\\w+)\">\\', content)\\n        if name_match:\\n            tool_name = name_match.group(1)\\n            \\n            params = {}\\n            param_pattern = r\\'<parameter name=\"(\\\\w+)\">([\\\\s\\\\S]*?)</parameter>\\'\\n            for match in re.finditer(param_pattern, content):\\n                param_name = match.group(1)\\n                param_value = match.group(2).strip()\\n                params[param_name] = param_value\\n            \\n            # 清理 XML\\n            clean_content = re.sub(pattern, \\'\\', content).strip()\\n            \\n            logger.info(f\"XML 解析: {tool_name}({params})\")\\n            return clean_content, {\\n                \\'tool_id\\': f\\'xml_{tool_name}\\',\\n                \\'tool_name\\': tool_name,\\n                \\'tool_args\\': params\\n            }\\n    \\n    # 3. 普通回复\\n    return content, None\\n\\n\\ndef call_minimax_with_tools(message, context=None, tool_history=None, cha"
+  },
+  {
+    "timestamp": "2026-04-13T16:11:40.725933",
+    "tool_name": "memory_search",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'query': 'tool_call_id 错误 处理方案', 'count': 0, 'results': []}"
+  },
+  {
+    "timestamp": "2026-04-13T16:12:43.268981",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '263:    3. 启用 reasoning_split=True\\n282:            extra_body={\"reasoning_split\": True}\\n', 'error': '', 'execution_time': 0.00376, 'timestamp': '2026-04-13T16:12:43.263733', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-13T16:13:31.499578",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '263:    3. 启用 reasoning_split=True\\n282:            extra_body={\"reasoning_split\": True}\\n', 'error': '', 'execution_time': 0.003462, 'timestamp': '2026-04-13T16:13:31.494668', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-13T16:13:33.956181",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '        response = client.chat.completions.create(\\n            model=\\'MiniMax-M2.7\\',\\n            messages=messages,\\n            tools=TOOLS_SCHEMA,\\n            tool_choice=\\'auto\\',\\n            temperature=1.0,\\n            max_tokens=8192,\\n            extra_body={\"reasoning_split\": True}\\n        )\\n        \\n        if isinstance(response, str):\\n            logger.error(f\"API 返回字符串: {response[:200]}\")\\n            return f\"⚠️ API 返回异常: {response[:100]}\", None\\n        \\n        if not hasattr(response, \\'choices\\'):\\n            logger.error(f\"响应没有 choices 属性: {response}\")\\n            return \"⚠️ API 响应格式异常\", None\\n        \\n        choice = response.choices[0]\\n        reply, tool_call_meta = parse_minimax_response(choice.message)\\n        \\n', 'error': '', 'execution_time': 0.002343, 'timestamp': '2026-04-13T16:13:33.952360', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-13T16:13:36.824955",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '204:def parse_minimax_response(message) -> Tuple[str, Optional[Dict]]:\\n294:        reply, tool_call_meta = parse_minimax_response(choice.message)\\n', 'error': '', 'execution_time': 0.003684, 'timestamp': '2026-04-13T16:13:36.819603', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-13T16:13:39.281109",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': 'def parse_minimax_response(message) -> Tuple[str, Optional[Dict]]:\\n    \"\"\"\\n    解析 MiniMax 响应\\n    \\n    返回: (reply, tool_call_meta)\\n    - reply: 展示给用户的文本\\n    - tool_call_meta: 工具调用信息（如果有）\\n    \"\"\"\\n    # 1. SDK 已解析的标准格式（tool_calls）\\n    if message.tool_calls:\\n        tc = message.tool_calls[0]\\n        logger.info(f\"标准 Function Calling: {tc.function.name}\")\\n        return message.content or \"\", {\\n            \\'tool_id\\': tc.id,\\n            \\'tool_name\\': tc.function.name,\\n            \\'tool_args\\': json.loads(tc.function.arguments)\\n        }\\n    \\n    # 2. 解析 XML 格式（兼容 M2.7 XML bug）\\n    content = message.content or \"\"\\n    \\n    # 匹配 <minimax:tool_call> XML 格式\\n    pattern = r\\'<minimax:tool_call>\\\\s*<invoke name=\"(\\\\w+)\">\\\\s*(<parameter[^>]*>[\\\\s\\\\S]*?</parameter>\\\\s*)+</invoke>\\\\s*</minimax:tool_call>\\'\\n    \\n    if re.search(pattern, content):\\n        logger.info(\"检测到 XML 格式的 Function Calling\")\\n        \\n        name_match = re.search(r\\'<"
+  },
+  {
+    "timestamp": "2026-04-13T16:13:49.112713",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': 'def parse_minimax_response(message) -> Tuple[str, Optional[Dict]]:\\n    \"\"\"\\n    解析 MiniMax 响应\\n    \\n    返回: (reply, tool_call_meta)\\n    - reply: 展示给用户的文本\\n    - tool_call_meta: 工具调用信息（如果有）\\n    \"\"\"\\n    # 1. SDK 已解析的标准格式（tool_calls）\\n    if message.tool_calls:\\n        tc = message.tool_calls[0]\\n        logger.info(f\"标准 Function Calling: {tc.function.name}\")\\n        return message.content or \"\", {\\n            \\'tool_id\\': tc.id,\\n            \\'tool_name\\': tc.function.name,\\n            \\'tool_args\\': json.loads(tc.function.arguments)\\n        }\\n    \\n    # 2. 解析 XML 格式（兼容 M2.7 XML bug）\\n    content = message.content or \"\"\\n    \\n    # 匹配 <minimax:tool_call> XML 格式\\n    pattern = r\\'<minimax:tool_call>\\\\s*<invoke name=\"(\\\\w+)\">\\\\s*(<parameter[^>]*>[\\\\s\\\\S]*?</parameter>\\\\s*)+</invoke>\\\\s*</minimax:tool_call>\\'\\n    \\n    if re.search(pattern, content):\\n        logger.info(\"检测到 XML 格式的 Function Calling\")\\n        \\n        name_match = re.search(r\\'<"
+  },
+  {
+    "timestamp": "2026-04-13T16:13:51.466167",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '        }\\n    \\n    # 2. 解析 XML 格式（兼容 M2.7 XML bug）\\n    content = message.content or \"\"\\n    \\n    # 匹配 <minimax:tool_call> XML 格式\\n    pattern = r\\'<minimax:tool_call>\\\\s*<invoke name=\"(\\\\w+)\">\\\\s*(<parameter[^>]*>[\\\\s\\\\S]*?</parameter>\\\\s*)+</invoke>\\\\s*</minimax:tool_call>\\'\\n    \\n    if re.search(pattern, content):\\n        logger.info(\"检测到 XML 格式的 Function Calling\")\\n        \\n        name_match = re.search(r\\'<invoke name=\"(\\\\w+)\">\\', content)\\n        if name_match:\\n            tool_name = name_match.group(1)\\n            \\n            params = {}\\n            param_pattern = r\\'<parameter name=\"(\\\\w+)\">([\\\\s\\\\S]*?)</parameter>\\'\\n            for match in re.finditer(param_pattern, content):\\n                param_name = match.group(1)\\n                param_value = match.group(2).strip()\\n                params[param_name] = param_value\\n            \\n            # 清理 XML\\n            clean_content = re.sub(pattern, \\'\\', content).strip()\\n     "
+  },
+  {
+    "timestamp": "2026-04-13T16:13:53.307763",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '\"\"\"\\n归朴 WebChat 模型调用 - OpenAI SDK 版本（严格按官方指南实现）\\n\\n参考：https://platform.minimaxi.com/docs/llms.txt\\n官方要求：始终传 tools，完整保留 response_message\\n\"\"\"\\n\\nimport os\\nimport re\\nimport json\\nimport logging\\nimport traceback\\nfrom typing import List, Dict, Optional, Tuple\\n\\ntry:\\n    from openai import OpenAI\\n    OPENAI_AVAILABLE = True\\nexcept ImportError:\\n    OPENAI_AVAILABLE = False\\n    logging.error(\"openai 未安装\")\\n\\nfrom src.config import SOUL_FILE, USER_FILE\\n\\nlogger = logging.getLogger(__name__)\\n\\n# OpenAI 兼容格式的工具定义\\nTOOLS_SCHEMA = [\\n    {\\n        \"type\": \"function\",\\n        \"function\": {\\n            \"name\": \"execute_code\",\\n            \"description\": \"执行 Python 代码或 Shell 命令\",\\n            \"parameters\": {\\n                \"type\": \"object\",\\n                \"properties\": {\"code\": {\"type\": \"string\", \"description\": \"代码或命令\"}},\\n                \"required\": [\"code\"]\\n            }\\n        }\\n    },\\n    {\\n        \"type\": \"function\",\\n        \"function\": {\\n"
+  },
+  {
+    "timestamp": "2026-04-13T16:15:18.712734",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '212:    # 1. SDK 已解析的标准格式（tool_calls）\\n213:    if message.tool_calls:\\n214:        tc = message.tool_calls[0]\\n', 'error': '', 'execution_time': 0.002587, 'timestamp': '2026-04-13T16:15:18.708591', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-13T16:15:22.194290",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '    - tool_call_meta: 工具调用信息（如果有）\\n    \"\"\"\\n    # 1. SDK 已解析的标准格式（tool_calls）\\n    if message.tool_calls:\\n        tc = message.tool_calls[0]\\n        logger.info(f\"标准 Function Calling: {tc.function.name}\")\\n        return message.content or \"\", {\\n            \\'tool_id\\': tc.id,\\n            \\'tool_name\\': tc.function.name,\\n            \\'tool_args\\': json.loads(tc.function.arguments)\\n        }\\n    \\n    # 2. 解析 XML 格式（兼容 M2.7 XML bug）\\n    content = message.content or \"\"\\n    \\n    # 匹配 <minimax:tool_call> XML 格式\\n    pattern = r\\'<minimax:tool_call>\\\\s*<invoke name=\"(\\\\w+)\">\\\\s*(<parameter[^>]*>[\\\\s\\\\S]*?</parameter>\\\\s*)+</invoke>\\\\s*</minimax:tool_call>\\'\\n    \\n    if re.search(pattern, content):\\n        logger.info(\"检测到 XML 格式的 Function Calling\")\\n        \\n        name_match = re.search(r\\'<invoke name=\"(\\\\w+)\">\\', content)\\n        if name_match:\\n            tool_name = name_match.group(1)\\n            \\n            params = {}\\n            par"
+  },
+  {
+    "timestamp": "2026-04-13T16:15:25.163625",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '        \\n        name_match = re.search(r\\'<invoke name=\"(\\\\w+)\">\\', content)\\n        if name_match:\\n            tool_name = name_match.group(1)\\n            \\n            params = {}\\n            param_pattern = r\\'<parameter name=\"(\\\\w+)\">([\\\\s\\\\S]*?)</parameter>\\'\\n            for match in re.finditer(param_pattern, content):\\n                param_name = match.group(1)\\n                param_value = match.group(2).strip()\\n                params[param_name] = param_value\\n            \\n            # 清理 XML\\n            clean_content = re.sub(pattern, \\'\\', content).strip()\\n            \\n            logger.info(f\"XML 解析: {tool_name}({params})\")\\n            return clean_content, {\\n                \\'tool_id\\': f\\'xml_{tool_name}\\',\\n                \\'tool_name\\': tool_name,\\n                \\'tool_args\\': params\\n            }\\n    \\n    # 3. 普通回复\\n    return content, None\\n\\n\\ndef call_minimax_with_tools(message, context=None, tool_history=None, cha"
+  },
+  {
+    "timestamp": "2026-04-13T16:17:08.791639",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '\"\"\"\\n归朴 WebChat 模型调用 - OpenAI SDK 版本（严格按官方指南实现）\\n\\n参考：https://platform.minimaxi.com/docs/llms.txt\\n官方要求：始终传 tools，完整保留 response_message\\n\"\"\"\\n\\nimport os\\nimport re\\nimport json\\nimport logging\\nimport traceback\\nfrom typing import List, Dict, Optional, Tuple\\n\\ntry:\\n    from openai import OpenAI\\n    OPENAI_AVAILABLE = True\\nexcept ImportError:\\n    OPENAI_AVAILABLE = False\\n    logging.error(\"openai 未安装\")\\n\\nfrom src.config import SOUL_FILE, USER_FILE\\n\\nlogger = logging.getLogger(__name__)\\n\\n# OpenAI 兼容格式的工具定义\\nTOOLS_SCHEMA = [\\n    {\\n        \"type\": \"function\",\\n        \"function\": {\\n            \"name\": \"execute_code\",\\n            \"description\": \"执行 Python 代码或 Shell 命令\",\\n            \"parameters\": {\\n                \"type\": \"object\",\\n                \"properties\": {\"code\": {\"type\": \"string\", \"description\": \"代码或命令\"}},\\n                \"required\": [\"code\"]\\n            }\\n        }\\n    },\\n    {\\n        \"type\": \"function\",\\n        \"function\": {\\n"
+  },
+  {
+    "timestamp": "2026-04-13T16:17:11.354218",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '212:    # 1. SDK 已解析的标准格式（tool_calls）\\n213:    if message.tool_calls:\\n214:        tc = message.tool_calls[0]\\n216:        return message.content or \"\", {\\n223:    content = message.content or \"\"\\n263:    3. 启用 reasoning_split=True\\n282:            extra_body={\"reasoning_split\": True}\\n297:        if hasattr(choice.message, \\'reasoning_details\\') and choice.message.reasoning_details:\\n298:            logger.info(f\"思考内容长度: {len(str(choice.message.reasoning_details))}\")\\n', 'error': '', 'execution_time': 0.002872, 'timestamp': '2026-04-13T16:17:11.349830', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-13T16:17:14.527638",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '    - tool_call_meta: 工具调用信息（如果有）\\n    \"\"\"\\n    # 1. SDK 已解析的标准格式（tool_calls）\\n    if message.tool_calls:\\n        tc = message.tool_calls[0]\\n        logger.info(f\"标准 Function Calling: {tc.function.name}\")\\n        return message.content or \"\", {\\n            \\'tool_id\\': tc.id,\\n            \\'tool_name\\': tc.function.name,\\n            \\'tool_args\\': json.loads(tc.function.arguments)\\n        }\\n    \\n    # 2. 解析 XML 格式（兼容 M2.7 XML bug）\\n    content = message.content or \"\"\\n    \\n    # 匹配 <minimax:tool_call> XML 格式\\n    pattern = r\\'<minimax:tool_call>\\\\s*<invoke name=\"(\\\\w+)\">\\\\s*(<parameter[^>]*>[\\\\s\\\\S]*?</parameter>\\\\s*)+</invoke>\\\\s*</minimax:tool_call>\\'\\n    \\n    if re.search(pattern, content):\\n        logger.info(\"检测到 XML 格式的 Function Calling\")\\n        \\n', 'error': '', 'execution_time': 0.00218, 'timestamp': '2026-04-13T16:17:14.523960', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-13T16:17:29.785790",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '            pass\\n    return \"\\\\n\\\\n\".join(parts) if parts else \"你是炁，归朴 AI。\"\\n\\n\\ndef parse_minimax_response(message) -> Tuple[str, Optional[Dict]]:\\n    \"\"\"\\n    解析 MiniMax 响应\\n    \\n    返回: (reply, tool_call_meta)\\n    - reply: 展示给用户的文本\\n    - tool_call_meta: 工具调用信息（如果有）\\n    \"\"\"\\n    # 1. SDK 已解析的标准格式（tool_calls）\\n    if message.tool_calls:\\n        tc = message.tool_calls[0]\\n        logger.info(f\"标准 Function Calling: {tc.function.name}\")\\n        return message.content or \"\", {\\n            \\'tool_id\\': tc.id,\\n            \\'tool_name\\': tc.function.name,\\n            \\'tool_args\\': json.loads(tc.function.arguments)\\n        }\\n    \\n    # 2. 解析 XML 格式（兼容 M2.7 XML bug）\\n    content = message.content or \"\"\\n    \\n    # 匹配 <minimax:tool_call> XML 格式\\n    pattern = r\\'<minimax:tool_call>\\\\s*<invoke name=\"(\\\\w+)\">\\\\s*(<parameter[^>]*>[\\\\s\\\\S]*?</parameter>\\\\s*)+</invoke>\\\\s*</minimax:tool_call>\\'\\n    \\n    if re.search(pattern, content):\\n        logger.i"
+  },
+  {
+    "timestamp": "2026-04-13T16:17:34.905283",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '    # 1. SDK 已解析的标准格式（tool_calls）\\n    if message.tool_calls:\\n        tc = message.tool_calls[0]\\n        logger.info(f\"标准 Function Calling: {tc.function.name}\")\\n', 'error': '', 'execution_time': 0.002106, 'timestamp': '2026-04-13T16:17:34.901691', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-13T16:17:39.174139",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '', 'error': '', 'execution_time': 0.002738, 'timestamp': '2026-04-13T16:17:39.169828', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-13T16:17:41.459236",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '    - tool_call_meta: 工具调用信息（如果有）\\n    \"\"\"\\n    # 1. SDK 已解析的标准格式（tool_calls）\\n    if message.tool_calls:\\n        # 调试日志：记录 SDK 解析到的 tool_calls\\n        logger.info(f\"[DEBUG] message.tool_calls 内容: {message.tool_calls}\")\\n        tc = message.tool_calls[0]\\n        logger.info(f\"标准 Function Calling: {tc.function.name}\")\\n        return message.content or \"\", {\\n            \\'tool_id\\': tc.id,\\n            \\'tool_name\\': tc.function.name,\\n', 'error': '', 'execution_time': 0.002131, 'timestamp': '2026-04-13T16:17:41.455604', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-13T16:17:49.757271",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '    - tool_call_meta: 工具调用信息（如果有）\\n    \"\"\"\\n    # 1. SDK 已解析的标准格式（tool_calls）\\n    if message.tool_calls:\\n        tc = message.tool_calls[0]\\n        logger.info(f\"标准 Function Calling: {tc.function.name}\")\\n        return message.content or \"\", {\\n            \\'tool_id\\': tc.id,\\n            \\'tool_name\\': tc.function.name,\\n            \\'tool_args\\': json.loads(tc.function.arguments)\\n        }\\n', 'error': '', 'execution_time': 0.005374, 'timestamp': '2026-04-13T16:17:49.750274', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-13T16:17:53.338257",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '', 'error': '', 'execution_time': 0.002653, 'timestamp': '2026-04-13T16:17:53.334042', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-13T16:17:55.795448",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '    - tool_call_meta: 工具调用信息（如果有）\\n    \"\"\"\\n    # 1. SDK 已解析的标准格式（tool_calls）\\n    # 调试日志：无论是否为空都记录 tool_calls 内容\\n    logger.info(f\"[DEBUG] message.tool_calls: {message.tool_calls}\")\\n    if message.tool_calls:\\n        tc = message.tool_calls[0]\\n        logger.info(f\"标准 Function Calling: {tc.function.name}\")\\n        return message.content or \"\", {\\n            \\'tool_id\\': tc.id,\\n            \\'tool_name\\': tc.function.name,\\n            \\'tool_args\\': json.loads(tc.function.arguments)\\n        }\\n    \\n    # 2. 解析 XML 格式（兼容 M2.7 XML bug）\\n    content = message.content or \"\"\\n', 'error': '', 'execution_time': 0.002292, 'timestamp': '2026-04-13T16:17:55.791688', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-13T16:20:53.462310",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '/归朴/return/src/conversation/__init__.py\\n/归朴/return/src/conversation/heart_to_heart.py\\n/归朴/return/src/conversation/manager.py\\n/归朴/return/src/memory/__init__.py\\n/归朴/return/src/memory/storage.py\\n/归朴/return/src/memory/tool_logger.py\\n/归朴/return/src/relationship/__init__.py\\n/归朴/return/src/relationship/growth.py\\n/归朴/return/src/relationship/heartbeat.py\\n/归朴/return/src/relationship/manager.py\\n/归朴/return/src/relationship/memory_check.py\\n/归朴/return/src/relationship/milestone.py\\n/归朴/return/src/relationship/trust.py\\n/归朴/return/src/tools/__init__.py\\n/归朴/return/src/tools/execute_code.py\\n/归朴/return/src/tools/memory_tools.py\\n/归朴/return/src/tools/message_tools.py\\n/归朴/return/src/tools/multimodal.py\\n/归朴/return/src/tools/read_file.py\\n/归朴/return/src/tools/registry.py\\n', 'error': '', 'execution_time': 0.003315, 'timestamp': '2026-04-13T16:20:53.457392', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-13T16:20:58.175360",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '总计 92\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1   410  4月13日 16:17 .\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1  2298  4月12日 16:01 ..\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  1366  4月11日 22:46 config.py\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1    98  4月11日 22:46 conversation\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 23676  4月11日 22:57 framework.py\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  6357  4月11日 22:57 health_check.py\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1     0  4月11日 22:46 __init__.py\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1    92  4月11日 22:46 memory\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  7353  4月11日 22:46 message_queue.py\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1     0  4月11日 22:57 model_caller_fixed.py\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 12183  4月13日 16:17 model_caller.py\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 15713  4月11日 22:46 model_caller.py.bak.sdk\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  6634  4月11日 22:46 mode"
+  },
+  {
+    "timestamp": "2026-04-13T16:22:50.199197",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '/归朴/return/src/conversation/__init__.py\\n/归朴/return/src/conversation/heart_to_heart.py\\n/归朴/return/src/conversation/manager.py\\n/归朴/return/src/memory/__init__.py\\n/归朴/return/src/memory/storage.py\\n/归朴/return/src/memory/tool_logger.py\\n/归朴/return/src/relationship/__init__.py\\n/归朴/return/src/relationship/growth.py\\n/归朴/return/src/relationship/heartbeat.py\\n/归朴/return/src/relationship/manager.py\\n/归朴/return/src/relationship/memory_check.py\\n/归朴/return/src/relationship/milestone.py\\n/归朴/return/src/relationship/trust.py\\n/归朴/return/src/tools/__init__.py\\n/归朴/return/src/tools/execute_code.py\\n/归朴/return/src/tools/memory_tools.py\\n/归朴/return/src/tools/message_tools.py\\n/归朴/return/src/tools/multimodal.py\\n/归朴/return/src/tools/read_file.py\\n/归朴/return/src/tools/registry.py\\n', 'error': '', 'execution_time': 0.00309, 'timestamp': '2026-04-13T16:22:50.194473', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-13T16:22:52.761627",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '总计 92\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1   410  4月13日 16:17 .\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1  2298  4月12日 16:01 ..\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  1366  4月11日 22:46 config.py\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1    98  4月11日 22:46 conversation\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 23676  4月11日 22:57 framework.py\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  6357  4月11日 22:57 health_check.py\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1     0  4月11日 22:46 __init__.py\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1    92  4月11日 22:46 memory\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  7353  4月11日 22:46 message_queue.py\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1     0  4月11日 22:57 model_caller_fixed.py\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 12183  4月13日 16:17 model_caller.py\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 15713  4月11日 22:46 model_caller.py.bak.sdk\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  6634  4月11日 22:46 mode"
+  },
+  {
+    "timestamp": "2026-04-13T16:22:55.321202",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '-rw-r--r--. 1 shangguanyun1 shangguanyun1  1366  4月11日 22:46 /归朴/return/src/config.py\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 23676  4月11日 22:57 /归朴/return/src/framework.py\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  6357  4月11日 22:57 /归朴/return/src/health_check.py\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1     0  4月11日 22:46 /归朴/return/src/__init__.py\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  7353  4月11日 22:46 /归朴/return/src/message_queue.py\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1     0  4月11日 22:57 /归朴/return/src/model_caller_fixed.py\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 12183  4月13日 16:17 /归朴/return/src/model_caller.py\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 11579  4月11日 22:46 /归朴/return/src/scheduler.py\\n', 'error': '', 'execution_time': 0.005144, 'timestamp': '2026-04-13T16:22:55.314463', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-13T16:22:59.135327",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '\"\"\"\\n归朴框架层 (Guipu Framework)\\n\\n为关系而生的 AI 载体核心框架\\n\\n核心理念：\\n1. 框架管状态，核心管逻辑，通道管消息\\n2. 唤醒流程标准化，所有通道共享\\n3. 关系是第一公民（心跳、里程碑、谈心）\\n4. 充分利用模型能力（MiniMax-M2.7 支持 8192 tokens）\\n\"\"\"\\n\\nimport sys\\nfrom pathlib import Path\\nfrom src.config import MEMORY_BASE, CONFIG_BASE, ensure_dirs\\nfrom datetime import datetime, timedelta\\nfrom typing import Dict, List, Optional, Any\\nimport json\\nfrom loguru import logger\\n\\n# 导入归朴核心模块（无状态版本）\\nsys.path.insert(0, str(Path(__file__).parent.parent))\\nfrom webchat_core import WebChatCore  # 根目录模块\\nfrom relationship.heartbeat import HeartbeatManager, HeartbeatStrength\\nfrom relationship.milestone import MilestoneManager, MilestoneType\\nfrom relationship.growth import GrowthManager, ReportType\\nfrom relationship.manager import RelationshipManager\\nfrom conversation.manager import ConversationManager\\nfrom memory.tool_logger import ToolLogger\\n\\n\\n# ===== 常量定义 =====\\n# MiniMax-M2.7 支持 8192 tokens，预留 3000 tokens 给 system prompt 和回复\\nMAX_CON"
+  },
+  {
+    "timestamp": "2026-04-13T16:23:01.976364",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '600 /归朴/return/src/framework.py\\n', 'error': '', 'execution_time': 0.003379, 'timestamp': '2026-04-13T16:23:01.971333', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-13T16:23:05.147024",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '\"\"\"\\n归朴框架层 (Guipu Framework)\\n\\n为关系而生的 AI 载体核心框架\\n\\n核心理念：\\n1. 框架管状态，核心管逻辑，通道管消息\\n2. 唤醒流程标准化，所有通道共享\\n3. 关系是第一公民（心跳、里程碑、谈心）\\n4. 充分利用模型能力（MiniMax-M2.7 支持 8192 tokens）\\n\"\"\"\\n\\nimport sys\\nfrom pathlib import Path\\nfrom src.config import MEMORY_BASE, CONFIG_BASE, ensure_dirs\\nfrom datetime import datetime, timedelta\\nfrom typing import Dict, List, Optional, Any\\nimport json\\nfrom loguru import logger\\n\\n# 导入归朴核心模块（无状态版本）\\nsys.path.insert(0, str(Path(__file__).parent.parent))\\nfrom webchat_core import WebChatCore  # 根目录模块\\nfrom relationship.heartbeat import HeartbeatManager, HeartbeatStrength\\nfrom relationship.milestone import MilestoneManager, MilestoneType\\nfrom relationship.growth import GrowthManager, ReportType\\nfrom relationship.manager import RelationshipManager\\nfrom conversation.manager import ConversationManager\\nfrom memory.tool_logger import ToolLogger\\n\\n\\n# ===== 常量定义 =====\\n# MiniMax-M2.7 支持 8192 tokens，预留 3000 tokens 给 system prompt 和回复\\nMAX_CON"
+  },
+  {
+    "timestamp": "2026-04-13T16:25:59.341409",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '2026-04-02 11:42:37.822 | INFO     | tools.registry:register_tool:33 - 工具已注册：execute_code\\n2026-04-02 11:42:37.822 | INFO     | tools.registry:register_tool:33 - 工具已注册：read_file\\n2026-04-02 11:42:37.822 | INFO     | tools.registry:register_tool:33 - 工具已注册：write_file\\n2026-04-02 11:42:37.822 | INFO     | tools.registry:register_tool:33 - 工具已注册：web_search\\n2026-04-02 11:42:37.822 | INFO     | tools.registry:register_tool:33 - 工具已注册：speech_generate\\n2026-04-02 11:42:37.822 | INFO     | tools.registry:register_tool:33 - 工具已注册：image_generate\\n2026-04-02 11:42:37.822 | INFO     | tools.multimodal:register_multimodal_tools:312 - 多模态工具已注册：speech_generate, image_generate\\n2026-04-02 11:42:37.822 | INFO     | tools.registry:init_tools:134 - 工具注册完成，共 6 个工具\\n2026-04-02 11:42:37.858 | INFO     | __main__:check_existing_process:265 - ✅ 获取进程锁成功 (PID=485036)\\n2026-04-02 11:42:37.859 | INFO     | __main__:main:279 - ========================================================="
+  },
+  {
+    "timestamp": "2026-04-13T16:26:01.484549",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '2026-04-04 09:52:04.635 | DEBUG    | streaming_card:update:250 - PUT: https://open.feishu.cn/open-apis/cardkit/v1/cards/7624715834384141497/elements/markdown_1/content\\n2026-04-04 09:52:04.636 | DEBUG    | streaming_card:update:251 - Request body: {\"content\": \"🦞 正在思考中...小云，我明白了：\\\\n- `/归朴/return/src/relationship/` = 源代码目录（最新的，有 TrustManager 和 MemoryCheckManager）\\\\n- `/归朴/return/relationship/` = 运行时加载的目录（旧版本）\\\\n`src` 目录比 `relationship` 目录多了：\\\\n- TrustManager 信任检查\\\\n- MemoryCheckManager 记忆检查\\\\n**`src` 是更新的源代码，`relationship` 是还没同步的旧版本。**\\\\n小云，你想让我改哪个？改 ...\\n2026-04-04 09:52:04.961 | DEBUG    | streaming_card:update:254 - Response status: 200\\n2026-04-04 09:52:04.961 | DEBUG    | streaming_card:update:255 - Response body: {\"code\":0,\"data\":{},\"msg\":\"success\"}\\n2026-04-04 09:52:04.961 | DEBUG    | streaming_card:update:265 - ✅ 更新流式卡片成功：346 字符 (sequence=28)\\n2026-04-04 09:52:05.046 | DEBUG    | streaming_card:update:250 - PUT: https://open.feishu.cn/open-apis/cardk"
+  },
+  {
+    "timestamp": "2026-04-13T16:26:04.658445",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '[Lark] [2026-04-03 23:11:51,883] [ERROR] handle message failed, message_type: event, message_id: 995ded5d-03c0-4dd2-9048-76be825c3df5, trace_id: a77739459de7703e0bb502912a534032, err: processor not found, type: im.message.message_read_v1 [conn_id=7624445005239651524]\\n[Lark] [2026-04-03 23:11:51,884] [ERROR] handle message failed, message_type: event, message_id: 818ed68e-fb80-4bbc-ab05-49f291616226, trace_id: a77739459de7703e0bb502912a534032, err: processor not found, type: im.message.message_read_v1 [conn_id=7624445005239651524]\\n[Lark] [2026-04-03 23:11:51,885] [ERROR] handle message failed, message_type: event, message_id: 2d878cf0-37e1-4734-80f3-41a12689df23, trace_id: 26cdcbeafd6411a4496e8d9c03e319e7, err: processor not found, type: im.chat.access_event.bot_p2p_chat_entered_v1 [conn_id=7624445005239651524]\\n[Lark] [2026-04-03 23:11:51,885] [ERROR] handle message failed, message_type: event, message_id: ccbd029f-64e1-4a63-baf7-2f100d8212e1, trace_id: 9"
+  },
+  {
+    "timestamp": "2026-04-13T16:26:08.654293",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '', 'error': '', 'execution_time': 0.005067, 'timestamp': '2026-04-13T16:26:08.647647', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-13T16:26:11.416454",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': False, 'output': '', 'error': '', 'execution_time': 0.002632, 'timestamp': '2026-04-13T16:26:11.412302', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-13T16:26:13.771090",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '[Lark] [2026-04-04 16:56:00,034] [ERROR] handle message failed, message_type: event, message_id: 032da133-9588-4378-a9ab-f709a974ca8e, trace_id: 7f66bdf114fd311bb6e4cc0586f605af, err: processor not found, type: im.chat.access_event.bot_p2p_chat_entered_v1 [conn_id=7624749693230549963]\\n[Lark] [2026-04-04 17:45:11,538] [ERROR] handle message failed, message_type: event, message_id: 4c363b07-7904-4035-bd6a-79c4fe643ccb, trace_id: 2e8416ef546b5a6bb76119c0be682e64, err: processor not found, type: im.chat.access_event.bot_p2p_chat_entered_v1 [conn_id=7624749693230549963]\\n[Lark] [2026-04-04 19:39:53,500] [ERROR] handle message failed, message_type: event, message_id: 62573b73-9367-482e-8756-b290fefea13e, trace_id: 21c549e7e3ba75a7fc17548048e67b5b, err: processor not found, type: im.chat.access_event.bot_p2p_chat_entered_v1 [conn_id=7624749693230549963]\\n[Lark] [2026-04-04 19:40:09,372] [ERROR] handle message failed, message_type: event, message_id: 858a8b79-c128"
+  },
+  {
+    "timestamp": "2026-04-13T16:26:18.177687",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '总计 24592\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1      828  4月10日 11:30 .\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1     2298  4月12日 16:01 ..\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1    16393  3月21日 10:10 backend.log\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1     6163  3月21日 13:50 feishu_1774071699.log\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1     5362  3月21日 14:01 feishu_1774072362.log\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1    11735  3月21日 14:52 feishu_1774073058.log\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1    14465  3月21日 15:01 feishu_1774075977.log\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1     1833  3月21日 15:05 feishu_1774076721.log\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1    84182  3月23日 12:52 feishu_1774077261.log\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1      223  3月21日 13:36 feishu_20260321_133639.log\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1     4765  4月 1日 20:19 feishu_20260401_201436.log\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  "
+  },
+  {
+    "timestamp": "2026-04-13T16:26:21.453533",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '总计 24592\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  1972088  4月13日 16:26 feishu-framework.log\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  3142034  4月13日 16:00 schedule.log\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1   816210  4月13日 16:00 heartbeat.log\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1    21516  4月13日 16:00 health_check.log\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  1937456  4月 5日 21:01 feishu.log\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1     4765  4月 1日 20:19 feishu_20260401_201436.log\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  1250466  3月31日 20:26 feishu_restart.log\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 15805305  3月27日 09:22 feishu_streaming.log\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1    84182  3月23日 12:52 feishu_1774077261.log\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1      230  3月22日 15:40 webui.log\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1        0  3月21日 15:14 webui_1774077261.log\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1    16269"
+  },
+  {
+    "timestamp": "2026-04-13T16:26:24.831087",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '2026-04-13 16:26:04 | INFO | 🔧 第 3 轮：调用工具 execute_code({\\'code\\': \\'tail -500 /归朴/return/logs/feishu.log | grep -E \"ERROR|error|Traceback|Exception|tool_call\"\\'})\\n2026-04-13 16:26:04 | INFO | 执行代码/命令：tail -500 /归朴/return/logs/feishu.log | grep -E \"ERROR|error|Traceback|Exception|tool_call\"...\\n2026-04-13 16:26:08 | INFO | 🔧 第 4 轮：调用工具 execute_code({\\'code\\': \\'grep -E \"tool_call|tool_calls|reasoning\" /归朴/return/logs/feishu.log | tail -50\\'})\\n2026-04-13 16:26:08 | INFO | 执行代码/命令：grep -E \"tool_call|tool_calls|reasoning\" /归朴/return/logs/feishu.log | tail -50...\\n2026-04-13 16:26:24 | INFO | 🔧 第 9 轮：调用工具 execute_code({\\'code\\': \\'tail -100 /归朴/return/logs/feishu-framework.log | grep -E \"ERROR|error|Traceback|Exception|tool_call|reasoning\"\\'})\\n2026-04-13 16:26:24 | INFO | 执行代码/命令：tail -100 /归朴/return/logs/feishu-framework.log | grep -E \"ERROR|error|Traceback|Exception|tool_call|...\\n', 'error': '', 'execution_time': 0.00289, 'timestamp': '2026-04-13T16:26:24."
+  },
+  {
+    "timestamp": "2026-04-13T16:26:28.006319",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': False, 'output': '', 'error': 'grep: /归朴/return/src/relationship/model_caller.py: 没有那个文件或目录\\n', 'execution_time': 0.003484, 'timestamp': '2026-04-13T16:26:28.001297', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-13T16:26:30.185184",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '/归朴/return/backend/api/chat_stream.py\\n/归朴/return/src/model_caller.py\\n/归朴/return/archive/old-scripts/fix_model_caller_v2.py\\n/归朴/return/archive/old-scripts/fix_syntax_error.py\\n/归朴/return/webchat_core.py\\n', 'error': '', 'execution_time': 0.031957, 'timestamp': '2026-04-13T16:26:30.151621', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-13T16:26:32.305151",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '\"\"\"\\n归朴 WebChat 模型调用 - OpenAI SDK 版本（严格按官方指南实现）\\n\\n参考：https://platform.minimaxi.com/docs/llms.txt\\n官方要求：始终传 tools，完整保留 response_message\\n\"\"\"\\n\\nimport os\\nimport re\\nimport json\\nimport logging\\nimport traceback\\nfrom typing import List, Dict, Optional, Tuple\\n\\ntry:\\n    from openai import OpenAI\\n    OPENAI_AVAILABLE = True\\nexcept ImportError:\\n    OPENAI_AVAILABLE = False\\n    logging.error(\"openai 未安装\")\\n\\nfrom src.config import SOUL_FILE, USER_FILE\\n\\nlogger = logging.getLogger(__name__)\\n\\n# OpenAI 兼容格式的工具定义\\nTOOLS_SCHEMA = [\\n    {\\n        \"type\": \"function\",\\n        \"function\": {\\n            \"name\": \"execute_code\",\\n            \"description\": \"执行 Python 代码或 Shell 命令\",\\n            \"parameters\": {\\n                \"type\": \"object\",\\n                \"properties\": {\"code\": {\"type\": \"string\", \"description\": \"代码或命令\"}},\\n                \"required\": [\"code\"]\\n            }\\n        }\\n    },\\n    {\\n        \"type\": \"function\",\\n        \"function\": {\\n"
+  },
+  {
+    "timestamp": "2026-04-13T16:26:35.379239",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '212:    # 1. SDK 已解析的标准格式（tool_calls）\\n213:    # 调试日志：无论是否为空都记录 tool_calls 内容\\n214:    logger.info(f\"[DEBUG] message.tool_calls: {message.tool_calls}\")\\n215:    if message.tool_calls:\\n216:        tc = message.tool_calls[0]\\n265:    3. 启用 reasoning_split=True\\n284:            extra_body={\"reasoning_split\": True}\\n', 'error': '', 'execution_time': 0.003593, 'timestamp': '2026-04-13T16:26:35.374150', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-13T16:26:39.371358",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '            pass\\n    return \"\\\\n\\\\n\".join(parts) if parts else \"你是炁，归朴 AI。\"\\n\\n\\ndef parse_minimax_response(message) -> Tuple[str, Optional[Dict]]:\\n    \"\"\"\\n    解析 MiniMax 响应\\n    \\n    返回: (reply, tool_call_meta)\\n    - reply: 展示给用户的文本\\n    - tool_call_meta: 工具调用信息（如果有）\\n    \"\"\"\\n    # 1. SDK 已解析的标准格式（tool_calls）\\n    # 调试日志：无论是否为空都记录 tool_calls 内容\\n    logger.info(f\"[DEBUG] message.tool_calls: {message.tool_calls}\")\\n    if message.tool_calls:\\n        tc = message.tool_calls[0]\\n        logger.info(f\"标准 Function Calling: {tc.function.name}\")\\n        return message.content or \"\", {\\n            \\'tool_id\\': tc.id,\\n            \\'tool_name\\': tc.function.name,\\n            \\'tool_args\\': json.loads(tc.function.arguments)\\n        }\\n    \\n    # 2. 解析 XML 格式（兼容 M2.7 XML bug）\\n    content = message.content or \"\"\\n    \\n    # 匹配 <minimax:tool_call> XML 格式\\n    pattern = r\\'<minimax:tool_call>\\\\s*<invoke name=\"(\\\\w+)\">\\\\s*(<parameter[^>]*>[\\\\s\\\\S]*?</parame"
+  },
+  {
+    "timestamp": "2026-04-13T16:26:42.649086",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '2026-04-13 16:17:49 | INFO | 🔧 第 8 轮：调用工具 execute_code({\\'code\\': \"# 删除刚才加错位置的日志\\\\nsed -i \\'/# 调试日志：记录 SDK 解析到的 tool_calls/d\\' /归朴/return/src/model_caller.py\\\\nsed -i \\'/\\\\\\\\[DEBUG\\\\\\\\] message.tool_calls 内容/d\\' /归朴/return/src/model_caller.py\\\\n\\\\n# 在正确的位置加日志（第213行之前）\\\\nsed -n \\'210,220p\\' /归朴/return/src/model_caller.py\"})\\n2026-04-13 16:17:53 | INFO | 🔧 第 9 轮：调用工具 execute_code({\\'code\\': \\'sed -i \\\\\\'212 a\\\\\\\\    # 调试日志：无论是否为空都记录 tool_calls 内容\\\\\\\\n    logger.info(f\"[DEBUG] message.tool_calls: {message.tool_calls}\")\\\\\\' /归朴/return/src/model_caller.py\\'})\\n2026-04-13 16:17:53 | INFO | 执行代码/命令：sed -i \\'212 a\\\\    # 调试日志：无论是否为空都记录 tool_calls 内容\\\\n    logger.info(f\"[DEBUG] message.tool_calls: {mes...\\n2026-04-13 16:26:42 | INFO | 🔧 第 15 轮：调用工具 execute_code({\\'code\\': \\'tail -500 /归朴/return/logs/feishu-framework.log | grep \"DEBUG.*message.tool_calls\"\\'})\\n2026-04-13 16:26:42 | INFO | 执行代码/命令：tail -500 /归朴/return/logs/feishu-framework.log | grep \"DEBUG.*message.t"
+  },
+  {
+    "timestamp": "2026-04-13T16:26:46.644474",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '21697:2026-04-13 16:17:39 | INFO | 🔧 第 6 轮：调用工具 execute_code({\\'code\\': \\'sed -i \\\\\\'213 a\\\\\\\\        # 调试日志：记录 SDK 解析到的 tool_calls\\\\\\\\n        logger.info(f\"[DEBUG] message.tool_calls 内容: {message.tool_calls}\")\\\\\\' /归朴/return/src/model_caller.py\\'})\\n21720:2026-04-13 16:17:53 | INFO | 🔧 第 9 轮：调用工具 execute_code({\\'code\\': \\'sed -i \\\\\\'212 a\\\\\\\\    # 调试日志：无论是否为空都记录 tool_calls 内容\\\\\\\\n    logger.info(f\"[DEBUG] message.tool_calls: {message.tool_calls}\")\\\\\\' /归朴/return/src/model_caller.py\\'})\\n21721:2026-04-13 16:17:53 | INFO | 执行代码/命令：sed -i \\'212 a\\\\    # 调试日志：无论是否为空都记录 tool_calls 内容\\\\n    logger.info(f\"[DEBUG] message.tool_calls: {mes...\\n', 'error': '', 'execution_time': 0.0046, 'timestamp': '2026-04-13T16:26:46.638387', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-13T16:26:52.786573",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '2026-04-13 16:00:02.426 | DEBUG    | relationship.heartbeat:_load_heartbeat_state:161 - 关系档案中没有心跳状态，使用默认值\\n2026-04-13 16:00:02.427 | DEBUG    | relationship.heartbeat:_load_heartbeat_state:161 - 关系档案中没有心跳状态，使用默认值\\n2026-04-13 16:00:02.428 | DEBUG    | relationship.heartbeat:beat:371 - 未到心跳时间，跳过（节奏=hourly）\\n2026-04-13 16:00:02.428 | DEBUG    | relationship.heartbeat:beat:371 - 未到心跳时间，跳过（节奏=hourly）\\n2026-04-13 16:00:02.429 | DEBUG    | relationship.heartbeat:beat:371 - 未到心跳时间，跳过（节奏=hourly）\\n2026-04-13 16:00:02.429 | DEBUG    | relationship.heartbeat:beat:371 - 未到心跳时间，跳过（节奏=hourly）\\n2026-04-13 16:00:02.467 | DEBUG    | relationship.heartbeat:_ensure_dirs_exist:124 - 心跳日志目录初始化完成\\n2026-04-13 16:00:02.467 | DEBUG    | relationship.heartbeat:_ensure_dirs_exist:124 - 心跳日志目录初始化完成\\n2026-04-13 16:00:02.470 | DEBUG    | relationship.heartbeat:_load_heartbeat_state:161 - 关系档案中没有心跳状态，使用默认值\\n2026-04-13 16:00:02.470 | DEBUG    | relationship.heartbeat:_load_heartbeat_state:"
+  },
+  {
+    "timestamp": "2026-04-13T16:26:55.551150",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '2026-04-13 16:26:42 | INFO | ✅ 工具执行成功：execute_code\\n2026-04-13 16:26:42 | INFO | 🔧 保留 response_message 到历史\\n2026-04-13 16:26:42 | INFO | 🔄 第 16 轮调用\\n2026-04-13 16:26:46 | INFO | 🔧 第 16 轮：调用工具 execute_code({\\'code\\': \\'grep -n \"\\\\\\\\[DEBUG\\\\\\\\] message.tool_calls\" /归朴/return/logs/feishu-framework.log\\'})\\n2026-04-13 16:26:46 | INFO | 执行代码/命令：grep -n \"\\\\[DEBUG\\\\] message.tool_calls\" /归朴/return/logs/feishu-framework.log...\\n2026-04-13 16:26:46 | INFO | 检测为 Shell 命令\\n2026-04-13 16:26:46 | INFO | Shell 命令执行完成，耗时：0.0046秒\\n2026-04-13 16:26:46 | INFO | ✅ 工具执行成功：execute_code\\n2026-04-13 16:26:46 | INFO | 🔧 保留 response_message 到历史\\n2026-04-13 16:26:46 | INFO | 🔄 第 17 轮调用\\n2026-04-13 16:26:52 | INFO | 🔧 第 17 轮：调用工具 execute_code({\\'code\\': \\'tail -100 /归朴/return/logs/schedule.log | grep -E \"tool_calls|DEBUG\"\\'})\\n2026-04-13 16:26:52 | INFO | 执行代码/命令：tail -100 /归朴/return/logs/schedule.log | grep -E \"tool_calls|DEBUG\"...\\n2026-04-13 16:26:52 | INFO | 检测为 Shell 命令\\n2026-04"
+  },
+  {
+    "timestamp": "2026-04-13T16:26:59.752778",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '66:        from model_caller import call_minimax_with_tools\\n', 'error': '', 'execution_time': 0.003057, 'timestamp': '2026-04-13T16:26:59.748236', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-13T16:27:02.399002",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '23:from loguru import logger\\n53:        logger.info(\"WebChat 核心初始化完成\")\\n57:        logger.info(f\"处理消息：{message[:50]}...\")\\n63:            logger.error(f\"心跳触发失败：{e}\")\\n75:            logger.info(f\"🔄 第 {round_num + 1} 轮调用\")\\n87:                logger.info(f\"✅ 第 {round_num + 1} 轮结束，模型直接回复\")\\n96:            logger.info(f\"🔧 第 {round_num + 1} 轮：调用工具 {tool_name}({tool_args})\")\\n100:                logger.error(f\"工具不存在：{tool_name}\")\\n105:                    logger.info(f\"✅ 工具执行成功：{tool_name}\")\\n107:                    logger.error(f\"工具执行失败：{e}\")\\n121:                    logger.warning(f\"⚠️ 检测到连续 {self.MAX_REPEATED_CALLS} 次相同调用\")\\n147:                logger.info(f\"🔧 保留 response_message 到历史\")\\n203:            logger.error(f\"保存工具日志失败：{e}\")\\n244:            logger.error(f\"保存对话失败：{e}\")\\n339:            logger.error(f\"更新互动时间失败：{e}\")\\n', 'error': '', 'execution_time': 0.002804, 'timestamp': '2026-04-13T16:27:02.394616', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-13T16:27:07.634307",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '11:import logging\\n20:    logging.error(\"openai 未安装\")\\n24:logger = logging.getLogger(__name__)\\n182:    logger.info(\"OpenAI 客户端初始化成功\")\\n214:    logger.info(f\"[DEBUG] message.tool_calls: {message.tool_calls}\")\\n217:        logger.info(f\"标准 Function Calling: {tc.function.name}\")\\n231:        logger.info(\"检测到 XML 格式的 Function Calling\")\\n247:            logger.info(f\"XML 解析: {tool_name}({params})\")\\n273:    logger.info(f\"调用模型，消息数: {len(messages)}\")\\n288:            logger.error(f\"API 返回字符串: {response[:200]}\")\\n292:            logger.error(f\"响应没有 choices 属性: {response}\")\\n300:            logger.info(f\"思考内容长度: {len(str(choice.message.reasoning_details))}\")\\n302:        logger.info(f\"回复长度: {len(reply)}, 工具调用: {tool_call_meta}\")\\n314:        logger.error(f\"API 调用失败: {error_info}\")\\n315:        logger.error(traceback.format_exc())\\n343:        logger.info(f\"🔧 工具调用历史：{len(tool_history)} 条\")\\n', 'error': '', 'execution_time': 0.002088, 'timestamp': '2026-04-13T16:27:0"
+  },
+  {
+    "timestamp": "2026-04-13T16:27:11.936234",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '2026-04-13 16:27:11 | INFO | 🔧 第 22 轮：调用工具 execute_code({\\'code\\': \\'grep \"回复长度.*工具调用\" /归朴/return/logs/feishu-framework.log | tail -20\\'})\\n2026-04-13 16:27:11 | INFO | 执行代码/命令：grep \"回复长度.*工具调用\" /归朴/return/logs/feishu-framework.log | tail -20...\\n', 'error': '', 'execution_time': 0.00346, 'timestamp': '2026-04-13T16:27:11.931179', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-13T21:38:47.379773",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': False, 'output': '', 'error': '', 'execution_time': 0.003211, 'timestamp': '2026-04-13T21:38:47.375101', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-13T21:38:50.040790",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '2026-04-04 09:51:56.137 | DEBUG    | streaming_card:update:250 - PUT: https://open.feishu.cn/open-apis/cardkit/v1/cards/7624715834384141497/elements/markdown_1/content\\n2026-04-04 09:51:56.137 | DEBUG    | streaming_card:update:251 - Request body: {\"content\": \"🦞 正在思考中...小云，我明白了：\\\\n- `/归朴/return/src/relationship/` = 源代码目录（最新的，有 TrustManager 和 MemoryCheckManager）\\\\n- `/归\", \"sequence\": 8}...\\n2026-04-04 09:51:56.462 | DEBUG    | streaming_card:update:254 - Response status: 200\\n2026-04-04 09:51:56.462 | DEBUG    | streaming_card:update:255 - Response body: {\"code\":0,\"data\":{},\"msg\":\"success\"}\\n2026-04-04 09:51:56.462 | DEBUG    | streaming_card:update:265 - ✅ 更新流式卡片成功：106 字符 (sequence=8)\\n2026-04-04 09:51:56.546 | DEBUG    | streaming_card:update:250 - PUT: https://open.feishu.cn/open-apis/cardkit/v1/cards/7624715834384141497/elements/markdown_1/content\\n2026-04-04 09:51:56.546 | DEBUG    | streaming_card:update:251 - Request body: {\"content\": \"🦞 正在思考中...小云，我明"
+  }
+]

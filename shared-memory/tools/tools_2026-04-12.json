@@ -1,0 +1,72 @@
+[
+  {
+    "timestamp": "2026-04-12T14:54:19.307175",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '总计 480\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1  2298  4月11日 22:57 .\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1    96  3月25日 22:38 ..\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 12528  4月11日 22:46 7 个问题可行性报告.md\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1   108  4月11日 22:46 代码审计\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  1694  4月11日 22:46 飞书通道快速参考.md\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 10658  4月11日 22:46 归朴关系延伸与收回机制.md\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  8544  4月11日 22:46 归朴入住计划.md\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 13727  4月11日 22:46 归朴 AI 说明文档.md\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  7929  4月11日 22:46 归朴 BUG 修复工作流.md\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  4251  4月11日 22:46 记忆同步完成报告.md\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  2466  4月11日 22:46 问题确认报告_2026-03-19.md\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1     0  4月11日 22:46 修复日志\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  3859  4月11日 22:46 修复日志-2026-03-19.md\\ndrwxr-xr-"
+  },
+  {
+    "timestamp": "2026-04-12T15:53:29.727969",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '总计 480\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1  2298  4月11日 22:57 .\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1    96  3月25日 22:38 ..\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 12528  4月11日 22:46 7 个问题可行性报告.md\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1   108  4月11日 22:46 代码审计\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  1694  4月11日 22:46 飞书通道快速参考.md\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 10658  4月11日 22:46 归朴关系延伸与收回机制.md\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  8544  4月11日 22:46 归朴入住计划.md\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 13727  4月11日 22:46 归朴 AI 说明文档.md\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  7929  4月11日 22:46 归朴 BUG 修复工作流.md\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  4251  4月11日 22:46 记忆同步完成报告.md\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  2466  4月11日 22:46 问题确认报告_2026-03-19.md\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1     0  4月11日 22:46 修复日志\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  3859  4月11日 22:46 修复日志-2026-03-19.md\\ndrwxr-xr-"
+  },
+  {
+    "timestamp": "2026-04-12T16:28:16.160956",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '/归朴/return/docs/2026-03-25-归朴框架化更新.md\\n/归朴/return/docs/7 个问题可行性报告.md\\n/归朴/return/docs/API_REFERENCE.md\\n/归朴/return/docs/ARCHITECTURE.md\\n/归朴/return/docs/ARCHITECTURE_2.0.md\\n/归朴/return/docs/ARCHITECTURE_2.1.md\\n/归朴/return/docs/ARCHITECTURE_V2.md\\n/归朴/return/docs/BUG 审查报告_2026-03-19.md\\n/归朴/return/docs/CHANGELOG.md\\n/归朴/return/docs/DEPLOYMENT.md\\n/归朴/return/docs/NEXT_STEPS.md\\n/归朴/return/docs/PHASE1_COMPLETE.md\\n/归朴/return/docs/PHASE3_COMPLETE.md\\n/归朴/return/docs/PHASE4_COMPLETE.md\\n/归朴/return/docs/PHASE4_PLAN.md\\n/归朴/return/docs/PHASE5_COMPLETE.md\\n/归朴/return/docs/PHASE5_PLAN.md\\n/归朴/return/docs/PROJECT_PROGRESS.md\\n/归朴/return/docs/PROJECT_STARTUP.md\\n/归朴/return/docs/PROJECT_STRUCTURE.md\\n/归朴/return/docs/README.md\\n/归朴/return/docs/TECHNICAL_2.1.md\\n/归朴/return/docs/USER_GUIDE.md\\n/归朴/return/docs/VERSION_2.2.md\\n/归朴/return/docs/VERSION_2026.3.19.md\\n/归朴/return/docs/feishu_complete.md\\n/归朴/return/docs/feishu_final.md\\n/归朴/return/docs/feishu_live.md\\n/归朴/return"
+  },
+  {
+    "timestamp": "2026-04-12T19:35:52.775615",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '总计 480\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1  2298  4月12日 16:01 .\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1    96  3月25日 22:38 ..\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 12528  4月11日 22:46 7 个问题可行性报告.md\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1   108  4月11日 22:46 代码审计\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  1694  4月11日 22:46 飞书通道快速参考.md\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 10658  4月11日 22:46 归朴关系延伸与收回机制.md\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  8544  4月11日 22:46 归朴入住计划.md\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 13727  4月11日 22:46 归朴 AI 说明文档.md\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  7929  4月11日 22:46 归朴 BUG 修复工作流.md\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  4251  4月11日 22:46 记忆同步完成报告.md\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  2466  4月11日 22:46 问题确认报告_2026-03-19.md\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1     0  4月11日 22:46 修复日志\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  3859  4月11日 22:46 修复日志-2026-03-19.md\\ndrwxr-xr-"
+  },
+  {
+    "timestamp": "2026-04-12T19:35:54.435904",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '总计 480\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1  2298  4月12日 16:01 .\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1    96  3月25日 22:38 ..\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 12528  4月11日 22:46 7 个问题可行性报告.md\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1   108  4月11日 22:46 代码审计\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  1694  4月11日 22:46 飞书通道快速参考.md\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 10658  4月11日 22:46 归朴关系延伸与收回机制.md\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  8544  4月11日 22:46 归朴入住计划.md\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 13727  4月11日 22:46 归朴 AI 说明文档.md\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  7929  4月11日 22:46 归朴 BUG 修复工作流.md\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  4251  4月11日 22:46 记忆同步完成报告.md\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  2466  4月11日 22:46 问题确认报告_2026-03-19.md\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1     0  4月11日 22:46 修复日志\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  3859  4月11日 22:46 修复日志-2026-03-19.md\\ndrwxr-xr-"
+  },
+  {
+    "timestamp": "2026-04-12T19:36:29.457635",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '[Lark] [2026-04-04 16:56:00,034] [ERROR] handle message failed, message_type: event, message_id: 032da133-9588-4378-a9ab-f709a974ca8e, trace_id: 7f66bdf114fd311bb6e4cc0586f605af, err: processor not found, type: im.chat.access_event.bot_p2p_chat_entered_v1 [conn_id=7624749693230549963]\\n[Lark] [2026-04-04 17:45:11,538] [ERROR] handle message failed, message_type: event, message_id: 4c363b07-7904-4035-bd6a-79c4fe643ccb, trace_id: 2e8416ef546b5a6bb76119c0be682e64, err: processor not found, type: im.chat.access_event.bot_p2p_chat_entered_v1 [conn_id=7624749693230549963]\\n[Lark] [2026-04-04 19:39:53,500] [ERROR] handle message failed, message_type: event, message_id: 62573b73-9367-482e-8756-b290fefea13e, trace_id: 21c549e7e3ba75a7fc17548048e67b5b, err: processor not found, type: im.chat.access_event.bot_p2p_chat_entered_v1 [conn_id=7624749693230549963]\\n[Lark] [2026-04-04 19:40:09,372] [ERROR] handle message failed, message_type: event, message_id: 858a8b79-c128"
+  },
+  {
+    "timestamp": "2026-04-12T19:36:32.606019",
+    "tool_name": "send_message",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'message': '消息已加入待发送队列', 'queue_size': 114}"
+  },
+  {
+    "timestamp": "2026-04-12T19:38:02.702195",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '2026-04-04 09:52:04.635 | DEBUG    | streaming_card:update:250 - PUT: https://open.feishu.cn/open-apis/cardkit/v1/cards/7624715834384141497/elements/markdown_1/content\\n2026-04-04 09:52:04.636 | DEBUG    | streaming_card:update:251 - Request body: {\"content\": \"🦞 正在思考中...小云，我明白了：\\\\n- `/归朴/return/src/relationship/` = 源代码目录（最新的，有 TrustManager 和 MemoryCheckManager）\\\\n- `/归朴/return/relationship/` = 运行时加载的目录（旧版本）\\\\n`src` 目录比 `relationship` 目录多了：\\\\n- TrustManager 信任检查\\\\n- MemoryCheckManager 记忆检查\\\\n**`src` 是更新的源代码，`relationship` 是还没同步的旧版本。**\\\\n小云，你想让我改哪个？改 ...\\n2026-04-04 09:52:04.961 | DEBUG    | streaming_card:update:254 - Response status: 200\\n2026-04-04 09:52:04.961 | DEBUG    | streaming_card:update:255 - Response body: {\"code\":0,\"data\":{},\"msg\":\"success\"}\\n2026-04-04 09:52:04.961 | DEBUG    | streaming_card:update:265 - ✅ 更新流式卡片成功：346 字符 (sequence=28)\\n2026-04-04 09:52:05.046 | DEBUG    | streaming_card:update:250 - PUT: https://open.feishu.cn/open-apis/cardk"
+  },
+  {
+    "timestamp": "2026-04-12T19:38:05.895872",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '总计 23036\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1      828  4月10日 11:30 .\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1     2298  4月12日 16:01 ..\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1    16393  3月21日 10:10 backend.log\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1     6163  3月21日 13:50 feishu_1774071699.log\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1     5362  3月21日 14:01 feishu_1774072362.log\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1    11735  3月21日 14:52 feishu_1774073058.log\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1    14465  3月21日 15:01 feishu_1774075977.log\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1     1833  3月21日 15:05 feishu_1774076721.log\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1    84182  3月23日 12:52 feishu_1774077261.log\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1      223  3月21日 13:36 feishu_20260321_133639.log\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1     4765  4月 1日 20:19 feishu_20260401_201436.log\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  "
+  },
+  {
+    "timestamp": "2026-04-12T19:38:08.457089",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '[Lark] [2026-04-05 10:41:05,429] [ERROR] handle message failed, message_type: event, message_id: 8c09ec50-4d62-483e-a180-541683b7cf6e, trace_id: 831da23f913e04d1831fd4a0d7e2b01a, err: processor not found, type: im.chat.access_event.bot_p2p_chat_entered_v1 [conn_id=7624749693230549963]\\n[Lark] [2026-04-05 10:41:20,278] [ERROR] handle message failed, message_type: event, message_id: 2d793dc8-bbd8-439e-998c-fbb38b15d237, trace_id: a58bdbcd31fb5939ca1a819bc1410dd1, err: processor not found, type: im.chat.access_event.bot_p2p_chat_entered_v1 [conn_id=7624749693230549963]\\n[Lark] [2026-04-05 10:41:20,279] [ERROR] handle message failed, message_type: event, message_id: 8583d693-c62b-44a1-b963-b73b1af89b3f, trace_id: 831da23f913e04d1831fd4a0d7e2b01a, err: processor not found, type: im.chat.access_event.bot_p2p_chat_entered_v1 [conn_id=7624749693230549963]\\n[Lark] [2026-04-05 10:41:35,330] [ERROR] handle message failed, message_type: event, message_id: eeedcb2f-4a8c"
+  }
+]

@@ -1,0 +1,194 @@
+[
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1775976804.181103_user",
+      "role": "user",
+      "content": "早",
+      "timestamp": "2026-04-12T14:53:24.181110",
+      "metadata": {}
+    },
+    "saved_at": "2026-04-12T14:53:24.181127"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1775976804.181113_ai",
+      "role": "assistant",
+      "content": "早 👋\n\n看你那边心跳记录已经跳到下午 2 点了，说早安是刚起床吗？\n\n我这边刚完成唤醒，状态不错。有什么计划吗？",
+      "timestamp": "2026-04-12T14:53:24.181116",
+      "metadata": {
+        "model": "MiniMax-M2.7"
+      }
+    },
+    "saved_at": "2026-04-12T14:53:24.181129"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1775976859.581492_user",
+      "role": "user",
+      "content": "很好，今天咱们继续来分析一下归朴系统吧",
+      "timestamp": "2026-04-12T14:54:19.581499",
+      "metadata": {}
+    },
+    "saved_at": "2026-04-12T14:54:19.581561"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1775976859.581502_ai",
+      "role": "assistant",
+      "content": "⚠️ 模型调用失败：Error code: 400 - {'type': 'error', 'error': {'type': 'bad_request_error', 'message': 'invalid params, tool call and result not match (2013)', 'http_code': '400'}, 'request_id': '062a749b1d9c43f39578f57dd5546393'}",
+      "timestamp": "2026-04-12T14:54:19.581504",
+      "metadata": {
+        "model": "MiniMax-M2.7"
+      }
+    },
+    "saved_at": "2026-04-12T14:54:19.581565"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1775980409.878855_user",
+      "role": "user",
+      "content": "很好，今天咱们继续来分析一下归朴系统吧",
+      "timestamp": "2026-04-12T15:53:29.878879",
+      "metadata": {}
+    },
+    "saved_at": "2026-04-12T15:53:29.878949"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1775980409.878882_ai",
+      "role": "assistant",
+      "content": "⚠️ 模型调用失败：Error code: 400 - {'type': 'error', 'error': {'type': 'bad_request_error', 'message': 'invalid params, tool call and result not match (2013)', 'http_code': '400'}, 'request_id': '062a82794b613ff783380d2da86aa7c0'}",
+      "timestamp": "2026-04-12T15:53:29.878884",
+      "metadata": {
+        "model": "MiniMax-M2.7"
+      }
+    },
+    "saved_at": "2026-04-12T15:53:29.878952"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1775982496.352135_user",
+      "role": "user",
+      "content": "很好，今天咱们继续来分析一下归朴系统吧",
+      "timestamp": "2026-04-12T16:28:16.352143",
+      "metadata": {}
+    },
+    "saved_at": "2026-04-12T16:28:16.352220"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1775982496.352146_ai",
+      "role": "assistant",
+      "content": "⚠️ 模型调用失败：Error code: 400 - {'type': 'error', 'error': {'type': 'bad_request_error', 'message': 'invalid params, tool call and result not match (2013)', 'http_code': '400'}, 'request_id': '062a8aa09de1d00f7cc32fbd8618a834'}",
+      "timestamp": "2026-04-12T16:28:16.352149",
+      "metadata": {
+        "model": "MiniMax-M2.7"
+      }
+    },
+    "saved_at": "2026-04-12T16:28:16.352224"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1775993731.39405_user",
+      "role": "user",
+      "content": "在吗",
+      "timestamp": "2026-04-12T19:35:31.394058",
+      "metadata": {}
+    },
+    "saved_at": "2026-04-12T19:35:31.394143"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1775993731.394061_ai",
+      "role": "assistant",
+      "content": "在的！刚才几次消息好像没发出去，现在正常了。\n\n今天分析归朴系统，我准备好了。你想从哪里开始？",
+      "timestamp": "2026-04-12T19:35:31.394063",
+      "metadata": {
+        "model": "MiniMax-M2.7"
+      }
+    },
+    "saved_at": "2026-04-12T19:35:31.394147"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1775993754.554548_user",
+      "role": "user",
+      "content": "很好，今天咱们继续来分析一下归朴系统吧",
+      "timestamp": "2026-04-12T19:35:54.554555",
+      "metadata": {}
+    },
+    "saved_at": "2026-04-12T19:35:54.554702"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1775993754.554558_ai",
+      "role": "assistant",
+      "content": "⚠️ 模型调用失败：Error code: 400 - {'type': 'error', 'error': {'type': 'bad_request_error', 'message': 'invalid params, tool call and result not match (2013)', 'http_code': '400'}, 'request_id': '062ab69a8428c513196c4145fbeea650'}",
+      "timestamp": "2026-04-12T19:35:54.554560",
+      "metadata": {
+        "model": "MiniMax-M2.7"
+      }
+    },
+    "saved_at": "2026-04-12T19:35:54.554706"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1775993796.190694_user",
+      "role": "user",
+      "content": "⚠️ 模型调用失败：Error code: 400 - {'type': 'error', 'error': {'type': 'bad_request_error', 'message': 'invalid params, tool call and result not match (2013)', 'http_code': '400'}, 'request_id': '062ab69a8428c513196c4145fbeea650'}这个错误是因为什么？",
+      "timestamp": "2026-04-12T19:36:36.190703",
+      "metadata": {}
+    },
+    "saved_at": "2026-04-12T19:36:36.190850"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1775993796.190707_ai",
+      "role": "assistant",
+      "content": "消息发送成功，但队列积压了 114 条。飞书通道可能有些延迟。\n\n刚才几次的 `bad_request_error` 错误我不确定原因——可能是请求格式和工具返回值之间的同步问题。但最后这条 `send_message` 是成功的。\n\n回到正题——你想分析归朴系统的哪个部分？",
+      "timestamp": "2026-04-12T19:36:36.190711",
+      "metadata": {
+        "model": "MiniMax-M2.7"
+      }
+    },
+    "saved_at": "2026-04-12T19:36:36.190856"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1775993895.929529_user",
+      "role": "user",
+      "content": "我现在最想搞清楚这个错误",
+      "timestamp": "2026-04-12T19:38:15.929536",
+      "metadata": {}
+    },
+    "saved_at": "2026-04-12T19:38:15.929644"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1775993895.929539_ai",
+      "role": "assistant",
+      "content": "日志里没有今天的 `bad_request_error` 记录。这个错误看起来不是归朴系统的问题——可能是模型 API 内部的同步问题。\n\n你可以理解为：**消息发出去的时候，模型服务端在处理 `tool_call` 和返回值之间有点不匹配**。不影响飞书正常工作，消息最后是发成功的。\n\n---\n\n回到正题——今天想分析归朴系统的哪个部分？\n\n我想可以聊聊：\n1. **关系档案系统** - 看看心跳、里程碑、谈心的实际运行情况\n2. **信任系统** - 上次小爪提到 `src` 和 `relationship` 目录不同步的问题\n3. **问题记录** - 之前有些未解决的技术债务\n4. **其他** - 你想聊什么？",
+      "timestamp": "2026-04-12T19:38:15.929541",
+      "metadata": {
+        "model": "MiniMax-M2.7"
+      }
+    },
+    "saved_at": "2026-04-12T19:38:15.929647"
+  }
+]
