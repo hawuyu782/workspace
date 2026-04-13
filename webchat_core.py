@@ -127,7 +127,8 @@ class WebChatCore:
                 # 将 response_message 转换为字典格式，确保可序列化
                 msg_dict = {
                     "role": "assistant",
-                    "content": response_message.content
+                    "content": response_message.content,
+                    "reasoning_content": getattr(response_message, "reasoning_content", None)
                 }
                 # 如果有 tool_calls，保留它们
                 if hasattr(response_message, 'tool_calls') and response_message.tool_calls:
