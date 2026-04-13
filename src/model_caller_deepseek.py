@@ -1,17 +1,14 @@
 """
-归朴 DeepSeek 模型调用 - 支持 deepseek-reasoner 思考模式 + 工具调用
+归朴 DeepSeek 模型调用 - 流式版本，支持思考模式 + 工具调用
 
 参考：https://api-docs.deepseek.com/zh-cn/guides/thinking_mode
-关键特性：
-- reasoning_content 思维链（需要回传，但不能跨 Turn 保留）
-- tool_calls 工具调用（支持多轮思考+调用）
 """
 
 import os
 import json
 import logging
 import traceback
-from typing import List, Dict, Optional, Tuple, Any
+from typing import List, Dict, Optional, Tuple, Any, Generator, Callable
 
 try:
     from openai import OpenAI
@@ -30,7 +27,7 @@ DEEPSEEK_BASE_URL = 'https://api.deepseek.com'
 DEEPSEEK_MODEL = 'deepseek-reasoner'  # 思考模式
 
 class DeepSeekCaller:
-    """DeepSeek 模型调用类（支持思考模式 + 工具调用）"""
+    """DeepSeek 模型调用类（流式 + 思考模式 + 工具调用）"""
     
     def __init__(self):
         if not OPENAI_AVAILABLE:
@@ -40,35 +37,87 @@ class DeepSeekCaller:
         self.base_url = DEEPSEEK_BASE_URL
         self.model = DEEPSEEK_MODEL
         
-        # 创建客户端
         self.client = OpenAI(
             api_key=self.api_key,
             base_url=self.base_url
         )
         
-        logger.info(f"✅ DeepSeek 模型调用器初始化成功")
+        logger.info(f"✅ DeepSeek 流式调用器初始化成功")
         logger.info(f"   模型: {self.model}")
         logger.info(f"   模式: 思考模式 (reasoner)")
     
-    def clear_reasoning_content(self, messages: List[Dict]) -> None:
-        """清除消息中的 reasoning_content（在新 Turn 开始时调用）"""
-        for msg in messages:
-            if 'reasoning_content' in msg:
-                msg['reasoning_content'] = None
-    
-    def call_with_tools(self, messages: List[Dict], tools: List[Dict], 
-                       tool_map: Dict[str, callable], max_turns: int = 10) -> Tuple[str, Optional[Dict]]:
+    def stream_call(self, messages: List[Dict], 
+                   on_reasoning: Optional[Callable] = None,
+                   on_content: Optional[Callable] = None,
+                   on_tool_call: Optional[Callable] = None) -> Tuple[str, Optional[Dict]]:
         """
-        调用 DeepSeek 模型，支持工具调用（思考模式）
+        流式调用 DeepSeek 模型（支持思考模式）
         
         Args:
-            messages: 消息列表（注意：会直接修改）
-            tools: 工具定义列表
-            tool_map: 工具名 -> 函数映射
-            max_turns: 最大调用轮数
+            messages: 消息列表
+            on_reasoning: 思维链回调 (reasoning_content -> None)
+            on_content: 内容回调 (content_chunk -> None)
+            on_tool_call: 工具调用回调 (tool_calls -> None)
         
         Returns:
-            (最终回复, 工具调用元数据)
+            (完整回复, 元数据)
+        """
+        if not self.client:
+            return "❌ DeepSeek 客户端未初始化", None
+        
+        full_reasoning = ""
+        full_content = ""
+        tool_calls_cache = []
+        
+        try:
+            response = self.client.chat.completions.create(
+                model=self.model,
+                messages=messages,
+                stream=True
+            )
+            
+            for chunk in response:
+                delta = chunk.choices[0].delta
+                
+                # 处理思维链
+                if hasattr(delta, 'reasoning_content') and delta.reasoning_content:
+                    full_reasoning += delta.reasoning_content
+                    if on_reasoning:
+                        on_reasoning(delta.reasoning_content)
+                
+                # 处理内容
+                if hasattr(delta, 'content') and delta.content:
+                    full_content += delta.content
+                    if on_content:
+                        on_content(delta.content)
+                
+                # 处理工具调用
+                if hasattr(delta, 'tool_calls') and delta.tool_calls:
+                    for tc in delta.tool_calls:
+                        tool_calls_cache.append(tc)
+            
+            # 所有 chunk 处理完毕
+            if tool_calls_cache:
+                if on_tool_call:
+                    on_tool_call(tool_calls_cache)
+                return full_content, {'reasoning_content': full_reasoning, 'tool_calls': tool_calls_cache}
+            else:
+                return full_content, {'reasoning_content': full_reasoning}
+        
+        except Exception as e:
+            logger.error(f"[DeepSeek] 流式调用失败: {e}")
+            return f"⚠️ DeepSeek 调用失败：{e}", None
+    
+    def call_with_tools_stream(self, messages: List[Dict], tools: List[Dict],
+                               tool_map: Dict[str, callable],
+                               on_reasoning: Optional[Callable] = None,
+                               on_content: Optional[Callable] = None,
+                               max_turns: int = 10) -> Tuple[str, Optional[Dict]]:
+        """
+        流式调用 + 工具调用（思考模式）
+        
+        在 Turn 内：需要回传 reasoning_content
+        Turn 之间：需要清除 reasoning_content
         """
         if not self.client:
             return "❌ DeepSeek 客户端未初始化", None
@@ -76,136 +125,117 @@ class DeepSeekCaller:
         turn = 0
         while turn < max_turns:
             turn += 1
-            logger.info(f"[DeepSeek] Turn {turn}: 调用模型...")
+            logger.info(f"[DeepSeek] Turn {turn}: 流式调用...")
+            
+            full_reasoning = ""
+            full_content = ""
+            tool_calls_cache = []
+            is_first_chunk = True
             
             try:
                 response = self.client.chat.completions.create(
                     model=self.model,
                     messages=messages,
-                    tools=tools,
-                    # DeepSeek 思考模式通过 model 参数启用
+                    stream=True
                 )
                 
-                assistant_msg = response.choices[0].message
-                reasoning_content = assistant_msg.reasoning_content
-                content = assistant_msg.content
-                tool_calls = assistant_msg.tool_calls
-                
-                logger.info(f"[DeepSeek] Turn {turn} reasoning: {str(reasoning_content)[:100]}...")
-                logger.info(f"[DeepSeek] Turn {turn} content: {str(content)[:100]}...")
-                logger.info(f"[DeepSeek] Turn {turn} tool_calls: {tool_calls}")
-                
-                # 方式1：直接 append 整个消息对象（保留 reasoning_content）
-                messages.append(assistant_msg)
-                
-                # 如果没有工具调用，返回最终结果
-                if tool_calls is None:
-                    logger.info(f"[DeepSeek] Turn {turn}: 无工具调用，返回最终结果")
-                    return content or "", {'reasoning_content': reasoning_content, 'turns': turn}
-                
-                # 处理工具调用
-                logger.info(f"[DeepSeek] Turn {turn}: 处理 {len(tool_calls)} 个工具调用")
-                for tool_call in tool_calls:
-                    func_name = tool_call.function.name
-                    func_args = json.loads(tool_call.function.arguments)
-                    tool_call_id = tool_call.id
-                    
-                    logger.info(f"[DeepSeek] 执行工具: {func_name}({func_args})")
-                    
-                    # 获取工具函数
-                    if func_name not in tool_map:
-                        tool_result = f"错误：未知工具 {func_name}"
-                    else:
-                        try:
-                            tool_func = tool_map[func_name]
-                            if func_args:
-                                tool_result = tool_func(**func_args)
-                            else:
-                                tool_result = tool_func()
-                        except Exception as e:
-                            tool_result = f"工具执行错误: {e}"
-                    
-                    logger.info(f"[DeepSeek] 工具结果: {str(tool_result)[:100]}...")
-                    
-                    # 添加工具结果到消息（注意：不需要传 reasoning_content）
-                    messages.append({
-                        "role": "tool",
-                        "tool_call_id": tool_call_id,
-                        "content": str(tool_result)
-                    })
-                
-                # 继续下一轮...
-                
-            except Exception as e:
-                error_info = str(e)
-                if hasattr(e, 'body') and e.body:
-                    error_info += f", body: {e.body}"
-                logger.error(f"[DeepSeek] API 调用失败: {error_info}")
-                logger.error(traceback.format_exc())
-                return f"⚠️ DeepSeek 模型调用失败：{e}", None
-        
-        return f"⚠️ 工具调用超过最大轮数 ({max_turns})", None
-    
-    def call_simple(self, messages: List[Dict], stream: bool = False) -> Tuple[str, Optional[Dict], Optional[Any]]:
-        """
-        简单调用（无工具调用）
-        """
-        if not self.client:
-            return "❌ DeepSeek 客户端未初始化", None, None
-        
-        try:
-            response = self.client.chat.completions.create(
-                model=self.model,
-                messages=messages,
-                stream=stream
-            )
-            
-            if stream:
-                full_content = ""
                 for chunk in response:
-                    if chunk.choices and chunk.choices[0].delta.content:
-                        full_content += chunk.choices[0].delta.content
-                return full_content, None, response
-            else:
-                message = response.choices[0].message
-                return message.content or "", {'reasoning_content': message.reasoning_content}, response
+                    delta = chunk.choices[0].delta
+                    
+                    # 思维链
+                    if hasattr(delta, 'reasoning_content') and delta.reasoning_content:
+                        full_reasoning += delta.reasoning_content
+                        if on_reasoning:
+                            on_reasoning(delta.reasoning_content)
+                    
+                    # 内容
+                    if hasattr(delta, 'content') and delta.content:
+                        full_content += delta.content
+                        if on_content:
+                            on_content(delta.content)
+                    
+                    # 工具调用
+                    if hasattr(delta, 'tool_calls') and delta.tool_calls:
+                        for tc in delta.tool_calls:
+                            tool_calls_cache.append(tc)
+                
+                # Turn 结束，构建 assistant 消息
+                assistant_msg = {
+                    "role": "assistant",
+                    "content": full_content,
+                    "reasoning_content": full_reasoning,
+                    "tool_calls": tool_calls_cache if tool_calls_cache else None
+                }
+                
+                if tool_calls_cache:
+                    # 有工具调用，需要处理
+                    messages.append(assistant_msg)
+                    logger.info(f"[DeepSeek] Turn {turn}: 执行 {len(tool_calls_cache)} 个工具")
+                    
+                    for tc in tool_calls_cache:
+                        func_name = tc.function.name
+                        func_args = json.loads(tc.function.arguments) if tc.function.arguments else {}
+                        tool_call_id = tc.id
+                        
+                        if func_name in tool_map:
+                            try:
+                                if func_args:
+                                    tool_result = tool_map[func_name](**func_args)
+                                else:
+                                    tool_result = tool_map[func_name]()
+                            except Exception as e:
+                                tool_result = f"工具错误: {e}"
+                        else:
+                            tool_result = f"未知工具: {func_name}"
+                        
+                        # 工具结果不需要 reasoning_content
+                        messages.append({
+                            "role": "tool",
+                            "tool_call_id": tool_call_id,
+                            "content": str(tool_result)
+                        })
+                    
+                    # 继续下一轮
+                    continue
+                else:
+                    # 无工具调用，返回结果
+                    messages.append(assistant_msg)
+                    return full_content, {'reasoning_content': full_reasoning, 'turns': turn}
+            
+            except Exception as e:
+                logger.error(f"[DeepSeek] Turn {turn} 失败: {e}")
+                return f"⚠️ DeepSeek 调用失败：{e}", None
         
-        except Exception as e:
-            logger.error(f"[DeepSeek] API 调用失败: {e}")
-            return f"⚠️ DeepSeek 模型调用失败：{e}", None, None
+        return f"⚠️ 超过最大轮数 ({max_turns})", None
 
 # 全局实例
 _deepseek_caller = None
 
 def get_deepseek_caller() -> DeepSeekCaller:
-    """获取 DeepSeek 调用器实例（单例）"""
     global _deepseek_caller
     if _deepseek_caller is None:
         _deepseek_caller = DeepSeekCaller()
     return _deepseek_caller
 
-def call_deepseek(messages: List[Dict], stream: bool = False) -> Tuple[str, Optional[Dict], Optional[Any]]:
-    """便捷函数：简单调用 DeepSeek 模型"""
+def call_deepseek_stream(messages: List[Dict],
+                        on_reasoning: Optional[Callable] = None,
+                        on_content: Optional[Callable] = None) -> Tuple[str, Optional[Dict]]:
+    """流式调用 DeepSeek"""
     caller = get_deepseek_caller()
-    return caller.call_simple(messages, stream)
-
-def call_deepseek_with_tools(messages: List[Dict], tools: List[Dict], 
-                              tool_map: Dict[str, callable], max_turns: int = 10) -> Tuple[str, Optional[Dict]]:
-    """便捷函数：带工具调用"""
-    caller = get_deepseek_caller()
-    return caller.call_with_tools(messages, tools, tool_map, max_turns)
+    return caller.stream_call(messages, on_reasoning, on_content)
 
 if __name__ == "__main__":
-    # 测试
     logging.basicConfig(level=logging.INFO)
     
-    # 简单测试
-    messages = [
-        {"role": "system", "content": "你是一个有帮助的AI助手"},
-        {"role": "user", "content": "你好，请介绍一下你自己"}
-    ]
+    def print_reasoning(r):
+        print(f"[思维链] {r}", end="", flush=True)
     
-    reply, meta, raw = call_deepseek(messages)
-    print(f"✅ 简单调用成功！")
-    print(f"回复: {reply[:200]}")
-    print(f"思维链: {meta.get('reasoning_content', '无')[:100] if meta else '无'}...")
+    def print_content(c):
+        print(f"[回复] {c}", end="", flush=True)
+    
+    messages = [{"role": "user", "content": "9.11 和 9.8 哪个更大？"}]
+    
+    print("\n=== 流式测试 ===")
+    reply, meta = call_deepseek_stream(messages, print_reasoning, print_content)
+    print(f"\n\n✅ 完整回复: {reply[:100]}...")
+    print(f"✅ 思维链: {meta.get('reasoning_content', '无')[:100] if meta else '无'}...")
