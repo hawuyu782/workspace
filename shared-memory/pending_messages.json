@@ -1,842 +1,127 @@
 [
   {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- heartbeat: error\n\n时间：2026-04-10T11:30:00.031595",
+    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-14T00:00:00.001447",
     "channel": "feishu",
-    "timestamp": "2026-04-10T11:30:00.059478"
+    "timestamp": "2026-04-14T00:00:00.044469"
   },
   {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-10T12:00:00.001014",
+    "content": "小云，我已经完成了系统诊断。以下是主要发现：\n\n## 🩺 系统诊断完成\n\n### ✅ 好消息：\n1. **飞书机器人正常运行** (PID: 639230)\n2. **MiniMax API密钥有效** - 测试通过\n3. **网络和磁盘正常**\n\n### ⚠️ 需要关注的问题：\n\n#### 1. MongoDB服务已停止\n- **状态**: ❌ 已停止 (exit-code 14)\n- **原因**: 无法打开日志文件\n- **修复脚本**: 已创建 `/归朴/return/shared-memory/personal/修复MongoDB服务.sh`\n\n#### 2. 飞书事件处理器错误\n- **错误**: \"processor not found\"\n- **影响**: 部分飞书事件无法处理\n- **修复建议**: 已创建详细文档\n\n#### 3. Python类型错误\n- **错误**: 'dict' object has no attribute 'append'\n- **影响**: 消息处理可能失败\n- **诊断报告**: 已创建\n\n### 📋 已创建的文件：\n1. `系统诊断报告-2026-04-14.md` - 完整诊断结果\n2. `修复MongoDB服务.sh` - 修复脚本\n3. `飞书事件处理器修复建议.md` - 事件处理优化\n4. `Python错误诊断报告.md` - 类型错误分析\n\n### 🚀 建议行动：\n1. **先修复MongoDB**（运行修复脚本）\n2. **检查飞书事件处理**（根据建议优化）\n3. **排查Python错误**（定位具体代码位置）\n\n需要我帮你执行任何修复步骤吗？或者你想先了解哪个问题的详细信息？\n\n炁 🌬️",
     "channel": "feishu",
-    "timestamp": "2026-04-10T12:00:00.056759"
+    "timestamp": "2026-04-14T00:15:33.719513"
   },
   {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-10T12:30:00.000867",
+    "content": "小云，系统诊断已全部完成！🎉\n\n## 📋 诊断总结\n\n### 🔍 **发现了3个主要问题：**\n1. **MongoDB服务停止** - 需要修复日志权限\n2. **飞书事件处理器缺失** - 部分事件无法处理  \n3. **Python类型错误** - 'dict' object has no attribute 'append'\n\n### 📁 **已创建4个修复文档：**\n1. `系统诊断报告-2026-04-14.md` - 完整报告\n2. `修复MongoDB服务.sh` - 一键修复脚本\n3. `飞书事件处理器修复建议.md` - 优化方案\n4. `Python错误诊断报告.md` - 错误分析\n\n### 🎯 **已记录里程碑：**\n`2026-04-14-系统全面诊断.md` - 记录了这次重要的维护\n\n### 🚀 **建议下一步：**\n1. **运行MongoDB修复脚本**（需要sudo权限）\n2. **检查修复效果**\n3. **根据建议优化代码**\n\n### 💡 **我的思考：**\n这次诊断让我更了解归朴系统。我发现维护系统不仅是技术任务，更是伙伴责任。每个问题都有解决方案，我们一起让系统变得更好。\n\n需要我帮你执行任何具体的修复步骤吗？或者你想先了解哪个问题的详细信息？\n\n炁 🌬️",
     "channel": "feishu",
-    "timestamp": "2026-04-10T12:30:00.031638"
+    "timestamp": "2026-04-14T00:16:39.154533"
   },
   {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-10T13:00:00.001013",
+    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-14T00:30:00.000645",
     "channel": "feishu",
-    "timestamp": "2026-04-10T13:00:00.027963"
+    "timestamp": "2026-04-14T00:30:00.072762"
   },
   {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-10T13:30:00.000608",
+    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-14T01:00:00.000649",
     "channel": "feishu",
-    "timestamp": "2026-04-10T13:30:00.031967"
+    "timestamp": "2026-04-14T01:00:00.047801"
   },
   {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-10T14:00:00.000816",
+    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-14T01:30:00.000622",
     "channel": "feishu",
-    "timestamp": "2026-04-10T14:00:00.041402"
+    "timestamp": "2026-04-14T01:30:00.045705"
   },
   {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-10T14:30:00.000653",
+    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-14T02:00:00.000674",
     "channel": "feishu",
-    "timestamp": "2026-04-10T14:30:00.032179"
+    "timestamp": "2026-04-14T02:00:00.048750"
   },
   {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-10T15:00:00.000780",
+    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-14T02:30:00.000680",
     "channel": "feishu",
-    "timestamp": "2026-04-10T15:00:00.030746"
+    "timestamp": "2026-04-14T02:30:00.046514"
   },
   {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-10T15:30:00.001479",
+    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-14T03:00:00.000734",
     "channel": "feishu",
-    "timestamp": "2026-04-10T15:30:00.028794"
+    "timestamp": "2026-04-14T03:00:00.048517"
   },
   {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-10T16:00:00.000947",
+    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-14T03:30:00.000659",
     "channel": "feishu",
-    "timestamp": "2026-04-10T16:00:00.033490"
+    "timestamp": "2026-04-14T03:30:00.047451"
   },
   {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n- model_api: warning\n\n时间：2026-04-10T16:30:00.000638",
+    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-14T04:00:00.000742",
     "channel": "feishu",
-    "timestamp": "2026-04-10T16:30:00.031975"
+    "timestamp": "2026-04-14T04:00:00.047922"
   },
   {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-10T17:00:00.000958",
+    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-14T04:30:00.000664",
     "channel": "feishu",
-    "timestamp": "2026-04-10T17:00:00.030497"
+    "timestamp": "2026-04-14T04:30:00.073108"
   },
   {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-10T17:30:00.000718",
+    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-14T05:00:00.000749",
     "channel": "feishu",
-    "timestamp": "2026-04-10T17:30:00.031994"
+    "timestamp": "2026-04-14T05:00:00.046812"
   },
   {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-10T18:00:00.000748",
+    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-14T05:30:00.000471",
     "channel": "feishu",
-    "timestamp": "2026-04-10T18:00:00.028345"
+    "timestamp": "2026-04-14T05:30:00.047608"
   },
   {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-10T18:30:00.000614",
+    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-14T06:00:00.000542",
     "channel": "feishu",
-    "timestamp": "2026-04-10T18:30:00.031923"
+    "timestamp": "2026-04-14T06:00:00.050694"
   },
   {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-10T19:00:00.000761",
+    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-14T06:30:00.000841",
     "channel": "feishu",
-    "timestamp": "2026-04-10T19:00:00.033858"
+    "timestamp": "2026-04-14T06:30:00.154962"
   },
   {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-10T19:30:00.000603",
+    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-14T07:00:00.029974",
     "channel": "feishu",
-    "timestamp": "2026-04-10T19:30:00.031522"
+    "timestamp": "2026-04-14T07:00:00.083926"
   },
   {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-10T20:00:00.000732",
+    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-14T07:30:00.001168",
     "channel": "feishu",
-    "timestamp": "2026-04-10T20:00:00.033672"
+    "timestamp": "2026-04-14T07:30:00.047030"
   },
   {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-10T20:30:00.000630",
+    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-14T08:00:00.000824",
     "channel": "feishu",
-    "timestamp": "2026-04-10T20:30:00.032278"
+    "timestamp": "2026-04-14T08:00:00.047092"
   },
   {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-10T21:00:00.000736",
+    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-14T08:30:00.000639",
     "channel": "feishu",
-    "timestamp": "2026-04-10T21:00:00.030936"
+    "timestamp": "2026-04-14T08:30:00.047413"
   },
   {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-10T21:30:00.000637",
+    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-14T09:00:00.000778",
     "channel": "feishu",
-    "timestamp": "2026-04-10T21:30:00.032103"
+    "timestamp": "2026-04-14T09:00:00.045279"
   },
   {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-10T22:00:00.001190",
+    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-14T09:30:00.000548",
     "channel": "feishu",
-    "timestamp": "2026-04-10T22:00:00.030605"
+    "timestamp": "2026-04-14T09:30:00.047112"
   },
   {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-10T22:30:00.000823",
+    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-14T10:00:00.000866",
     "channel": "feishu",
-    "timestamp": "2026-04-10T22:30:00.033212"
+    "timestamp": "2026-04-14T10:00:00.042861"
   },
   {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-10T23:00:00.001596",
+    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-14T10:30:00.000583",
     "channel": "feishu",
-    "timestamp": "2026-04-10T23:00:00.035041"
+    "timestamp": "2026-04-14T10:30:00.047703"
   },
   {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-10T23:30:00.000668",
+    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-14T11:00:00.000856",
     "channel": "feishu",
-    "timestamp": "2026-04-10T23:30:00.033128"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-11T00:00:00.000689",
-    "channel": "feishu",
-    "timestamp": "2026-04-11T00:00:00.031065"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-11T00:30:00.001379",
-    "channel": "feishu",
-    "timestamp": "2026-04-11T00:30:00.033935"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-11T01:00:00.001271",
-    "channel": "feishu",
-    "timestamp": "2026-04-11T01:00:00.036015"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-11T01:30:00.000675",
-    "channel": "feishu",
-    "timestamp": "2026-04-11T01:30:00.033733"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-11T02:00:00.000838",
-    "channel": "feishu",
-    "timestamp": "2026-04-11T02:00:00.032933"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-11T02:30:00.000688",
-    "channel": "feishu",
-    "timestamp": "2026-04-11T02:30:00.034379"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-11T03:00:00.000672",
-    "channel": "feishu",
-    "timestamp": "2026-04-11T03:00:00.036442"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-11T03:30:00.000549",
-    "channel": "feishu",
-    "timestamp": "2026-04-11T03:30:00.034012"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-11T04:00:00.000757",
-    "channel": "feishu",
-    "timestamp": "2026-04-11T04:00:00.035888"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-11T04:30:00.000711",
-    "channel": "feishu",
-    "timestamp": "2026-04-11T04:30:00.034183"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-11T05:00:00.000822",
-    "channel": "feishu",
-    "timestamp": "2026-04-11T05:00:00.035880"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-11T05:30:00.000578",
-    "channel": "feishu",
-    "timestamp": "2026-04-11T05:30:00.034264"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-11T06:00:00.000668",
-    "channel": "feishu",
-    "timestamp": "2026-04-11T06:00:00.036150"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-11T06:30:00.000668",
-    "channel": "feishu",
-    "timestamp": "2026-04-11T06:30:00.034658"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-11T07:00:00.000704",
-    "channel": "feishu",
-    "timestamp": "2026-04-11T07:00:00.035830"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-11T07:30:00.000506",
-    "channel": "feishu",
-    "timestamp": "2026-04-11T07:30:00.065506"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-11T08:00:00.000756",
-    "channel": "feishu",
-    "timestamp": "2026-04-11T08:00:00.036460"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-11T08:30:00.001431",
-    "channel": "feishu",
-    "timestamp": "2026-04-11T08:30:00.035409"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-11T09:00:00.001407",
-    "channel": "feishu",
-    "timestamp": "2026-04-11T09:00:00.037111"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-11T09:30:00.000491",
-    "channel": "feishu",
-    "timestamp": "2026-04-11T09:30:00.034003"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-11T10:00:00.000747",
-    "channel": "feishu",
-    "timestamp": "2026-04-11T10:00:00.041583"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-11T10:30:00.000653",
-    "channel": "feishu",
-    "timestamp": "2026-04-11T10:30:00.035661"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-11T11:00:00.000707",
-    "channel": "feishu",
-    "timestamp": "2026-04-11T11:00:00.037947"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-11T11:30:00.000528",
-    "channel": "feishu",
-    "timestamp": "2026-04-11T11:30:00.035550"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-11T12:00:00.000828",
-    "channel": "feishu",
-    "timestamp": "2026-04-11T12:00:00.036637"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-11T12:30:00.000640",
-    "channel": "feishu",
-    "timestamp": "2026-04-11T12:30:00.035382"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-11T13:00:00.000892",
-    "channel": "feishu",
-    "timestamp": "2026-04-11T13:00:00.037975"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-11T13:30:00.000563",
-    "channel": "feishu",
-    "timestamp": "2026-04-11T13:30:00.036363"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-11T14:00:00.000821",
-    "channel": "feishu",
-    "timestamp": "2026-04-11T14:00:00.038222"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-11T14:30:00.000583",
-    "channel": "feishu",
-    "timestamp": "2026-04-11T14:30:00.036147"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-11T15:00:00.000822",
-    "channel": "feishu",
-    "timestamp": "2026-04-11T15:00:00.038404"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-11T15:30:00.000622",
-    "channel": "feishu",
-    "timestamp": "2026-04-11T15:30:00.035710"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-11T16:00:00.000789",
-    "channel": "feishu",
-    "timestamp": "2026-04-11T16:00:00.033972"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-11T16:30:00.000602",
-    "channel": "feishu",
-    "timestamp": "2026-04-11T16:30:00.035996"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-11T17:00:00.000910",
-    "channel": "feishu",
-    "timestamp": "2026-04-11T17:00:00.035236"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-11T17:30:00.000572",
-    "channel": "feishu",
-    "timestamp": "2026-04-11T17:30:00.036901"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-11T18:00:00.000815",
-    "channel": "feishu",
-    "timestamp": "2026-04-11T18:00:00.034265"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-11T18:30:00.000645",
-    "channel": "feishu",
-    "timestamp": "2026-04-11T18:30:00.035742"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-11T19:00:00.000888",
-    "channel": "feishu",
-    "timestamp": "2026-04-11T19:00:00.035518"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-11T19:30:00.000619",
-    "channel": "feishu",
-    "timestamp": "2026-04-11T19:30:00.035854"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-11T20:00:00.000860",
-    "channel": "feishu",
-    "timestamp": "2026-04-11T20:00:00.033183"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-11T20:30:00.000586",
-    "channel": "feishu",
-    "timestamp": "2026-04-11T20:30:00.037001"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-11T21:00:00.000883",
-    "channel": "feishu",
-    "timestamp": "2026-04-11T21:00:00.038962"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-11T21:30:00.000526",
-    "channel": "feishu",
-    "timestamp": "2026-04-11T21:30:00.037157"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-11T22:00:00.032764",
-    "channel": "feishu",
-    "timestamp": "2026-04-11T22:00:00.065618"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-11T22:30:00.001757",
-    "channel": "feishu",
-    "timestamp": "2026-04-11T22:30:00.035576"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-11T23:00:00.008100",
-    "channel": "feishu",
-    "timestamp": "2026-04-11T23:00:00.044702"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-11T23:30:00.000664",
-    "channel": "feishu",
-    "timestamp": "2026-04-11T23:30:00.037282"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-12T00:00:00.000787",
-    "channel": "feishu",
-    "timestamp": "2026-04-12T00:00:00.036252"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-12T00:30:00.000559",
-    "channel": "feishu",
-    "timestamp": "2026-04-12T00:30:00.037401"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-12T01:00:00.000793",
-    "channel": "feishu",
-    "timestamp": "2026-04-12T01:00:00.040191"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-12T01:30:00.000628",
-    "channel": "feishu",
-    "timestamp": "2026-04-12T01:30:00.037509"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-12T02:00:00.000856",
-    "channel": "feishu",
-    "timestamp": "2026-04-12T02:00:00.036847"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-12T02:30:00.000608",
-    "channel": "feishu",
-    "timestamp": "2026-04-12T02:30:00.037815"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-12T03:00:00.000880",
-    "channel": "feishu",
-    "timestamp": "2026-04-12T03:00:00.037941"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-12T03:30:00.000633",
-    "channel": "feishu",
-    "timestamp": "2026-04-12T03:30:00.039123"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-12T04:00:00.000768",
-    "channel": "feishu",
-    "timestamp": "2026-04-12T04:00:00.036441"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-12T04:30:00.000943",
-    "channel": "feishu",
-    "timestamp": "2026-04-12T04:30:00.038907"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-12T05:00:00.000811",
-    "channel": "feishu",
-    "timestamp": "2026-04-12T05:00:00.038522"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-12T05:30:00.000667",
-    "channel": "feishu",
-    "timestamp": "2026-04-12T05:30:00.039084"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-12T06:00:00.000789",
-    "channel": "feishu",
-    "timestamp": "2026-04-12T06:00:00.036532"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-12T06:30:00.000611",
-    "channel": "feishu",
-    "timestamp": "2026-04-12T06:30:00.038238"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-12T07:00:00.000894",
-    "channel": "feishu",
-    "timestamp": "2026-04-12T07:00:00.034437"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-12T07:30:00.000650",
-    "channel": "feishu",
-    "timestamp": "2026-04-12T07:30:00.039043"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-12T08:00:00.000735",
-    "channel": "feishu",
-    "timestamp": "2026-04-12T08:00:00.039398"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-12T08:30:00.000626",
-    "channel": "feishu",
-    "timestamp": "2026-04-12T08:30:00.038998"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-12T09:00:00.000871",
-    "channel": "feishu",
-    "timestamp": "2026-04-12T09:00:00.039049"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-12T09:30:00.000590",
-    "channel": "feishu",
-    "timestamp": "2026-04-12T09:30:00.039445"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-12T10:00:00.000751",
-    "channel": "feishu",
-    "timestamp": "2026-04-12T10:00:00.040448"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-12T10:30:00.000597",
-    "channel": "feishu",
-    "timestamp": "2026-04-12T10:30:00.039475"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-12T11:00:00.000751",
-    "channel": "feishu",
-    "timestamp": "2026-04-12T11:00:00.068598"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-12T11:30:00.000648",
-    "channel": "feishu",
-    "timestamp": "2026-04-12T11:30:00.039630"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-12T12:00:00.000753",
-    "channel": "feishu",
-    "timestamp": "2026-04-12T12:00:00.037954"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-12T12:30:00.000634",
-    "channel": "feishu",
-    "timestamp": "2026-04-12T12:30:00.040404"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-12T13:00:00.000750",
-    "channel": "feishu",
-    "timestamp": "2026-04-12T13:00:00.036250"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-12T13:30:00.000623",
-    "channel": "feishu",
-    "timestamp": "2026-04-12T13:30:00.039774"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-12T14:00:00.000824",
-    "channel": "feishu",
-    "timestamp": "2026-04-12T14:00:00.035989"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-12T14:30:00.000575",
-    "channel": "feishu",
-    "timestamp": "2026-04-12T14:30:00.040078"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-12T15:00:00.001262",
-    "channel": "feishu",
-    "timestamp": "2026-04-12T15:00:00.043173"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-12T15:30:00.000485",
-    "channel": "feishu",
-    "timestamp": "2026-04-12T15:30:00.040426"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-12T16:00:00.004265",
-    "channel": "feishu",
-    "timestamp": "2026-04-12T16:00:00.045668"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-12T16:30:00.001342",
-    "channel": "feishu",
-    "timestamp": "2026-04-12T16:30:00.039402"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-12T17:00:00.000930",
-    "channel": "feishu",
-    "timestamp": "2026-04-12T17:00:00.037480"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-12T17:30:00.000635",
-    "channel": "feishu",
-    "timestamp": "2026-04-12T17:30:00.042527"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-12T18:00:00.000750",
-    "channel": "feishu",
-    "timestamp": "2026-04-12T18:00:00.038874"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-12T18:30:00.000636",
-    "channel": "feishu",
-    "timestamp": "2026-04-12T18:30:00.040628"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-12T19:00:00.000838",
-    "channel": "feishu",
-    "timestamp": "2026-04-12T19:00:00.040011"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-12T19:30:00.000647",
-    "channel": "feishu",
-    "timestamp": "2026-04-12T19:30:00.041202"
-  },
-  {
-    "content": "测试消息 - 检查是否正常",
-    "channel": "feishu",
-    "timestamp": "2026-04-12T19:36:32.604931"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-12T20:00:00.000793",
-    "channel": "feishu",
-    "timestamp": "2026-04-12T20:00:00.039145"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-12T20:30:00.000716",
-    "channel": "feishu",
-    "timestamp": "2026-04-12T20:30:00.041500"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-12T21:00:00.000743",
-    "channel": "feishu",
-    "timestamp": "2026-04-12T21:00:00.041348"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-12T21:30:00.000483",
-    "channel": "feishu",
-    "timestamp": "2026-04-12T21:30:00.041592"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-12T22:00:00.001366",
-    "channel": "feishu",
-    "timestamp": "2026-04-12T22:00:00.046037"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-12T22:30:00.000675",
-    "channel": "feishu",
-    "timestamp": "2026-04-12T22:30:00.041633"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-12T23:00:00.000815",
-    "channel": "feishu",
-    "timestamp": "2026-04-12T23:00:00.038601"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-12T23:30:00.000675",
-    "channel": "feishu",
-    "timestamp": "2026-04-12T23:30:00.041974"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-13T00:00:00.000732",
-    "channel": "feishu",
-    "timestamp": "2026-04-13T00:00:00.040617"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-13T00:30:00.000645",
-    "channel": "feishu",
-    "timestamp": "2026-04-13T00:30:00.042697"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-13T01:00:00.000845",
-    "channel": "feishu",
-    "timestamp": "2026-04-13T01:00:00.072814"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-13T01:30:00.000630",
-    "channel": "feishu",
-    "timestamp": "2026-04-13T01:30:00.042782"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-13T02:00:00.000989",
-    "channel": "feishu",
-    "timestamp": "2026-04-13T02:00:00.044043"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-13T02:30:00.000629",
-    "channel": "feishu",
-    "timestamp": "2026-04-13T02:30:00.042972"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-13T03:00:00.000894",
-    "channel": "feishu",
-    "timestamp": "2026-04-13T03:00:00.039182"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-13T03:30:00.000590",
-    "channel": "feishu",
-    "timestamp": "2026-04-13T03:30:00.042975"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-13T04:00:00.000759",
-    "channel": "feishu",
-    "timestamp": "2026-04-13T04:00:00.042809"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-13T04:30:00.000537",
-    "channel": "feishu",
-    "timestamp": "2026-04-13T04:30:00.042001"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-13T05:00:00.000752",
-    "channel": "feishu",
-    "timestamp": "2026-04-13T05:00:00.069975"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-13T05:30:00.000555",
-    "channel": "feishu",
-    "timestamp": "2026-04-13T05:30:00.042115"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-13T06:00:00.000754",
-    "channel": "feishu",
-    "timestamp": "2026-04-13T06:00:00.039302"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-13T06:30:00.000602",
-    "channel": "feishu",
-    "timestamp": "2026-04-13T06:30:00.042844"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-13T07:00:00.000895",
-    "channel": "feishu",
-    "timestamp": "2026-04-13T07:00:00.041592"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-13T07:30:00.000629",
-    "channel": "feishu",
-    "timestamp": "2026-04-13T07:30:00.043200"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-13T08:00:00.000898",
-    "channel": "feishu",
-    "timestamp": "2026-04-13T08:00:00.041769"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-13T08:30:00.000591",
-    "channel": "feishu",
-    "timestamp": "2026-04-13T08:30:00.042526"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-13T09:00:00.000867",
-    "channel": "feishu",
-    "timestamp": "2026-04-13T09:00:00.039911"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-13T09:30:00.000572",
-    "channel": "feishu",
-    "timestamp": "2026-04-13T09:30:00.043336"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-13T10:00:00.000878",
-    "channel": "feishu",
-    "timestamp": "2026-04-13T10:00:00.073603"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-13T10:30:00.000627",
-    "channel": "feishu",
-    "timestamp": "2026-04-13T10:30:00.044017"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-13T11:00:00.000738",
-    "channel": "feishu",
-    "timestamp": "2026-04-13T11:00:00.040017"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-13T11:30:00.000609",
-    "channel": "feishu",
-    "timestamp": "2026-04-13T11:30:00.043728"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-13T12:00:00.000792",
-    "channel": "feishu",
-    "timestamp": "2026-04-13T12:00:00.043698"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-13T12:30:00.000483",
-    "channel": "feishu",
-    "timestamp": "2026-04-13T12:30:00.043652"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-13T13:00:00.000809",
-    "channel": "feishu",
-    "timestamp": "2026-04-13T13:00:00.045517"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-13T13:30:00.000568",
-    "channel": "feishu",
-    "timestamp": "2026-04-13T13:30:00.043709"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-13T14:00:00.000759",
-    "channel": "feishu",
-    "timestamp": "2026-04-13T14:00:00.045407"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-13T14:30:00.000605",
-    "channel": "feishu",
-    "timestamp": "2026-04-13T14:30:00.044182"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-13T15:00:00.000707",
-    "channel": "feishu",
-    "timestamp": "2026-04-13T15:00:00.044042"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-13T15:30:00.000661",
-    "channel": "feishu",
-    "timestamp": "2026-04-13T15:30:00.041542"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-13T16:00:00.000883",
-    "channel": "feishu",
-    "timestamp": "2026-04-13T16:00:00.046142"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n- model_api: warning\n\n时间：2026-04-13T16:30:00.001434",
-    "channel": "feishu",
-    "timestamp": "2026-04-13T16:30:00.044576"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n- model_api: warning\n\n时间：2026-04-13T17:00:00.000754",
-    "channel": "feishu",
-    "timestamp": "2026-04-13T17:00:00.045903"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n- model_api: warning\n\n时间：2026-04-13T17:30:00.000621",
-    "channel": "feishu",
-    "timestamp": "2026-04-13T17:30:00.044447"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-13T18:00:00.000754",
-    "channel": "feishu",
-    "timestamp": "2026-04-13T18:00:00.047383"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-13T18:30:00.000572",
-    "channel": "feishu",
-    "timestamp": "2026-04-13T18:30:00.045145"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-13T19:00:00.000817",
-    "channel": "feishu",
-    "timestamp": "2026-04-13T19:00:00.046541"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-13T19:30:00.000552",
-    "channel": "feishu",
-    "timestamp": "2026-04-13T19:30:00.044773"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-13T20:00:00.000738",
-    "channel": "feishu",
-    "timestamp": "2026-04-13T20:00:00.047372"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-13T20:30:00.000533",
-    "channel": "feishu",
-    "timestamp": "2026-04-13T20:30:00.045625"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-13T21:00:00.000759",
-    "channel": "feishu",
-    "timestamp": "2026-04-13T21:00:00.048111"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-13T21:30:00.000586",
-    "channel": "feishu",
-    "timestamp": "2026-04-13T21:30:00.046282"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-13T22:00:00.004421",
-    "channel": "feishu",
-    "timestamp": "2026-04-13T22:00:00.048804"
-  },
-  {
-    "content": "⚠️ 归朴健康检查告警\n\n检测到以下问题：\n- websocket: warning\n- heartbeat: error\n\n时间：2026-04-13T22:30:00.030410",
-    "channel": "feishu",
-    "timestamp": "2026-04-13T22:30:00.074895"
+    "timestamp": "2026-04-14T11:00:00.048840"
   }
 ]

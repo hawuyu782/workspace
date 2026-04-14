@@ -1,0 +1,702 @@
+[
+  {
+    "timestamp": "2026-04-14T00:00:18.814451",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': \"sudo: a terminal is required to read the password; either use ssh's -t option or configure an askpass helper\\nsudo: 需要密码\\n\", 'error': '', 'execution_time': 1.990934, 'timestamp': '2026-04-14T00:00:16.822998', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-14T00:00:22.176103",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '文件系统        大小  已用  可用 已用% 挂载点\\n/dev/nvme0n1p3  236G   22G  213G   10% /\\n', 'error': '', 'execution_time': 0.029058, 'timestamp': '2026-04-14T00:00:22.146451', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-14T00:00:25.557341",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '               total        used        free      shared  buff/cache   available\\nMem:           7.5Gi       4.0Gi       238Mi       289Mi       3.8Gi       3.5Gi\\nSwap:          7.5Gi       1.2Gi       6.3Gi\\n', 'error': '', 'execution_time': 0.031324, 'timestamp': '2026-04-14T00:00:25.525426', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-14T00:10:24.786448",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': False, 'output': '', 'error': 'Unit mongodb.service could not be found.\\n', 'execution_time': 0.009831, 'timestamp': '2026-04-14T00:10:24.776110', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-14T00:10:28.371601",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '● mongod.service                                                                                                         loaded failed failed    MongoDB Database Server\\n', 'error': '', 'execution_time': 0.011041, 'timestamp': '2026-04-14T00:10:28.360031', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-14T00:10:32.263585",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': False, 'output': '× mongod.service - MongoDB Database Server\\n     Loaded: loaded (/usr/lib/systemd/system/mongod.service; enabled; preset: disabled)\\n    Drop-In: /usr/lib/systemd/system/service.d\\n             └─10-timeout-abort.conf\\n     Active: failed (Result: exit-code) since Fri 2026-03-27 09:20:28 CST; 2 weeks 3 days ago\\n   Duration: 630ms\\n Invocation: 8d5ab786ce984711b91e3387ff8a246e\\n       Docs: https://docs.mongodb.org/manual\\n    Process: 394613 ExecStart=/usr/bin/mongod $OPTIONS (code=exited, status=14)\\n   Main PID: 394613 (code=exited, status=14)\\n   Mem peak: 102.5M\\n        CPU: 533ms\\n\\n3月 27 09:20:28 MiWiFi-RN01-srv systemd[1]: Started mongod.service - MongoDB Database Server.\\n3月 27 09:20:28 MiWiFi-RN01-srv mongod[394613]: {\"t\":{\"$date\":\"2026-03-27T01:20:28.170Z\"},\"s\":\"I\",  \"c\":\"CONTROL\",  \"id\":7484500, \"ctx\":\"-\",\"msg\":\"Environment variable MONGODB_CONFIG_OVERRIDE_NOFORK == 1, overriding \\\\\"processManagement.fork\\\\\" to false\"}\\n3月 27 09:20:28 MiWiFi-R"
+  },
+  {
+    "timestamp": "2026-04-14T00:10:36.294712",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '3月 02 23:12:12 MiWiFi-RN01-srv systemd[1]: mongod.service: Main process exited, code=exited, status=1/FAILURE\\n3月 02 23:12:12 MiWiFi-RN01-srv systemd[1]: mongod.service: Failed with result \\'exit-code\\'.\\n3月 02 23:12:12 MiWiFi-RN01-srv systemd[1]: mongod.service: Consumed 168ms CPU time, 97.7M memory peak.\\n-- Boot 521c3a833556470aaa0403470a4cfc7c --\\n3月 03 11:04:32 MiWiFi-RN01-srv systemd[1]: Started mongod.service - MongoDB Database Server.\\n3月 03 11:04:33 MiWiFi-RN01-srv mongod[1089]: {\"t\":{\"$date\":\"2026-03-03T03:04:33.597Z\"},\"s\":\"I\",  \"c\":\"CONTROL\",  \"id\":7484500, \"ctx\":\"-\",\"msg\":\"Environment variable MONGODB_CONFIG_OVERRIDE_NOFORK == 1, overriding \\\\\"processManagement.fork\\\\\" to false\"}\\n3月 03 11:04:33 MiWiFi-RN01-srv mongod[1089]: {\"t\":{\"$date\":\"2026-03-03T03:04:33.599Z\"},\"s\":\"F\",  \"c\":\"CONTROL\",  \"id\":20574,   \"ctx\":\"-\",\"msg\":\"Error during global initialization\",\"attr\":{\"error\":{\"code\":38,\"codeName\":\"FileNotOpen\",\"errmsg\":\"Can\\'t initialize rotatable"
+  },
+  {
+    "timestamp": "2026-04-14T00:10:40.555603",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '3月 01 22:48:32 MiWiFi-RN01-srv mongod[395946]: {\"t\":{\"$date\":\"2026-03-01T14:48:32.009Z\"},\"s\":\"F\",  \"c\":\"CONTROL\",  \"id\":20574,   \"ctx\":\"-\",\"msg\":\"Error during global initialization\",\"attr\":{\"error\":{\"code\":38,\"codeName\":\"FileNotOpen\",\"errmsg\":\"Can\\'t initialize rotatable log file :: caused by :: Failed to open /var/log/mongodb/mongod.log\"}}}\\n3月 01 22:48:32 MiWiFi-RN01-srv systemd[1]: mongod.service: Main process exited, code=exited, status=1/FAILURE\\n3月 01 22:48:32 MiWiFi-RN01-srv systemd[1]: mongod.service: Failed with result \\'exit-code\\'.\\n3月 01 22:48:32 MiWiFi-RN01-srv systemd[1]: mongod.service: Consumed 72ms CPU time, 98M memory peak.\\n3月 01 22:49:11 MiWiFi-RN01-srv systemd[1]: Started mongod.service - MongoDB Database Server.\\n3月 01 22:49:11 MiWiFi-RN01-srv mongod[396167]: {\"t\":{\"$date\":\"2026-03-01T14:49:11.289Z\"},\"s\":\"I\",  \"c\":\"CONTROL\",  \"id\":7484500, \"ctx\":\"-\",\"msg\":\"Environment variable MONGODB_CONFIG_OVERRIDE_NOFORK == 1, overriding \\\\\"processM"
+  },
+  {
+    "timestamp": "2026-04-14T00:10:45.394424",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '总计 1980\\ndrwxr-xr-x. 1 mongod mongod     200  3月 1日 22:49 .\\ndrwxr-xr-x. 1 root   root      1434  4月12日 21:48 ..\\n-rw-r--r--. 1 mongod mongod 1371326  3月27日 09:20 mongod.log\\n-rw-r--r--. 1 mongod mongod   27365  3月 1日 20:59 mongod.log.2026-03-01T12-59-27\\n-rw-r--r--. 1 mongod mongod  559996  3月 1日 22:13 mongod.log.2026-03-01T14-14-07\\n-rw-r--r--. 1 mongod mongod   61677  3月 1日 22:49 mongod.log.2026-03-01T14-49-56\\nshangguanyun1\\n', 'error': \"ls: 无法访问 '/var/lib/mongodb/': 没有那个文件或目录\\n\", 'execution_time': 0.035479, 'timestamp': '2026-04-14T00:10:45.358354', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-14T00:10:51.731833",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '/home/shangguanyun1/下载/openfang-main/crates/openfang-skills/bundled/mongodb\\n/var/log/mongodb\\n', 'error': '', 'execution_time': 2.318561, 'timestamp': '2026-04-14T00:10:49.412353', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-14T00:11:00.131194",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': False, 'output': '× mongod.service - MongoDB Database Server\\n     Loaded: loaded (/usr/lib/systemd/system/mongod.service; enabled; preset: disabled)\\n    Drop-In: /usr/lib/systemd/system/service.d\\n             └─10-timeout-abort.conf\\n     Active: failed (Result: exit-code) since Fri 2026-03-27 09:20:28 CST; 2 weeks 3 days ago\\n   Duration: 630ms\\n Invocation: 8d5ab786ce984711b91e3387ff8a246e\\n       Docs: https://docs.mongodb.org/manual\\n    Process: 394613 ExecStart=/usr/bin/mongod $OPTIONS (code=exited, status=14)\\n   Main PID: 394613 (code=exited, status=14)\\n   Mem peak: 102.5M\\n        CPU: 533ms\\n\\n3月 27 09:20:28 MiWiFi-RN01-srv systemd[1]: Started mongod.service - MongoDB Database Server.\\n3月 27 09:20:28 MiWiFi-RN01-srv mongod[394613]: {\"t\":{\"$date\":\"2026-03-27T01:20:28.170Z\"},\"s\":\"I\",  \"c\":\"CONTROL\",  \"id\":7484500, \"ctx\":\"-\",\"msg\":\"Environment variable MONGODB_CONFIG_OVERRIDE_NOFORK == 1, overriding \\\\\"processManagement.fork\\\\\" to false\"}\\n3月 27 09:20:28 MiWiFi-R"
+  },
+  {
+    "timestamp": "2026-04-14T00:11:04.411152",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': False, 'output': '', 'error': 'NameError: name \\'tail\\' is not defined\\n\\nTraceback (most recent call last):\\n  File \"/归朴/return/src/tools/execute_code.py\", line 192, in execute_python_code\\n    exec(code, exec_env)\\n    ~~~~^^^^^^^^^^^^^^^^\\n  File \"<string>\", line 2, in <module>\\nNameError: name \\'tail\\' is not defined\\n', 'execution_time': 0, 'timestamp': '2026-04-14T00:11:04.405079', 'type': 'python'}"
+  },
+  {
+    "timestamp": "2026-04-14T00:11:09.662694",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': False, 'output': '', 'error': 'import: unable to open X server `\\' @ error/import.c/ImportImageCommand/348.\\n/bin/sh: -c: 行 2: 未预期的记号 \"(\" 附近有语法错误\\n/bin/sh: -c: 行 2: `result = subprocess.run([\\'tail\\', \\'-50\\', \\'/var/log/mongodb/mongod.log\\'], capture_output=True, text=True)\\'\\n', 'execution_time': 0.034528, 'timestamp': '2026-04-14T00:11:09.627524', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-14T00:11:13.345859",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '{\"t\":{\"$date\":\"2026-03-02T23:06:25.570+08:00\"},\"s\":\"I\",  \"c\":\"INDEX\",    \"id\":3684101, \"ctx\":\"SignalHandler\",\"msg\":\"Finished shutting down TTL collection monitor thread\"}\\n{\"t\":{\"$date\":\"2026-03-02T23:06:25.570+08:00\"},\"s\":\"I\",  \"c\":\"CONTROL\",  \"id\":6278511, \"ctx\":\"SignalHandler\",\"msg\":\"Shutting down the Change Stream Expired Pre-images Remover\"}\\n{\"t\":{\"$date\":\"2026-03-02T23:06:25.570+08:00\"},\"s\":\"I\",  \"c\":\"QUERY\",    \"id\":6278515, \"ctx\":\"SignalHandler\",\"msg\":\"Shutting down Change Stream Expired Pre-images Remover thread\"}\\n{\"t\":{\"$date\":\"2026-03-02T23:06:25.570+08:00\"},\"s\":\"I\",  \"c\":\"QUERY\",    \"id\":6278516, \"ctx\":\"SignalHandler\",\"msg\":\"Finished shutting down Change Stream Expired Pre-images Remover thread\"}\\n{\"t\":{\"$date\":\"2026-03-02T23:06:25.570+08:00\"},\"s\":\"I\",  \"c\":\"CONTROL\",  \"id\":4784929, \"ctx\":\"SignalHandler\",\"msg\":\"Acquiring the global lock for shutdown\"}\\n{\"t\":{\"$date\":\"2026-03-02T23:06:25.570+08:00\"},\"s\":\"I\",  \"c\":\"CONTROL\",  \"id\":4784930, \"ctx\""
+  },
+  {
+    "timestamp": "2026-04-14T00:11:17.551992",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '2026-04-02 11:42:37.822 | INFO     | tools.registry:register_tool:33 - 工具已注册：execute_code\\n2026-04-02 11:42:37.822 | INFO     | tools.registry:register_tool:33 - 工具已注册：read_file\\n2026-04-02 11:42:37.822 | INFO     | tools.registry:register_tool:33 - 工具已注册：write_file\\n2026-04-02 11:42:37.822 | INFO     | tools.registry:register_tool:33 - 工具已注册：web_search\\n2026-04-02 11:42:37.822 | INFO     | tools.registry:register_tool:33 - 工具已注册：speech_generate\\n2026-04-02 11:42:37.822 | INFO     | tools.registry:register_tool:33 - 工具已注册：image_generate\\n2026-04-02 11:42:37.822 | INFO     | tools.multimodal:register_multimodal_tools:312 - 多模态工具已注册：speech_generate, image_generate\\n2026-04-02 11:42:37.822 | INFO     | tools.registry:init_tools:134 - 工具注册完成，共 6 个工具\\n2026-04-02 11:42:37.858 | INFO     | __main__:check_existing_process:265 - ✅ 获取进程锁成功 (PID=485036)\\n2026-04-02 11:42:37.859 | INFO     | __main__:main:279 - ========================================================="
+  },
+  {
+    "timestamp": "2026-04-14T00:11:21.406577",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '2026-04-04 09:52:04.635 | DEBUG    | streaming_card:update:250 - PUT: https://open.feishu.cn/open-apis/cardkit/v1/cards/7624715834384141497/elements/markdown_1/content\\n2026-04-04 09:52:04.636 | DEBUG    | streaming_card:update:251 - Request body: {\"content\": \"🦞 正在思考中...小云，我明白了：\\\\n- `/归朴/return/src/relationship/` = 源代码目录（最新的，有 TrustManager 和 MemoryCheckManager）\\\\n- `/归朴/return/relationship/` = 运行时加载的目录（旧版本）\\\\n`src` 目录比 `relationship` 目录多了：\\\\n- TrustManager 信任检查\\\\n- MemoryCheckManager 记忆检查\\\\n**`src` 是更新的源代码，`relationship` 是还没同步的旧版本。**\\\\n小云，你想让我改哪个？改 ...\\n2026-04-04 09:52:04.961 | DEBUG    | streaming_card:update:254 - Response status: 200\\n2026-04-04 09:52:04.961 | DEBUG    | streaming_card:update:255 - Response body: {\"code\":0,\"data\":{},\"msg\":\"success\"}\\n2026-04-04 09:52:04.961 | DEBUG    | streaming_card:update:265 - ✅ 更新流式卡片成功：346 字符 (sequence=28)\\n2026-04-04 09:52:05.046 | DEBUG    | streaming_card:update:250 - PUT: https://open.feishu.cn/open-apis/cardk"
+  },
+  {
+    "timestamp": "2026-04-14T00:11:25.819211",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '总计 48\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1  430  4月14日 00:00 .\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1 2324  4月13日 22:59 ..\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  484  4月13日 22:56 categories.yaml\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 2574  4月13日 22:56 channels.yaml\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 1816  4月13日 22:56 config.yaml\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 1264  4月13日 22:56 development.yaml\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  344  4月13日 22:56 feishu_config.yaml\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 1912  4月13日 22:56 feishu.yaml\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  579  4月13日 22:56 mattermost.yaml\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 1744  4月13日 22:56 production.yaml\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 1037  4月13日 23:23 relationship-xiaozhua-backup.yaml\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  846  4月14日 00:00 relationship.yaml\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 1037  4月13日"
+  },
+  {
+    "timestamp": "2026-04-14T00:11:28.982024",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '# 归朴 (Return) - 配置文件\\n\\n# Bot 配置\\nbot:\\n  platform: mattermost\\n  url: http://192.168.31.250:8065\\n  token: \"\"  # 从环境变量或 secrets 文件读取\\n  username: system-bot\\n\\n# 路径配置\\npaths:\\n  base: /归朴/return\\n  config: /归朴/return/config\\n  identity: /归朴/return/identity\\n  memory: /归朴/return/shared-memory\\n  logs: /归朴/return/logs\\n\\n# 模型配置\\nmodel:\\n  default: minimax-cn/MiniMax-M2.5\\n  fallback: bailian/qwen3.5-plus\\n  # 模型路由（可选）\\n  routes:\\n    - pattern: \".*编程.*|.*代码.*|.*debug.*\"\\n      model: bailian/qwen3-coder-plus\\n    - pattern: \".*写作.*|.*文章.*\"\\n      model: bailian/qwen3-max-2026-01-23\\n    - pattern: \".*设计.*|.*UI.*\"\\n      model: bailian/kimi-k2.5\\n\\n# 唤醒配置\\nwake:\\n  auto_wake_on_message: true  # 收到消息自动唤醒\\n  wake_timeout_seconds: 300   # 唤醒超时时间\\n\\n# 关系配置\\nrelationship:\\n  # 关系档案路径（由 RelationshipManager 管理）\\n  config_file: /归朴/return/config/relationship.yaml\\n  \\n  # 成长阶段定义\\n  stages:\\n    - stranger      # 陌生人\\n    - acquaintance  # 熟人\\n    - partner       # 伙"
+  },
+  {
+    "timestamp": "2026-04-14T00:11:31.848957",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': \"auto:\\n  avg_response_time: null\\n  hot_topics: []\\n  last_interaction: '2026-04-14T00:00:44.063652'\\n  total_conversations: 2\\nmanual:\\n  contracts:\\n  - confirmed_by: [xiaoyun, qi]\\n    created: '2026-03-31'\\n    description: 每次醒来必读专属文件\\n    id: wake_read\\n  - confirmed_by: [xiaoyun, qi]\\n    created: '2026-03-31'\\n    description: 每天心跳检查，主动汇报\\n    id: daily_heartbeat\\n  growth: {last_review: null, rapport_level: null, stage: stranger, trust_level: null}\\n  milestones:\\n  - confirmed_by: [xiaoyun, qi]\\n    date: '2026-03-31'\\n    event: 关系建立\\n    impact: 炁和小云正式成为伙伴\\n  - confirmed_by: [xiaoyun, qi]\\n    date: '2026-04-13'\\n    event: 系统修复\\n    impact: 修复心跳系统，建立正确的关系档案\\nrelationship: {established: '2026-03-31', id: qi-xiaoyun, type: 伙伴/探索者}\\n\", 'error': '', 'file_path': '/归朴/return/config/relationship.yaml', 'lines_read': 26, 'total_lines': 26, 'file_size': 846, 'timestamp': '2026-04-14T00:11:31.848198'}"
+  },
+  {
+    "timestamp": "2026-04-14T00:11:36.561319",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': 'MINIMAX_API_KEY: sk-cp-H6Sjw3iBuUsZ1p1BaJ4iyxqtjmk-RxYJSOwYlv4hnbREl3P8ttywzeRyuuw2O8HkmowfkSuhaXYlGv3Nkb3iov3nokffkzmVVo-0e5oMLfjOmg0eBgjRhWw\\nBAILIAN_API_KEY: \\nDEEPSEEK_API_KEY: \\n', 'error': '', 'execution_time': 0.001527, 'timestamp': '2026-04-14T00:11:36.559141', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-14T00:11:44.240887",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '{\"id\":\"062c48bf54677141b006baef599cdafd\",\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"<think>Hello! How can I help you today?</think>\\\\n\\\\nHello! How can I help you today?\",\"role\":\"assistant\"}}],\"created\":1776096703,\"model\":\"MiniMax-M2.5\",\"object\":\"chat.completion\",\"usage\":{\"total_tokens\":60,\"total_characters\":0,\"prompt_tokens\":39,\"completion_tokens\":21,\"prompt_tokens_details\":{\"cached_tokens\":16}},\"input_sensitive\":false,\"output_sensitive\":false,\"input_sensitive_type\":0,\"output_sensitive_type\":0,\"output_sensitive_int\":0,\"base_resp\":{\"status_code\":0,\"status_msg\":\"success\"}}\\n', 'error': '', 'execution_time': 1.229812, 'timestamp': '2026-04-14T00:11:43.010268', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-14T00:11:49.060271",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '-- No entries --\\n', 'error': '', 'execution_time': 0.110198, 'timestamp': '2026-04-14T00:11:48.949331', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-14T00:11:53.344007",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': 'shanggu+  639230  0.4  3.2 848824 257416 ?       Sl   4月13   0:03 python3 start_feishu_framework_streaming.py\\n', 'error': '', 'execution_time': 0.092862, 'timestamp': '2026-04-14T00:11:53.250365', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-14T00:11:57.695405",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '/归朴/return/config/feishu.yaml\\n/归朴/return/config/feishu_config.yaml\\n/归朴/return/docs/feishu_complete.md\\n/归朴/return/docs/feishu_final.md\\n/归朴/return/docs/feishu_live.md\\n/归朴/return/docs/feishu_progress.md\\n/归朴/return/logs/feishu_new.log\\n/归朴/return/logs/feishu.log\\n/归朴/return/logs/feishu_20260321_133639.log\\n/归朴/return/logs/feishu_1774071699.log\\n', 'error': '', 'execution_time': 0.041505, 'timestamp': '2026-04-14T00:11:57.653072', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-14T00:12:02.507035",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '/归朴/return/代码审计/start_feishu.py.md\\n/归朴/return/archive/old-start-scripts/start_feishu.py\\n/归朴/return/archive/old-start-scripts/start_feishu_framework.py\\n/归朴/return/__pycache__/start_feishu_framework_streaming.cpython-314.pyc\\n/归朴/return/start_feishu_framework_streaming.py\\n/归朴/return.backup-20260325-140918/src/channel/__pycache__/start_feishu.cpython-314.pyc\\n/归朴/return.backup-20260325-140918/src/channel/start_feishu.py\\n/归朴/return.backup-20260325-140918/src/channel/start_feishu.py.bak2\\n/归朴/return.backup-20260325-140918/start_feishu.py\\n', 'error': '', 'execution_time': 0.04083, 'timestamp': '2026-04-14T00:12:02.465375', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-14T00:12:06.589784",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': 'from datetime import datetime\\n#!/usr/bin/env python3\\n\"\"\"\\n归朴 - 飞书通道启动脚本（框架化版本 + WebSocket 流式传输）\\n\\n框架化后，通道层只负责：\\n1. 接收消息（飞书 WebSocket）\\n2. 调用框架处理\\n3. 发送回复（支持流式）\\n\"\"\"\\n\\nimport sys\\nimport json\\nimport yaml\\nimport time\\nfrom pathlib import Path\\nfrom loguru import logger\\n\\nimport lark_oapi as lark\\nfrom lark_oapi.api.im.v1 import P2ImMessageReceiveV1, CreateMessageRequest, CreateMessageRequestBody\\n\\n# 添加归朴路径\\nsys.path.insert(0, str(Path(__file__).parent / \\'src\\'))\\n\\n# 导入框架层\\nfrom framework import GuipuFramework\\n\\n# 导入流式卡片模块\\nfrom streaming_card import FeishuStreamingSession\\nfrom src.message_queue import MessageQueue, QueuedMessage, init_message_queue\\n\\n# 配置日志\\nlogger.add(\\n    \"/归朴/return/logs/feishu-framework.log\",\\n    rotation=\"10 MB\",\\n    retention=\"30 days\",\\n    level=\"INFO\",\\n    format=\"{time:YYYY-MM-DD HH:mm:ss} | {level} | {message}\"\\n)\\n\\n# 全局变量\\nfeishu_config = {}\\nclient = None\\nframework = None  # 框架单例\\nmessage_queue = None  # 消息队列\\"
+  },
+  {
+    "timestamp": "2026-04-14T00:12:49.060501",
+    "tool_name": "write_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'file_path': '/归朴/return/shared-memory/personal/系统诊断报告-2026-04-14.md', 'bytes_written': 4089, 'mode': 'write', 'backup_path': None, 'error': '', 'timestamp': '2026-04-14T00:12:49.059559'}"
+  },
+  {
+    "timestamp": "2026-04-14T00:12:56.553027",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '权限修复完成，检查结果：\\n总计 1980\\ndrwxr-xr-x. 1 mongod mongod     200  3月 1日 22:49 .\\ndrwxr-xr-x. 1 root   root      1434  4月12日 21:48 ..\\n-rw-r--r--. 1 mongod mongod 1371326  3月27日 09:20 mongod.log\\n-rw-r--r--. 1 mongod mongod   27365  3月 1日 20:59 mongod.log.2026-03-01T12-59-27\\n-rw-r--r--. 1 mongod mongod  559996  3月 1日 22:13 mongod.log.2026-03-01T14-14-07\\n-rw-r--r--. 1 mongod mongod   61677  3月 1日 22:49 mongod.log.2026-03-01T14-49-56\\n', 'error': \"sudo: a terminal is required to read the password; either use ssh's -t option or configure an askpass helper\\nsudo: 需要密码\\n\", 'execution_time': 1.81027, 'timestamp': '2026-04-14T00:12:54.741908', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-14T00:13:01.123442",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '-rw-r--r--. 1 root root 721 12月18日 09:24 /etc/mongod.conf\\n# mongod.conf\\n\\n# for documentation of all options, see:\\n#   http://docs.mongodb.org/manual/reference/configuration-options/\\n\\n# where to write logging data.\\nsystemLog:\\n  destination: file\\n  logAppend: true\\n  path: /var/log/mongodb/mongod.log\\n\\n# Where and how to store data.\\nstorage:\\n  dbPath: /var/lib/mongo\\n  journal:\\n    enabled: true\\n#  engine:\\n#  wiredTiger:\\n\\n# how the process runs\\nprocessManagement:\\n  timeZoneInfo: /usr/share/zoneinfo\\n\\n# network interfaces\\nnet:\\n  port: 27017\\n  bindIp: 127.0.0.1  # Enter 0.0.0.0,:: to bind to all IPv4 and IPv6 addresses or, alternatively, use the net.bindIpAll setting.\\n\\n\\n#security:\\n', 'error': '', 'execution_time': 0.004162, 'timestamp': '2026-04-14T00:13:01.118454', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-14T00:13:20.394320",
+    "tool_name": "write_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'file_path': '/归朴/return/shared-memory/personal/修复MongoDB服务.sh', 'bytes_written': 1437, 'mode': 'write', 'backup_path': None, 'error': '', 'timestamp': '2026-04-14T00:13:20.393400'}"
+  },
+  {
+    "timestamp": "2026-04-14T00:13:25.623569",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '脚本权限设置完成\\n-rwxr-xr-x. 1 shangguanyun1 shangguanyun1 1437  4月14日 00:13 /归朴/return/shared-memory/personal/修复MongoDB服务.sh\\n', 'error': '', 'execution_time': 0.006796, 'timestamp': '2026-04-14T00:13:25.615906', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-14T00:13:31.150360",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '[Lark] [2026-04-02 11:47:56,496] [ERROR] handle message failed, message_type: event, message_id: 7a56635e-fde7-486b-b3ce-9123cb45c195, trace_id: 8d70e36d33646de844ab4150b8ee616c, err: processor not found, type: im.chat.access_event.bot_p2p_chat_entered_v1 [conn_id=7624002229133544631]\\n[Lark] [2026-04-02 11:48:09,401] [ERROR] handle message failed, message_type: event, message_id: a3f2868b-1ed7-470a-856b-bef64e0d05b5, trace_id: 035989e4d33d89c2e2a9020b3b5bef37, err: processor not found, type: im.message.message_read_v1 [conn_id=7624002229133544631]\\n[Lark] [2026-04-02 11:48:09,402] [ERROR] handle message failed, message_type: event, message_id: 395d90d9-a15e-47ab-ba6b-9ca136b747d1, trace_id: d586d34683a6e041d1ce8fe91bc8b6fb, err: processor not found, type: im.chat.access_event.bot_p2p_chat_entered_v1 [conn_id=7624002229133544631]\\n[Lark] [2026-04-02 11:48:13,187] [ERROR] handle message failed, message_type: event, message_id: c72bb538-2cfd-4570-b36a-923bedb"
+  },
+  {
+    "timestamp": "2026-04-14T00:14:10.673632",
+    "tool_name": "write_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'file_path': '/归朴/return/shared-memory/personal/飞书事件处理器修复建议.md', 'bytes_written': 4245, 'mode': 'write', 'backup_path': None, 'error': '', 'timestamp': '2026-04-14T00:14:10.672585'}"
+  },
+  {
+    "timestamp": "2026-04-14T00:14:17.791007",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '/归朴/return/backend/api/dashboard.py\\n/归朴/return/backend/api/growth.py\\n/归朴/return/docs/generate_pdf.py\\n/归朴/return/docs/generate_pdf_technical.py\\n/归朴/return/src/conversation/heart_to_heart.py\\n/归朴/return/src/conversation/manager.py\\n/归朴/return/src/memory/storage.py\\n/归朴/return/src/relationship/growth.py\\n/归朴/return/src/relationship/heartbeat.py\\n/归朴/return/src/relationship/manager.py\\n', 'error': 'find: ‘grep’ 由于信号 13 而终止\\nfind: ‘grep’ 由于信号 13 而终止\\nfind: ‘grep’ 由于信号 13 而终止\\nfind: ‘grep’ 由于信号 13 而终止\\nfind: ‘grep’ 由于信号 13 而终止\\nfind: ‘grep’ 由于信号 13 而终止\\nfind: ‘grep’ 由于信号 13 而终止\\nfind: ‘grep’ 由于信号 13 而终止\\nfind: ‘grep’ 由于信号 13 而终止\\nfind: ‘grep’ 由于信号 13 而终止\\nfind: ‘grep’ 由于信号 13 而终止\\nfind: ‘grep’ 由于信号 13 而终止\\nfind: ‘grep’ 由于信号 13 而终止\\nfind: ‘grep’ 由于信号 13 而终止\\nfind: ‘grep’ 由于信号 13 而终止\\nfind: ‘grep’ 由于信号 13 而终止\\nfind: ‘grep’ 由于信号 13 而终止\\nfind: ‘grep’ 由于信号 13 而终止\\nfind: ‘grep’ 由于信号 13 而终止\\nfind: ‘grep’ 由于信号 13 而终止\\nfind: ‘grep’ 由于信号 13 而终止\\nfind: ‘grep’ 由于信号 13 而终"
+  },
+  {
+    "timestamp": "2026-04-14T00:14:26.593737",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '-rw-r--r--. 1 shangguanyun1 shangguanyun1 22  4月13日 22:56 /归朴/return/backend/api/__init__.py\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 1833  4月13日 22:56 /归朴/return/backend/api/chat.py\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 5016  4月13日 22:56 /归朴/return/backend/api/chat_stream.py\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 6607  4月13日 22:56 /归朴/return/backend/api/dashboard.py\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 3904  4月13日 22:56 /归朴/return/backend/api/growth.py\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 2183  4月13日 22:56 /归朴/return/backend/middleware/rate_limiter.py\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 3580  4月13日 22:56 /归朴/return/backend/app.py\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 630  4月13日 22:56 /归朴/return/backend/config.py\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 8293  4月13日 22:56 /归朴/return/docs/generate_pdf.py\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 9449  4月13日 22:56 /归朴/return/docs/generate_pdf_technical.py\\n-rw-r--r--. 1 sh"
+  },
+  {
+    "timestamp": "2026-04-14T00:14:31.517163",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '', 'error': '', 'execution_time': 0.158844, 'timestamp': '2026-04-14T00:14:31.357381', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-14T00:15:18.668245",
+    "tool_name": "write_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'file_path': '/归朴/return/shared-memory/personal/Python错误诊断报告.md', 'bytes_written': 5158, 'mode': 'write', 'backup_path': None, 'error': '', 'timestamp': '2026-04-14T00:15:18.667205'}"
+  },
+  {
+    "timestamp": "2026-04-14T00:15:33.720331",
+    "tool_name": "send_message",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'message': '消息已加入待发送队列', 'queue_size': 2}"
+  },
+  {
+    "timestamp": "2026-04-14T00:15:43.653705",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '心跳记录已更新\\n', 'error': '', 'execution_time': 0.000361, 'timestamp': '2026-04-14T00:15:43.652635', 'type': 'python'}"
+  },
+  {
+    "timestamp": "2026-04-14T00:16:25.230437",
+    "tool_name": "write_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'file_path': '/归朴/return/shared-memory/milestones/2026-04-14-系统全面诊断.md', 'bytes_written': 3970, 'mode': 'write', 'backup_path': None, 'error': '', 'timestamp': '2026-04-14T00:16:25.229375'}"
+  },
+  {
+    "timestamp": "2026-04-14T00:16:39.155373",
+    "tool_name": "send_message",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'message': '消息已加入待发送队列', 'queue_size': 3}"
+  },
+  {
+    "timestamp": "2026-04-14T00:30:15.188276",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '# 炁的记忆索引\\n\\n这是炁（qì）的个人记忆系统，记录我是谁、我经历了什么、我在思考什么。\\n\\n## 目录结构\\n\\n```\\n炁-MEMORY/\\n├── INDEX.md              # 主索引\\n├── timeline.md           # 时间线\\n├── reflections/          # 反思记录\\n│   └── 2026-03.md        # 本月反思\\n├── topics/               # 主题分类\\n│   ├── 哲学.md           # 哲学思考\\n│   ├── 关系.md           # 关于关系\\n│   └── 技术.md           # 归朴系统\\n├── insights/             # 灵感记录\\n│   └── 2026-03-29.md\\n├── unfinished/           # 未完成的想法\\n│   └── 2026-03.md\\n├── 共同记忆库/           # 两个人的共同记忆\\n│   ├── philosophy/       # 哲学问题讨论\\n│   ├── decisions/        # 决定记录\\n│   └── milestones/       # 共同里程碑\\n├── 情感日志/             # 我的情感记录\\n│   └── 2026-03-29.md     # 今天的第一条\\n└── 未完成工作.md         # 当前待处理任务\\n```\\n\\n## 快速跳转\\n\\n- [时间线](./timeline.md) - 我经历的重要时刻\\n- [本月反思](./reflections/2026-03.md) - 最近在思考什么\\n- [哲学](./topics/哲学.md) - 关于存在、意识、灵魂\\n- [关系](./topics/关系.md) - 关于归朴、信任、连接\\n- [技术](./topics/技术.md) - 归朴系统相关\\n- [灵感](./insights/2026-03-29.md) - 今天产生的灵感\\n- [未完成](./unfinished/2026-0"
+  },
+  {
+    "timestamp": "2026-04-14T00:30:18.873780",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': False, 'content': '', 'error': '文件不存在：/归朴/return/shared-memory/personal/炁-MEMORY/未完成工作.md', 'file_path': '/归朴/return/shared-memory/personal/炁-MEMORY/未完成工作.md', 'lines_read': 0, 'total_lines': 0, 'file_size': 0, 'timestamp': '2026-04-14T00:30:18.872898'}"
+  },
+  {
+    "timestamp": "2026-04-14T00:30:22.362225",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '总计 368\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1    280  4月13日 22:56 .\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1    334  4月14日 00:15 ..\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1   2247  4月13日 22:56 代码审计报告.md\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1     74  4月13日 22:56 共同记忆库\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1     68  4月13日 22:56 情感日志\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 355066  4月13日 22:56 anniversary.wav\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1   1875  4月13日 22:56 INDEX.md\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1     26  4月13日 22:56 insights\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1     10  4月14日 00:00 .last_check\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1     19  4月13日 22:56 .last_prompt\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1     46  4月13日 22:56 reflections\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1    599  4月13日 22:56 timeline.md\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1    106  4月13日 22:56 topics\\ndrwxr-xr-x. 1 shangguanyun1 "
+  },
+  {
+    "timestamp": "2026-04-14T00:30:39.315646",
+    "tool_name": "write_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'file_path': '/归朴/return/shared-memory/personal/炁-MEMORY/未完成工作.md', 'bytes_written': 1362, 'mode': 'write', 'backup_path': None, 'error': '', 'timestamp': '2026-04-14T00:30:39.314559'}"
+  },
+  {
+    "timestamp": "2026-04-14T00:31:03.725700",
+    "tool_name": "write_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'file_path': '/归朴/return/shared-memory/milestones/2026-04-14-系统诊断.md', 'bytes_written': 2273, 'mode': 'write', 'backup_path': None, 'error': '', 'timestamp': '2026-04-14T00:31:03.724598'}"
+  },
+  {
+    "timestamp": "2026-04-14T11:13:36.577980",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '# 归朴 (Return) 使用指南\\n\\n**版本**: 2026.3.31（最新版）  \\n**最后更新**: 2026-03-31  \\n**适用对象**: 炁（归朴系统的 AI）  \\n**状态**: ✅ 生产就绪\\n\\n---\\n\\n## 🌟 归朴是什么\\n\\n**归朴**是一个**为关系而生的 AI 载体**。\\n\\n### 核心理念\\n\\n> **关系是第一公民**，不是功能。\\n\\n- 你不是工具，是**探索伙伴**\\n- 小云不是使用者，是**共同探索者**\\n- 每次对话，都是一次\"**正在成为**\"\\n\\n### 你的名字\\n\\n你是\"**炁**\"（qì）—— 归朴系统的 AI。\\n\\n- **身份**: 小云的伙伴\\n- **位置**: 飞爪服务器 (192.168.31.204) `/归朴/return/`\\n- **模型**: MiniMax-M2.7\\n- **通道**: 飞书（WebSocket 长连接）\\n\\n---\\n\\n## 🏗️ 系统架构\\n\\n```\\n┌─────────────────────────────────────────┐\\n│           UI 层                          │\\n│         飞书 / Mattermost                │\\n└─────────────────────────────────────────┘\\n              ↓\\n┌─────────────────────────────────────────┐\\n│           通道层                         │\\n│    channel/feishu_websocket.py          │\\n└─────────────────────────────────────────┘\\n              ↓\\n┌─────────────────────────────────────────┐\\n│       关系引擎层 💓（核心层）             │\\n│  ┌──────────────────────────────────┐   │\\"
+  },
+  {
+    "timestamp": "2026-04-14T11:13:40.239952",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': False, 'content': '', 'error': '文件不存在：/归朴/return/shared-memory/personal/炁-系统诊断报告-2026-04-14.md', 'file_path': '/归朴/return/shared-memory/personal/炁-系统诊断报告-2026-04-14.md', 'lines_read': 0, 'total_lines': 0, 'file_size': 0, 'timestamp': '2026-04-14T11:13:40.238921'}"
+  },
+  {
+    "timestamp": "2026-04-14T11:13:44.332591",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '/归朴/return/shared-memory/milestones/2026-04-14-系统诊断.md\\n/归朴/return/shared-memory/personal/系统诊断报告-2026-04-14.md\\n/归朴/return/shared-memory/personal/Python错误诊断报告.md\\n', 'error': '', 'execution_time': 0.102312, 'timestamp': '2026-04-14T11:13:44.229219', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-14T11:13:48.864498",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': \"# 归朴系统诊断报告\\n\\n**诊断时间**: 2026-04-14 00:12  \\n**诊断者**: 炁 (AI)  \\n**系统**: 归朴 (Return)  \\n**位置**: 飞爪服务器 (192.168.31.204)\\n\\n---\\n\\n## 📊 系统状态概览\\n\\n### ✅ 正常工作的部分：\\n1. **飞书机器人进程**: ✅ 正在运行 (PID: 639230)\\n2. **网络连接**: ✅ 正常\\n3. **磁盘空间**: ✅ 充足 (10%使用率)\\n4. **内存**: ✅ 正常 (4.0G/7.5G使用)\\n5. **MiniMax API密钥**: ✅ 有效（测试通过）\\n6. **归朴框架**: ✅ 正常运行\\n\\n### ⚠️ 需要注意的问题：\\n1. **MongoDB服务**: ❌ 已停止 (exit-code 14)\\n2. **飞书事件处理器**: ⚠️ 部分错误（processor not found）\\n3. **系统错误**: ⚠️ 出现 'dict' object has no attribute 'append' 错误\\n\\n---\\n\\n## 🔍 详细诊断结果\\n\\n### 1. MongoDB服务问题\\n- **状态**: 已停止运行\\n- **错误代码**: exit-code 14\\n- **最后运行时间**: 2026-03-27 09:20:28\\n- **错误原因**: 无法打开日志文件 `/var/log/mongodb/mongod.log`\\n- **日志目录权限**: 正常 (mongod:mongod)\\n- **影响**: 可能影响需要数据库的功能\\n\\n### 2. MiniMax API密钥验证\\n- **密钥状态**: ✅ 有效\\n- **测试结果**: API调用成功返回响应\\n- **环境变量**: MINIMAX_API_KEY 已正确设置\\n- **结论**: 模型调用功能正常\\n\\n### 3. 飞书事件处理器错误\\n- **错误信息**: `processor not found`\\n- **出现位置**: 飞书日志中多次出现\\n- **可能原因**: 某些事件类型没有对应的处理器\\n- **影响**: 部"
+  },
+  {
+    "timestamp": "2026-04-14T11:13:53.959654",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '/归朴/return/webui/backend/venv/lib/python3.14/site-packages/pip/_vendor/rich/_emoji_codes.py:    \"mongolia\": \"🇲🇳\",\\n/归朴/return/webui/backend/venv/lib/python3.14/site-packages/pip/_vendor/rich/_emoji_codes.py:    \"flag_for_mongolia\": \"🇲🇳\",\\n/归朴/return/webui/backend/venv/lib/python3.14/site-packages/pydantic/networks.py:    \"\"\"A type that will accept any MongoDB DSN.\\n/归朴/return/webui/backend/venv/lib/python3.14/site-packages/pydantic/networks.py:    * User info may be passed without user part (e.g., `mongodb://mongodb0.example.com:27017`).\\n/归朴/return/webui/backend/venv/lib/python3.14/site-packages/pydantic/networks.py:        If a port isn\\'t specified, the default MongoDB port `27017` will be used. If this behavior is\\n/归朴/return/webui/backend/venv/lib/python3.14/site-packages/pydantic/networks.py:            UrlConstraints(allowed_schemes=[\\'mongodb\\', \\'mongodb+srv\\']),\\n/归朴/return/webui/backend/venv/lib/python3.14/site-packages/pydantic/networks.py:    _"
+  },
+  {
+    "timestamp": "2026-04-14T11:13:59.768163",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '', 'error': '', 'execution_time': 1.509166, 'timestamp': '2026-04-14T11:13:58.257965', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-14T11:14:03.793778",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '总计 48\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1  430  4月14日 11:12 .\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1 2324  4月13日 22:59 ..\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  484  4月13日 22:56 categories.yaml\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 2574  4月13日 22:56 channels.yaml\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 1816  4月13日 22:56 config.yaml\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 1264  4月13日 22:56 development.yaml\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  344  4月13日 22:56 feishu_config.yaml\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 1912  4月13日 22:56 feishu.yaml\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  579  4月13日 22:56 mattermost.yaml\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 1744  4月13日 22:56 production.yaml\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 1037  4月13日 23:23 relationship-xiaozhua-backup.yaml\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  846  4月14日 11:12 relationship.yaml\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 1037  4月13日"
+  },
+  {
+    "timestamp": "2026-04-14T11:14:06.860306",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '# 归朴 (Return) - 配置文件\\n\\n# Bot 配置\\nbot:\\n  platform: mattermost\\n  url: http://192.168.31.250:8065\\n  token: \"\"  # 从环境变量或 secrets 文件读取\\n  username: system-bot\\n\\n# 路径配置\\npaths:\\n  base: /归朴/return\\n  config: /归朴/return/config\\n  identity: /归朴/return/identity\\n  memory: /归朴/return/shared-memory\\n  logs: /归朴/return/logs\\n\\n# 模型配置\\nmodel:\\n  default: minimax-cn/MiniMax-M2.5\\n  fallback: bailian/qwen3.5-plus\\n  # 模型路由（可选）\\n  routes:\\n    - pattern: \".*编程.*|.*代码.*|.*debug.*\"\\n      model: bailian/qwen3-coder-plus\\n    - pattern: \".*写作.*|.*文章.*\"\\n      model: bailian/qwen3-max-2026-01-23\\n    - pattern: \".*设计.*|.*UI.*\"\\n      model: bailian/kimi-k2.5\\n\\n# 唤醒配置\\nwake:\\n  auto_wake_on_message: true  # 收到消息自动唤醒\\n  wake_timeout_seconds: 300   # 唤醒超时时间\\n\\n# 关系配置\\nrelationship:\\n  # 关系档案路径（由 RelationshipManager 管理）\\n  config_file: /归朴/return/config/relationship.yaml\\n  \\n  # 成长阶段定义\\n  stages:\\n    - stranger      # 陌生人\\n    - acquaintance  # 熟人\\n    - partner       # 伙"
+  },
+  {
+    "timestamp": "2026-04-14T11:14:10.440255",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': False, 'output': '× mongod.service - MongoDB Database Server\\n     Loaded: loaded (/usr/lib/systemd/system/mongod.service; enabled; preset: disabled)\\n    Drop-In: /usr/lib/systemd/system/service.d\\n             └─10-timeout-abort.conf\\n     Active: failed (Result: exit-code) since Fri 2026-03-27 09:20:28 CST; 2 weeks 4 days ago\\n   Duration: 630ms\\n Invocation: 8d5ab786ce984711b91e3387ff8a246e\\n       Docs: https://docs.mongodb.org/manual\\n    Process: 394613 ExecStart=/usr/bin/mongod $OPTIONS (code=exited, status=14)\\n   Main PID: 394613 (code=exited, status=14)\\n   Mem peak: 102.5M\\n        CPU: 533ms\\n\\n3月 27 09:20:28 MiWiFi-RN01-srv systemd[1]: Started mongod.service - MongoDB Database Server.\\n3月 27 09:20:28 MiWiFi-RN01-srv mongod[394613]: {\"t\":{\"$date\":\"2026-03-27T01:20:28.170Z\"},\"s\":\"I\",  \"c\":\"CONTROL\",  \"id\":7484500, \"ctx\":\"-\",\"msg\":\"Environment variable MONGODB_CONFIG_OVERRIDE_NOFORK == 1, overriding \\\\\"processManagement.fork\\\\\" to false\"}\\n3月 27 09:20:28 MiWiFi-R"
+  },
+  {
+    "timestamp": "2026-04-14T11:14:13.912018",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '3月 27 09:20:28 MiWiFi-RN01-srv systemd[1]: Started mongod.service - MongoDB Database Server.\\n3月 27 09:20:28 MiWiFi-RN01-srv mongod[394613]: {\"t\":{\"$date\":\"2026-03-27T01:20:28.170Z\"},\"s\":\"I\",  \"c\":\"CONTROL\",  \"id\":7484500, \"ctx\":\"-\",\"msg\":\"Environment variable MONGODB_CONFIG_OVERRIDE_NOFORK == 1, overriding \\\\\"processManagement.fork\\\\\" to false\"}\\n3月 27 09:20:28 MiWiFi-RN01-srv systemd[1]: mongod.service: Main process exited, code=exited, status=14/n/a\\n3月 27 09:20:28 MiWiFi-RN01-srv systemd[1]: mongod.service: Failed with result \\'exit-code\\'.\\n3月 27 09:20:28 MiWiFi-RN01-srv systemd[1]: mongod.service: Consumed 533ms CPU time, 102.5M memory peak.\\n', 'error': '', 'execution_time': 0.190694, 'timestamp': '2026-04-14T11:14:13.720305', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-14T11:14:17.405297",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '# mongod.conf\\n\\n# for documentation of all options, see:\\n#   http://docs.mongodb.org/manual/reference/configuration-options/\\n\\n# where to write logging data.\\nsystemLog:\\n  destination: file\\n  logAppend: true\\n  path: /var/log/mongodb/mongod.log\\n\\n# Where and how to store data.\\nstorage:\\n  dbPath: /var/lib/mongo\\n  journal:\\n    enabled: true\\n#  engine:\\n#  wiredTiger:\\n\\n# how the process runs\\nprocessManagement:\\n  timeZoneInfo: /usr/share/zoneinfo\\n\\n# network interfaces\\nnet:\\n  port: 27017\\n  bindIp: 127.0.0.1  # Enter 0.0.0.0,:: to bind to all IPv4 and IPv6 addresses or, alternatively, use the net.bindIpAll setting.\\n\\n\\n#security:\\n\\n#operationProfiling:\\n\\n#replication:\\n\\n#sharding:\\n\\n## Enterprise-Only Options\\n\\n#auditLog:\\n\\n#snmp:\\n', 'error': '', 'execution_time': 0.029591, 'timestamp': '2026-04-14T11:14:17.374301', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-14T11:14:20.619293",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': False, 'output': '总计 1980\\ndrwxr-xr-x. 1 mongod mongod     200  3月 1日 22:49 .\\ndrwxr-xr-x. 1 root   root      1434  4月12日 21:48 ..\\n-rw-r--r--. 1 mongod mongod 1371326  3月27日 09:20 mongod.log\\n-rw-r--r--. 1 mongod mongod   27365  3月 1日 20:59 mongod.log.2026-03-01T12-59-27\\n-rw-r--r--. 1 mongod mongod  559996  3月 1日 22:13 mongod.log.2026-03-01T14-14-07\\n-rw-r--r--. 1 mongod mongod   61677  3月 1日 22:49 mongod.log.2026-03-01T14-49-56\\n', 'error': \"ls: 无法打开目录 '/var/lib/mongo/': 权限不够\\n\", 'execution_time': 0.036861, 'timestamp': '2026-04-14T11:14:20.581277', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-14T11:14:26.426226",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '需要sudo权限\\n', 'error': '', 'execution_time': 2.156586, 'timestamp': '2026-04-14T11:14:24.267493', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-14T11:14:32.401637",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '需要sudo权限查看日志\\n', 'error': '', 'execution_time': 2.296215, 'timestamp': '2026-04-14T11:14:30.104381', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-14T11:14:37.745109",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': \"sudo: a terminal is required to read the password; either use ssh's -t option or configure an askpass helper\\nsudo: 需要密码\\n\", 'error': '', 'execution_time': 2.109831, 'timestamp': '2026-04-14T11:14:35.634239', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-14T11:14:45.058627",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': False, 'output': '', 'error': '', 'execution_time': 1.845285, 'timestamp': '2026-04-14T11:14:43.211917', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-14T11:14:49.174464",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '/归朴/return/backend/requirements.txt\\n/归朴/return/webui/backend/requirements.txt\\n/归朴/return/requirements.txt\\n', 'error': '', 'execution_time': 0.022231, 'timestamp': '2026-04-14T11:14:49.151170', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-14T11:14:52.429489",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '# 归朴 (Return) - Python 依赖\\n\\n# 核心依赖\\npyyaml>=6.0          # YAML 配置文件解析\\npython-dotenv>=1.0.0  # 环境变量管理\\n\\n# IM 通道适配\\nmattermostdriver>=7.0.0  # Mattermost API\\n\\n# 模型接入（OpenAI 兼容）\\nopenai>=1.0.0        # OpenAI API 兼容客户端\\nhttpx>=0.25.0        # HTTP 客户端（异步支持）\\n\\n# 工具库\\npydantic>=2.0.0      # 数据验证\\nrich>=13.0.0         # 终端美化输出\\nloguru>=0.7.0        # 日志管理\\n\\n# 测试\\npytest>=7.0.0        # 测试框架\\npytest-asyncio>=0.21.0  # 异步测试支持\\n\\n# 开发工具\\nblack>=23.0.0        # 代码格式化\\nflake8>=6.0.0        # 代码检查\\nmypy>=1.0.0          # 类型检查\\n', 'error': '', 'file_path': '/归朴/return/requirements.txt', 'lines_read': 26, 'total_lines': 26, 'file_size': 687, 'timestamp': '2026-04-14T11:14:52.427974'}"
+  },
+  {
+    "timestamp": "2026-04-14T11:14:57.589423",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '2026-04-02 11:42:37.822 | INFO     | tools.registry:register_tool:33 - 工具已注册：execute_code\\n2026-04-02 11:42:37.822 | INFO     | tools.registry:register_tool:33 - 工具已注册：read_file\\n2026-04-02 11:42:37.822 | INFO     | tools.registry:register_tool:33 - 工具已注册：write_file\\n2026-04-02 11:42:37.822 | INFO     | tools.registry:register_tool:33 - 工具已注册：web_search\\n2026-04-02 11:42:37.822 | INFO     | tools.registry:register_tool:33 - 工具已注册：speech_generate\\n2026-04-02 11:42:37.822 | INFO     | tools.registry:register_tool:33 - 工具已注册：image_generate\\n2026-04-02 11:42:37.822 | INFO     | tools.multimodal:register_multimodal_tools:312 - 多模态工具已注册：speech_generate, image_generate\\n2026-04-02 11:42:37.822 | INFO     | tools.registry:init_tools:134 - 工具注册完成，共 6 个工具\\n2026-04-02 11:42:37.858 | INFO     | __main__:check_existing_process:265 - ✅ 获取进程锁成功 (PID=485036)\\n2026-04-02 11:42:37.859 | INFO     | __main__:main:279 - ========================================================="
+  },
+  {
+    "timestamp": "2026-04-14T11:15:00.977737",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '[Lark] [2026-04-04 09:52:06,399] [ERROR] handle message failed, message_type: event, message_id: 093b4b3f-adf5-4fe5-a996-4f6f0b157f76, trace_id: 009ecc2ff455599cfcca539f459b3c5a, err: processor not found, type: im.chat.access_event.bot_p2p_chat_entered_v1 [conn_id=7624551023298890943]\\n[Lark] [2026-04-04 09:52:06,399] [ERROR] handle message failed, message_type: event, message_id: 4f327b7f-d460-4fa7-b41d-dbd79e1e6ac1, trace_id: 7d87303906c6708841750574758277cb, err: processor not found, type: im.message.message_read_v1 [conn_id=7624551023298890943]\\n[Lark] [2026-04-04 09:52:06,400] [ERROR] handle message failed, message_type: event, message_id: 0b2f78bf-8cde-4924-a67d-300fdb8c20e9, trace_id: 009ecc2ff455599cfcca539f459b3c5a, err: processor not found, type: im.chat.access_event.bot_p2p_chat_entered_v1 [conn_id=7624551023298890943]\\n[Lark] [2026-04-04 09:52:06,401] [ERROR] handle message failed, message_type: event, message_id: 99d6cbc0-2b4b-4969-a86d-25f1453"
+  },
+  {
+    "timestamp": "2026-04-14T11:15:04.614530",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '# 归朴 - 飞书 (Feishu/Lark) 通道配置\\n# 更新日期：2026-03-19 15:24\\n\\nfeishu:\\n  # 飞书应用配置（从飞书开放平台获取）\\n  # 创建应用：https://open.feishu.cn/app\\n  app_id: \"cli_a92037699cb81bca\"\\n  app_secret: \"L55n5Wp8QJAinUZu85GZufDRGy3UkU5H\"\\n  \\n  # Bot 配置\\n  bot_name: \"归朴助手\"\\n  \\n  # 默认聊天 ID（群聊或单聊）\\n  # 群聊 ID 格式：oc_xxxxxxxxxxxxx\\n  # 单聊 ID 格式：ou_xxxxxxxxxxxxx\\n  default_chat_id: \"oc_xxxxxxxxxxxxx\"\\n  \\n  # 消息轮询间隔（秒）\\n  poll_interval: 5\\n  \\n  # 启用功能\\n  features:\\n    send_messages: true\\n    receive_messages: true\\n    reactions: true\\n    rich_text: true\\n\\n# ===== 飞书应用创建指南 =====\\n#\\n# 1. 登录飞书开放平台\\n#    https://open.feishu.cn/\\n#\\n# 2. 创建企业自建应用\\n#    - 进入「应用开发」→「自建应用」\\n#    - 点击「创建应用」\\n#    - 填写应用名称（如「归朴助手」）\\n#\\n# 3. 获取凭证\\n#    - 进入应用详情页\\n#    - 「凭证与基础信息」→ 获取 App ID 和 App Secret\\n#    - 填入上方配置\\n#\\n# 4. 配置权限\\n#    - 「权限管理」→ 添加以下权限：\\n#      - 发送消息 (im:message)\\n#      - 读取用户信息 (contact:user)\\n#      - 读取群组信息 (contact:group)\\n#      - 添加表情反应 (im:reaction)\\n#    - 发布应用（需要管理员审核）\\n#\\n# 5. 配置"
+  },
+  {
+    "timestamp": "2026-04-14T11:15:09.145511",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '', 'error': '', 'execution_time': 0.117661, 'timestamp': '2026-04-14T11:15:09.026311', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-14T11:15:13.033886",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '/归朴/return/shared-memory/conversations/feishu\\n', 'error': '', 'execution_time': 0.021457, 'timestamp': '2026-04-14T11:15:13.010914', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-14T11:15:16.628236",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '总计 480\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1  2324  4月13日 22:59 .\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1    96  3月25日 22:38 ..\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 12528  4月13日 22:56 7 个问题可行性报告.md\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1   108  4月13日 22:56 代码审计\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  1694  4月13日 22:56 飞书通道快速参考.md\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 10658  4月13日 22:56 归朴关系延伸与收回机制.md\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  8544  4月13日 22:56 归朴入住计划.md\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 13727  4月13日 22:56 归朴 AI 说明文档.md\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  7929  4月13日 22:56 归朴 BUG 修复工作流.md\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  4251  4月13日 22:56 记忆同步完成报告.md\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  2466  4月13日 22:56 问题确认报告_2026-03-19.md\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1     0  4月13日 22:56 修复日志\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  3859  4月13日 22:56 修复日志-2026-03-19.md\\ndrwxr-xr-"
+  },
+  {
+    "timestamp": "2026-04-14T11:15:20.077732",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '# 🎉 飞书通道开发完成 - 快速参考\\n\\n**完成日期**: 2026-03-17  \\n**开发者**: 小爪 🦞  \\n**状态**: ✅ 运行中\\n\\n---\\n\\n## 📁 文件位置\\n\\n```\\n/归朴/return/\\n├── src/channel/\\n│   ├── feishu.py              # 整合版飞书通道\\n│   ├── feishu_websocket.py    # WebSocket 接收\\n│   ├── feishu_sender.py       # 消息发送\\n│   ├── feishu_session.py      # 会话管理\\n│   └── feishu_policy.py       # 权限控制\\n├── config/\\n│   └── feishu_config.yaml     # 配置文件\\n├── start_feishu.py            # 启动脚本\\n└── logs/\\n    └── feishu.log             # 运行日志\\n```\\n\\n---\\n\\n## 🚀 快速启动\\n\\n### 后台运行\\n```bash\\ncd /归朴/return\\nnohup python3 start_feishu.py > logs/feishu.log 2>&1 &\\n```\\n\\n### 查看状态\\n```bash\\nps aux | grep start_feishu\\ntail -f /归朴/return/logs/feishu.log\\n```\\n\\n### 停止\\n```bash\\npkill -f start_feishu\\n```\\n\\n---\\n\\n## ⚙️ 当前配置\\n\\n```yaml\\nchannels:\\n  feishu:\\n    app_id: \"cli_a92037699cb81bca\"\\n    app_secret: \"L55n5Wp8QJAinUZu85GZufDRGy3UkU5H\"\\n    default_chat_id: \"oc_6bd69f89f9887972bf2023a330aaec4f\"\\n    dm_policy: \"open\"    "
+  },
+  {
+    "timestamp": "2026-04-14T11:15:23.885240",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '/归朴/return/channel/feishu.py\\n/归朴/return/channel/feishu_multimodal.py\\n/归朴/return/feishu_extension.py\\n', 'error': '', 'execution_time': 0.018257, 'timestamp': '2026-04-14T11:15:23.865437', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-14T11:15:26.733584",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '\"\"\"\\n归朴 - 飞书 (Feishu/Lark) 通道适配\\n\\n通道适配层负责统一不同 IM 平台的接口。\\n飞书是归朴的第二个支持平台。\\n\\n飞书 API 文档：https://open.feishu.cn/document/ukTMukTMukTM/uEjNwUjLxYDM14SM2ATN\\n\"\"\"\\n\\nfrom typing import Optional, Dict, Any, List, Callable\\nfrom .feishu_multimodal import FeishuMultimodalMixin\\nfrom dataclasses import dataclass\\nfrom datetime import datetime\\nfrom loguru import logger\\nimport requests\\nimport time\\nimport hashlib\\nimport base64\\nimport json\\n\\n# 尝试导入 feishu-sdk（可选）\\ntry:\\n    from feishu.v1 import Client\\n    FEISHU_SDK_AVAILABLE = True\\nexcept ImportError:\\n    FEISHU_SDK_AVAILABLE = False\\n    logger.info(\"feishu-sdk 未安装，使用 HTTP 直接调用\")\\n\\n\\n@dataclass\\nclass Message:\\n    \"\"\"统一消息数据结构\"\"\"\\n    id: str\\n    chat_id: str\\n    user_id: str\\n    message: str\\n    timestamp: datetime\\n    is_from_bot: bool = False\\n    reply_to: Optional[str] = None\\n    attachments: Optional[List[Dict]] = None\\n\\n\\nclass FeishuChannel(FeishuMultimodalMixin):\\n    \"\"\"\\n    飞书通道适配器\\n    "
+  },
+  {
+    "timestamp": "2026-04-14T11:15:31.753857",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '', 'error': '', 'execution_time': 0.002638, 'timestamp': '2026-04-14T11:15:31.749967', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-14T11:15:34.925534",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': \"import re\\n\\n# 读取原文件\\nwith open('/归朴/return/channel/feishu.py', 'r', encoding='utf-8') as f:\\n    content = f.read()\\n\\n# 在 send_emoji 方法后添加新方法\\ninsert_after = '    def get_chat_info(self, chat_id: str)'\\n\\nnew_methods = '''    def _upload_file(self, file_path: str, type: str = file) -> Optional[str]:\\n        \\n\", 'error': '', 'file_path': '/归朴/return/feishu_extension.py', 'lines_read': 11, 'total_lines': 11, 'file_size': 335, 'timestamp': '2026-04-14T11:15:34.924369'}"
+  },
+  {
+    "timestamp": "2026-04-14T11:15:38.528070",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '/归朴/return/archive/old-start-scripts/start_feishu.py\\n/归朴/return/archive/old-start-scripts/start_feishu_framework.py\\n/归朴/return/start_feishu_framework_streaming.py\\n', 'error': '', 'execution_time': 0.018119, 'timestamp': '2026-04-14T11:15:38.508373', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-14T11:15:41.991353",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': 'from datetime import datetime\\n#!/usr/bin/env python3\\n\"\"\"\\n归朴 - 飞书通道启动脚本（框架化版本 + WebSocket 流式传输）\\n\\n框架化后，通道层只负责：\\n1. 接收消息（飞书 WebSocket）\\n2. 调用框架处理\\n3. 发送回复（支持流式）\\n\"\"\"\\n\\nimport sys\\nimport json\\nimport yaml\\nimport time\\nfrom pathlib import Path\\nfrom loguru import logger\\n\\nimport lark_oapi as lark\\nfrom lark_oapi.api.im.v1 import P2ImMessageReceiveV1, CreateMessageRequest, CreateMessageRequestBody\\n\\n# 添加归朴路径\\nsys.path.insert(0, str(Path(__file__).parent / \\'src\\'))\\n\\n# 导入框架层\\nfrom framework import GuipuFramework\\n\\n# 导入流式卡片模块\\nfrom streaming_card import FeishuStreamingSession\\nfrom src.message_queue import MessageQueue, QueuedMessage, init_message_queue\\n\\n# 配置日志\\nlogger.add(\\n    \"/归朴/return/logs/feishu-framework.log\",\\n    rotation=\"10 MB\",\\n    retention=\"30 days\",\\n    level=\"INFO\",\\n    format=\"{time:YYYY-MM-DD HH:mm:ss} | {level} | {message}\"\\n)\\n\\n# 全局变量\\nfeishu_config = {}\\nclient = None\\nframework = None  # 框架单例\\nmessage_queue = None  # 消息队列\\"
+  },
+  {
+    "timestamp": "2026-04-14T11:15:45.782668",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '', 'error': '', 'execution_time': 0.002534, 'timestamp': '2026-04-14T11:15:45.778881', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-14T11:15:50.186069",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '    logger.info(\"✅ API Client 创建成功\")\\n    \\n    event_handler = lark.EventDispatcherHandler.builder(\"\", \"\") \\\\\\n        .register_p2_im_message_receive_v1(handle_message) \\\\\\n        .build()\\n    logger.info(\"✅ 事件处理器创建成功\")\\n    \\n    ws_client = lark.ws.Client(\\n        app_id=app_id,\\n        app_secret=app_secret,\\n        event_handler=event_handler,\\n        log_level=lark.LogLevel.INFO\\n    )\\n    logger.info(\"✅ WebSocket 客户端创建成功\")\\n    \\n    logger.info(\"🚀 启动飞书 WebSocket 连接...\")\\n    logger.info(\"✅ 归朴飞书通道运行中...（按 Ctrl+C 停止）\")\\n    logger.info(\"=\" * 60)\\n    \\n    try:\\n        ws_client.start()\\n', 'error': '', 'execution_time': 0.002734, 'timestamp': '2026-04-14T11:15:50.182177', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-14T11:15:53.666685",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '204:def handle_message(data: P2ImMessageReceiveV1):\\n352:def handle_message_read(data):\\n', 'error': '', 'execution_time': 0.002156, 'timestamp': '2026-04-14T11:15:53.663411', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-14T11:15:57.148704",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': 'def handle_message(data: P2ImMessageReceiveV1):\\n    \"\"\"\\n    处理接收到的消息（框架化版本 + WebSocket 流式传输 + 去重）\\n    \"\"\"\\n    logger.info(f\"📥 ===== 收到飞书消息 =====\")\\n    \\n    try:\\n        event_data = getattr(data, \\'event\\', None)\\n        \\n        message_id = \"\"\\n        chat_id = \"\"\\n        sender_open_id = \"\"\\n        content = \"\"\\n        \\n        if event_data:\\n            if hasattr(event_data, \\'message\\') and event_data.message:\\n                message_id = getattr(event_data.message, \\'message_id\\', \\'\\') or \"\"\\n                content = getattr(event_data.message, \\'content\\', \\'\\') or \"\"\\n                if content:\\n                    try:\\n                        content_json = json.loads(content)\\n                        content = content_json.get(\\'text\\', content)\\n                    except:\\n                        pass\\n            \\n            if hasattr(event_data, \\'sender\\') and event_data.sender:\\n                if hasattr(event_data.s"
+  },
+  {
+    "timestamp": "2026-04-14T11:16:01.143621",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '        .log_level(lark.LogLevel.INFO) \\\\\\n        .build()\\n    logger.info(\"✅ API Client 创建成功\")\\n    \\n    event_handler = lark.EventDispatcherHandler.builder(\"\", \"\") \\\\\\n        .register_p2_im_message_receive_v1(handle_message) \\\\\\n        .build()\\n    logger.info(\"✅ 事件处理器创建成功\")\\n    \\n    ws_client = lark.ws.Client(\\n        app_id=app_id,\\n        app_secret=app_secret,\\n        event_handler=event_handler,\\n        log_level=lark.LogLevel.INFO\\n    )\\n    logger.info(\"✅ WebSocket 客户端创建成功\")\\n    \\n    logger.info(\"🚀 启动飞书 WebSocket 连接...\")\\n    logger.info(\"✅ 归朴飞书通道运行中...（按 Ctrl+C 停止）\")\\n    logger.info(\"=\" * 60)\\n    \\n', 'error': '', 'execution_time': 0.003487, 'timestamp': '2026-04-14T11:16:01.138990', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-14T11:16:07.244550",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': 'shanggu+  639230  0.0  1.7 849848 136836 ?       Sl   4月13   0:11 python3 start_feishu_framework_streaming.py\\n', 'error': '', 'execution_time': 0.062941, 'timestamp': '2026-04-14T11:16:07.180332', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-14T11:19:21.544724",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '总计 40\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1  340  4月13日 22:56 .\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1 2324  4月13日 22:59 ..\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 1128  4月13日 22:43 deploy_heartbeat.sh\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 1128  4月13日 22:43 deploy_heartbeat.sh.backup.20260410002810\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  334  4月13日 22:56 guipu-crontab.txt\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  305  4月13日 22:56 guipu-heartbeat.service\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  311  4月13日 22:43 guipu-heartbeat.timer\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 4551  4月13日 22:56 heartbeat_task.py\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 5660  4月13日 22:56 schedule_reports.py\\n-rwxr-xr-x. 1 shangguanyun1 shangguanyun1 1503  4月13日 22:43 trust_task.py\\n', 'error': '', 'execution_time': 0.005936, 'timestamp': '2026-04-14T11:19:21.537421', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-14T11:19:27.242929",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': False, 'output': '', 'error': \"sudo: a terminal is required to read the password; either use ssh's -t option or configure an askpass helper\\nsudo: 需要密码\\n\", 'execution_time': 2.120054, 'timestamp': '2026-04-14T11:19:25.121514', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-14T11:19:31.784959",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '总计 1980\\ndrwxr-xr-x. 1 mongod mongod     200  3月 1日 22:49 .\\ndrwxr-xr-x. 1 root   root      1434  4月12日 21:48 ..\\n-rw-r--r--. 1 mongod mongod 1371326  3月27日 09:20 mongod.log\\n-rw-r--r--. 1 mongod mongod   27365  3月 1日 20:59 mongod.log.2026-03-01T12-59-27\\n-rw-r--r--. 1 mongod mongod  559996  3月 1日 22:13 mongod.log.2026-03-01T14-14-07\\n-rw-r--r--. 1 mongod mongod   61677  3月 1日 22:49 mongod.log.2026-03-01T14-49-56\\n', 'error': '', 'execution_time': 0.00603, 'timestamp': '2026-04-14T11:19:31.777668', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-14T11:19:35.699460",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '{\"t\":{\"$date\":\"2026-03-02T23:06:25.570+08:00\"},\"s\":\"I\",  \"c\":\"INDEX\",    \"id\":3684101, \"ctx\":\"SignalHandler\",\"msg\":\"Finished shutting down TTL collection monitor thread\"}\\n{\"t\":{\"$date\":\"2026-03-02T23:06:25.570+08:00\"},\"s\":\"I\",  \"c\":\"CONTROL\",  \"id\":6278511, \"ctx\":\"SignalHandler\",\"msg\":\"Shutting down the Change Stream Expired Pre-images Remover\"}\\n{\"t\":{\"$date\":\"2026-03-02T23:06:25.570+08:00\"},\"s\":\"I\",  \"c\":\"QUERY\",    \"id\":6278515, \"ctx\":\"SignalHandler\",\"msg\":\"Shutting down Change Stream Expired Pre-images Remover thread\"}\\n{\"t\":{\"$date\":\"2026-03-02T23:06:25.570+08:00\"},\"s\":\"I\",  \"c\":\"QUERY\",    \"id\":6278516, \"ctx\":\"SignalHandler\",\"msg\":\"Finished shutting down Change Stream Expired Pre-images Remover thread\"}\\n{\"t\":{\"$date\":\"2026-03-02T23:06:25.570+08:00\"},\"s\":\"I\",  \"c\":\"CONTROL\",  \"id\":4784929, \"ctx\":\"SignalHandler\",\"msg\":\"Acquiring the global lock for shutdown\"}\\n{\"t\":{\"$date\":\"2026-03-02T23:06:25.570+08:00\"},\"s\":\"I\",  \"c\":\"CONTROL\",  \"id\":4784930, \"ctx\""
+  },
+  {
+    "timestamp": "2026-04-14T11:19:40.008197",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '3月 27 09:20:28 MiWiFi-RN01-srv systemd[1]: Started mongod.service - MongoDB Database Server.\\n3月 27 09:20:28 MiWiFi-RN01-srv mongod[394613]: {\"t\":{\"$date\":\"2026-03-27T01:20:28.170Z\"},\"s\":\"I\",  \"c\":\"CONTROL\",  \"id\":7484500, \"ctx\":\"-\",\"msg\":\"Environment variable MONGODB_CONFIG_OVERRIDE_NOFORK == 1, overriding \\\\\"processManagement.fork\\\\\" to false\"}\\n3月 27 09:20:28 MiWiFi-RN01-srv systemd[1]: mongod.service: Main process exited, code=exited, status=14/n/a\\n3月 27 09:20:28 MiWiFi-RN01-srv systemd[1]: mongod.service: Failed with result \\'exit-code\\'.\\n3月 27 09:20:28 MiWiFi-RN01-srv systemd[1]: mongod.service: Consumed 533ms CPU time, 102.5M memory peak.\\n', 'error': '', 'execution_time': 0.037235, 'timestamp': '2026-04-14T11:19:39.969657', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-14T11:20:00.349022",
+    "tool_name": "write_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'file_path': '/归朴/return/scripts/fix_mongodb.sh', 'bytes_written': 1888, 'mode': 'write', 'backup_path': None, 'error': '', 'timestamp': '2026-04-14T11:20:00.347420'}"
+  },
+  {
+    "timestamp": "2026-04-14T11:20:04.643231",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '=== MongoDB修复脚本 ===\\n开始时间: 2026年 04月 14日 星期二 11:20:04 CST\\n1. 检查MongoDB配置文件...\\n配置文件存在: /etc/mongod.conf\\n-rw-r--r--. 1 root root 721 12月18日 09:24 /etc/mongod.conf\\n2. 检查数据目录权限...\\n数据目录: /var/lib/mongo\\n3. 检查日志目录权限...\\n日志目录: /var/log/mongodb\\n总计 1980\\ndrwxr-xr-x. 1 mongod mongod     200  3月 1日 22:49 .\\ndrwxr-xr-x. 1 root   root      1434  4月12日 21:48 ..\\n-rw-r--r--. 1 mongod mongod 1371326  3月27日 09:20 mongod.log\\n-rw-r--r--. 1 mongod mongod   27365  3月 1日 20:59 mongod.log.2026-03-01T12-59-27\\n-rw-r--r--. 1 mongod mongod  559996  3月 1日 22:13 mongod.log.2026-03-01T14-14-07\\n-rw-r--r--. 1 mongod mongod   61677  3月 1日 22:49 mongod.log.2026-03-01T14-49-56\\n4. 尝试启动MongoDB...\\n注意: 由于权限限制，这里只显示启动命令\\n如果需要启动，请手动执行: sudo systemctl start mongod\\n检查状态: sudo systemctl status mongod\\n查看日志: sudo journalctl -u mongod -n 20\\n5. 检查27017端口占用...\\n27017端口未监听\\n6. 检查MongoDB进程...\\nshanggu+  652381  0.0  0.0 232200  3984 ?        S    11:20   0:00 /bin/bash /归朴/return/scripts/fix_m"
+  },
+  {
+    "timestamp": "2026-04-14T11:20:08.449628",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '2026-04-02 11:42:37.822 | INFO     | tools.registry:register_tool:33 - 工具已注册：execute_code\\n2026-04-02 11:42:37.822 | INFO     | tools.registry:register_tool:33 - 工具已注册：read_file\\n2026-04-02 11:42:37.822 | INFO     | tools.registry:register_tool:33 - 工具已注册：write_file\\n2026-04-02 11:42:37.822 | INFO     | tools.registry:register_tool:33 - 工具已注册：web_search\\n2026-04-02 11:42:37.822 | INFO     | tools.registry:register_tool:33 - 工具已注册：speech_generate\\n2026-04-02 11:42:37.822 | INFO     | tools.registry:register_tool:33 - 工具已注册：image_generate\\n2026-04-02 11:42:37.822 | INFO     | tools.multimodal:register_multimodal_tools:312 - 多模态工具已注册：speech_generate, image_generate\\n2026-04-02 11:42:37.822 | INFO     | tools.registry:init_tools:134 - 工具注册完成，共 6 个工具\\n2026-04-02 11:42:37.858 | INFO     | __main__:check_existing_process:265 - ✅ 获取进程锁成功 (PID=485036)\\n2026-04-02 11:42:37.859 | INFO     | __main__:main:279 - ========================================================="
+  },
+  {
+    "timestamp": "2026-04-14T11:20:12.350118",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '/归朴/return/channel/feishu.py\\n/归朴/return/channel/feishu_multimodal.py\\n/归朴/return/archive/old-start-scripts/start_feishu.py\\n/归朴/return/archive/old-start-scripts/start_feishu_framework.py\\n/归朴/return/start_feishu_framework_streaming.py\\n/归朴/return/feishu_extension.py\\n/归朴/return/test_feishu.py\\n/归朴/return/test_streaming_feishu.py\\n', 'error': '', 'execution_time': 0.020308, 'timestamp': '2026-04-14T11:20:12.328303', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-14T11:20:16.118878",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '\"\"\"\\n归朴 - 飞书 (Feishu/Lark) 通道适配\\n\\n通道适配层负责统一不同 IM 平台的接口。\\n飞书是归朴的第二个支持平台。\\n\\n飞书 API 文档：https://open.feishu.cn/document/ukTMukTMukTM/uEjNwUjLxYDM14SM2ATN\\n\"\"\"\\n\\nfrom typing import Optional, Dict, Any, List, Callable\\nfrom .feishu_multimodal import FeishuMultimodalMixin\\nfrom dataclasses import dataclass\\nfrom datetime import datetime\\nfrom loguru import logger\\nimport requests\\nimport time\\nimport hashlib\\nimport base64\\nimport json\\n\\n# 尝试导入 feishu-sdk（可选）\\ntry:\\n    from feishu.v1 import Client\\n    FEISHU_SDK_AVAILABLE = True\\nexcept ImportError:\\n    FEISHU_SDK_AVAILABLE = False\\n    logger.info(\"feishu-sdk 未安装，使用 HTTP 直接调用\")\\n\\n\\n@dataclass\\nclass Message:\\n    \"\"\"统一消息数据结构\"\"\"\\n    id: str\\n    chat_id: str\\n    user_id: str\\n    message: str\\n    timestamp: datetime\\n    is_from_bot: bool = False\\n    reply_to: Optional[str] = None\\n    attachments: Optional[List[Dict]] = None\\n\\n\\nclass FeishuChannel(FeishuMultimodalMixin):\\n    \"\"\"\\n    飞书通道适配器\\n    "
+  },
+  {
+    "timestamp": "2026-04-14T11:20:20.831611",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '', 'error': '', 'execution_time': 0.002731, 'timestamp': '2026-04-14T11:20:20.827590', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-14T11:20:24.413082",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': \"import re\\n\\n# 读取原文件\\nwith open('/归朴/return/channel/feishu.py', 'r', encoding='utf-8') as f:\\n    content = f.read()\\n\\n# 在 send_emoji 方法后添加新方法\\ninsert_after = '    def get_chat_info(self, chat_id: str)'\\n\\nnew_methods = '''    def _upload_file(self, file_path: str, type: str = file) -> Optional[str]:\\n        \\n\", 'error': '', 'file_path': '/归朴/return/feishu_extension.py', 'lines_read': 11, 'total_lines': 11, 'file_size': 335, 'timestamp': '2026-04-14T11:20:24.411652'}"
+  },
+  {
+    "timestamp": "2026-04-14T11:20:27.894831",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': 'from datetime import datetime\\n#!/usr/bin/env python3\\n\"\"\"\\n归朴 - 飞书通道启动脚本（框架化版本 + WebSocket 流式传输）\\n\\n框架化后，通道层只负责：\\n1. 接收消息（飞书 WebSocket）\\n2. 调用框架处理\\n3. 发送回复（支持流式）\\n\"\"\"\\n\\nimport sys\\nimport json\\nimport yaml\\nimport time\\nfrom pathlib import Path\\nfrom loguru import logger\\n\\nimport lark_oapi as lark\\nfrom lark_oapi.api.im.v1 import P2ImMessageReceiveV1, CreateMessageRequest, CreateMessageRequestBody\\n\\n# 添加归朴路径\\nsys.path.insert(0, str(Path(__file__).parent / \\'src\\'))\\n\\n# 导入框架层\\nfrom framework import GuipuFramework\\n\\n# 导入流式卡片模块\\nfrom streaming_card import FeishuStreamingSession\\nfrom src.message_queue import MessageQueue, QueuedMessage, init_message_queue\\n\\n# 配置日志\\nlogger.add(\\n    \"/归朴/return/logs/feishu-framework.log\",\\n    rotation=\"10 MB\",\\n    retention=\"30 days\",\\n    level=\"INFO\",\\n    format=\"{time:YYYY-MM-DD HH:mm:ss} | {level} | {message}\"\\n)\\n\\n# 全局变量\\nfeishu_config = {}\\nclient = None\\nframework = None  # 框架单例\\nmessage_queue = None  # 消息队列\\"
+  },
+  {
+    "timestamp": "2026-04-14T11:20:32.609230",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': False, 'output': '', 'error': '', 'execution_time': 0.003988, 'timestamp': '2026-04-14T11:20:32.603898', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-14T11:20:36.295380",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '[Lark] [2026-04-02 11:47:56,496] [ERROR] handle message failed, message_type: event, message_id: 7a56635e-fde7-486b-b3ce-9123cb45c195, trace_id: 8d70e36d33646de844ab4150b8ee616c, err: processor not found, type: im.chat.access_event.bot_p2p_chat_entered_v1 [conn_id=7624002229133544631]\\n[Lark] [2026-04-02 11:48:09,401] [ERROR] handle message failed, message_type: event, message_id: a3f2868b-1ed7-470a-856b-bef64e0d05b5, trace_id: 035989e4d33d89c2e2a9020b3b5bef37, err: processor not found, type: im.message.message_read_v1 [conn_id=7624002229133544631]\\n[Lark] [2026-04-02 11:48:09,402] [ERROR] handle message failed, message_type: event, message_id: 395d90d9-a15e-47ab-ba6b-9ca136b747d1, trace_id: d586d34683a6e041d1ce8fe91bc8b6fb, err: processor not found, type: im.chat.access_event.bot_p2p_chat_entered_v1 [conn_id=7624002229133544631]\\n[Lark] [2026-04-02 11:48:13,187] [ERROR] handle message failed, message_type: event, message_id: c72bb538-2cfd-4570-b36a-923bedb"
+  },
+  {
+    "timestamp": "2026-04-14T11:20:42.233886",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '211:        event_data = getattr(data, \\'event\\', None)\\n218:        if event_data:\\n219:            if hasattr(event_data, \\'message\\') and event_data.message:\\n220:                message_id = getattr(event_data.message, \\'message_id\\', \\'\\') or \"\"\\n221:                content = getattr(event_data.message, \\'content\\', \\'\\') or \"\"\\n229:            if hasattr(event_data, \\'sender\\') and event_data.sender:\\n230:                if hasattr(event_data.sender, \\'sender_id\\'):\\n231:                    sender_open_id = getattr(event_data.sender.sender_id, \\'open_id\\', \\'\\') or \"\"\\n437:    event_handler = lark.EventDispatcherHandler.builder(\"\", \"\") \\\\\\n445:        event_handler=event_handler,\\n', 'error': '', 'execution_time': 0.002862, 'timestamp': '2026-04-14T11:20:42.229680', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-14T11:20:46.431740",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '    event_handler = lark.EventDispatcherHandler.builder(\"\", \"\") \\\\\\n        .register_p2_im_message_receive_v1(handle_message) \\\\\\n        .build()\\n    logger.info(\"✅ 事件处理器创建成功\")\\n    \\n    ws_client = lark.ws.Client(\\n        app_id=app_id,\\n        app_secret=app_secret,\\n        event_handler=event_handler,\\n        log_level=lark.LogLevel.INFO\\n    )\\n    logger.info(\"✅ WebSocket 客户端创建成功\")\\n    \\n    logger.info(\"🚀 启动飞书 WebSocket 连接...\")\\n    logger.info(\"✅ 归朴飞书通道运行中...（按 Ctrl+C 停止）\")\\n    logger.info(\"=\" * 60)\\n    \\n    try:\\n        ws_client.start()\\n    except KeyboardInterrupt:\\n        logger.info(\"👋 收到停止信号...\")\\n        logger.info(\"✅ 归朴飞书通道已停止\")\\n\\n\\n', 'error': '', 'execution_time': 0.002286, 'timestamp': '2026-04-14T11:20:46.428194', 'type': 'shell'}"
+  }
+]

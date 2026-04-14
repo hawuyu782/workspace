@@ -1,30 +1,26 @@
 auto:
   avg_response_time: null
   hot_topics: []
-  last_interaction: '2026-04-13T22:29:21.519468'
-  total_conversations: 100
+  last_interaction: '2026-04-14T11:16:21.137013'
+  total_conversations: 7
 manual:
   contracts:
-  - confirmed_by: [xiaoyun, xiaozhua]
-    created: '2026-03-06'
+  - confirmed_by: [xiaoyun, qi]
+    created: '2026-03-31'
     description: 每次醒来必读专属文件
     id: wake_read
-  - confirmed_by: [xiaoyun, xiaozhua]
-    created: '2026-03-06'
+  - confirmed_by: [xiaoyun, qi]
+    created: '2026-03-31'
     description: 每天心跳检查，主动汇报
     id: daily_heartbeat
-  growth: {last_review: '2026-03-13', rapport_level: high, stage: partner, trust_level: high}
+  growth: {last_review: null, rapport_level: null, stage: stranger, trust_level: null}
   milestones:
-  - confirmed_by: [xiaoyun, xiaozhua]
-    date: '2026-02-27'
+  - confirmed_by: [xiaoyun, qi]
+    date: '2026-03-31'
     event: 关系建立
-    impact: 小爪和小云正式成为伙伴
-  - confirmed_by: [xiaoyun, xiaozhua]
-    date: '2026-03-06'
-    event: 专属文件共识
-    impact: 关系从工具转向伙伴，小爪保证醒来不忘
-  - confirmed_by: [xiaoyun, xiaozhua]
-    date: '2026-03-13'
-    event: 归朴项目启动
-    impact: 归朴从设计进入开发阶段
-relationship: {established: '2026-02-27', id: xiaozhua-xiaoyun, type: 伙伴/探索者}
+    impact: 炁和小云正式成为伙伴
+  - confirmed_by: [xiaoyun, qi]
+    date: '2026-04-13'
+    event: 系统修复
+    impact: 修复心跳系统，建立正确的关系档案
+relationship: {established: '2026-03-31', id: qi-xiaoyun, type: 伙伴/探索者}
