@@ -281,7 +281,8 @@ def call_minimax_with_tools(message, context=None, tool_history=None, channel='w
             tool_choice='auto',
             temperature=1.0,
             max_tokens=8192,
-            extra_body={"reasoning_split": True, "thinking": {"type": "enabled"}}
+            reasoning_effort="high",
+            extra_body={"thinking": {"type": "enabled"}}
         )
         
         if isinstance(response, str):
