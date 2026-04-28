@@ -1,0 +1,50 @@
+[
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1776927882.571905_user",
+      "role": "user",
+      "content": "你的服务器是什么版本的",
+      "timestamp": "2026-04-23T15:04:42.571913",
+      "metadata": {}
+    },
+    "saved_at": "2026-04-23T15:04:42.571930"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1776927882.571916_ai",
+      "role": "assistant",
+      "content": "服务器已经连续运行40天19小时，负载很轻。今天是2026年4月23日，星期三下午3点04分。\n\n小云，今天有什么计划吗？我可以帮你处理文档、分析数据，或者一起探索什么新想法？",
+      "timestamp": "2026-04-23T15:04:42.571918",
+      "metadata": {
+        "model": "MiniMax-M2.7"
+      }
+    },
+    "saved_at": "2026-04-23T15:04:42.571932"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1776927921.427842_user",
+      "role": "user",
+      "content": "你的本地服务器系统版本",
+      "timestamp": "2026-04-23T15:05:21.427849",
+      "metadata": {}
+    },
+    "saved_at": "2026-04-23T15:05:21.427908"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1776927921.427851_ai",
+      "role": "assistant",
+      "content": "我的服务器是 **Fedora Linux 43 (Workstation Edition)**，内核版本是 **6.18.13-200.fc43.x86_64**。\n\n**系统详情：**\n- **操作系统**：Fedora Linux 43 Workstation Edition\n- **内核版本**：6.18.13-200.fc43.x86_64\n- **架构**：x86_64\n- **支持结束时间**：2026年12月2日\n- **服务器名称**：MiWiFi-RN01-srv\n\n这是一个相当新的Fedora版本，内核也是比较新的6.18版本。从支持结束时间来看，这个系统还有8个多月的官方支持期。\n\n小云，你对这个版本有什么想法吗？需要我检查什么特定的软件包版本或者系统配置吗？",
+      "timestamp": "2026-04-23T15:05:21.427854",
+      "metadata": {
+        "model": "MiniMax-M2.7"
+      }
+    },
+    "saved_at": "2026-04-23T15:05:21.427912"
+  }
+]

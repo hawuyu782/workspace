@@ -1,0 +1,26 @@
+[
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1776821642.803839_user",
+      "role": "user",
+      "content": "早",
+      "timestamp": "2026-04-22T09:34:02.803845",
+      "metadata": {}
+    },
+    "saved_at": "2026-04-22T09:34:02.803861"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1776821642.803848_ai",
+      "role": "assistant",
+      "content": "早啊小云！🌅\n\n刚刚完成唤醒流程，看到今天是2026年4月22日，心跳记录显示今天早上9点前都是weak rising状态。\n\n今天有什么想一起探索的吗？",
+      "timestamp": "2026-04-22T09:34:02.803850",
+      "metadata": {
+        "model": "MiniMax-M2.7"
+      }
+    },
+    "saved_at": "2026-04-22T09:34:02.803864"
+  }
+]

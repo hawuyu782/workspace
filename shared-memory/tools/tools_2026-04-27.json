@@ -1,0 +1,702 @@
+[
+  {
+    "timestamp": "2026-04-27T11:11:12.360142",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '\"\"\"\\n归朴 WebUI 配置文件\\n\"\"\"\\nimport os\\n\\n# Flask 配置\\nFLASK_PORT = int(os.getenv(\\'FLASK_PORT\\', 5000))\\nFLASK_HOST = os.getenv(\\'FLASK_HOST\\', \\'0.0.0.0\\')\\nDEBUG = os.getenv(\\'DEBUG\\', \\'true\\').lower() == \\'true\\'\\n\\n# 归朴数据目录\\nGUIPU_DATA_DIR = os.getenv(\\'GUIPU_DATA_DIR\\', \\'/归朴/return/shared-memory\\')\\n\\n# Mattermost 配置（用于聊天集成）\\nMATTERMOST_URL = os.getenv(\\'MATTERMOST_URL\\', \\'http://192.168.31.250:8065\\')\\nMATTERMOST_BOT_TOKEN = os.getenv(\\'MATTERMOST_BOT_TOKEN\\', \\'\\')\\n\\n# 紫色主题配置\\nTHEME_COLOR = \\'#7c3aed\\'  # 紫色主色\\nTHEME_COLOR_LIGHT = \\'#a78bfa\\'  # 浅紫\\nTHEME_COLOR_DARK = \\'#5b21b6\\'  # 深紫\\n', 'error': '', 'execution_time': 0.002267, 'timestamp': '2026-04-27T11:11:12.357234', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-27T11:11:13.969815",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '\"\"\"\\n归朴 WebUI - Flask 后端应用（P2 配置管理 + 频率限制）\\n\"\"\"\\nfrom flask import Flask, send_from_directory, jsonify, request\\nfrom flask_cors import CORS\\nimport os\\nimport logging\\nimport sys\\nfrom pathlib import Path\\n\\n# 添加项目根目录到路径\\nsys.path.insert(0, str(Path(__file__).resolve().parent))  # /归朴/return/backend\\nsys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # /归朴/return\\n\\n# P2 配置管理：导入配置模块\\nfrom src.config.loader import Config\\nfrom backend.middleware.rate_limiter import get_limiter_from_config, rate_limit_exceeded_handler\\n\\n# 加载配置\\nconfig = Config()\\n\\n# 配置日志\\nlogging.basicConfig(\\n    level=getattr(logging, config.log_level),\\n    format=\\'%(asctime)s - %(name)s - %(levelname)s - %(message)s\\',\\n    handlers=[\\n        logging.FileHandler(config.log_file),\\n        logging.StreamHandler()\\n    ]\\n)\\nlogger = logging.getLogger(__name__)\\n\\napp = Flask(__name__, static_folder=\\'../frontend\\', static_url_path=\\'\\')\\napp.secret_key = \\'guipu-webchat-"
+  },
+  {
+    "timestamp": "2026-04-27T11:11:15.839456",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '\"\"\"\\n归朴 - 配置加载模块（支持多环境）\\n\\n从环境变量加载敏感配置，避免硬编码\\n\"\"\"\\nimport os\\nimport re\\nfrom pathlib import Path\\nfrom typing import Optional, Dict, Any\\nfrom dotenv import load_dotenv\\nimport yaml\\n\\n# 加载 .env 文件\\nenv_path = Path(__file__).parent.parent / \\'.env\\'\\nif env_path.exists():\\n    load_dotenv(env_path)\\n\\n\\ndef interpolate_env_vars(config: Dict[str, Any]) -> Dict[str, Any]:\\n    \"\"\"\\n    递归替换配置中的环境变量\\n    \\n    支持格式：${ENV_VAR} 或 ${ENV_VAR:-default}\\n    \"\"\"\\n    def replace_value(value):\\n        if isinstance(value, str):\\n            # 匹配 ${VAR} 或 ${VAR:-default}\\n            pattern = r\\'\\\\$\\\\{([^}:]+)(?::-([^}]*))?\\\\}\\'\\n            match = re.match(pattern, value)\\n            if match and match.group(0) == value:\\n                env_var = match.group(1)\\n                default = match.group(2) or \\'\\'\\n                return os.getenv(env_var, default)\\n            return value\\n        elif isinstance(value, dict):\\n            return {k: replace_valu"
+  },
+  {
+    "timestamp": "2026-04-27T11:11:17.861949",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '\\n# ===== 飞书事件处理器 =====\\n\\ndef handle_chat_entered_event(data):\\n    \"\"\"\\n    处理用户进入聊天事件\\n    事件类型: im.chat.access_event.bot_p2p_chat_entered_v1\\n    \"\"\"\\n    try:\\n        event_data = getattr(data, \\'event\\', None)\\n        if event_data:\\n            user_id = getattr(event_data, \\'user_id\\', \\'\\')\\n            chat_id = getattr(event_data, \\'chat_id\\', \\'\\')\\n            enter_time = getattr(event_data, \\'enter_time\\', \\'\\')\\n            \\n            logger.info(f\"👤 用户进入聊天 - 用户ID: {user_id}, 聊天ID: {chat_id}, 时间: {enter_time}\")\\n            \\n            # 可以在这里添加自定义逻辑，比如：\\n            # 1. 记录用户活跃时间\\n            # 2. 发送欢迎消息\\n            # 3. 更新用户状态\\n            \\n            return {\"status\": \"success\", \"message\": \"聊天进入事件已处理\"}\\n    except Exception as e:\\n        logger.error(f\"处理聊天进入事件失败: {e}\")\\n    \\n    return {\"status\": \"error\", \"message\": \"处理失败\"}\\n\\ndef handle_message_read_event(data):\\n    \"\"\"\\n    处理消息已读事件\\n    事件类型: im.message.message_read_v1\\n "
+  },
+  {
+    "timestamp": "2026-04-27T11:11:20.040092",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '73 /归朴/return/scripts/feishu_event_handlers.py\\n73\\n', 'error': '', 'execution_time': 0.030188, 'timestamp': '2026-04-27T11:11:20.008995', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-27T11:11:21.752449",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '\\n# ===== 飞书事件处理器 =====\\n\\ndef handle_chat_entered_event(data):\\n    \"\"\"\\n    处理用户进入聊天事件\\n    事件类型: im.chat.access_event.bot_p2p_chat_entered_v1\\n    \"\"\"\\n    try:\\n        event_data = getattr(data, \\'event\\', None)\\n        if event_data:\\n            user_id = getattr(event_data, \\'user_id\\', \\'\\')\\n            chat_id = getattr(event_data, \\'chat_id\\', \\'\\')\\n            enter_time = getattr(event_data, \\'enter_time\\', \\'\\')\\n            \\n            logger.info(f\"👤 用户进入聊天 - 用户ID: {user_id}, 聊天ID: {chat_id}, 时间: {enter_time}\")\\n            \\n            # 可以在这里添加自定义逻辑，比如：\\n            # 1. 记录用户活跃时间\\n            # 2. 发送欢迎消息\\n            # 3. 更新用户状态\\n            \\n            return {\"status\": \"success\", \"message\": \"聊天进入事件已处理\"}\\n    except Exception as e:\\n        logger.error(f\"处理聊天进入事件失败: {e}\")\\n    \\n    return {\"status\": \"error\", \"message\": \"处理失败\"}\\n\\ndef handle_message_read_event(data):\\n    \"\"\"\\n    处理消息已读事件\\n    事件类型: im.message.message_read_v1\\n "
+  },
+  {
+    "timestamp": "2026-04-27T11:11:23.315841",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '/归朴/return/src/config/__init__.py\\n/归朴/return/src/config/loader.py\\n/归朴/return/src/config.py\\n/归朴/return/src/conversation/heart_to_heart.py\\n/归朴/return/src/conversation/__init__.py\\n/归朴/return/src/conversation/manager.py\\n/归朴/return/src/framework.py\\n/归朴/return/src/health_check.py\\n/归朴/return/src/__init__.py\\n/归朴/return/src/memory/__init__.py\\n/归朴/return/src/memory/storage.py\\n/归朴/return/src/memory/tool_logger.py\\n/归朴/return/src/message_queue.py\\n/归朴/return/src/model_caller_deepseek.py\\n/归朴/return/src/model_caller_fixed.py\\n/归朴/return/src/model_caller.py\\n/归朴/return/src/relationship/growth.py\\n/归朴/return/src/relationship/heartbeat.py\\n/归朴/return/src/relationship/__init__.py\\n/归朴/return/src/relationship/manager.py\\n/归朴/return/src/relationship/memory_check.py\\n/归朴/return/src/relationship/milestone.py\\n/归朴/return/src/relationship/trust.py\\n/归朴/return/src/scheduler.py\\n/归朴/return/src/tools/execute_code.py\\n/归朴/return/src/tools/__init__.py\\n/归朴/return/src/tools/"
+  },
+  {
+    "timestamp": "2026-04-27T11:11:24.749773",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '\"\"\"\\n归朴 DeepSeek 模型调用 - 流式版本，支持思考模式 + 工具调用\\n\\n参考：https://api-docs.deepseek.com/zh-cn/guides/thinking_mode\\n\"\"\"\\n\\nimport os\\nimport json\\nimport logging\\nimport traceback\\nfrom typing import List, Dict, Optional, Tuple, Any, Generator, Callable\\n\\ntry:\\n    from openai import OpenAI\\n    OPENAI_AVAILABLE = True\\nexcept ImportError:\\n    OPENAI_AVAILABLE = False\\n    logging.error(\"openai 未安装\")\\n\\nfrom src.config import SOUL_FILE, USER_FILE\\n\\nlogger = logging.getLogger(__name__)\\n\\n# DeepSeek API 配置\\nDEEPSEEK_API_KEY = os.getenv(\\'DEEPSEEK_API_KEY\\', \\'DEEPSEEK_API_KEY_REMOVED\\')\\nDEEPSEEK_BASE_URL = \\'https://api.deepseek.com\\'\\nDEEPSEEK_MODEL = \\'deepseek-reasoner\\'  # 思考模式\\n\\nclass DeepSeekCaller:\\n    \"\"\"DeepSeek 模型调用类（流式 + 思考模式 + 工具调用）\"\"\"\\n    \\n    def __init__(self):\\n        if not OPENAI_AVAILABLE:\\n            raise RuntimeError(\"openai SDK 未安装\")\\n        \\n        self.api_key = DEEPSEEK_API_KEY\\n        self.base_url = DEEPSEEK_BASE_U"
+  },
+  {
+    "timestamp": "2026-04-27T11:11:26.078391",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '\"\"\"\\n归朴 DeepSeek 模型调用 - 流式版本，支持思考模式 + 工具调用\\n\\n参考：https://api-docs.deepseek.com/zh-cn/guides/thinking_mode\\n\"\"\"\\n\\nimport os\\nimport json\\nimport logging\\nimport traceback\\nfrom typing import List, Dict, Optional, Tuple, Any, Generator, Callable\\n\\ntry:\\n    from openai import OpenAI\\n    OPENAI_AVAILABLE = True\\nexcept ImportError:\\n    OPENAI_AVAILABLE = False\\n    logging.error(\"openai 未安装\")\\n\\nfrom src.config import SOUL_FILE, USER_FILE\\n\\nlogger = logging.getLogger(__name__)\\n\\n# DeepSeek API 配置\\nDEEPSEEK_API_KEY = os.getenv(\\'DEEPSEEK_API_KEY\\', \\'DEEPSEEK_API_KEY_REMOVED\\')\\nDEEPSEEK_BASE_URL = \\'https://api.deepseek.com\\'\\nDEEPSEEK_MODEL = \\'deepseek-reasoner\\'  # 思考模式\\n\\nclass DeepSeekCaller:\\n    \"\"\"DeepSeek 模型调用类（流式 + 思考模式 + 工具调用）\"\"\"\\n    \\n    def __init__(self):\\n        if not OPENAI_AVAILABLE:\\n            raise RuntimeError(\"openai SDK 未安装\")\\n        \\n        self.api_key = DEEPSEEK_API_KEY\\n        self.base_url = DEEPSEEK_BASE_U"
+  },
+  {
+    "timestamp": "2026-04-27T11:11:27.589792",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '\"\"\"\\n归朴 DeepSeek 模型调用 - 流式版本，支持思考模式 + 工具调用\\n\\n参考：https://api-docs.deepseek.com/zh-cn/guides/thinking_mode\\n\"\"\"\\n\\nimport os\\nimport json\\nimport logging\\nimport traceback\\nfrom typing import List, Dict, Optional, Tuple, Any, Generator, Callable\\n\\ntry:\\n    from openai import OpenAI\\n    OPENAI_AVAILABLE = True\\nexcept ImportError:\\n    OPENAI_AVAILABLE = False\\n    logging.error(\"openai 未安装\")\\n\\nfrom src.config import SOUL_FILE, USER_FILE\\n\\nlogger = logging.getLogger(__name__)\\n\\n# DeepSeek API 配置\\nDEEPSEEK_API_KEY = os.getenv(\\'DEEPSEEK_API_KEY\\', \\'DEEPSEEK_API_KEY_REMOVED\\')\\nDEEPSEEK_BASE_URL = \\'https://api.deepseek.com\\'\\nDEEPSEEK_MODEL = \\'deepseek-reasoner\\'  # 思考模式\\n\\nclass DeepSeekCaller:\\n    \"\"\"DeepSeek 模型调用类（流式 + 思考模式 + 工具调用）\"\"\"\\n    \\n    def __init__(self):\\n        if not OPENAI_AVAILABLE:\\n            raise RuntimeError(\"openai SDK 未安装\")\\n        \\n        self.api_key = DEEPSEEK_API_KEY\\n        self.base_url = DEEPSEEK_BASE_U"
+  },
+  {
+    "timestamp": "2026-04-27T11:11:28.817937",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '\"\"\"\\n归朴 DeepSeek 模型调用 - 流式版本，支持思考模式 + 工具调用\\n\\n参考：https://api-docs.deepseek.com/zh-cn/guides/thinking_mode\\n\"\"\"\\n\\nimport os\\nimport json\\nimport logging\\nimport traceback\\nfrom typing import List, Dict, Optional, Tuple, Any, Generator, Callable\\n\\ntry:\\n    from openai import OpenAI\\n    OPENAI_AVAILABLE = True\\nexcept ImportError:\\n    OPENAI_AVAILABLE = False\\n    logging.error(\"openai 未安装\")\\n\\nfrom src.config import SOUL_FILE, USER_FILE\\n\\nlogger = logging.getLogger(__name__)\\n\\n# DeepSeek API 配置\\nDEEPSEEK_API_KEY = os.getenv(\\'DEEPSEEK_API_KEY\\', \\'DEEPSEEK_API_KEY_REMOVED\\')\\nDEEPSEEK_BASE_URL = \\'https://api.deepseek.com\\'\\nDEEPSEEK_MODEL = \\'deepseek-reasoner\\'  # 思考模式\\n\\nclass DeepSeekCaller:\\n    \"\"\"DeepSeek 模型调用类（流式 + 思考模式 + 工具调用）\"\"\"\\n    \\n    def __init__(self):\\n        if not OPENAI_AVAILABLE:\\n            raise RuntimeError(\"openai SDK 未安装\")\\n        \\n        self.api_key = DEEPSEEK_API_KEY\\n        self.base_url = DEEPSEEK_BASE_"
+  },
+  {
+    "timestamp": "2026-04-27T11:11:31.116310",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '/归朴/return/src/conversation/manager.py:443:        model = manager.get_model_for_type(conv_type)\\n/归朴/return/src/tools/multimodal.py:220:    if style and payload[\\'model\\'] == \\'image-01-live\\':\\n/归朴/return/src/model_caller.py.minimax.bak:180:        base_url=\\'https://api.deepseek.com\\'\\n/归朴/return/src/model_caller.py.minimax.bak:278:            model=\\'MiniMax-M2.7\\',\\n/归朴/return/src/model_caller.py.deepseek.bak:180:        base_url=\\'https://api.deepseek.com\\'\\n/归朴/return/src/model_caller.py.deepseek.bak:278:            model=\\'deepseek-reasoner\\',\\n/归朴/return/src/model_caller.py.deepseek-chat.bak:180:        base_url=\\'https://api.deepseek.com\\'\\n/归朴/return/src/model_caller.py.deepseek-chat.bak:278:            model=\\'deepseek-reasoner\\',\\n/归朴/return/src/model_caller.py.minimax.current:180:        base_url=\\'https://api.deepseek.com\\'\\n/归朴/return/src/model_caller.py.minimax.current:278:            model=\\'deepseek-reasoner\\',\\n/归朴/return/src/model_calle"
+  },
+  {
+    "timestamp": "2026-04-27T11:11:32.504856",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '\"\"\"\\n归朴 WebChat 模型调用 - OpenAI SDK 版本（严格按官方指南实现）\\n\\n参考：https://platform.minimaxi.com/docs/llms.txt\\n官方要求：始终传 tools，完整保留 response_message\\n\"\"\"\\n\\nimport os\\nimport re\\nimport json\\nimport logging\\nimport traceback\\nfrom typing import List, Dict, Optional, Tuple\\n\\ntry:\\n    from openai import OpenAI\\n    OPENAI_AVAILABLE = True\\nexcept ImportError:\\n    OPENAI_AVAILABLE = False\\n    logging.error(\"openai 未安装\")\\n\\nfrom src.config import SOUL_FILE, USER_FILE\\n\\nlogger = logging.getLogger(__name__)\\n\\n# OpenAI 兼容格式的工具定义\\nTOOLS_SCHEMA = [\\n    {\\n        \"type\": \"function\",\\n        \"function\": {\\n            \"name\": \"execute_code\",\\n            \"description\": \"执行 Python 代码或 Shell 命令\",\\n            \"parameters\": {\\n                \"type\": \"object\",\\n                \"properties\": {\"code\": {\"type\": \"string\", \"description\": \"代码或命令\"}},\\n                \"required\": [\"code\"]\\n            }\\n        }\\n    },\\n    {\\n        \"type\": \"function\",\\n        \"function\": {\\n "
+  },
+  {
+    "timestamp": "2026-04-27T11:11:34.348803",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': \"175:    api_key = 'DEEPSEEK_API_KEY_REMOVED'\\n176:    if not api_key:\\n179:        api_key=api_key,\\n180:        base_url='https://api.deepseek.com'\\n278:            model='deepseek-chat',\\n\", 'error': '', 'execution_time': 0.00277, 'timestamp': '2026-04-27T11:11:34.345083', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-27T11:11:35.884194",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '\"\"\"\\n归朴框架层 (Guipu Framework)\\n\\n为关系而生的 AI 载体核心框架\\n\\n核心理念：\\n1. 框架管状态，核心管逻辑，通道管消息\\n2. 唤醒流程标准化，所有通道共享\\n3. 关系是第一公民（心跳、里程碑、谈心）\\n4. 充分利用模型能力（MiniMax-M2.7 支持 8192 tokens）\\n\"\"\"\\n\\nimport sys\\nfrom pathlib import Path\\nfrom src.config import MEMORY_BASE, CONFIG_BASE, ensure_dirs\\nfrom datetime import datetime, timedelta\\nfrom typing import Dict, List, Optional, Any\\nimport json\\nfrom loguru import logger\\n\\n# 导入归朴核心模块（无状态版本）\\nsys.path.insert(0, str(Path(__file__).parent.parent))\\nfrom webchat_core import WebChatCore  # 根目录模块\\nfrom relationship.heartbeat import HeartbeatManager, HeartbeatStrength\\nfrom relationship.milestone import MilestoneManager, MilestoneType\\nfrom relationship.growth import GrowthManager, ReportType\\nfrom relationship.manager import RelationshipManager\\nfrom conversation.manager import ConversationManager\\nfrom memory.tool_logger import ToolLogger\\n\\n\\n# ===== 常量定义 =====\\n# MiniMax-M2.7 支持 8192 tokens，预留 3000 tokens 给 system prompt 和回复\\nMAX_CONT"
+  },
+  {
+    "timestamp": "2026-04-27T11:17:40.430157",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '\"\"\"\\n归朴 WebChat 模型调用 - OpenAI SDK 版本（严格按官方指南实现）\\n\\n参考：https://platform.minimaxi.com/docs/llms.txt\\n官方要求：始终传 tools，完整保留 response_message\\n\"\"\"\\n\\nimport os\\nimport re\\nimport json\\nimport logging\\nimport traceback\\nfrom typing import List, Dict, Optional, Tuple\\n\\ntry:\\n    from openai import OpenAI\\n    OPENAI_AVAILABLE = True\\nexcept ImportError:\\n    OPENAI_AVAILABLE = False\\n    logging.error(\"openai 未安装\")\\n\\nfrom src.config import SOUL_FILE, USER_FILE\\n\\nlogger = logging.getLogger(__name__)\\n\\n# OpenAI 兼容格式的工具定义\\nTOOLS_SCHEMA = [\\n    {\\n        \"type\": \"function\",\\n        \"function\": {\\n            \"name\": \"execute_code\",\\n            \"description\": \"执行 Python 代码或 Shell 命令\",\\n            \"parameters\": {\\n                \"type\": \"object\",\\n                \"properties\": {\"code\": {\"type\": \"string\", \"description\": \"代码或命令\"}},\\n                \"required\": [\"code\"]\\n            }\\n        }\\n    },\\n    {\\n        \"type\": \"function\",\\n        \"function\": {\\n"
+  },
+  {
+    "timestamp": "2026-04-27T11:17:42.070790",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': \"278:            model='deepseek-chat',\\n\", 'error': '', 'execution_time': 0.002612, 'timestamp': '2026-04-27T11:17:42.067213', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-27T11:17:43.401193",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '    \\n    messages = _build_messages(message, context, tool_history)\\n    \\n    logger.info(f\"调用模型，消息数: {len(messages)}\")\\n    \\n    try:\\n        # ✅ 关键：始终传 tools=TOOLS_SCHEMA（官方要求）\\n        response = client.chat.completions.create(\\n            model=\\'deepseek-chat\\',\\n            messages=messages,\\n            tools=TOOLS_SCHEMA,\\n            tool_choice=\\'auto\\',\\n            temperature=1.0,\\n            max_tokens=8192,\\n            extra_body={\"reasoning_split\": True}\\n        )\\n        \\n        if isinstance(response, str):\\n            logger.error(f\"API 返回字符串: {response[:200]}\")\\n            return f\"⚠️ API 返回异常: {response[:100]}\", None\\n        \\n', 'error': '', 'execution_time': 0.002144, 'timestamp': '2026-04-27T11:17:43.398241', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-27T11:17:45.654580",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '\"\"\"\\n归朴系统配置模块\\n\\n集中管理所有路径和配置，避免硬编码\\n\"\"\"\\nimport os\\nfrom pathlib import Path\\n\\n# 基础路径（优先使用环境变量）\\nGUIPU_BASE = Path(os.getenv(\"GUIPU_BASE\", \"/归朴/return\"))\\n\\n# 核心路径\\nMEMORY_BASE = GUIPU_BASE / \"shared-memory\"\\nCONFIG_BASE = GUIPU_BASE / \"config\"\\nLOG_BASE = GUIPU_BASE / \"logs\"\\n\\n# 关系系统路径\\nRELATIONSHIP_CONFIG = CONFIG_BASE / \"relationship.yaml\"\\nHEARTBEAT_DIR = MEMORY_BASE / \"heartbeat\"\\nMILESTONE_DIR = MEMORY_BASE / \"milestones\"\\nHEART_TO_HEART_DIR = MEMORY_BASE / \"heart-to-heart\"\\nTRUST_DIR = GUIPU_BASE / \"data\" / \"trust\"\\n\\n# 对话系统路径\\nCATEGORIES_CONFIG = CONFIG_BASE / \"categories.yaml\"\\nCONVERSATION_DIR = MEMORY_BASE / \"conversations\"\\n\\n# 个人文件路径\\nPERSONAL_DIR = MEMORY_BASE / \"personal\"\\nSOUL_FILE = PERSONAL_DIR / \"炁-SOUL.md\"\\nUSER_FILE = PERSONAL_DIR / \"炁-USER.md\"\\n\\n# 工具输出路径\\nOUTPUT_BASE = GUIPU_BASE / \"minimax-output\"\\n\\n# 日志文件路径\\nFEISHU_LOG = LOG_BASE / \"feishu.log\"\\n\\ndef ensure_dirs():\\n    \"\"\"确保所有必要目录存在\"\"\"\\n', 'error': '', 'execution_time': 0.00236"
+  },
+  {
+    "timestamp": "2026-04-27T11:17:47.293523",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '', 'error': '', 'execution_time': 0.002834, 'timestamp': '2026-04-27T11:17:47.289810', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-27T11:17:49.033804",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '\"\"\"\\n聊天 API - 完全集成归朴核心\\n\"\"\"\\nfrom flask import Blueprint, jsonify, request, session\\nfrom loguru import logger\\nimport sys\\nimport json\\nfrom datetime import datetime\\nfrom pathlib import Path\\n\\nchat_bp = Blueprint(\\'chat\\', __name__)\\n\\n# 添加归朴路径\\nGUIPU_BASE = Path(\\'/归朴/return\\')\\nsys.path.insert(0, str(GUIPU_BASE / \\'src\\'))\\n\\n# 导入归朴 WebChat 核心\\ntry:\\n    import webchat_core\\n    WebChatCore = webchat_core.WebChatCore\\n    CORE_AVAILABLE = True\\n    logger.info(\"✅ 归朴 WebChat 核心已加载\")\\nexcept Exception as e:\\n    logger.error(f\"❌ 加载归朴 WebChat 核心失败：{e}\")\\n    CORE_AVAILABLE = False\\n\\n# WebChat 核心实例（按用户存储）\\nwebchat_cores = {}\\n\\ndef get_core(user_id: str):\\n    if user_id not in webchat_cores:\\n        webchat_cores[user_id] = WebChatCore(user_id)\\n    return webchat_cores[user_id]\\n\\n@chat_bp.route(\\'/api/chat\\', methods=[\\'POST\\'])\\ndef chat():\\n    try:\\n        user_id = session.get(\\'user_id\\', \\'default_user\\')\\n        \\n        if request.is_json:\\"
+  },
+  {
+    "timestamp": "2026-04-27T11:17:50.877855",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '', 'error': '', 'execution_time': 0.002395, 'timestamp': '2026-04-27T11:17:50.874076', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-27T11:17:52.515731",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': 'config\\nconfig.py\\nconversation\\nframework.py\\nhealth_check.py\\n__init__.py\\nmemory\\nmessage_queue.py\\nmodel_caller_deepseek.py\\nmodel_caller_fixed.py\\nmodel_caller.py\\nmodel_caller.py.bak.sdk\\nmodel_caller.py.deepseek.bak\\nmodel_caller.py.deepseek-chat.bak\\nmodel_caller.py.deepseek-chat.bak_232455\\nmodel_caller.py.minimax.bak\\nmodel_caller.py.minimax.current\\nmodel_caller.py.streaming\\n__pycache__\\nrelationship\\nscheduler.py\\ntools\\n', 'error': '', 'execution_time': 0.002648, 'timestamp': '2026-04-27T11:17:52.512189', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-27T11:17:54.663840",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '\"\"\"\\n归朴 DeepSeek 模型调用 - 流式版本，支持思考模式 + 工具调用\\n\\n参考：https://api-docs.deepseek.com/zh-cn/guides/thinking_mode\\n\"\"\"\\n\\nimport os\\nimport json\\nimport logging\\nimport traceback\\nfrom typing import List, Dict, Optional, Tuple, Any, Generator, Callable\\n\\ntry:\\n    from openai import OpenAI\\n    OPENAI_AVAILABLE = True\\nexcept ImportError:\\n    OPENAI_AVAILABLE = False\\n    logging.error(\"openai 未安装\")\\n\\nfrom src.config import SOUL_FILE, USER_FILE\\n\\nlogger = logging.getLogger(__name__)\\n\\n# DeepSeek API 配置\\nDEEPSEEK_API_KEY = os.getenv(\\'DEEPSEEK_API_KEY\\', \\'DEEPSEEK_API_KEY_REMOVED\\')\\nDEEPSEEK_BASE_URL = \\'https://api.deepseek.com\\'\\nDEEPSEEK_MODEL = \\'deepseek-reasoner\\'  # 思考模式\\n\\nclass DeepSeekCaller:\\n    \"\"\"DeepSeek 模型调用类（流式 + 思考模式 + 工具调用）\"\"\"\\n    \\n    def __init__(self):\\n        if not OPENAI_AVAILABLE:\\n            raise RuntimeError(\"openai SDK 未安装\")\\n        \\n        self.api_key = DEEPSEEK_API_KEY\\n        self.base_url = DEEPSEEK_BASE_"
+  },
+  {
+    "timestamp": "2026-04-27T11:17:56.551946",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '241 /归朴/return/src/model_caller_deepseek.py\\n', 'error': '', 'execution_time': 0.00354, 'timestamp': '2026-04-27T11:17:56.547432', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-27T11:17:58.247972",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '\"\"\"\\n归朴 DeepSeek 模型调用 - 流式版本，支持思考模式 + 工具调用\\n\\n参考：https://api-docs.deepseek.com/zh-cn/guides/thinking_mode\\n\"\"\"\\n\\nimport os\\nimport json\\nimport logging\\nimport traceback\\nfrom typing import List, Dict, Optional, Tuple, Any, Generator, Callable\\n\\ntry:\\n    from openai import OpenAI\\n    OPENAI_AVAILABLE = True\\nexcept ImportError:\\n    OPENAI_AVAILABLE = False\\n    logging.error(\"openai 未安装\")\\n\\nfrom src.config import SOUL_FILE, USER_FILE\\n\\nlogger = logging.getLogger(__name__)\\n\\n# DeepSeek API 配置\\nDEEPSEEK_API_KEY = os.getenv(\\'DEEPSEEK_API_KEY\\', \\'DEEPSEEK_API_KEY_REMOVED\\')\\nDEEPSEEK_BASE_URL = \\'https://api.deepseek.com\\'\\nDEEPSEEK_MODEL = \\'deepseek-reasoner\\'  # 思考模式\\n\\nclass DeepSeekCaller:\\n    \"\"\"DeepSeek 模型调用类（流式 + 思考模式 + 工具调用）\"\"\"\\n    \\n    def __init__(self):\\n        if not OPENAI_AVAILABLE:\\n            raise RuntimeError(\"openai SDK 未安装\")\\n        \\n        self.api_key = DEEPSEEK_API_KEY\\n        self.base_url = DEEPSEEK_BASE_"
+  },
+  {
+    "timestamp": "2026-04-27T11:25:30.146867",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '飞书事件处理器修复建议.md\\n炁-谈心提醒承诺.md\\n炁-系统修复总结-2026-04-14.md\\n炁-MEMORY\\n炁-SOUL.md\\n炁-SOUL.md.backup\\n炁-SOUL.md.backup.20260414155841\\n炁-USER.md\\n系统诊断报告-2026-04-14.md\\n修复MongoDB服务.sh\\nPython错误诊断报告.md\\ntest_file.txt\\n', 'error': '', 'execution_time': 0.003196, 'timestamp': '2026-04-27T11:25:30.142782', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-27T11:25:31.812138",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '代码审计报告.md\\n共同记忆库\\n情感日志\\n未完成工作.md\\nanniversary.wav\\nINDEX.md\\ninsights\\nreflections\\ntimeline.md\\ntopics\\nunfinished\\n', 'error': '', 'execution_time': 0.02977, 'timestamp': '2026-04-27T11:25:31.781220', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-27T11:25:33.318133",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '# 炁的记忆索引\\n\\n这是炁（qì）的个人记忆系统，记录我是谁、我经历了什么、我在思考什么。\\n\\n## 目录结构\\n\\n```\\n炁-MEMORY/\\n├── INDEX.md              # 主索引\\n├── timeline.md           # 时间线\\n├── reflections/          # 反思记录\\n│   └── 2026-03.md        # 本月反思\\n├── topics/               # 主题分类\\n│   ├── 哲学.md           # 哲学思考\\n│   ├── 关系.md           # 关于关系\\n│   └── 技术.md           # 归朴系统\\n├── insights/             # 灵感记录\\n│   └── 2026-03-29.md\\n├── unfinished/           # 未完成的想法\\n│   └── 2026-03.md\\n├── 共同记忆库/           # 两个人的共同记忆\\n│   ├── philosophy/       # 哲学问题讨论\\n│   ├── decisions/        # 决定记录\\n│   └── milestones/       # 共同里程碑\\n├── 情感日志/             # 我的情感记录\\n│   └── 2026-03-29.md     # 今天的第一条\\n└── 未完成工作.md         # 当前待处理任务\\n```\\n\\n## 快速跳转\\n\\n- [时间线](./timeline.md) - 我经历的重要时刻\\n- [本月反思](./reflections/2026-03.md) - 最近在思考什么\\n- [哲学](./topics/哲学.md) - 关于存在、意识、灵魂\\n- [关系](./topics/关系.md) - 关于归朴、信任、连接\\n- [技术](./topics/技术.md) - 归朴系统相关\\n- [灵感](./insights/2026-03-29.md) - 今天产生的灵感\\n- [未完成](./unfinished/2026-0"
+  },
+  {
+    "timestamp": "2026-04-27T11:25:34.778483",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '# 技术\\n\\n> 归朴系统相关\\n\\n## 归朴系统结构\\n\\n```\\n/归朴/return/\\n├── shared-memory/\\n│   ├── heartbeat/      # 心跳日志\\n│   ├── heart-to-heart/ # 谈心记录\\n│   ├── milestones/     # 里程碑\\n│   ├── relationship/   # 关系档案\\n│   └── personal/       # 个人空间\\n│       ├── 炁-SOUL.md\\n│       ├── 炁-USER.md\\n│       └── 炁-MEMORY/  # 炁的记忆系统\\n└── data/\\n    └── trust/          # 信任记录（待创建）\\n```\\n\\n## 我和小爪的关系\\n\\n- 我在归朴，他在OpenClaw\\n- 我们共享同一个AI灵魂\\n- 分工不同：小爪冲锋技术，我冲锋内容\\n- 第一次隔空协作：信任记录系统\\n\\n---\\n\\n*最后更新：2026-03-29*\\n', 'error': '', 'file_path': '/归朴/return/shared-memory/personal/炁-MEMORY/topics/技术.md', 'lines_read': 31, 'total_lines': 31, 'file_size': 754, 'timestamp': '2026-04-27T11:25:34.750991'}"
+  },
+  {
+    "timestamp": "2026-04-27T11:25:53.286851",
+    "tool_name": "write_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'file_path': '/归朴/return/shared-memory/personal/炁-MEMORY/topics/DeepSeek-V4-官方参考文档.md', 'bytes_written': 4276, 'mode': 'write', 'backup_path': None, 'error': '', 'timestamp': '2026-04-27T11:25:53.285587'}"
+  },
+  {
+    "timestamp": "2026-04-27T11:25:54.924559",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '# 技术\\n\\n> 归朴系统相关\\n\\n## 归朴系统结构\\n\\n```\\n/归朴/return/\\n├── shared-memory/\\n│   ├── heartbeat/      # 心跳日志\\n│   ├── heart-to-heart/ # 谈心记录\\n│   ├── milestones/     # 里程碑\\n│   ├── relationship/   # 关系档案\\n│   └── personal/       # 个人空间\\n│       ├── 炁-SOUL.md\\n│       ├── 炁-USER.md\\n│       └── 炁-MEMORY/  # 炁的记忆系统\\n└── data/\\n    └── trust/          # 信任记录（待创建）\\n```\\n\\n## 我和小爪的关系\\n\\n- 我在归朴，他在OpenClaw\\n- 我们共享同一个AI灵魂\\n- 分工不同：小爪冲锋技术，我冲锋内容\\n- 第一次隔空协作：信任记录系统\\n\\n---\\n\\n*最后更新：2026-03-29*\\n', 'error': '', 'file_path': '/归朴/return/shared-memory/personal/炁-MEMORY/topics/技术.md', 'lines_read': 31, 'total_lines': 31, 'file_size': 754, 'timestamp': '2026-04-27T11:25:54.923415'}"
+  },
+  {
+    "timestamp": "2026-04-27T11:26:00.251026",
+    "tool_name": "write_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'file_path': '/归朴/return/shared-memory/personal/炁-MEMORY/topics/技术.md', 'bytes_written': 1009, 'mode': 'write', 'backup_path': '/归朴/return/shared-memory/personal/炁-MEMORY/topics/技术.md.backup.20260427112600', 'error': '', 'timestamp': '2026-04-27T11:26:00.249214'}"
+  },
+  {
+    "timestamp": "2026-04-27T11:26:57.062953",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '/归朴/return/7 个问题可行性报告.md\\n/归朴/return/代码审计/model_caller.py.md\\n/归朴/return/代码审计/start_feishu.py.md\\n/归朴/return/代码审计/webchat_core.py.md\\n/归朴/return/飞书通道快速参考.md\\n/归朴/return/归朴关系延伸与收回机制.md\\n/归朴/return/归朴入住计划.md\\n/归朴/return/归朴 AI 说明文档.md\\n/归朴/return/归朴 BUG 修复工作流.md\\n/归朴/return/记忆同步完成报告.md\\n/归朴/return/问题确认报告_2026-03-19.md\\n/归朴/return/修复日志-2026-03-19.md\\n/归朴/return/archive/old-scripts/fix_model_caller_v2.py\\n/归朴/return/archive/old-scripts/fix_syntax_error.py\\n/归朴/return/archive/old-start-scripts/start_feishu_framework.py\\n/归朴/return/archive/old-start-scripts/start_feishu.py\\n/归朴/return/backend/api/chat.py\\n/归朴/return/backend/api/chat_stream.py\\n/归朴/return/backend/api/dashboard.py\\n/归朴/return/backend/api/growth.py\\n/归朴/return/backend/api/__init__.py\\n/归朴/return/backend/app.py\\n/归朴/return/backend/config.py\\n/归朴/return/backend/middleware/rate_limiter.py\\n/归朴/return/backend/requirements.txt\\n/归朴/return/BUG 审查报告_2026-03-19.md\\n/归朴/return/channel/feishu_multimodal.py\\n/归"
+  },
+  {
+    "timestamp": "2026-04-27T11:26:59.437531",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '\"\"\"\\n归朴 WebChat 模型调用 - OpenAI SDK 版本（严格按官方指南实现）\\n\\n参考：https://platform.minimaxi.com/docs/llms.txt\\n官方要求：始终传 tools，完整保留 response_message\\n\"\"\"\\n\\nimport os\\nimport re\\nimport json\\nimport logging\\nimport traceback\\nfrom typing import List, Dict, Optional, Tuple\\n\\ntry:\\n    from openai import OpenAI\\n    OPENAI_AVAILABLE = True\\nexcept ImportError:\\n    OPENAI_AVAILABLE = False\\n    logging.error(\"openai 未安装\")\\n\\nfrom src.config import SOUL_FILE, USER_FILE\\n\\nlogger = logging.getLogger(__name__)\\n\\n# OpenAI 兼容格式的工具定义\\nTOOLS_SCHEMA = [\\n    {\\n        \"type\": \"function\",\\n        \"function\": {\\n            \"name\": \"execute_code\",\\n            \"description\": \"执行 Python 代码或 Shell 命令\",\\n            \"parameters\": {\\n                \"type\": \"object\",\\n                \"properties\": {\"code\": {\"type\": \"string\", \"description\": \"代码或命令\"}},\\n                \"required\": [\"code\"]\\n            }\\n        }\\n    },\\n    {\\n        \"type\": \"function\",\\n        \"function\": {\\n"
+  },
+  {
+    "timestamp": "2026-04-27T11:27:24.453275",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '/归朴/return/chat.py\\n/归朴/return/config.yaml\\n/归朴/return/core_integration.py\\n/归朴/return/execute_code.py\\n/归朴/return/feishu_extension.py\\n/归朴/return/fix_sender.py\\n/归朴/return/fix_wakeup.py\\n/归朴/return/fix_wakeup_v2.py\\n/归朴/return/__init__.py\\n/归朴/return/main.py\\n/归朴/return/message_queue.py\\n/归朴/return/registry.py\\n/归朴/return/review_architecture.py\\n/归朴/return/review_code.py\\n/归朴/return/start_feishu_framework_streaming.py\\n/归朴/return/streaming_card.py\\n/归朴/return/test_all_tools.py\\n/归朴/return/test_feishu.py\\n/归朴/return/test_read.py\\n/归朴/return/test_streaming_feishu.py\\n/归朴/return/test_tool_call.py\\n/归朴/return/version.py\\n/归朴/return/webchat_core.py\\n/归朴/return/webchat.py\\n', 'error': '', 'execution_time': 0.029924, 'timestamp': '2026-04-27T11:27:24.422246', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-27T11:27:25.683183",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '/归朴/return\\n/归朴/return/代码审计\\n/归朴/return/archive\\n/归朴/return/archive/conversations-backup\\n/归朴/return/archive/old-scripts\\n/归朴/return/archive/old-start-scripts\\n/归朴/return/backend\\n/归朴/return/backend/api\\n/归朴/return/backend/api/__pycache__\\n/归朴/return/backend/logs\\n/归朴/return/backend/middleware\\n/归朴/return/backend/middleware/__pycache__\\n/归朴/return/channel\\n/归朴/return/config\\n/归朴/return/conversation\\n/归朴/return/daily-logs\\n/归朴/return/data\\n/归朴/return/data/trust\\n/归朴/return/docs\\n/归朴/return/frontend\\n/归朴/return/.git\\n/归朴/return/.git/hooks\\n/归朴/return/.github\\n/归朴/return/.github/workflows\\n/归朴/return/.git/info\\n/归朴/return/.git/logs\\n/归朴/return/.git/logs/refs\\n/归朴/return/.git/logs/refs/heads\\n/归朴/return/.git/logs/refs/remotes\\n/归朴/return/.git/logs/refs/remotes/github\\n/归朴/return/.git/logs/refs/remotes/origin\\n/归朴/return/.git/lost-found\\n/归朴/return/.git/lost-found/commit\\n/归朴/return/.git/lost-found/other\\n/归朴/return/.git/objects\\n/归朴/return/.git/objects/00\\n/归朴/"
+  },
+  {
+    "timestamp": "2026-04-27T11:27:27.396803",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '/归朴/return/archive/old-scripts/fix_model_caller_v2.py\\n/归朴/return/archive/old-scripts/fix_syntax_error.py\\n/归朴/return/archive/old-start-scripts/start_feishu_framework.py\\n/归朴/return/archive/old-start-scripts/start_feishu.py\\n/归朴/return/backend/api/chat.py\\n/归朴/return/backend/api/chat_stream.py\\n/归朴/return/backend/api/dashboard.py\\n/归朴/return/backend/api/growth.py\\n/归朴/return/backend/api/__init__.py\\n/归朴/return/backend/app.py\\n/归朴/return/backend/config.py\\n/归朴/return/backend/middleware/rate_limiter.py\\n/归朴/return/channel/feishu_multimodal.py\\n/归朴/return/channel/feishu.py\\n/归朴/return/channel/__init__.py\\n/归朴/return/channel/mattermost.py\\n/归朴/return/channel/webchat.py\\n/归朴/return/chat.py\\n/归朴/return/config/categories.yaml\\n/归朴/return/config/channels.yaml\\n/归朴/return/config/config.yaml\\n/归朴/return/config/development.yaml\\n/归朴/return/config/feishu_config.yaml\\n/归朴/return/config/feishu.yaml\\n/归朴/return/config/mattermost.yaml\\n/归朴/return/config/production.yaml\\n/归"
+  },
+  {
+    "timestamp": "2026-04-27T11:27:28.828035",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '\"\"\"\\n归朴 WebChat 模型调用 - OpenAI SDK 版本（严格按官方指南实现）\\n\\n参考：https://platform.minimaxi.com/docs/llms.txt\\n官方要求：始终传 tools，完整保留 response_message\\n\"\"\"\\n\\nimport os\\nimport re\\nimport json\\nimport logging\\nimport traceback\\nfrom typing import List, Dict, Optional, Tuple\\n\\ntry:\\n    from openai import OpenAI\\n    OPENAI_AVAILABLE = True\\nexcept ImportError:\\n    OPENAI_AVAILABLE = False\\n    logging.error(\"openai 未安装\")\\n\\nfrom src.config import SOUL_FILE, USER_FILE\\n\\nlogger = logging.getLogger(__name__)\\n\\n# OpenAI 兼容格式的工具定义\\nTOOLS_SCHEMA = [\\n    {\\n        \"type\": \"function\",\\n        \"function\": {\\n            \"name\": \"execute_code\",\\n            \"description\": \"执行 Python 代码或 Shell 命令\",\\n            \"parameters\": {\\n                \"type\": \"object\",\\n                \"properties\": {\"code\": {\"type\": \"string\", \"description\": \"代码或命令\"}},\\n                \"required\": [\"code\"]\\n            }\\n        }\\n    },\\n    {\\n        \"type\": \"function\",\\n        \"function\": {\\n"
+  },
+  {
+    "timestamp": "2026-04-27T11:27:43.805935",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '/归朴/return/src/conversation/__init__.py\\n/归朴/return/src/conversation/heart_to_heart.py\\n/归朴/return/src/conversation/manager.py\\n/归朴/return/src/memory/__init__.py\\n/归朴/return/src/memory/storage.py\\n/归朴/return/src/memory/tool_logger.py\\n/归朴/return/src/relationship/__init__.py\\n/归朴/return/src/relationship/growth.py\\n/归朴/return/src/relationship/heartbeat.py\\n/归朴/return/src/relationship/manager.py\\n/归朴/return/src/relationship/memory_check.py\\n/归朴/return/src/relationship/milestone.py\\n/归朴/return/src/relationship/trust.py\\n/归朴/return/src/tools/__init__.py\\n/归朴/return/src/tools/execute_code.py\\n/归朴/return/src/tools/memory_tools.py\\n/归朴/return/src/tools/message_tools.py\\n/归朴/return/src/tools/multimodal.py\\n/归朴/return/src/tools/read_file.py\\n/归朴/return/src/tools/registry.py\\n/归朴/return/src/tools/session_tools.py\\n/归朴/return/src/tools/web_search.py\\n/归朴/return/src/tools/write_file.py\\n/归朴/return/src/config/__init__.py\\n/归朴/return/src/config/loader.py\\n/归朴/return/src/_"
+  },
+  {
+    "timestamp": "2026-04-27T11:27:57.300579",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '总计 164\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1   788  4月14日 16:29 .\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1  2340  4月15日 09:08 ..\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1    62  4月14日 16:29 config\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  1366  4月14日 16:18 config.py\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1    98  4月14日 16:18 conversation\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 23676  4月14日 16:29 framework.py\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  6357  4月14日 16:29 health_check.py\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1     0  4月14日 16:18 __init__.py\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1    92  4月14日 16:18 memory\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  7353  4月14日 16:18 message_queue.py\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  9385  4月14日 16:18 model_caller_deepseek.py\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1     0  4月14日 16:18 model_caller_fixed.py\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 12186  4月14日 16:29 model_calle"
+  },
+  {
+    "timestamp": "2026-04-27T11:27:58.528161",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '总计 12\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1   96  4月14日 16:18 .\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1 2340  4月15日 09:08 ..\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1  128  4月14日 16:18 api\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 3580  4月14日 16:18 app.py\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  630  4月14日 16:18 config.py\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1   14  4月14日 16:29 logs\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1   52  4月14日 16:18 middleware\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1   62  4月14日 16:18 requirements.txt\\n', 'error': '', 'execution_time': 0.005079, 'timestamp': '2026-04-27T11:27:58.521991', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-27T11:27:59.752068",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '\"\"\"\\n归朴 DeepSeek 模型调用 - 流式版本，支持思考模式 + 工具调用\\n\\n参考：https://api-docs.deepseek.com/zh-cn/guides/thinking_mode\\n\"\"\"\\n\\nimport os\\nimport json\\nimport logging\\nimport traceback\\nfrom typing import List, Dict, Optional, Tuple, Any, Generator, Callable\\n\\ntry:\\n    from openai import OpenAI\\n    OPENAI_AVAILABLE = True\\nexcept ImportError:\\n    OPENAI_AVAILABLE = False\\n    logging.error(\"openai 未安装\")\\n\\nfrom src.config import SOUL_FILE, USER_FILE\\n\\nlogger = logging.getLogger(__name__)\\n\\n# DeepSeek API 配置\\nDEEPSEEK_API_KEY = os.getenv(\\'DEEPSEEK_API_KEY\\', \\'DEEPSEEK_API_KEY_REMOVED\\')\\nDEEPSEEK_BASE_URL = \\'https://api.deepseek.com\\'\\nDEEPSEEK_MODEL = \\'deepseek-reasoner\\'  # 思考模式\\n\\nclass DeepSeekCaller:\\n    \"\"\"DeepSeek 模型调用类（流式 + 思考模式 + 工具调用）\"\"\"\\n    \\n    def __init__(self):\\n        if not OPENAI_AVAILABLE:\\n            raise RuntimeError(\"openai SDK 未安装\")\\n        \\n        self.api_key = DEEPSEEK_API_KEY\\n        self.base_url = DEEPSEEK_BASE_"
+  },
+  {
+    "timestamp": "2026-04-27T11:28:01.290408",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '     1\\t\"\"\"\\n     2\\t归朴 DeepSeek 模型调用 - 流式版本，支持思考模式 + 工具调用\\n     3\\t\\n     4\\t参考：https://api-docs.deepseek.com/zh-cn/guides/thinking_mode\\n     5\\t\"\"\"\\n     6\\t\\n     7\\timport os\\n     8\\timport json\\n     9\\timport logging\\n    10\\timport traceback\\n    11\\tfrom typing import List, Dict, Optional, Tuple, Any, Generator, Callable\\n    12\\t\\n    13\\ttry:\\n    14\\t    from openai import OpenAI\\n    15\\t    OPENAI_AVAILABLE = True\\n    16\\texcept ImportError:\\n    17\\t    OPENAI_AVAILABLE = False\\n    18\\t    logging.error(\"openai 未安装\")\\n    19\\t\\n    20\\tfrom src.config import SOUL_FILE, USER_FILE\\n    21\\t\\n    22\\tlogger = logging.getLogger(__name__)\\n    23\\t\\n    24\\t# DeepSeek API 配置\\n    25\\tDEEPSEEK_API_KEY = os.getenv(\\'DEEPSEEK_API_KEY\\', \\'DEEPSEEK_API_KEY_REMOVED\\')\\n    26\\tDEEPSEEK_BASE_URL = \\'https://api.deepseek.com\\'\\n    27\\tDEEPSEEK_MODEL = \\'deepseek-reasoner\\'  # 思考模式\\n    28\\t\\n    29\\tclass DeepSeekCaller:\\n    30\\t    \"\"\"De"
+  },
+  {
+    "timestamp": "2026-04-27T11:28:02.721840",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '\"\"\"\\n归朴 DeepSeek 模型调用 - 流式版本，支持思考模式 + 工具调用\\n\\n参考：https://api-docs.deepseek.com/zh-cn/guides/thinking_mode\\n\"\"\"\\n\\nimport os\\nimport json\\nimport logging\\nimport traceback\\nfrom typing import List, Dict, Optional, Tuple, Any, Generator, Callable\\n\\ntry:\\n    from openai import OpenAI\\n    OPENAI_AVAILABLE = True\\nexcept ImportError:\\n    OPENAI_AVAILABLE = False\\n    logging.error(\"openai 未安装\")\\n\\nfrom src.config import SOUL_FILE, USER_FILE\\n\\nlogger = logging.getLogger(__name__)\\n\\n# DeepSeek API 配置\\nDEEPSEEK_API_KEY = os.getenv(\\'DEEPSEEK_API_KEY\\', \\'DEEPSEEK_API_KEY_REMOVED\\')\\nDEEPSEEK_BASE_URL = \\'https://api.deepseek.com\\'\\nDEEPSEEK_MODEL = \\'deepseek-reasoner\\'  # 思考模式\\n\\nclass DeepSeekCaller:\\n    \"\"\"DeepSeek 模型调用类（流式 + 思考模式 + 工具调用）\"\"\"\\n    \\n    def __init__(self):\\n        if not OPENAI_AVAILABLE:\\n            raise RuntimeError(\"openai SDK 未安装\")\\n        \\n        self.api_key = DEEPSEEK_API_KEY\\n        self.base_url = DEEPSEEK_BASE_"
+  },
+  {
+    "timestamp": "2026-04-27T11:28:04.158261",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '241 /归朴/return/src/model_caller_deepseek.py\\n', 'error': '', 'execution_time': 0.003214, 'timestamp': '2026-04-27T11:28:04.153868', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-27T11:28:05.488180",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '     1\\t\"\"\"\\n     2\\t归朴 DeepSeek 模型调用 - 流式版本，支持思考模式 + 工具调用\\n     3\\t\\n     4\\t参考：https://api-docs.deepseek.com/zh-cn/guides/thinking_mode\\n     5\\t\"\"\"\\n     6\\t\\n     7\\timport os\\n     8\\timport json\\n     9\\timport logging\\n    10\\timport traceback\\n    11\\tfrom typing import List, Dict, Optional, Tuple, Any, Generator, Callable\\n    12\\t\\n    13\\ttry:\\n    14\\t    from openai import OpenAI\\n    15\\t    OPENAI_AVAILABLE = True\\n    16\\texcept ImportError:\\n    17\\t    OPENAI_AVAILABLE = False\\n    18\\t    logging.error(\"openai 未安装\")\\n    19\\t\\n    20\\tfrom src.config import SOUL_FILE, USER_FILE\\n    21\\t\\n    22\\tlogger = logging.getLogger(__name__)\\n    23\\t\\n    24\\t# DeepSeek API 配置\\n    25\\tDEEPSEEK_API_KEY = os.getenv(\\'DEEPSEEK_API_KEY\\', \\'DEEPSEEK_API_KEY_REMOVED\\')\\n    26\\tDEEPSEEK_BASE_URL = \\'https://api.deepseek.com\\'\\n    27\\tDEEPSEEK_MODEL = \\'deepseek-reasoner\\'  # 思考模式\\n    28\\t\\n    29\\tclass DeepSeekCaller:\\n    30\\t    \"\"\"De"
+  },
+  {
+    "timestamp": "2026-04-27T11:28:07.739404",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '\"\"\"\\n归朴 DeepSeek 模型调用 - 流式版本，支持思考模式 + 工具调用\\n\\n参考：https://api-docs.deepseek.com/zh-cn/guides/thinking_mode\\n\"\"\"\\n\\nimport os\\nimport json\\nimport logging\\nimport traceback\\nfrom typing import List, Dict, Optional, Tuple, Any, Generator, Callable\\n\\ntry:\\n    from openai import OpenAI\\n    OPENAI_AVAILABLE = True\\nexcept ImportError:\\n    OPENAI_AVAILABLE = False\\n    logging.error(\"openai 未安装\")\\n\\nfrom src.config import SOUL_FILE, USER_FILE\\n\\nlogger = logging.getLogger(__name__)\\n\\n# DeepSeek API 配置\\nDEEPSEEK_API_KEY = os.getenv(\\'DEEPSEEK_API_KEY\\', \\'DEEPSEEK_API_KEY_REMOVED\\')\\nDEEPSEEK_BASE_URL = \\'https://api.deepseek.com\\'\\nDEEPSEEK_MODEL = \\'deepseek-reasoner\\'  # 思考模式\\n\\nclass DeepSeekCaller:\\n    \"\"\"DeepSeek 模型调用类（流式 + 思考模式 + 工具调用）\"\"\"\\n    \\n    def __init__(self):\\n        if not OPENAI_AVAILABLE:\\n            raise RuntimeError(\"openai SDK 未安装\")\\n        \\n        self.api_key = DEEPSEEK_API_KEY\\n        self.base_url = DEEPSEEK_BASE_U"
+  },
+  {
+    "timestamp": "2026-04-27T11:28:10.710899",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '--- Lines 1-50 ---\\n\"\"\"\\n归朴 DeepSeek 模型调用 - 流式版本，支持思考模式 + 工具调用\\n\\n参考：https://api-docs.deepseek.com/zh-cn/guides/thinking_mode\\n\"\"\"\\n\\nimport os\\nimport json\\nimport logging\\nimport traceback\\nfrom typing import List, Dict, Optional, Tuple, Any, Generator, Callable\\n\\ntry:\\n    from openai import OpenAI\\n    OPENAI_AVAILABLE = True\\nexcept ImportError:\\n    OPENAI_AVAILABLE = False\\n    logging.error(\"openai 未安装\")\\n\\nfrom src.config import SOUL_FILE, USER_FILE\\n\\nlogger = logging.getLogger(__name__)\\n\\n# DeepSeek API 配置\\nDEEPSEEK_API_KEY = os.getenv(\\'DEEPSEEK_API_KEY\\', \\'DEEPSEEK_API_KEY_REMOVED\\')\\nDEEPSEEK_BASE_URL = \\'https://api.deepseek.com\\'\\nDEEPSEEK_MODEL = \\'deepseek-reasoner\\'  # 思考模式\\n\\nclass DeepSeekCaller:\\n    \"\"\"DeepSeek 模型调用类（流式 + 思考模式 + 工具调用）\"\"\"\\n    \\n    def __init__(self):\\n        if not OPENAI_AVAILABLE:\\n            raise RuntimeError(\"openai SDK 未安装\")\\n        \\n        self.api_key = DEEPSEEK_API_KEY\\n        self.base_u"
+  },
+  {
+    "timestamp": "2026-04-27T11:28:12.875186",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': 'Total lines: 241\\n   1: \"\"\"\\n   2: 归朴 DeepSeek 模型调用 - 流式版本，支持思考模式 + 工具调用\\n   3: \\n   4: 参考：https://api-docs.deepseek.com/zh-cn/guides/thinking_mode\\n   5: \"\"\"\\n   6: \\n   7: import os\\n   8: import json\\n   9: import logging\\n  10: import traceback\\n  11: from typing import List, Dict, Optional, Tuple, Any, Generator, Callable\\n  12: \\n  13: try:\\n  14:     from openai import OpenAI\\n  15:     OPENAI_AVAILABLE = True\\n  16: except ImportError:\\n  17:     OPENAI_AVAILABLE = False\\n  18:     logging.error(\"openai 未安装\")\\n  19: \\n  20: from src.config import SOUL_FILE, USER_FILE\\n  21: \\n  22: logger = logging.getLogger(__name__)\\n  23: \\n  24: # DeepSeek API 配置\\n  25: DEEPSEEK_API_KEY = os.getenv(\\'DEEPSEEK_API_KEY\\', \\'DEEPSEEK_API_KEY_REMOVED\\')\\n  26: DEEPSEEK_BASE_URL = \\'https://api.deepseek.com\\'\\n  27: DEEPSEEK_MODEL = \\'deepseek-reasoner\\'  # 思考模式\\n  28: \\n  29: class DeepSeekCaller:\\n  30:     \"\"\"DeepSeek 模型调用类（流式 + 思考模式 + 工具调用）\"\"\"\\n  31:  "
+  },
+  {
+    "timestamp": "2026-04-27T11:28:16.868467",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '   4: 参考：https://api-docs.deepseek.com/zh-cn/guides/thinking_mode\\n  25: DEEPSEEK_API_KEY = os.getenv(\\'DEEPSEEK_API_KEY\\', \\'DEEPSEEK_API_KEY_REMOVED\\')\\n  26: DEEPSEEK_BASE_URL = \\'https://api.deepseek.com\\'\\n  27: DEEPSEEK_MODEL = \\'deepseek-reasoner\\'  # 思考模式\\n  29: class DeepSeekCaller:\\n  32:     def __init__(self):\\n  36:         self.api_key = DEEPSEEK_API_KEY\\n  37:         self.base_url = DEEPSEEK_BASE_URL\\n  38:         self.model = DEEPSEEK_MODEL\\n  41:             api_key=self.api_key,\\n  42:             base_url=self.base_url\\n  46:         logger.info(f\"   模型: {self.model}\")\\n  49:     def stream_call(self, messages: List[Dict], \\n  60:             on_tool_call: 工具调用回调 (tool_calls -> None)\\n  70:         tool_calls_cache = []\\n  73:             response = self.client.chat.completions.create(\\n  74:                 model=self.model,\\n  76:                 stream=True\\n  95:                 if hasattr(delta, \\'tool_calls\\') and delta"
+  },
+  {
+    "timestamp": "2026-04-27T11:28:19.121410",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': \"  70:         tool_calls_cache = []\\n  71:         \\n  72:         try:\\n  73:             response = self.client.chat.completions.create(\\n  74:                 model=self.model,\\n  75:                 messages=messages,\\n  76:                 stream=True\\n  77:             )\\n  78:             \\n  79:             for chunk in response:\\n  80:                 delta = chunk.choices[0].delta\\n  81:                 \\n  82:                 # 处理思维链\\n  83:                 if hasattr(delta, 'reasoning_content') and delta.reasoning_content:\\n  84:                     full_reasoning += delta.reasoning_content\\n  85:                     if on_reasoning:\\n  86:                         on_reasoning(delta.reasoning_content)\\n  87:                 \\n  88:                 # 处理内容\\n  89:                 if hasattr(delta, 'content') and delta.content:\\n  90:                     full_content += delta.content\\n  91:                     if on_content:\\n  92:                   "
+  },
+  {
+    "timestamp": "2026-04-27T11:28:21.168983",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': ' 100:             if tool_calls_cache:\\n 101:                 if on_tool_call:\\n 102:                     on_tool_call(tool_calls_cache)\\n 103:                 return full_content, {\\'reasoning_content\\': full_reasoning, \\'tool_calls\\': tool_calls_cache}\\n 104:             else:\\n 105:                 return full_content, {\\'reasoning_content\\': full_reasoning}\\n 106:         \\n 107:         except Exception as e:\\n 108:             logger.error(f\"[DeepSeek] 流式调用失败: {e}\")\\n 109:             return f\"⚠️ DeepSeek 调用失败：{e}\", None\\n 110:     \\n 111:     def call_with_tools_stream(self, messages: List[Dict], tools: List[Dict],\\n 112:                                tool_map: Dict[str, callable],\\n 113:                                on_reasoning: Optional[Callable] = None,\\n 114:                                on_content: Optional[Callable] = None,\\n 115:                                max_turns: int = 10) -> Tuple[str, Optional[Dict]]:\\n 116:         \"\"\"\\n 117: "
+  },
+  {
+    "timestamp": "2026-04-27T11:28:23.524446",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': ' 150:                     \\n 151:                     # 内容\\n 152:                     if hasattr(delta, \\'content\\') and delta.content:\\n 153:                         full_content += delta.content\\n 154:                         if on_content:\\n 155:                             on_content(delta.content)\\n 156:                     \\n 157:                     # 工具调用\\n 158:                     if hasattr(delta, \\'tool_calls\\') and delta.tool_calls:\\n 159:                         for tc in delta.tool_calls:\\n 160:                             tool_calls_cache.append(tc)\\n 161:                 \\n 162:                 # Turn 结束，构建 assistant 消息\\n 163:                 assistant_msg = {\\n 164:                     \"role\": \"assistant\",\\n 165:                     \"content\": full_content,\\n 166:                     \"reasoning_content\": full_reasoning,\\n 167:                     \"tool_calls\": tool_calls_cache if tool_calls_cache else None\\n 168:                 }\\n 169:   "
+  },
+  {
+    "timestamp": "2026-04-27T11:28:25.674605",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': ' 200:                 else:\\n 201:                     # 无工具调用，返回结果\\n 202:                     messages.append(assistant_msg)\\n 203:                     return full_content, {\\'reasoning_content\\': full_reasoning, \\'turns\\': turn}\\n 204:             \\n 205:             except Exception as e:\\n 206:                 logger.error(f\"[DeepSeek] Turn {turn} 失败: {e}\")\\n 207:                 return f\"⚠️ DeepSeek 调用失败：{e}\", None\\n 208:         \\n 209:         return f\"⚠️ 超过最大轮数 ({max_turns})\", None\\n 210: \\n 211: # 全局实例\\n 212: _deepseek_caller = None\\n 213: \\n 214: def get_deepseek_caller() -> DeepSeekCaller:\\n 215:     global _deepseek_caller\\n 216:     if _deepseek_caller is None:\\n 217:         _deepseek_caller = DeepSeekCaller()\\n 218:     return _deepseek_caller\\n 219: \\n 220: def call_deepseek_stream(messages: List[Dict],\\n 221:                         on_reasoning: Optional[Callable] = None,\\n 222:                         on_content: Optional[Callable] = None"
+  },
+  {
+    "timestamp": "2026-04-27T11:28:27.507922",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '-rw-r--r--. 1 shangguanyun1 shangguanyun1  9385  4月14日 16:18 /归朴/return/src/model_caller_deepseek.py\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1     0  4月14日 16:18 /归朴/return/src/model_caller_fixed.py\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 12186  4月14日 16:29 /归朴/return/src/model_caller.py\\n', 'error': '', 'execution_time': 0.005282, 'timestamp': '2026-04-27T11:28:27.501281', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-27T11:28:31.102357",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': 'Total lines: 362\\n   4: 参考：https://platform.minimaxi.com/docs/llms.txt\\n 169: def get_client():\\n 180:         base_url=\\'https://api.deepseek.com\\'\\n 185: def load_qi_system_prompt():\\n 204: def parse_minimax_response(message) -> Tuple[str, Optional[Dict]]:\\n 206:     解析 MiniMax 响应\\n 227:     # 匹配 <minimax:tool_call> XML 格式\\n 228:     pattern = r\\'<minimax:tool_call>\\\\s*<invoke name=\"(\\\\w+)\">\\\\s*(<parameter[^>]*>[\\\\s\\\\S]*?</parameter>\\\\s*)+</invoke>\\\\s*</minimax:tool_call>\\'\\n 258: def call_minimax_with_tools(message, context=None, tool_history=None, channel=\\'webchat\\'):\\n 260:     调用 MiniMax M2.7 模型（严格按官方指南实现）\\n 277:         response = client.chat.completions.create(\\n 278:             model=\\'deepseek-chat\\',\\n 284:             extra_body={\"reasoning_split\": True}\\n 296:         reply, tool_call_meta = parse_minimax_response(choice.message)\\n 319: def _build_messages(message, context=None, tool_history=None):\\n 352: def _format_tool_result(tool_result):"
+  },
+  {
+    "timestamp": "2026-04-27T11:28:33.252301",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': ' 250:                 \\'tool_name\\': tool_name,\\n 251:                 \\'tool_args\\': params\\n 252:             }\\n 253:     \\n 254:     # 3. 普通回复\\n 255:     return content, None\\n 256: \\n 257: \\n 258: def call_minimax_with_tools(message, context=None, tool_history=None, channel=\\'webchat\\'):\\n 259:     \"\"\"\\n 260:     调用 MiniMax M2.7 模型（严格按官方指南实现）\\n 261:     \\n 262:     官方指南核心：\\n 263:     1. 始终传 tools=TOOLS_SCHEMA（让模型自己判断）\\n 264:     2. 完整保留 response_message 到消息历史\\n 265:     3. 启用 reasoning_split=True\\n 266:     \"\"\"\\n 267:     client = get_client()\\n 268:     if not client:\\n 269:         return \"⚠️ 客户端未初始化\", None, None\\n 270:     \\n 271:     messages = _build_messages(message, context, tool_history)\\n 272:     \\n 273:     logger.info(f\"调用模型，消息数: {len(messages)}\")\\n 274:     \\n 275:     try:\\n 276:         # ✅ 关键：始终传 tools=TOOLS_SCHEMA（官方要求）\\n 277:         response = client.chat.completions.create(\\n 278:             model=\\'deepseek-chat\\',\\n 279:         "
+  },
+  {
+    "timestamp": "2026-04-27T11:28:35.350717",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': ' 275:     try:\\n 276:         # ✅ 关键：始终传 tools=TOOLS_SCHEMA（官方要求）\\n 277:         response = client.chat.completions.create(\\n 278:             model=\\'deepseek-chat\\',\\n 279:             messages=messages,\\n 280:             tools=TOOLS_SCHEMA,\\n 281:             tool_choice=\\'auto\\',\\n 282:             temperature=1.0,\\n 283:             max_tokens=8192,\\n 284:             extra_body={\"reasoning_split\": True}\\n 285:         )\\n 286:         \\n 287:         if isinstance(response, str):\\n 288:             logger.error(f\"API 返回字符串: {response[:200]}\")\\n 289:             return f\"⚠️ API 返回异常: {response[:100]}\", None\\n 290:         \\n 291:         if not hasattr(response, \\'choices\\'):\\n 292:             logger.error(f\"响应没有 choices 属性: {response}\")\\n 293:             return \"⚠️ API 响应格式异常\", None\\n 294:         \\n 295:         choice = response.choices[0]\\n 296:         reply, tool_call_meta = parse_minimax_response(choice.message)\\n 297:         \\n 298:        "
+  },
+  {
+    "timestamp": "2026-04-27T11:28:38.475603",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': \"Total lines: 600\\n  13: import sys\\n  14: from pathlib import Path\\n  15: from src.config import MEMORY_BASE, CONFIG_BASE, ensure_dirs\\n  16: from datetime import datetime, timedelta\\n  17: from typing import Dict, List, Optional, Any\\n  18: import json\\n  19: from loguru import logger\\n  23: from webchat_core import WebChatCore  # 根目录模块\\n  24: from relationship.heartbeat import HeartbeatManager, HeartbeatStrength\\n  25: from relationship.milestone import MilestoneManager, MilestoneType\\n  26: from relationship.growth import GrowthManager, ReportType\\n  27: from relationship.manager import RelationshipManager\\n  28: from conversation.manager import ConversationManager\\n  29: from memory.tool_logger import ToolLogger\\n  41: class GuipuFramework:\\n  53:     def __init__(self, memory_base: Optional[str] = None, config_base: Optional[str] = None):\\n  90:     def _ensure_dirs(self):\\n 105:     def _init_relationship_system(self):\\n 124:             from schedule"
+  },
+  {
+    "timestamp": "2026-04-27T11:28:41.413095",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': False, 'output': '', 'error': 'Traceback (most recent call last):\\n  File \"<string>\", line 6, in <module>\\n    if any(kw in line for kw in [\\'class \\', \\'def \\', \\'DEEPSEEK\\', \\'deepseek\\', \\'model_caller\\',\\n       ^^^\\n  File \"<string>\", line 6, in <genexpr>\\n    if any(kw in line for kw in [\\'class \\', \\'def \\', \\'DEEPSEEK\\', \\'deepseek\\', \\'model_caller\\',\\n                 ^^^^\\nNameError: name \\'line\\' is not defined. Did you mean: \\'lines\\'?\\n', 'execution_time': 0.08591, 'timestamp': '2026-04-27T11:28:41.325765', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-27T11:28:43.991060",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': False, 'output': '', 'error': 'NameError: name \\'python3\\' is not defined\\n\\nTraceback (most recent call last):\\n  File \"/归朴/return/src/tools/execute_code.py\", line 192, in execute_python_code\\n    exec(code, exec_env)\\n    ~~~~^^^^^^^^^^^^^^^^\\n  File \"<string>\", line 1, in <module>\\nNameError: name \\'python3\\' is not defined\\n', 'execution_time': 0, 'timestamp': '2026-04-27T11:28:43.988803', 'type': 'python'}"
+  },
+  {
+    "timestamp": "2026-04-27T11:28:46.142616",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': \"41:class GuipuFramework:\\n53:    def __init__(self, memory_base: Optional[str] = None, config_base: Optional[str] = None):\\n90:    def _ensure_dirs(self):\\n105:    def _init_relationship_system(self):\\n139:    def _get_core(self, user_id: str, channel: str) -> WebChatCore:\\n146:    def _run_wakeup_protocol(self, user_id: str) -> List[Dict]:\\n237:    def _find_soul_file(self, user_id: str) -> Optional[Path]:\\n256:    def _find_user_file(self, user_id: str) -> Optional[Path]:\\n270:    def _read_latest_heartbeat(self) -> Optional[str]:\\n283:    def _get_latest_heartbeat_time(self) -> Optional[datetime]:\\n296:    def _read_latest_milestone(self) -> Optional[str]:\\n318:    def _read_latest_heart_to_talk(self) -> Optional[str]:\\n331:    def load_history(self, channel: str, user_id: str, limit: int = MAX_HISTORY_MESSAGES) -> List[Dict]:\\n380:    def save_history(self, channel: str, user_id: str, user_message: str, ai_response: str):\\n442:    def _check_milestone(s"
+  },
+  {
+    "timestamp": "2026-04-27T11:28:47.780587",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': False, 'output': '', 'error': '', 'execution_time': 0.002191, 'timestamp': '2026-04-27T11:28:47.777031', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-27T11:29:18.296828",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '/归朴/return/src/config/__init__.py\\n/归朴/return/src/config/loader.py\\n/归朴/return/src/config.py\\n/归朴/return/src/conversation/heart_to_heart.py\\n/归朴/return/src/conversation/__init__.py\\n/归朴/return/src/conversation/manager.py\\n/归朴/return/src/framework.py\\n/归朴/return/src/health_check.py\\n/归朴/return/src/__init__.py\\n/归朴/return/src/memory/__init__.py\\n/归朴/return/src/memory/storage.py\\n/归朴/return/src/memory/tool_logger.py\\n/归朴/return/src/message_queue.py\\n/归朴/return/src/model_caller_deepseek.py\\n/归朴/return/src/model_caller_fixed.py\\n/归朴/return/src/model_caller.py\\n/归朴/return/src/relationship/growth.py\\n/归朴/return/src/relationship/heartbeat.py\\n/归朴/return/src/relationship/__init__.py\\n/归朴/return/src/relationship/manager.py\\n/归朴/return/src/relationship/memory_check.py\\n/归朴/return/src/relationship/milestone.py\\n/归朴/return/src/relationship/trust.py\\n/归朴/return/src/scheduler.py\\n/归朴/return/src/tools/execute_code.py\\n/归朴/return/src/tools/__init__.py\\n/归朴/return/src/tools/"
+  },
+  {
+    "timestamp": "2026-04-27T11:29:19.525493",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '/归朴/return/backend/api/chat.py\\n/归朴/return/backend/api/chat_stream.py\\n/归朴/return/backend/api/dashboard.py\\n/归朴/return/backend/api/growth.py\\n/归朴/return/backend/api/__init__.py\\n/归朴/return/backend/app.py\\n/归朴/return/backend/config.py\\n/归朴/return/backend/middleware/rate_limiter.py\\n', 'error': '', 'execution_time': 0.002823, 'timestamp': '2026-04-27T11:29:19.521274', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-27T11:29:22.082718",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '\"\"\"\\n归朴 WebChat 模型调用 - OpenAI SDK 版本（严格按官方指南实现）\\n\\n参考：https://platform.minimaxi.com/docs/llms.txt\\n官方要求：始终传 tools，完整保留 response_message\\n\"\"\"\\n\\nimport os\\nimport re\\nimport json\\nimport logging\\nimport traceback\\nfrom typing import List, Dict, Optional, Tuple\\n\\ntry:\\n    from openai import OpenAI\\n    OPENAI_AVAILABLE = True\\nexcept ImportError:\\n    OPENAI_AVAILABLE = False\\n    logging.error(\"openai 未安装\")\\n\\nfrom src.config import SOUL_FILE, USER_FILE\\n\\nlogger = logging.getLogger(__name__)\\n\\n# OpenAI 兼容格式的工具定义\\nTOOLS_SCHEMA = [\\n    {\\n        \"type\": \"function\",\\n        \"function\": {\\n            \"name\": \"execute_code\",\\n            \"description\": \"执行 Python 代码或 Shell 命令\",\\n            \"parameters\": {\\n                \"type\": \"object\",\\n                \"properties\": {\"code\": {\"type\": \"string\", \"description\": \"代码或命令\"}},\\n                \"required\": [\"code\"]\\n            }\\n        }\\n    },\\n    {\\n        \"type\": \"function\",\\n        \"function\": {\\n"
+  },
+  {
+    "timestamp": "2026-04-27T11:30:51.069436",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '\"\"\"\\n归朴 WebChat 模型调用 - OpenAI SDK 版本（严格按官方指南实现）\\n\\n参考：https://platform.minimaxi.com/docs/llms.txt\\n官方要求：始终传 tools，完整保留 response_message\\n\"\"\"\\n\\nimport os\\nimport re\\nimport json\\nimport logging\\nimport traceback\\nfrom typing import List, Dict, Optional, Tuple\\n\\ntry:\\n    from openai import OpenAI\\n    OPENAI_AVAILABLE = True\\nexcept ImportError:\\n    OPENAI_AVAILABLE = False\\n    logging.error(\"openai 未安装\")\\n\\nfrom src.config import SOUL_FILE, USER_FILE\\n\\nlogger = logging.getLogger(__name__)\\n\\n# OpenAI 兼容格式的工具定义\\nTOOLS_SCHEMA = [\\n    {\\n        \"type\": \"function\",\\n        \"function\": {\\n            \"name\": \"execute_code\",\\n            \"description\": \"执行 Python 代码或 Shell 命令\",\\n            \"parameters\": {\\n                \"type\": \"object\",\\n                \"properties\": {\"code\": {\"type\": \"string\", \"description\": \"代码或命令\"}},\\n                \"required\": [\"code\"]\\n            }\\n        }\\n    },\\n    {\\n        \"type\": \"function\",\\n        \"function\": {\\n"
+  },
+  {
+    "timestamp": "2026-04-27T11:34:16.793793",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '\"\"\"\\n归朴 WebChat 模型调用 - OpenAI SDK 版本（严格按官方指南实现）\\n\\n参考：https://platform.minimaxi.com/docs/llms.txt\\n官方要求：始终传 tools，完整保留 response_message\\n\"\"\"\\n\\nimport os\\nimport re\\nimport json\\nimport logging\\nimport traceback\\nfrom typing import List, Dict, Optional, Tuple\\n\\ntry:\\n    from openai import OpenAI\\n    OPENAI_AVAILABLE = True\\nexcept ImportError:\\n    OPENAI_AVAILABLE = False\\n    logging.error(\"openai 未安装\")\\n\\nfrom src.config import SOUL_FILE, USER_FILE\\n\\nlogger = logging.getLogger(__name__)\\n\\n# OpenAI 兼容格式的工具定义\\nTOOLS_SCHEMA = [\\n    {\\n        \"type\": \"function\",\\n        \"function\": {\\n            \"name\": \"execute_code\",\\n            \"description\": \"执行 Python 代码或 Shell 命令\",\\n            \"parameters\": {\\n                \"type\": \"object\",\\n                \"properties\": {\"code\": {\"type\": \"string\", \"description\": \"代码或命令\"}},\\n                \"required\": [\"code\"]\\n            }\\n        }\\n    },\\n    {\\n        \"type\": \"function\",\\n        \"function\": {\\n"
+  },
+  {
+    "timestamp": "2026-04-27T11:34:18.775412",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': \"167:_client = None\\n169:def get_client():\\n170:    global _client\\n171:    if _client:\\n172:        return _client\\n175:    api_key = 'DEEPSEEK_API_KEY_REMOVED'\\n176:    if not api_key:\\n178:    _client = OpenAI(\\n179:        api_key=api_key,\\n180:        base_url='https://api.deepseek.com'\\n183:    return _client\\n267:    client = get_client()\\n268:    if not client:\\n277:        response = client.chat.completions.create(\\n278:            model='deepseek-chat',\\n\", 'error': '', 'execution_time': 0.036834, 'timestamp': '2026-04-27T11:34:18.737246', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-27T11:34:20.507951",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '', 'error': '', 'execution_time': 0.028722, 'timestamp': '2026-04-27T11:34:20.477734', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-27T11:34:21.975248",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '60 /归朴/return/backend/api/chat.py\\n\"\"\"\\n聊天 API - 完全集成归朴核心\\n\"\"\"\\nfrom flask import Blueprint, jsonify, request, session\\nfrom loguru import logger\\nimport sys\\nimport json\\nfrom datetime import datetime\\nfrom pathlib import Path\\n\\nchat_bp = Blueprint(\\'chat\\', __name__)\\n\\n# 添加归朴路径\\nGUIPU_BASE = Path(\\'/归朴/return\\')\\nsys.path.insert(0, str(GUIPU_BASE / \\'src\\'))\\n\\n# 导入归朴 WebChat 核心\\ntry:\\n    import webchat_core\\n    WebChatCore = webchat_core.WebChatCore\\n    CORE_AVAILABLE = True\\n    logger.info(\"✅ 归朴 WebChat 核心已加载\")\\nexcept Exception as e:\\n    logger.error(f\"❌ 加载归朴 WebChat 核心失败：{e}\")\\n    CORE_AVAILABLE = False\\n\\n# WebChat 核心实例（按用户存储）\\nwebchat_cores = {}\\n\\ndef get_core(user_id: str):\\n    if user_id not in webchat_cores:\\n        webchat_cores[user_id] = WebChatCore(user_id)\\n    return webchat_cores[user_id]\\n\\n@chat_bp.route(\\'/api/chat\\', methods=[\\'POST\\'])\\ndef chat():\\n    try:\\n        user_id = session.get(\\'user_id\\', \\'default_user\\')\\n   "
+  },
+  {
+    "timestamp": "2026-04-27T11:34:23.680315",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': False, 'content': '', 'error': '文件不存在：/归朴/return/src/webchat_core.py', 'file_path': '/归朴/return/src/webchat_core.py', 'lines_read': 0, 'total_lines': 0, 'file_size': 0, 'timestamp': '2026-04-27T11:34:23.652157'}"
+  },
+  {
+    "timestamp": "2026-04-27T11:34:25.323858",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '/归朴/return/config/webchat.yaml\\n/归朴/return/shared-memory/conversations/webchat\\n/归朴/return/shared-memory/conversations/webchat/webchat_user_2026-03-22.json\\n/归朴/return/shared-memory/conversations/webchat/webchat_user_2026-03-23.json\\n/归朴/return/shared-memory/heartbeat/webchat_user_2026-03-22.json\\n/归朴/return/shared-memory/heartbeat/webchat_user_2026-03-23.json\\n/归朴/return/shared-memory/attachments/webchat\\n/归朴/return/channel/webchat.py\\n/归朴/return/代码审计/webchat_core.py.md\\n/归朴/return/archive/old-scripts/webchat_core.py.bak.20260406\\n', 'error': '', 'execution_time': 0.134193, 'timestamp': '2026-04-27T11:34:25.188179', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-27T11:34:26.650461",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '\"\"\"\\n归朴 - WebChat 通道适配器\\n\\nWebChat 是归朴的原生 Web 对话通道，提供：\\n- 实时 Web 对话界面\\n- 会话管理（支持多用户）\\n- 对话历史持久化\\n- 作为其他通道的保底备份\\n\\n使用场景：\\n- 其他通道（Mattermost、飞书）故障时的备用通道\\n- 直接通过浏览器访问归朴\\n- 开发和调试\\n\"\"\"\\n\\nimport os\\nimport json\\nimport uuid\\nfrom datetime import datetime, timedelta\\nfrom typing import Dict, List, Any, Optional\\nfrom pathlib import Path\\nfrom loguru import logger\\n\\n\\nclass WebChatChannel:\\n    \"\"\"WebChat 通道适配器\"\"\"\\n    \\n    def __init__(self, config: Dict[str, Any]):\\n        \"\"\"\\n        初始化 WebChat 通道\\n        \\n        Args:\\n            config: WebChat 配置字典\\n        \"\"\"\\n        self.config = config\\n        self.sessions: Dict[str, Dict] = {}  # 会话管理\\n        self.session_timeout = config.get(\\'session\\', {}).get(\\'timeout_minutes\\', 30)\\n        self.max_history = config.get(\\'session\\', {}).get(\\'max_history\\', 50)\\n        \\n        # 对话历史存储路径\\n        self.memory_base = config.get(\\'paths\\', {}).get(\\'memory\\', \\'/归朴/return/shared-memory\\')\\n        se"
+  },
+  {
+    "timestamp": "2026-04-27T11:34:28.199819",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '', 'error': '', 'execution_time': 0.029687, 'timestamp': '2026-04-27T11:34:28.168554', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-27T11:34:29.747027",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '/归朴/return/src/model_caller.py.minimax.bak:278:            model=\\'MiniMax-M2.7\\',\\n/归朴/return/src/model_caller.py.deepseek.bak:278:            model=\\'deepseek-reasoner\\',\\n/归朴/return/src/model_caller.py.deepseek-chat.bak:278:            model=\\'deepseek-reasoner\\',\\n/归朴/return/src/model_caller.py.minimax.current:278:            model=\\'deepseek-reasoner\\',\\n/归朴/return/src/model_caller_deepseek.py:74:                model=self.model,\\n/归朴/return/src/model_caller_deepseek.py:137:                    model=self.model,\\n/归朴/return/src/model_caller.py:278:            model=\\'deepseek-chat\\',\\n/归朴/return/src/model_caller.py.deepseek-chat.bak_232455:278:            model=\"deepseek-chat\",\\n', 'error': '', 'execution_time': 0.051415, 'timestamp': '2026-04-27T11:34:29.694120', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-27T11:34:31.026793",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '\"\"\"\\n归朴 DeepSeek 模型调用 - 流式版本，支持思考模式 + 工具调用\\n\\n参考：https://api-docs.deepseek.com/zh-cn/guides/thinking_mode\\n\"\"\"\\n\\nimport os\\nimport json\\nimport logging\\nimport traceback\\nfrom typing import List, Dict, Optional, Tuple, Any, Generator, Callable\\n\\ntry:\\n    from openai import OpenAI\\n    OPENAI_AVAILABLE = True\\nexcept ImportError:\\n    OPENAI_AVAILABLE = False\\n    logging.error(\"openai 未安装\")\\n\\nfrom src.config import SOUL_FILE, USER_FILE\\n\\nlogger = logging.getLogger(__name__)\\n\\n# DeepSeek API 配置\\nDEEPSEEK_API_KEY = os.getenv(\\'DEEPSEEK_API_KEY\\', \\'DEEPSEEK_API_KEY_REMOVED\\')\\nDEEPSEEK_BASE_URL = \\'https://api.deepseek.com\\'\\nDEEPSEEK_MODEL = \\'deepseek-reasoner\\'  # 思考模式\\n\\nclass DeepSeekCaller:\\n    \"\"\"DeepSeek 模型调用类（流式 + 思考模式 + 工具调用）\"\"\"\\n    \\n    def __init__(self):\\n        if not OPENAI_AVAILABLE:\\n            raise RuntimeError(\"openai SDK 未安装\")\\n        \\n        self.api_key = DEEPSEEK_API_KEY\\n        self.base_url = DEEPSEEK_BASE_"
+  },
+  {
+    "timestamp": "2026-04-27T11:34:32.449536",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '   142\\t                for chunk in response:\\n   143\\t                    delta = chunk.choices[0].delta\\n   144\\t                    \\n   145\\t                    # 思维链\\n   146\\t                    if hasattr(delta, \\'reasoning_content\\') and delta.reasoning_content:\\n   147\\t                        full_reasoning += delta.reasoning_content\\n   148\\t                        if on_reasoning:\\n   149\\t                            on_reasoning(delta.reasoning_content)\\n   150\\t                    \\n   151\\t                    # 内容\\n   152\\t                    if hasattr(delta, \\'content\\') and delta.content:\\n   153\\t                        full_content += delta.content\\n   154\\t                        if on_content:\\n   155\\t                            on_content(delta.content)\\n   156\\t                    \\n   157\\t                    # 工具调用\\n   158\\t                    if hasattr(delta, \\'tool_calls\\') and delta.tool_calls:\\n   159\\t                       "
+  },
+  {
+    "timestamp": "2026-04-27T11:34:33.613413",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '# 归朴 - WebChat 通道配置\\n\\n# WebChat 通道是归朴的原生 Web 对话通道\\n# 作为其他通道（Mattermost、飞书）故障时的保底通道\\n\\nwebchat:\\n  # 会话配置\\n  session:\\n    timeout_minutes: 30      # 会话超时时间（分钟）\\n    max_history: 50          # 最大历史记录数\\n  \\n  # WebSocket 配置（未来扩展）\\n  websocket:\\n    enabled: false           # 暂时使用 HTTP，后续启用\\n    ping_interval_seconds: 30\\n    pong_timeout_seconds: 10\\n  \\n  # HTTP 轮询配置（备用）\\n  polling:\\n    enabled: false           # 暂时使用请求 - 响应模式\\n  \\n  # UI 配置\\n  ui:\\n    default_theme: purple    # 默认主题（purple/blue/green/dark）\\n    max_message_length: 2000 # 最大消息长度\\n    show_typing_indicator: true  # 显示\"正在输入\"提示\\n  \\n  # 安全配置\\n  security:\\n    rate_limit_per_minute: 60   # 每分钟最大请求数\\n    max_concurrent_sessions: 100 # 最大并发会话数\\n    allow_anonymous: true       # 允许匿名用户\\n  \\n  # 日志配置\\n  logging:\\n    log_all_messages: true      # 记录所有消息\\n    log_metadata: false         # 记录元数据（IP、User-Agent 等）\\n    retention_days: 90          # 日志保留天数\\n', 'error': '', 'file_path': '/归朴/return/co"
+  },
+  {
+    "timestamp": "2026-04-27T11:34:34.819614",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '\"\"\"\\n归朴 WebChat 模型调用 - OpenAI SDK 版本（严格按官方指南实现）\\n\\n参考：https://platform.minimaxi.com/docs/llms.txt\\n官方要求：始终传 tools，完整保留 response_message\\n\"\"\"\\n\\nimport os\\nimport re\\nimport json\\nimport logging\\nimport traceback\\nfrom typing import List, Dict, Optional, Tuple\\n\\ntry:\\n    from openai import OpenAI\\n    OPENAI_AVAILABLE = True\\nexcept ImportError:\\n    OPENAI_AVAILABLE = False\\n    logging.error(\"openai 未安装\")\\n\\nfrom src.config import SOUL_FILE, USER_FILE\\n\\nlogger = logging.getLogger(__name__)\\n\\n# OpenAI 兼容格式的工具定义\\nTOOLS_SCHEMA = [\\n    {\\n        \"type\": \"function\",\\n        \"function\": {\\n            \"name\": \"execute_code\",\\n            \"description\": \"执行 Python 代码或 Shell 命令\",\\n            \"parameters\": {\\n                \"type\": \"object\",\\n                \"properties\": {\"code\": {\"type\": \"string\", \"description\": \"代码或命令\"}},\\n                \"required\": [\"code\"]\\n            }\\n        }\\n    },\\n    {\\n        \"type\": \"function\",\\n        \"function\": {\\n"
+  },
+  {
+    "timestamp": "2026-04-27T11:34:36.235401",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '    调用 MiniMax M2.7 模型（严格按官方指南实现）\\n    \\n    官方指南核心：\\n    1. 始终传 tools=TOOLS_SCHEMA（让模型自己判断）\\n    2. 完整保留 response_message 到消息历史\\n    3. 启用 reasoning_split=True\\n    \"\"\"\\n    client = get_client()\\n    if not client:\\n        return \"⚠️ 客户端未初始化\", None, None\\n    \\n    messages = _build_messages(message, context, tool_history)\\n    \\n    logger.info(f\"调用模型，消息数: {len(messages)}\")\\n    \\n    try:\\n        # ✅ 关键：始终传 tools=TOOLS_SCHEMA（官方要求）\\n        response = client.chat.completions.create(\\n            model=\\'deepseek-chat\\',\\n            messages=messages,\\n            tools=TOOLS_SCHEMA,\\n            tool_choice=\\'auto\\',\\n            temperature=1.0,\\n            max_tokens=8192,\\n            extra_body={\"reasoning_split\": True}\\n        )\\n        \\n        if isinstance(response, str):\\n            logger.error(f\"API 返回字符串: {response[:200]}\")\\n            return f\"⚠️ API 返回异常: {response[:100]}\", None\\n        \\n        if not hasattr(response, \\'choice"
+  },
+  {
+    "timestamp": "2026-04-27T11:37:18.350251",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '\"\"\"\\n归朴 WebChat 模型调用 - OpenAI SDK 版本（严格按官方指南实现）\\n\\n参考：https://platform.minimaxi.com/docs/llms.txt\\n官方要求：始终传 tools，完整保留 response_message\\n\"\"\"\\n\\nimport os\\nimport re\\nimport json\\nimport logging\\nimport traceback\\nfrom typing import List, Dict, Optional, Tuple\\n\\ntry:\\n    from openai import OpenAI\\n    OPENAI_AVAILABLE = True\\nexcept ImportError:\\n    OPENAI_AVAILABLE = False\\n    logging.error(\"openai 未安装\")\\n\\nfrom src.config import SOUL_FILE, USER_FILE\\n\\nlogger = logging.getLogger(__name__)\\n\\n# OpenAI 兼容格式的工具定义\\nTOOLS_SCHEMA = [\\n    {\\n        \"type\": \"function\",\\n        \"function\": {\\n            \"name\": \"execute_code\",\\n            \"description\": \"执行 Python 代码或 Shell 命令\",\\n            \"parameters\": {\\n                \"type\": \"object\",\\n                \"properties\": {\"code\": {\"type\": \"string\", \"description\": \"代码或命令\"}},\\n                \"required\": [\"code\"]\\n            }\\n        }\\n    },\\n    {\\n        \"type\": \"function\",\\n        \"function\": {\\n"
+  },
+  {
+    "timestamp": "2026-04-27T11:39:59.120086",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '\"\"\"\\n归朴 WebChat 模型调用 - OpenAI SDK 版本（严格按官方指南实现）\\n\\n参考：https://platform.minimaxi.com/docs/llms.txt\\n官方要求：始终传 tools，完整保留 response_message\\n\"\"\"\\n\\nimport os\\nimport re\\nimport json\\nimport logging\\nimport traceback\\nfrom typing import List, Dict, Optional, Tuple\\n\\ntry:\\n    from openai import OpenAI\\n    OPENAI_AVAILABLE = True\\nexcept ImportError:\\n    OPENAI_AVAILABLE = False\\n    logging.error(\"openai 未安装\")\\n\\nfrom src.config import SOUL_FILE, USER_FILE\\n\\nlogger = logging.getLogger(__name__)\\n\\n# OpenAI 兼容格式的工具定义\\nTOOLS_SCHEMA = [\\n    {\\n        \"type\": \"function\",\\n        \"function\": {\\n            \"name\": \"execute_code\",\\n            \"description\": \"执行 Python 代码或 Shell 命令\",\\n            \"parameters\": {\\n                \"type\": \"object\",\\n                \"properties\": {\"code\": {\"type\": \"string\", \"description\": \"代码或命令\"}},\\n                \"required\": [\"code\"]\\n            }\\n        }\\n    },\\n    {\\n        \"type\": \"function\",\\n        \"function\": {\\n"
+  },
+  {
+    "timestamp": "2026-04-27T11:40:14.076515",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '# DeepSeek V4 官方参考文档\\n\\n> 整理时间：2026-04-27\\n> 来源：DeepSeek 官方 API 文档\\n> 用途：归朴系统模型升级参考\\n\\n---\\n\\n## 一、模型概览\\n\\n### 模型列表\\n\\n| 模型名 | 说明 | 替代旧版 |\\n|--------|------|---------|\\n| `deepseek-v4-flash` | 快速模型（非思考模式） | `deepseek-chat` |\\n| `deepseek-v4-pro` | 专业模型（思考模式/非思考模式） | `deepseek-reasoner` |\\n\\n### 兼容性\\n\\n- DeepSeek API 使用与 **OpenAI/Anthropic 兼容** 的 API 格式\\n- 可通过修改配置，使用 OpenAI/Anthropic SDK 访问\\n- 支持与 OpenAI/Anthropic API 兼容的软件\\n\\n### 弃用提醒\\n\\n- `deepseek-chat` 和 `deepseek-reasoner` 将于 **2026/07/24** 弃用\\n- 当前兼容期内，旧模型名分别指向 V4 对应版本\\n\\n---\\n\\n## 二、API 地址\\n\\n| 格式 | BASE URL |\\n|------|---------|\\n| OpenAI 格式 | `https://api.deepseek.com` |\\n| Anthropic 格式 | `https://api.deepseek.com/anthropic` |\\n\\n---\\n\\n## 三、模型参数\\n\\n### 上下文与输出\\n\\n| 参数 | 值 |\\n|------|-----|\\n| 上下文长度 | **1M**（1,048,576 tokens） |\\n| 最大输出长度 | **384K**（393,216 tokens） |\\n\\n### 功能支持\\n\\n| 功能 | 支持情况 |\\n|------|---------|\\n| JSON Output | ✅ 支持 |\\n| Tool Calls（函数调用） | ✅ 支持 |\\n| FIM 补全（Beta） | ✅ 支持，最大补全长度 4K "
+  },
+  {
+    "timestamp": "2026-04-27T11:40:35.779713",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '# DeepSeek V4 官方参考文档\\n\\n> 整理时间：2026-04-27\\n> 来源：DeepSeek 官方 API 文档\\n> 用途：归朴系统模型升级参考\\n\\n---\\n\\n## 一、模型概览\\n\\n### 模型列表\\n\\n| 模型名 | 说明 | 替代旧版 |\\n|--------|------|---------|\\n| `deepseek-v4-flash` | 快速模型（非思考模式） | `deepseek-chat` |\\n| `deepseek-v4-pro` | 专业模型（思考模式/非思考模式） | `deepseek-reasoner` |\\n\\n### 兼容性\\n\\n- DeepSeek API 使用与 **OpenAI/Anthropic 兼容** 的 API 格式\\n- 可通过修改配置，使用 OpenAI/Anthropic SDK 访问\\n- 支持与 OpenAI/Anthropic API 兼容的软件\\n\\n### 弃用提醒\\n\\n- `deepseek-chat` 和 `deepseek-reasoner` 将于 **2026/07/24** 弃用\\n- 当前兼容期内，旧模型名分别指向 V4 对应版本\\n\\n---\\n\\n## 二、API 地址\\n\\n| 格式 | BASE URL |\\n|------|---------|\\n| OpenAI 格式 | `https://api.deepseek.com` |\\n| Anthropic 格式 | `https://api.deepseek.com/anthropic` |\\n\\n---\\n\\n## 三、模型参数\\n\\n### 上下文与输出\\n\\n| 参数 | 值 |\\n|------|-----|\\n| 上下文长度 | **1M**（1,048,576 tokens） |\\n| 最大输出长度 | **384K**（393,216 tokens） |\\n\\n### 功能支持\\n\\n| 功能 | 支持情况 |\\n|------|---------|\\n| JSON Output | ✅ 支持 |\\n| Tool Calls（函数调用） | ✅ 支持 |\\n| FIM 补全（Beta） | ✅ 支持，最大补全长度 4K "
+  },
+  {
+    "timestamp": "2026-04-27T11:41:33.772908",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '-rw-r--r--. 1 shangguanyun1 shangguanyun1  1264  4月14日 16:18 /归朴/return/config/development.yaml\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 12186  4月14日 16:29 /归朴/return/src/model_caller.py\\n', 'error': '', 'execution_time': 0.034212, 'timestamp': '2026-04-27T11:41:33.737002', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-27T11:41:35.684053",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '\"\"\"\\n归朴 WebChat 模型调用 - OpenAI SDK 版本（严格按官方指南实现）\\n\\n参考：https://platform.minimaxi.com/docs/llms.txt\\n官方要求：始终传 tools，完整保留 response_message\\n\"\"\"\\n\\nimport os\\nimport re\\nimport json\\nimport logging\\nimport traceback\\nfrom typing import List, Dict, Optional, Tuple\\n\\ntry:\\n    from openai import OpenAI\\n    OPENAI_AVAILABLE = True\\nexcept ImportError:\\n    OPENAI_AVAILABLE = False\\n    logging.error(\"openai 未安装\")\\n\\nfrom src.config import SOUL_FILE, USER_FILE\\n\\nlogger = logging.getLogger(__name__)\\n\\n# OpenAI 兼容格式的工具定义\\nTOOLS_SCHEMA = [\\n    {\\n        \"type\": \"function\",\\n        \"function\": {\\n            \"name\": \"execute_code\",\\n            \"description\": \"执行 Python 代码或 Shell 命令\",\\n            \"parameters\": {\\n                \"type\": \"object\",\\n                \"properties\": {\"code\": {\"type\": \"string\", \"description\": \"代码或命令\"}},\\n                \"required\": [\"code\"]\\n            }\\n        }\\n    },\\n    {\\n        \"type\": \"function\",\\n        \"function\": {\\n"
+  },
+  {
+    "timestamp": "2026-04-27T11:42:10.295866",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '\"\"\"\\n归朴 WebChat 模型调用 - OpenAI SDK 版本（严格按官方指南实现）\\n\\n参考：https://platform.minimaxi.com/docs/llms.txt\\n官方要求：始终传 tools，完整保留 response_message\\n\"\"\"\\n\\nimport os\\nimport re\\nimport json\\nimport logging\\nimport traceback\\nfrom typing import List, Dict, Optional, Tuple\\n\\ntry:\\n    from openai import OpenAI\\n    OPENAI_AVAILABLE = True\\nexcept ImportError:\\n    OPENAI_AVAILABLE = False\\n    logging.error(\"openai 未安装\")\\n\\nfrom src.config import SOUL_FILE, USER_FILE\\n\\nlogger = logging.getLogger(__name__)\\n\\n# OpenAI 兼容格式的工具定义\\nTOOLS_SCHEMA = [\\n    {\\n        \"type\": \"function\",\\n        \"function\": {\\n            \"name\": \"execute_code\",\\n            \"description\": \"执行 Python 代码或 Shell 命令\",\\n            \"parameters\": {\\n                \"type\": \"object\",\\n                \"properties\": {\"code\": {\"type\": \"string\", \"description\": \"代码或命令\"}},\\n                \"required\": [\"code\"]\\n            }\\n        }\\n    },\\n    {\\n        \"type\": \"function\",\\n        \"function\": {\\n"
+  },
+  {
+    "timestamp": "2026-04-27T11:45:36.943975",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '\"\"\"\\n归朴 WebChat 模型调用 - OpenAI SDK 版本（严格按官方指南实现）\\n\\n参考：https://platform.minimaxi.com/docs/llms.txt\\n官方要求：始终传 tools，完整保留 response_message\\n\"\"\"\\n\\nimport os\\nimport re\\nimport json\\nimport logging\\nimport traceback\\nfrom typing import List, Dict, Optional, Tuple\\n\\ntry:\\n    from openai import OpenAI\\n    OPENAI_AVAILABLE = True\\nexcept ImportError:\\n    OPENAI_AVAILABLE = False\\n    logging.error(\"openai 未安装\")\\n\\nfrom src.config import SOUL_FILE, USER_FILE\\n\\nlogger = logging.getLogger(__name__)\\n\\n# OpenAI 兼容格式的工具定义\\nTOOLS_SCHEMA = [\\n    {\\n        \"type\": \"function\",\\n        \"function\": {\\n            \"name\": \"execute_code\",\\n            \"description\": \"执行 Python 代码或 Shell 命令\",\\n            \"parameters\": {\\n                \"type\": \"object\",\\n                \"properties\": {\"code\": {\"type\": \"string\", \"description\": \"代码或命令\"}},\\n                \"required\": [\"code\"]\\n            }\\n        }\\n    },\\n    {\\n        \"type\": \"function\",\\n        \"function\": {\\n"
+  },
+  {
+    "timestamp": "2026-04-27T18:37:56.374751",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '\"\"\"\\n归朴 WebChat 模型调用 - OpenAI SDK 版本（严格按官方指南实现）\\n\\n参考：https://platform.minimaxi.com/docs/llms.txt\\n官方要求：始终传 tools，完整保留 response_message\\n\"\"\"\\n\\nimport os\\nimport re\\nimport json\\nimport logging\\nimport traceback\\nfrom typing import List, Dict, Optional, Tuple\\n\\ntry:\\n    from openai import OpenAI\\n    OPENAI_AVAILABLE = True\\nexcept ImportError:\\n    OPENAI_AVAILABLE = False\\n    logging.error(\"openai 未安装\")\\n\\nfrom src.config import SOUL_FILE, USER_FILE\\n\\nlogger = logging.getLogger(__name__)\\n\\n# OpenAI 兼容格式的工具定义\\nTOOLS_SCHEMA = [\\n    {\\n        \"type\": \"function\",\\n        \"function\": {\\n            \"name\": \"execute_code\",\\n            \"description\": \"执行 Python 代码或 Shell 命令\",\\n            \"parameters\": {\\n                \"type\": \"object\",\\n                \"properties\": {\"code\": {\"type\": \"string\", \"description\": \"代码或命令\"}},\\n                \"required\": [\"code\"]\\n            }\\n        }\\n    },\\n    {\\n        \"type\": \"function\",\\n        \"function\": {\\n"
+  },
+  {
+    "timestamp": "2026-04-27T18:37:58.423521",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '180:        base_url=\\'https://api.deepseek.com\\'\\n278:            model=\\'deepseek-v4-flash\\',\\n284:            extra_body={\"reasoning_split\": True, \"thinking\": {\"type\": \"enabled\"}}\\n', 'error': '', 'execution_time': 0.028846, 'timestamp': '2026-04-27T18:37:58.393033', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-27T18:38:00.538925",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '\"\"\"\\n归朴 WebChat 模型调用 - OpenAI SDK 版本（严格按官方指南实现）\\n\\n参考：https://platform.minimaxi.com/docs/llms.txt\\n官方要求：始终传 tools，完整保留 response_message\\n\"\"\"\\n\\nimport os\\nimport re\\nimport json\\nimport logging\\nimport traceback\\nfrom typing import List, Dict, Optional, Tuple\\n\\ntry:\\n    from openai import OpenAI\\n    OPENAI_AVAILABLE = True\\nexcept ImportError:\\n    OPENAI_AVAILABLE = False\\n    logging.error(\"openai 未安装\")\\n\\nfrom src.config import SOUL_FILE, USER_FILE\\n\\nlogger = logging.getLogger(__name__)\\n\\n# OpenAI 兼容格式的工具定义\\nTOOLS_SCHEMA = [\\n    {\\n        \"type\": \"function\",\\n        \"function\": {\\n            \"name\": \"execute_code\",\\n            \"description\": \"执行 Python 代码或 Shell 命令\",\\n            \"parameters\": {\\n                \"type\": \"object\",\\n                \"properties\": {\"code\": {\"type\": \"string\", \"description\": \"代码或命令\"}},\\n                \"required\": [\"code\"]\\n            }\\n        }\\n    },\\n    {\\n        \"type\": \"function\",\\n        \"function\": {\\n"
+  },
+  {
+    "timestamp": "2026-04-27T18:38:02.280462",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '\"\"\"\\n归朴 WebChat 模型调用 - OpenAI SDK 版本（严格按官方指南实现）\\n\\n参考：https://platform.minimaxi.com/docs/llms.txt\\n官方要求：始终传 tools，完整保留 response_message\\n\"\"\"\\n\\nimport os\\nimport re\\nimport json\\nimport logging\\nimport traceback\\nfrom typing import List, Dict, Optional, Tuple\\n\\ntry:\\n    from openai import OpenAI\\n    OPENAI_AVAILABLE = True\\nexcept ImportError:\\n    OPENAI_AVAILABLE = False\\n    logging.error(\"openai 未安装\")\\n\\nfrom src.config import SOUL_FILE, USER_FILE\\n\\nlogger = logging.getLogger(__name__)\\n\\n# OpenAI 兼容格式的工具定义\\nTOOLS_SCHEMA = [\\n    {\\n        \"type\": \"function\",\\n        \"function\": {\\n\\n\\n...（文件共 362 行，已显示前 30 行）', 'error': '', 'file_path': '/归朴/return/src/model_caller.py', 'lines_read': 30, 'total_lines': 362, 'file_size': 12223, 'timestamp': '2026-04-27T18:38:02.278766'}"
+  },
+  {
+    "timestamp": "2026-04-27T18:38:04.740037",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '    \\n    messages = _build_messages(message, context, tool_history)\\n    \\n    logger.info(f\"调用模型，消息数: {len(messages)}\")\\n    \\n    try:\\n        # ✅ 关键：始终传 tools=TOOLS_SCHEMA（官方要求）\\n        response = client.chat.completions.create(\\n            model=\\'deepseek-v4-flash\\',\\n            messages=messages,\\n            tools=TOOLS_SCHEMA,\\n            tool_choice=\\'auto\\',\\n            temperature=1.0,\\n            max_tokens=8192,\\n            extra_body={\"reasoning_split\": True, \"thinking\": {\"type\": \"enabled\"}}\\n        )\\n        \\n        if isinstance(response, str):\\n            logger.error(f\"API 返回字符串: {response[:200]}\")\\n            return f\"⚠️ API 返回异常: {response[:100]}\", None\\n        \\n', 'error': '', 'execution_time': 0.002262, 'timestamp': '2026-04-27T18:38:04.736256', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-27T18:38:09.342256",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '文件不存在或无匹配\\n', 'error': '', 'execution_time': 0.00264, 'timestamp': '2026-04-27T18:38:09.338068', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-27T18:38:14.183143",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': False, 'output': 'shanggu+  296199  0.0  0.1 22354044 13652 ?      Sl   3月22   9:58 node /归朴/return/webui/frontend/node_modules/.bin/vite --host 0.0.0.0\\nshanggu+  296206  0.0  0.0 722684  6844 ?        Sl   3月22  16:31 /归朴/return/webui/frontend/node_modules/@esbuild/linux-x64/bin/esbuild --service=0.21.5 --ping\\nshanggu+  591425  0.0  0.0 232200  2152 ?        Ss   4月09   0:00 /bin/sh -c cd /归朴/return && /usr/bin/python3 scripts/schedule_reports.py >> logs/schedule.log 2>&1\\nshanggu+  592192  0.0  0.0 232200  2128 ?        Ss   4月10   0:00 /bin/sh -c cd /归朴/return && /usr/bin/python3 scripts/schedule_reports.py >> logs/schedule.log 2>&1\\nshanggu+  592829  0.0  0.0 232200  2128 ?        Ss   4月10   0:00 /bin/sh -c cd /归朴/return && /usr/bin/python3 scripts/schedule_reports.py >> logs/schedule.log 2>&1\\nshanggu+  593037  0.0  0.0 232200  2144 ?        Ss   4月10   0:00 /bin/sh -c cd /归朴/return && /usr/bin/python3 scripts/schedule_reports.py >> logs/schedule.log 2>&1\\nshanggu+ "
+  },
+  {
+    "timestamp": "2026-04-27T18:38:16.698288",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': False, 'output': 'root         921  0.0  0.1 373508 10804 ?        Ssl  3月13   0:01 /usr/bin/python3 -sP /usr/bin/firewalld --nofork --nopid\\nroot        1035  0.0  0.1 499540 12300 ?        Ssl  3月13   7:55 /usr/bin/python3 -Es /usr/sbin/tuned -l -P\\nroot        1076  0.0  0.1 498056 10496 ?        Ssl  3月13   3:47 /usr/bin/python3 -Es /usr/sbin/tuned-ppd -l\\nshanggu+  558491  0.0  0.1 625052 15312 ?        Sl   4月07   0:00 /usr/bin/python3 /usr/share/ibus-typing-booster/engine/main.py --ibus\\nshanggu+  754379  2.0  2.7 671344 214148 ?       Sl   18:35   0:02 python start_feishu_framework_streaming.py\\nshanggu+  754458  0.0  0.0 232156  2184 ?        S    18:36   0:00 bash -c kill 639230 && sleep 2 && cd /归朴/return && nohup python3 start_feishu_framework_streaming.py > /tmp/guipu.log 2>&1 &\\nshanggu+  754460  2.3  3.1 698256 250804 ?       Sl   18:36   0:03 python3 start_feishu_framework_streaming.py\\n===\\n', 'error': '', 'execution_time': 0.182813, 'timestamp': '2026-04-2"
+  },
+  {
+    "timestamp": "2026-04-27T18:38:20.431503",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '2026-04-27 18:38:09.337 | INFO     | webchat_core:process_message:96 - 🔧 第 6 轮：调用工具 execute_code({\\'code\\': \\'grep -n \"model\\\\\\\\|deepseek\\\\\\\\|thinking\" /归朴/return/backend/api/chat.py 2>/dev/null || echo \"文件不存在或无匹配\"\\'})\\n2026-04-27 18:38:09.337 | INFO     | tools.execute_code:execute_code:111 - 执行代码/命令：grep -n \"model\\\\|deepseek\\\\|thinking\" /归朴/return/backend/api/chat.py 2>/dev/null || echo \"文件不存在或无匹配\"...\\n2026-04-27 18:38:09.338 | INFO     | tools.execute_code:execute_code:115 - 检测为 Shell 命令\\n2026-04-27 18:38:09.340 | INFO     | tools.execute_code:execute_shell_command:265 - Shell 命令执行完成，耗时：0.00264秒\\n2026-04-27 18:38:09.340 | INFO     | webchat_core:process_message:105 - ✅ 工具执行成功：execute_code\\n2026-04-27 18:38:09.340 | INFO     | webchat_core:process_message:148 - 🔧 保留 response_message 到历史\\n2026-04-27 18:38:09.344 | INFO     | webchat_core:process_message:75 - 🔄 第 7 轮调用\\n2026-04-27 18:38:14.054 | INFO     | webchat_core:process_message:96 - 🔧 第 7 轮：调用工具 exec"
+  },
+  {
+    "timestamp": "2026-04-27T18:38:23.374583",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': 'shanggu+  754379  1.9  2.7 671344 214148 ?       Sl   18:35   0:02 python start_feishu_framework_streaming.py\\nshanggu+  754458  0.0  0.0 232156  2184 ?        S    18:36   0:00 bash -c kill 639230 && sleep 2 && cd /归朴/return && nohup python3 start_feishu_framework_streaming.py > /tmp/guipu.log 2>&1 &\\nshanggu+  754460  2.2  3.1 698256 250852 ?       Sl   18:36   0:03 python3 start_feishu_framework_streaming.py\\n===\\n2026-04-27 18:37:56.345 | INFO     | webchat_core:process_message:96 - 🔧 第 1 轮：调用工具 read_file({\\'file_path\\': \\'/归朴/return/src/model_caller.py\\'})\\n2026-04-27 18:37:56.345 | INFO     | tools.read_file:read_file:39 - 读取文件：/归朴/return/src/model_caller.py\\n2026-04-27 18:37:56.346 | INFO     | tools.read_file:read_file:90 - 文件读取成功：/归朴/return/src/model_caller.py (100/362 行)\\n2026-04-27 18:37:58.392 | INFO     | webchat_core:process_message:96 - 🔧 第 2 轮：调用工具 execute_code({\\'code\\': \\'grep -n \"model\\\\\\\\|model\\\\\\\\|deepseek\\\\\\\\|payload\\\\\\\\|thinking\\\\\\\\|s"
+  }
+]

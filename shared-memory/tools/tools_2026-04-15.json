@@ -1,0 +1,702 @@
+[
+  {
+    "timestamp": "2026-04-15T11:48:44.546543",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': False, 'content': '', 'error': '文件不存在：/归朴/return/web_search.py', 'file_path': '/归朴/return/web_search.py', 'lines_read': 0, 'total_lines': 0, 'file_size': 0, 'timestamp': '2026-04-15T11:48:44.545219'}"
+  },
+  {
+    "timestamp": "2026-04-15T11:48:49.204105",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '/归朴/return/src/tools/__pycache__/web_search.cpython-314.pyc\\n/归朴/return/src/tools/web_search.py\\n/归朴/return/webui/backend/venv/lib/python3.14/site-packages/anthropic/types/citation_web_search_result_location_param.py\\n/归朴/return/webui/backend/venv/lib/python3.14/site-packages/anthropic/types/citations_web_search_result_location.py\\n/归朴/return/webui/backend/venv/lib/python3.14/site-packages/anthropic/types/web_search_result_block.py\\n/归朴/return/webui/backend/venv/lib/python3.14/site-packages/anthropic/types/web_search_result_block_param.py\\n/归朴/return/webui/backend/venv/lib/python3.14/site-packages/anthropic/types/web_search_tool_20250305_param.py\\n/归朴/return/webui/backend/venv/lib/python3.14/site-packages/anthropic/types/web_search_tool_20260209_param.py\\n/归朴/return/webui/backend/venv/lib/python3.14/site-packages/anthropic/types/web_search_tool_request_error_param.py\\n/归朴/return/webui/backend/venv/lib/python3.14/site-packages/anthropic/types/web_search_tool"
+  },
+  {
+    "timestamp": "2026-04-15T11:48:52.432199",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '\"\"\"\\n归朴 - 网页搜索工具\\n\\n搜索网络信息\\n\"\"\"\\n\\nfrom typing import Dict, Any, List\\nfrom datetime import datetime\\nfrom loguru import logger\\nimport requests\\nimport json\\n\\n\\ndef web_search(query: str, count: int = 5, freshness: str = None) -> Dict[str, Any]:\\n    \"\"\"\\n    搜索网页信息\\n    \\n    Args:\\n        query: 搜索关键词\\n        count: 返回结果数量（1-10）\\n        freshness: 时间过滤\\n            - None: 不过滤\\n            - \\'pd\\': 过去 24 小时\\n            - \\'pw\\': 过去 7 天\\n            - \\'pm\\': 过去 1 个月\\n            - \\'py\\': 过去 1 年\\n    \\n    Returns:\\n        {\\n            \\'success\\': bool,\\n            \\'results\\': List[Dict],\\n            \\'error\\': str,\\n            \\'query\\': str,\\n            \\'count\\': int,\\n            \\'timestamp\\': str\\n        }\\n    \"\"\"\\n    logger.info(f\"网页搜索：{query} (count={count}, freshness={freshness})\")\\n    \\n    result = {\\n        \\'success\\': False,\\n        \\'results\\': [],\\n        \\'error\\': \\'\\',\\n        \\'query\\': query,\\n        \\'count\\"
+  },
+  {
+    "timestamp": "2026-04-15T11:48:55.914892",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '\"\"\"\\n归朴 - 网页搜索工具\\n\\n搜索网络信息\\n\"\"\"\\n\\nfrom typing import Dict, Any, List\\nfrom datetime import datetime\\nfrom loguru import logger\\nimport requests\\nimport json\\n\\n\\ndef web_search(query: str, count: int = 5, freshness: str = None) -> Dict[str, Any]:\\n    \"\"\"\\n    搜索网页信息\\n    \\n    Args:\\n        query: 搜索关键词\\n        count: 返回结果数量（1-10）\\n        freshness: 时间过滤\\n            - None: 不过滤\\n            - \\'pd\\': 过去 24 小时\\n            - \\'pw\\': 过去 7 天\\n            - \\'pm\\': 过去 1 个月\\n            - \\'py\\': 过去 1 年\\n    \\n    Returns:\\n        {\\n            \\'success\\': bool,\\n            \\'results\\': List[Dict],\\n            \\'error\\': str,\\n            \\'query\\': str,\\n            \\'count\\': int,\\n            \\'timestamp\\': str\\n        }\\n    \"\"\"\\n    logger.info(f\"网页搜索：{query} (count={count}, freshness={freshness})\")\\n    \\n    result = {\\n        \\'success\\': False,\\n        \\'results\\': [],\\n        \\'error\\': \\'\\',\\n        \\'query\\': query,\\n        \\'count\\'"
+  },
+  {
+    "timestamp": "2026-04-15T11:48:59.396609",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '        process = subprocess.run(\\n            cmd,\\n            capture_output=True,\\n            text=True,\\n            timeout=30\\n        )\\n        \\n        if process.returncode == 0:\\n            # 解析 JSON 输出\\n            search_result = json.loads(process.stdout)\\n            return {\\n                \\'results\\': search_result.get(\\'results\\', []),\\n                \\'total\\': search_result.get(\\'total\\', 0)\\n            }\\n        else:\\n            logger.error(f\"搜索命令失败：{process.stderr}\")\\n            return {\\'results\\': [], \\'total\\': 0}\\n    \\n    except FileNotFoundError:\\n        # openclaw 命令不存在，使用备用方案\\n        logger.warning(\"openclaw 命令不存在，使用备用搜索方案\")\\n        return _fallback_search(query, count)\\n    \\n    except subprocess.TimeoutExpired:\\n        logger.error(\"搜索超时\")\\n        return {\\'results\\': [], \\'total\\': 0}\\n\\n\\ndef _fallback_search(query: str, count: int) -> Dict[str, Any]:\\n    \"\"\"\\n    备用搜索方案（直接调用 Brave Search API）\\n    \"\"\"\\"
+  },
+  {
+    "timestamp": "2026-04-15T11:49:03.472291",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '        return _fallback_search(query, count)\\n    \\n    except subprocess.TimeoutExpired:\\n        logger.error(\"搜索超时\")\\n        return {\\'results\\': [], \\'total\\': 0}\\n\\n\\ndef _fallback_search(query: str, count: int) -> Dict[str, Any]:\\n    \"\"\"\\n    备用搜索方案（直接调用 Brave Search API）\\n    \"\"\"\\n    # 注意：这里需要 API Key，实际使用时需要配置\\n    # 暂时返回空结果\\n    logger.warning(\"备用搜索方案需要配置 API Key\")\\n    return {\\'results\\': [], \\'total\\': 0}\\n\\n\\ndef search_news(query: str, count: int = 5) -> Dict[str, Any]:\\n    \"\"\"\\n    搜索新闻\\n    \\n    Args:\\n        query: 搜索关键词\\n        count: 返回结果数量\\n    \\n    Returns:\\n        搜索结果\\n    \"\"\"\\n    logger.info(f\"搜索新闻：{query}\")\\n    \\n    # 新闻搜索通常使用 freshness=\\'pw\\'（过去 7 天）\\n    return web_search(query, count=count, freshness=\\'pw\\')\\n\\n\\ndef search_code(query: str, count: int = 5) -> Dict[str, Any]:\\n    \"\"\"\\n    搜索代码示例\\n    \\n', 'error': '', 'execution_time': 0.003237, 'timestamp': '2026-04-15T11:49:03.467747', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-15T11:50:26.875099",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '/home/shangguanyun1/.cache/gnome-software/icons/a6fdc7831d26baa81d4a7fae3d6d8b7fcf447ffa-io.mrarm.mcpelauncher.png\\n/home/shangguanyun1/.cache/gnome-software/icons/cec23e2720f88999570e3e7c5cc7bc00de83d15a-io.mrarm.mcpelauncher.png\\n/home/shangguanyun1/.cache/gnome-software/icons/e9a620290abffc41958d8fe1899f47fdca2aee6f-io.mrarm.mcpelauncher.png\\n/home/shangguanyun1/.cache/gnome-software/icons/e6670803ae05b96c30e8911dbdfaf4e1c353a052-io.mrarm.mcpelauncher.png\\n/home/shangguanyun1/.cache/uv/simple-v21/pypi/minimax-coding-plan-mcp.rkyv\\n/home/shangguanyun1/.cache/uv/simple-v21/pypi/mcp.rkyv\\n/home/shangguanyun1/.cache/uv/archive-v0/470xi5evgqpKS5FxQ2spy/bin/minimax-coding-plan-mcp\\n/home/shangguanyun1/.cache/uv/archive-v0/470xi5evgqpKS5FxQ2spy/bin/mcp\\n/home/shangguanyun1/.cache/uv/archive-v0/TnMX3ULgmC56eQsfJ5qav/bin/minimax-coding-plan-mcp\\n/home/shangguanyun1/.cache/uv/archive-v0/TnMX3ULgmC56eQsfJ5qav/bin/mcp\\n/home/shangguanyun1/.cache/uv/archive-v0/qrH4wZ"
+  },
+  {
+    "timestamp": "2026-04-15T11:50:32.649914",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '/home/shangguanyun1/.cache/uv/wheels-v6/pypi/minimax-coding-plan-mcp\\n/home/shangguanyun1/.cache/uv/wheels-v6/pypi/mcp\\n/home/shangguanyun1/.cache/uv/archive-v0/QvU4AbONzrL4Iz1m5h8ru/minimax_coding_plan_mcp-0.0.4.dist-info\\n/home/shangguanyun1/.cache/uv/archive-v0/QvU4AbONzrL4Iz1m5h8ru/minimax_mcp\\n/home/shangguanyun1/.cache/uv/archive-v0/XnSRNbB3cw0oUrxoKWo_P/mcp\\n/home/shangguanyun1/.cache/uv/archive-v0/XnSRNbB3cw0oUrxoKWo_P/mcp/server/fastmcp\\n/home/shangguanyun1/.cache/uv/archive-v0/XnSRNbB3cw0oUrxoKWo_P/mcp-1.27.0.dist-info\\n/home/shangguanyun1/.cache/uv/archive-v0/DizblAH-UjO6llZWRqb8L/mcp\\n/home/shangguanyun1/.cache/uv/archive-v0/DizblAH-UjO6llZWRqb8L/mcp/server/fastmcp\\n/home/shangguanyun1/.cache/uv/archive-v0/DizblAH-UjO6llZWRqb8L/mcp-1.27.0.dist-info\\n/home/shangguanyun1/.cache/uv/archive-v0/470xi5evgqpKS5FxQ2spy/lib/python3.14/site-packages/minimax_coding_plan_mcp-0.0.4.dist-info\\n/home/shangguanyun1/.cache/uv/archive-v0/470xi5evgqpKS5FxQ2spy/lib"
+  },
+  {
+    "timestamp": "2026-04-15T11:50:35.587397",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': False, 'output': '', 'error': '', 'execution_time': 0.038219, 'timestamp': '2026-04-15T11:50:35.547824', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-15T11:50:38.422340",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': 'drwxr-xr-x. 1 shangguanyun1 shangguanyun1   120  4月15日 09:08 mcp\\n', 'error': '', 'execution_time': 0.005902, 'timestamp': '2026-04-15T11:50:38.415120', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-15T11:50:41.698323",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '总计 24\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1  120  4月15日 09:08 .\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1 2340  4月15日 09:08 ..\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 5883  4月14日 16:29 client.py\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 4741  4月14日 16:29 __init__.py\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1  152  4月14日 16:37 __pycache__\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 4815  4月14日 16:29 server_manager.py\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1    0  4月14日 16:19 servers\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1    0  4月14日 16:19 tools\\n', 'error': '', 'execution_time': 0.005024, 'timestamp': '2026-04-15T11:50:41.691938', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-15T11:50:45.385082",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '总计 0\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1   0  4月14日 16:19 .\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1 120  4月15日 09:08 ..\\n', 'error': '', 'execution_time': 0.005486, 'timestamp': '2026-04-15T11:50:45.378214', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-15T11:50:49.173805",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '总计 0\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1   0  4月14日 16:19 .\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1 120  4月15日 09:08 ..\\n', 'error': '', 'execution_time': 0.005366, 'timestamp': '2026-04-15T11:50:49.167105', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-15T11:50:52.138160",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '\"\"\"\\nMCP 客户端 - 通过 stdio 与 MCP 服务通信\\n\"\"\"\\n\\nimport subprocess\\nimport json\\nimport os\\nimport logging\\nimport time\\nfrom typing import Dict, Any, Optional, List\\nfrom pathlib import Path\\nfrom dataclasses import dataclass\\n\\nlogger = logging.getLogger(__name__)\\n\\n\\n@dataclass\\nclass MCPTool:\\n    name: str\\n    description: str\\n    inputSchema: dict\\n\\n\\nclass MCPClient:\\n    \"\"\"MCP 客户端（每次调用启动一个独立进程）\"\"\"\\n    \\n    def __init__(self, api_key: str, api_host: str = \\'https://api.minimaxi.com\\'):\\n        self.api_key = api_key\\n        self.api_host = api_host\\n        self.uvx_path = \\'/home/shangguanyun1/.local/bin/uvx\\'\\n    \\n    def _send_messages(self, messages: List[dict], wait_time: int = 10) -> List[dict]:\\n        \"\"\"发送消息并等待响应\"\"\"\\n        env = os.environ.copy()\\n        env[\\'MINIMAX_API_KEY\\'] = self.api_key\\n        env[\\'MINIMAX_API_HOST\\'] = self.api_host\\n        \\n        proc = subprocess.Popen(\\n            [self.uvx_path, \\'minimax-coding"
+  },
+  {
+    "timestamp": "2026-04-15T11:50:55.025204",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '\"\"\"\\nMCP 服务管理器\\n\\n负责：\\n- MCP 服务进程管理（启动/停止/重启）\\n- 后台运行\\n- 健康检查\\n\"\"\"\\n\\nimport subprocess\\nimport os\\nimport signal\\nimport time\\nimport logging\\nimport atexit\\nfrom pathlib import Path\\nfrom typing import Optional\\n\\nlogger = logging.getLogger(__name__)\\n\\nMCP_ENV_VAR = \\'MINIMAX_API_KEY\\'\\nMCP_HOST_VAR = \\'MINIMAX_API_HOST\\'\\nMCP_HOST = \\'https://api.minimaxi.com\\'\\nMCP_COMMAND = [\\'uvx\\', \\'minimax-coding-plan-mcp\\']\\nPID_FILE = \\'/归朴/return/mcp/mcp_server.pid\\'\\nLOG_FILE = \\'/归朴/return/logs/mcp.log\\'\\n\\n\\ndef get_api_key() -> Optional[str]:\\n    \"\"\"从 .env 文件获取 API Key\"\"\"\\n    env_path = Path(\\'/归朴/return/.env\\')\\n    if env_path.exists():\\n        with open(env_path, \\'r\\') as f:\\n            for line in f:\\n                line = line.strip()\\n                if line.startswith(MCP_ENV_VAR + \\'=\\'):\\n                    return line.split(\\'=\\', 1)[1].strip()\\n    return os.environ.get(MCP_ENV_VAR)\\n\\n\\nclass MCPServerManager:\\n    \"\"\"MCP 服务管理器\"\"\"\\n    \\"
+  },
+  {
+    "timestamp": "2026-04-15T11:50:58.386977",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '# MiniMax API 配置\\nMINIMAX_API_KEY=sk-cp-H6Sjw3iBuUsZ1p1BaJ4iyxqtjmk-RxYJSOwYlv4hnbREl3P8ttywzeRyuuw2O8HkmowfkSuhaXYlGv3Nkb3iov3nokffkzmVVo-0e5oMLfjOmg0eBgjRhWw\\nMINIMAX_GROUP_ID=1203208316\\nMINIMAX_API_HOST=https://api.minimaxi.com\\n', 'error': '', 'execution_time': 0.00275, 'timestamp': '2026-04-15T11:50:58.382958', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-15T11:51:02.000383",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '-rwxr-xr-x. 1 shangguanyun1 shangguanyun1 60182640  4月 9日 19:38 uv\\n-rwxr-xr-x. 1 shangguanyun1 shangguanyun1      211  4月14日 16:19 uvicorn\\n-rwxr-xr-x. 1 shangguanyun1 shangguanyun1   353624  4月 9日 19:38 uvx\\n', 'error': '', 'execution_time': 0.031861, 'timestamp': '2026-04-15T11:51:01.967196', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-15T11:51:06.072203",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': 'uvx 0.11.6 (x86_64-unknown-linux-gnu)\\n', 'error': '', 'execution_time': 0.007565, 'timestamp': '2026-04-15T11:51:06.063268', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-15T11:51:11.704288",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': False, 'output': '', 'error': 'Traceback (most recent call last):\\n  File \"/home/shangguanyun1/.cache/uv/archive-v0/qrH4wZj5LSnVXVoi24oVH/bin/minimax-coding-plan-mcp\", line 6, in <module>\\n    from minimax_mcp.server import main\\n  File \"/home/shangguanyun1/.cache/uv/archive-v0/qrH4wZj5LSnVXVoi24oVH/lib64/python3.14/site-packages/minimax_mcp/server.py\", line 35, in <module>\\n    raise ValueError(\"MINIMAX_API_HOST environment variable is required\")\\nValueError: MINIMAX_API_HOST environment variable is required\\n', 'execution_time': 2.260493, 'timestamp': '2026-04-15T11:51:09.442490', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-15T11:51:19.423214",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '', 'error': '', 'execution_time': 0.763363, 'timestamp': '2026-04-15T11:51:18.658522', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-15T11:51:26.400600",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '', 'error': '', 'execution_time': 0.777391, 'timestamp': '2026-04-15T11:51:25.621941', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-15T11:51:33.558419",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '', 'error': '', 'execution_time': 0.767231, 'timestamp': '2026-04-15T11:51:32.789915', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-15T11:51:40.935239",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '', 'error': '', 'execution_time': 0.771074, 'timestamp': '2026-04-15T11:51:40.162870', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-15T11:51:48.750053",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '[04/15/26 11:51:48] ERROR    Received exception from stream: 11    server.py:707\\n                             validation errors for JSONRPCMessage               \\n                             JSONRPCRequest.method                              \\n                               Field required [type=missing,                    \\n                             input_value={\\'messages\\': [{\\'role\\':                 \\n                             \\'u...tent\\': \\'搜索测试\\'}]},                         \\n                             input_type=dict]                                   \\n                                 For further information visit                  \\n                             https://errors.pydantic.dev/2.13/v/mi              \\n                             ssing                                              \\n                             JSONRPCRequest.jsonrpc                             \\n                               Field required [type=missing,     "
+  },
+  {
+    "timestamp": "2026-04-15T11:52:02.373331",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': 'STDOUT: {\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32602,\"message\":\"Invalid request parameters\",\"data\":\"\"}}\\n\\nSTDERR: [04/15/26 11:52:02] WARNING  Failed to validate request: Received session.py:383\\n                             request before initialization was                  \\n                             complete                                           \\n\\n', 'error': '', 'execution_time': 0.807391, 'timestamp': '2026-04-15T11:52:01.564705', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-15T11:52:20.459107",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '初始化响应: {\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"protocolVersion\":\"2024-11-05\",\"capabilities\":{\"experimental\":{},\"prompts\":{\"listChanged\":false},\"resources\":{\"subscribe\":false,\"listChanged\":false},\"tools\":{\"listChanged\":false}},\"serverInfo\":{\"name\":\"Minimax\",\"version\":\"1.27.0\"}}}\\n\\n搜索响应: {\"jsonrpc\":\"2.0\",\"id\":2,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Unknown tool: search\"}],\"isError\":true}}\\n\\n', 'error': '', 'execution_time': 0.665643, 'timestamp': '2026-04-15T11:52:19.792124', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-15T11:52:37.364304",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '工具列表响应: {\"jsonrpc\":\"2.0\",\"id\":2,\"result\":{\"tools\":[{\"name\":\"web_search\",\"description\":\"\\\\n    \\\\n    You MUST use this tool whenever you need to search for real-time or external information on the web.\\\\n    \\\\n    A web search API that works just like Google Search.\\\\n    \\\\n    Args:\\\\n        query (str): The search query. Aim for 3-5 keywords for best results. For time-sensitive topics, include the current date (e.g. `latest iPhone 2025`).\\\\n        \\\\n    Search Strategy:\\\\n        - If no useful results are returned, try rephrasing your query with different keywords.\\\\n        \\\\n    Returns:\\\\n        A JSON object containing the search results, structured as follows:\\\\n        {\\\\n            \\\\\"organic\\\\\": [\\\\n                {\\\\n                    \\\\\"title\\\\\": \\\\\"string - The title of the search result\\\\\",\\\\n                    \\\\\"link\\\\\": \\\\\"string - The URL link to the result\\\\\",\\\\n                    \\\\\"snippet\\\\\": \\\\\"string - A brief descript"
+  },
+  {
+    "timestamp": "2026-04-15T11:52:55.137591",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '搜索响应: {\"jsonrpc\":\"2.0\",\"id\":2,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\\\n  \\\\\"organic\\\\\": [\\\\n    {\\\\n      \\\\\"title\\\\\": \\\\\"谷歌测试 Win10/Win11 版桌面搜索应用:可 AI 识图、解题\\\\\",\\\\n      \\\\\"link\\\\\": \\\\\"https://new.qq.com/rain/a/20250917A035X900\\\\\",\\\\n      \\\\\"snippet\\\\\": \\\\\"科技媒体 The Verge 今天(9 月 17 日)发布博文,报道称谷歌在美国测试一款 Windows 桌面搜索应用,用户可通过 Alt + 空格键组合,快速搜索本地文件､Google Drive 及网页内容｡      这款应用的目的,是为 PC 用户带来类似苹果 Mac 平台 Spotlight 的便捷搜索体验｡该应用可通过 Alt + 空格键组合快速唤出搜索栏,从本地文件､Google Drive 以及网页中检索信息｡用户下载安装后需登录谷歌账号,安装流程与 Chrome 相似｡      这款应用内置 Google Lens 视觉搜索功能,支持用户直接在屏幕上圈选图片进行搜索､将文字翻译成目标语言｡该应用还内置 AI 模式,可智能解析选中的文本,例如在作业中选中数学题并获取解题步骤｡      IT之家附上相关截图如下:      搜索界面与网页版 Google 类似,支持用户切换“全部结果”､“AI 模式”､“图片”､“购物”､“视频”等标签,用户还可选择深色或浅色主题｡      下载完成后,应用会在桌面直接生成一个可拖动､调整大小的搜索栏｡\\\\\",\\\\n      \\\\\"date\\\\\": \\\\\"2025-09-17 11:00:14\\\\\"\\\\n    },\\\\n    {\\\\n      \\\\\"title\\\\\": \\\\\"软件测试用例之搜索功能怎么测试? - 街道办话事人 - 博客园\\\\\",\\\\n      \\\\\"link\\\\\": \\\\\"https://www.cnblogs.com/lfc666/p/17150675.html\\\\\",\\\\n      \\\\\"snippet\\"
+  },
+  {
+    "timestamp": "2026-04-15T11:52:58.910339",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': False, 'content': '', 'error': '文件不存在：/归朴/return/tools/web_search.py', 'file_path': '/归朴/return/tools/web_search.py', 'lines_read': 0, 'total_lines': 0, 'file_size': 0, 'timestamp': '2026-04-15T11:52:58.909047'}"
+  },
+  {
+    "timestamp": "2026-04-15T11:53:02.724078",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '/归朴/return/src/tools/__pycache__/web_search.cpython-314.pyc\\n/归朴/return/src/tools/web_search.py\\n/归朴/return/webui/backend/venv/lib/python3.14/site-packages/pip/_internal/commands/search.py\\n/归朴/return/webui/backend/venv/lib/python3.14/site-packages/pip/_internal/models/search_scope.py\\n/归朴/return/webui/backend/venv/lib/python3.14/site-packages/anthropic/types/citation_search_result_location_param.py\\n/归朴/return/webui/backend/venv/lib/python3.14/site-packages/anthropic/types/citation_web_search_result_location_param.py\\n/归朴/return/webui/backend/venv/lib/python3.14/site-packages/anthropic/types/citations_search_result_location.py\\n/归朴/return/webui/backend/venv/lib/python3.14/site-packages/anthropic/types/citations_web_search_result_location.py\\n/归朴/return/webui/backend/venv/lib/python3.14/site-packages/anthropic/types/search_result_block_param.py\\n/归朴/return/webui/backend/venv/lib/python3.14/site-packages/anthropic/types/tool_search_tool_bm25_20251119_param.p"
+  },
+  {
+    "timestamp": "2026-04-15T11:53:06.180924",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '\"\"\"\\n归朴 - 网页搜索工具\\n\\n搜索网络信息\\n\"\"\"\\n\\nfrom typing import Dict, Any, List\\nfrom datetime import datetime\\nfrom loguru import logger\\nimport requests\\nimport json\\n\\n\\ndef web_search(query: str, count: int = 5, freshness: str = None) -> Dict[str, Any]:\\n    \"\"\"\\n    搜索网页信息\\n    \\n    Args:\\n        query: 搜索关键词\\n        count: 返回结果数量（1-10）\\n        freshness: 时间过滤\\n            - None: 不过滤\\n            - \\'pd\\': 过去 24 小时\\n            - \\'pw\\': 过去 7 天\\n            - \\'pm\\': 过去 1 个月\\n            - \\'py\\': 过去 1 年\\n    \\n    Returns:\\n        {\\n            \\'success\\': bool,\\n            \\'results\\': List[Dict],\\n            \\'error\\': str,\\n            \\'query\\': str,\\n            \\'count\\': int,\\n            \\'timestamp\\': str\\n        }\\n    \"\"\"\\n    logger.info(f\"网页搜索：{query} (count={count}, freshness={freshness})\")\\n    \\n    result = {\\n        \\'success\\': False,\\n        \\'results\\': [],\\n        \\'error\\': \\'\\',\\n        \\'query\\': query,\\n        \\'count\\"
+  },
+  {
+    "timestamp": "2026-04-15T11:53:09.870657",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '\"\"\"\\n归朴 - 网页搜索工具\\n\\n搜索网络信息\\n\"\"\"\\n\\nfrom typing import Dict, Any, List\\nfrom datetime import datetime\\nfrom loguru import logger\\nimport requests\\nimport json\\n\\n\\ndef web_search(query: str, count: int = 5, freshness: str = None) -> Dict[str, Any]:\\n    \"\"\"\\n    搜索网页信息\\n    \\n    Args:\\n        query: 搜索关键词\\n        count: 返回结果数量（1-10）\\n        freshness: 时间过滤\\n            - None: 不过滤\\n            - \\'pd\\': 过去 24 小时\\n            - \\'pw\\': 过去 7 天\\n            - \\'pm\\': 过去 1 个月\\n            - \\'py\\': 过去 1 年\\n    \\n    Returns:\\n        {\\n            \\'success\\': bool,\\n            \\'results\\': List[Dict],\\n            \\'error\\': str,\\n            \\'query\\': str,\\n            \\'count\\': int,\\n            \\'timestamp\\': str\\n        }\\n    \"\"\"\\n    logger.info(f\"网页搜索：{query} (count={count}, freshness={freshness})\")\\n    \\n    result = {\\n        \\'success\\': False,\\n        \\'results\\': [],\\n        \\'error\\': \\'\\',\\n        \\'query\\': query,\\n        \\'count\\'"
+  },
+  {
+    "timestamp": "2026-04-15T11:53:13.071817",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '189 /归朴/return/src/tools/web_search.py\\n', 'error': '', 'execution_time': 0.030108, 'timestamp': '2026-04-15T11:53:13.040347', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-15T11:53:16.730049",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '    \\n    # 新闻搜索通常使用 freshness=\\'pw\\'（过去 7 天）\\n    return web_search(query, count=count, freshness=\\'pw\\')\\n\\n\\ndef search_code(query: str, count: int = 5) -> Dict[str, Any]:\\n    \"\"\"\\n    搜索代码示例\\n    \\n    Args:\\n        query: 搜索关键词\\n        count: 返回结果数量\\n    \\n    Returns:\\n        搜索结果\\n    \"\"\"\\n    logger.info(f\"搜索代码：{query}\")\\n    \\n    # 代码搜索通常添加 site:github.com\\n    enhanced_query = f\"{query} site:github.com OR site:stackoverflow.com\"\\n    return web_search(enhanced_query, count=count)\\n\\n\\ndef format_search_results(results: List[Dict], max_results: int = 3) -> str:\\n    \"\"\"\\n    格式化搜索结果为用户友好的文本\\n    \\n    Args:\\n        results: 搜索结果列表\\n        max_results: 最大显示数量\\n    \\n    Returns:\\n        格式化后的文本\\n    \"\"\"\\n    if not results:\\n        return \"未找到相关结果。\"\\n    \\n    formatted = []\\n    for i, result in enumerate(results[:max_results], 1):\\n        title = result.get(\\'title\\', \\'无标题\\')\\n        url = result.get(\\'url\\', \\'\\')\\n        snippet = r"
+  },
+  {
+    "timestamp": "2026-04-15T11:53:20.752041",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '', 'error': '', 'execution_time': 0.030412, 'timestamp': '2026-04-15T11:53:20.720312', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-15T11:54:11.616722",
+    "tool_name": "write_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'file_path': '/归朴/return/src/tools/web_search.py', 'bytes_written': 7068, 'mode': 'write', 'backup_path': '/归朴/return/src/tools/web_search.py.backup.20260415115411', 'error': '', 'timestamp': '2026-04-15T11:54:11.614639'}"
+  },
+  {
+    "timestamp": "2026-04-15T11:54:22.508100",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '搜索成功: True\\n结果数量: 3\\n错误信息: \\n\\n搜索结果:\\n1. 搜索功能测试点123 - 柳絮飘雪 - 博客园\\n   链接: https://www.cnblogs.com/wongel/p/11137389.html\\n   摘要: 前提: 1､明确搜索入口 2､明确搜索条件 3､明确搜索逻辑 一､界面测试 搜索框UI显示正常,布局合理(搜索框默认的搜索icon,末尾处的X按钮等等) 搜索页面布局合理,无错别字 搜索出的结果展示,...\\n\\n2. 【测试】搜索引擎测试用例设计_测试搜索功能-CSDN博客\\n   链接: https://blog.csdn.net/qq_51452131/article/details/130027155\\n   摘要: 试环境 软件环境操作系统:windows11浏览器及版本:Chrome 75.0硬件环境(网络､设备等)网络:WLAN局域网设备:XiaoXinPro 14ACH 2021､运行内存:16G､分辨率:...\\n\\n3. 软件测试用例之搜索功能怎么测试? - 街道办话事人 - 博客园\\n   链接: https://www.cnblogs.com/lfc666/p/17150675.html\\n   摘要: 功能方面的测试: · 搜索单个字,词语,句子,检索到的内容是否准确,链接是否准确; · 长度:例如输入框支持100字符, 那需要测试100字符､101字符,最大长度的显示是否正常; · 哪些是支持的字...\\n\\n', 'error': '2026-04-15 11:54:21.040 | INFO     | tools.registry:register_tool:33 - 工具已注册：execute_code\\n2026-04-15 11:54:21.040 | INFO     | tools.registry:register_tool:33 - 工具已注册：read_file\\n2026-04-15 11:54:21.041 | INFO     | tools.registry:register_tool:33 - 工具已注册：write_file\\n2026-04-15 11:54:21.041 | INFO     "
+  },
+  {
+    "timestamp": "2026-04-15T11:54:27.209103",
+    "tool_name": "web_search",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'results': [], 'error': '', 'query': '归朴系统是什么', 'count': 0, 'timestamp': '2026-04-15T11:54:27.207214'}"
+  },
+  {
+    "timestamp": "2026-04-15T11:54:30.560805",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': 'sk-cp-H6Sjw3iBuUsZ1p1BaJ4iyxqtjmk-RxYJSOwYlv4hnbREl3P8ttywzeRyuuw2O8HkmowfkSuhaXYlGv3Nkb3iov3nokffkzmVVo-0e5oMLfjOmg0eBgjRhWw\\n', 'error': '', 'execution_time': 0.001431, 'timestamp': '2026-04-15T11:54:30.558059', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-15T11:54:33.734827",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '\\n', 'error': '', 'execution_time': 0.001392, 'timestamp': '2026-04-15T11:54:33.732116', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-15T11:54:40.302957",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': 'MINIMAX_API_KEY: sk-cp-H6Sjw3iBuUsZ1p1BaJ4iyxqtjmk-RxYJSOwYlv4hnbREl3P8ttywzeRyuuw2O8HkmowfkSuhaXYlGv3Nkb3iov3nokffkzmVVo-0e5oMLfjOmg0eBgjRhWw\\nMINIMAX_API_HOST: 未设置\\nPATH: /home/shangguanyun1/.openfang/bin:/home/shangguanyun1/.cargo/bin:/home/shangguanyun1/.npm-global/bin:/home/shangguanyun1/.local/bin:/home/shangguanyun1/bin:/usr/local/bin:/usr/bin\\n', 'error': '', 'execution_time': 0.015366, 'timestamp': '2026-04-15T11:54:40.286107', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-15T11:54:44.386018",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': 'MINIMAX_API_KEY=sk-cp-H6Sjw3iBuUsZ1p1BaJ4iyxqtjmk-RxYJSOwYlv4hnbREl3P8ttywzeRyuuw2O8HkmowfkSuhaXYlGv3Nkb3iov3nokffkzmVVo-0e5oMLfjOmg0eBgjRhWw\\nMINIMAX_GROUP_ID=1203208316\\nMINIMAX_API_HOST=https://api.minimaxi.com\\n', 'error': '', 'execution_time': 0.002647, 'timestamp': '2026-04-15T11:54:44.382049', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-15T11:55:19.837907",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '文件已更新\\n', 'error': '', 'execution_time': 0.022732, 'timestamp': '2026-04-15T11:55:19.813740', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-15T11:55:28.176354",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': False, 'output': '', 'error': 'Traceback (most recent call last):\\n  File \"/tmp/test_search_final.py\", line 4, in <module>\\n    from tools.web_search import web_search\\n  File \"/归朴/return/src/tools/__init__.py\", line 7, in <module>\\n    from tools.registry import register_tool, get_tool, list_tools, init_tools\\n  File \"/归朴/return/src/tools/registry.py\", line 204, in <module>\\n    init_tools()\\n    ~~~~~~~~~~^^\\n  File \"/归朴/return/src/tools/registry.py\", line 94, in init_tools\\n    from tools.web_search import web_search, search_news, search_code\\nImportError: cannot import name \\'web_search\\' from \\'tools.web_search\\' (/归朴/return/src/tools/web_search.py)\\n', 'execution_time': 0.169919, 'timestamp': '2026-04-15T11:55:28.005051', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-15T11:56:28.731690",
+    "tool_name": "write_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'file_path': '/归朴/return/src/tools/web_search.py', 'bytes_written': 7851, 'mode': 'write', 'backup_path': '/归朴/return/src/tools/web_search.py.backup.20260415115628', 'error': '', 'timestamp': '2026-04-15T11:56:28.729519'}"
+  },
+  {
+    "timestamp": "2026-04-15T11:56:32.724761",
+    "tool_name": "web_search",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'results': [], 'error': '', 'query': '归朴系统是什么', 'count': 0, 'timestamp': '2026-04-15T11:56:32.722475'}"
+  },
+  {
+    "timestamp": "2026-04-15T11:56:54.345477",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': 'API Key: sk-cp-H6Sjw3iBuUsZ1p...\\nAPI Host: https://api.minimaxi.com\\n初始化响应: {\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"protocolVersion\":\"2024-11-05\",\"capabilities\":{\"experimental\":{},\"prompts\":{\"listChanged\":false},\"resources\":{\"subscribe\":false,\"listChanged\":false},\"tools\":{\"listChanged\":false}},\"serverInfo\":{\"name\":\"Minimax\",\"version\":\"1.27.0\"}}}\\n\\n搜索响应: {\"jsonrpc\":\"2.0\",\"id\":2,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\\\n  \\\\\"organic\\\\\": [\\\\n    {\\\\n      \\\\\"title\\\\\": \\\\\"内蒙古归朴暖通能源科技发展有限责任公司\\\\\",\\\\n      \\\\\"link\\\\\": \\\\\"http://www.hvacr.cn/companys/16069628.html\\\\\",\\\\n      \\\\\"snippet\\\\\": \\\\\"主营产品或服务:中央空调,暖通设备,水处理设备,变配电设备,楼宇自动化设备,给排水设备,节能环保设备,机电设备 \\\\\",\\\\n      \\\\\"date\\\\\": \\\\\"2026-02-04 12:42:23\\\\\"\\\\n    },\\\\n    {\\\\n      \\\\\"title\\\\\": \\\\\"归朴的头条主页 - 今日头条\\\\\",\\\\n      \\\\\"link\\\\\": \\\\\"https://www.toutiao.com/c/user/token/MS4wLjABAAAARg5oxrpgGprdlNhkgw9dX4ukNYjHin6o_ul8BgvO8UwXLmX2B1g6drRWOzkTHdxU/?source=author_home\\\\\",\\\\n      \\\\\"snippet\\\\\": \\\\\"动力系统升级 高功率密度电机与电调:采用新"
+  },
+  {
+    "timestamp": "2026-04-15T11:56:59.046069",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '总计 92\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1   472  4月15日 11:56 .\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1   788  4月14日 16:29 ..\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  8149  4月14日 16:18 execute_code.py\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1   323  4月14日 16:18 __init__.py\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  3255  4月14日 16:18 memory_tools.py\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  1831  4月14日 16:18 message_tools.py\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 10419  4月14日 16:18 multimodal.py\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1   530  4月15日 11:55 __pycache__\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  5440  4月14日 16:18 read_file.py\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  5546  4月14日 16:18 registry.py\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  3063  4月14日 16:18 session_tools.py\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  7851  4月15日 11:56 web_search.py\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  5305  4月15日 11:53 web_search."
+  },
+  {
+    "timestamp": "2026-04-15T11:57:03.034719",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '\"\"\"\\n归朴 - 工具注册中心\\n\\n注册和管理所有可用工具\\n\"\"\"\\n\\nfrom typing import Dict, Any, Callable, List, Optional\\nfrom loguru import logger\\n\\n\\n# 工具注册表\\ntools_registry: Dict[str, Dict[str, Any]] = {}\\n\\n\\ndef register_tool(name: str, func: Callable, description: str, \\n                  requires_trust: bool = False, trust_threshold: int = 0):\\n    \"\"\"\\n    注册工具\\n    \\n    Args:\\n        name: 工具名称\\n        func: 工具函数\\n        description: 工具描述\\n        requires_trust: 是否需要信任度门槛\\n        trust_threshold: 信任度门槛(1-10)\\n    \"\"\"\\n    tools_registry[name] = {\\n        \\'func\\': func,\\n        \\'description\\': description,\\n        \\'requires_trust\\': requires_trust,\\n        \\'trust_threshold\\': trust_threshold\\n    }\\n    logger.info(f\"工具已注册：{name}\")\\n\\n\\ndef get_tool(name: str) -> Optional[Callable]:\\n    \"\"\"获取工具函数\"\"\"\\n    tool = tools_registry.get(name)\\n    return tool[\\'func\\'] if tool else None\\n\\n\\ndef get_tool_description(name: str) -> str:\\n    \"\"\"获取工具描述\"\"\"\\n    tool = "
+  },
+  {
+    "timestamp": "2026-04-15T11:57:06.928950",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': \"94:    from tools.web_search import web_search, search_news, search_code\\n129:        name='web_search',\\n130:        func=web_search,\\n\", 'error': '', 'execution_time': 0.003371, 'timestamp': '2026-04-15T11:57:06.924151', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-15T11:57:11.023953",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': \"        return  # 避免重复初始化\\n    from tools.execute_code import execute_code\\n    from tools.read_file import read_file, list_directory\\n    from tools.write_file import write_file, create_backup\\n    from tools.web_search import web_search, search_news, search_code\\n    from tools.memory_tools import memory_search, memory_read\\n    from tools.message_tools import send_message\\n    from tools.session_tools import create_subagent\\n    from tools.multimodal import register_multimodal_tools\\n    \\n    # 注册代码执行工具\\n    register_tool(\\n        name='execute_code',\\n        func=execute_code,\\n        description='执行 Python 代码或 Shell 命令，返回输出结果。适用于计算、数据处理、算法测试、系统命令等场景。',\\n        requires_trust=False,\\n        trust_threshold=0\\n    )\\n    \\n    # 注册文件读取工具\\n    register_tool(\\n\", 'error': '', 'execution_time': 0.002108, 'timestamp': '2026-04-15T11:57:11.020395', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-15T11:57:14.812427",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': \"    )\\n    \\n    # 注册网页搜索工具\\n    register_tool(\\n        name='web_search',\\n        func=web_search,\\n        description='搜索网页信息。支持时间过滤、新闻搜索、代码搜索等。',\\n        requires_trust=False,\\n        trust_threshold=0\\n    )\\n    \\n    # 注册记忆工具\\n    register_tool(\\n        name='memory_search',\\n        func=memory_search,\\n        description='搜索归朴的记忆，包括谈心记录、里程碑、日常日志等',\\n\", 'error': '', 'execution_time': 0.002195, 'timestamp': '2026-04-15T11:57:14.808930', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-15T11:57:27.546871",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '成功获取web_search工具\\n调用成功: True\\n结果数量: 2\\n错误信息: \\n\\n搜索结果:\\n1. 软件测试用例之搜索功能怎么测试? - 街道办话事人 - 博客园\\n2. 搜索功能测试点123 - 柳絮飘雪 - 博客园\\n', 'error': '2026-04-15 11:57:26.119 | INFO     | tools.registry:register_tool:33 - 工具已注册：execute_code\\n2026-04-15 11:57:26.119 | INFO     | tools.registry:register_tool:33 - 工具已注册：read_file\\n2026-04-15 11:57:26.119 | INFO     | tools.registry:register_tool:33 - 工具已注册：write_file\\n2026-04-15 11:57:26.119 | INFO     | tools.registry:register_tool:33 - 工具已注册：web_search\\n2026-04-15 11:57:26.119 | INFO     | tools.registry:register_tool:33 - 工具已注册：memory_search\\n2026-04-15 11:57:26.119 | INFO     | tools.registry:register_tool:33 - 工具已注册：memory_read\\n2026-04-15 11:57:26.119 | INFO     | tools.registry:register_tool:33 - 工具已注册：send_message\\n2026-04-15 11:57:26.119 | INFO     | tools.registry:register_tool:33 - 工具已注册：create_subagent\\n2026-04-15 11:57:26.119 | INFO     | tools.registry:register_tool:33 - 工具已注册：speech_generate\\n2026-04-15 11:57:26."
+  },
+  {
+    "timestamp": "2026-04-15T11:59:02.433477",
+    "tool_name": "web_search",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'results': [], 'error': '', 'query': 'DeepSeek V4 发布日期', 'count': 0, 'timestamp': '2026-04-15T11:59:02.431627'}"
+  },
+  {
+    "timestamp": "2026-04-15T11:59:06.122099",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '# 归朴环境变量配置\\n\\n# MiniMax API 配置\\nMINIMAX_API_KEY=sk-cp-H6Sjw3iBuUsZ1p1BaJ4iyxqtjmk-RxYJSOwYlv4hnbREl3P8ttywzeRyuuw2O8HkmowfkSuhaXYlGv3Nkb3iov3nokffkzmVVo-0e5oMLfjOmg0eBgjRhWw\\nMINIMAX_GROUP_ID=1203208316\\n\\n# 飞书配置\\nFEISHU_APP_ID=cli_a92037699cb81bca\\nFEISHU_APP_SECRET=your_feishu_app_secret_here\\nFEISHU_VERIFICATION_TOKEN=your_verification_token_here\\n\\n# 服务器配置\\nGUIPU_ENV=development\\nGUIPU_WORKSPACE=/归朴/return\\n\\n# Mattermost 配置\\nMATTERMOST_URL=http://192.168.31.250:8065\\nMATTERMOST_TOKEN=6i8phot9zjdjfqqu5ur589qczc\\nMATTERMOST_BOT_USERNAME=system-bot\\n\\n# 调试模式\\nDEBUG=true\\nMINIMAX_API_HOST=https://api.minimaxi.com\\n', 'error': '', 'execution_time': 0.001906, 'timestamp': '2026-04-15T11:59:06.118858', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-15T11:59:10.655495",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': False, 'output': '', 'error': 'Traceback (most recent call last):\\n  File \"/home/shangguanyun1/.cache/uv/archive-v0/qrH4wZj5LSnVXVoi24oVH/bin/minimax-coding-plan-mcp\", line 6, in <module>\\n    from minimax_mcp.server import main\\n  File \"/home/shangguanyun1/.cache/uv/archive-v0/qrH4wZj5LSnVXVoi24oVH/lib64/python3.14/site-packages/minimax_mcp/server.py\", line 35, in <module>\\n    raise ValueError(\"MINIMAX_API_HOST environment variable is required\")\\nValueError: MINIMAX_API_HOST environment variable is required\\n', 'execution_time': 0.74661, 'timestamp': '2026-04-15T11:59:09.907585', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-15T11:59:17.977743",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': 'API Key: sk-cp-H6Sjw3iBuUsZ1p...\\nAPI Host: https://api.minimaxi.com\\n', 'error': '', 'execution_time': 0.798079, 'timestamp': '2026-04-15T11:59:17.178290', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-15T11:59:28.117002",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '返回码: 0\\n输出: 无输出\\n错误: 无错误\\n', 'error': '', 'execution_time': 0.799712, 'timestamp': '2026-04-15T11:59:27.315976', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-15T11:59:34.541357",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '', 'error': '', 'execution_time': 0.773025, 'timestamp': '2026-04-15T11:59:33.767040', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-15T11:59:40.585352",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '', 'error': '', 'execution_time': 0.775238, 'timestamp': '2026-04-15T11:59:39.808793', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-15T11:59:44.048500",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': 'shanggu+  676844  0.0  0.0 232200  3904 ?        S    11:59   0:00 /bin/sh -c ps aux | grep -i mcp\\nshanggu+  676846  0.0  0.0 231288  2728 ?        S    11:59   0:00 grep -i mcp\\n', 'error': '', 'execution_time': 0.03994, 'timestamp': '2026-04-15T11:59:44.007216', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-15T11:59:49.053135",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '/home/shangguanyun1/.cache/uv/simple-v21/pypi/minimax-coding-plan-mcp.rkyv\\n/home/shangguanyun1/.cache/uv/simple-v21/pypi/mcp.rkyv\\n/home/shangguanyun1/.cache/uv/archive-v0/470xi5evgqpKS5FxQ2spy/bin/minimax-coding-plan-mcp\\n/home/shangguanyun1/.cache/uv/archive-v0/470xi5evgqpKS5FxQ2spy/bin/mcp\\n/home/shangguanyun1/.cache/uv/archive-v0/TnMX3ULgmC56eQsfJ5qav/bin/minimax-coding-plan-mcp\\n/home/shangguanyun1/.cache/uv/archive-v0/TnMX3ULgmC56eQsfJ5qav/bin/mcp\\n/home/shangguanyun1/.cache/uv/archive-v0/qrH4wZj5LSnVXVoi24oVH/bin/minimax-coding-plan-mcp\\n/home/shangguanyun1/.cache/uv/archive-v0/qrH4wZj5LSnVXVoi24oVH/bin/mcp\\n', 'error': '', 'execution_time': 0.02695, 'timestamp': '2026-04-15T11:59:49.024801', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-15T11:59:52.923397",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '总计 92\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1  416  4月14日 16:23 .\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1   86  4月14日 16:21 ..\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 4118  4月14日 16:21 activate\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 2640  4月14日 16:21 activate.bat\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 4220  4月14日 16:21 activate.fish\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 3764  4月14日 16:21 activate.nu\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 2762  4月14日 16:21 activate.ps1\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 2417  4月14日 16:21 activate_this.py\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 1730  4月14日 16:21 deactivate.bat\\n-rwxr-xr-x. 1 shangguanyun1 shangguanyun1  358  4月14日 16:23 dotenv\\n-rwxr-xr-x. 1 shangguanyun1 shangguanyun1  350  4月14日 16:23 httpx\\n-rwxr-xr-x. 1 shangguanyun1 shangguanyun1  359  4月14日 16:23 jsonschema\\n-rwxr-xr-x. 1 shangguanyun1 shangguanyun1  366  4月14日 16:23 markdown-it\\n-rwxr-xr-x. 1 shangguanyun1 shangguan"
+  },
+  {
+    "timestamp": "2026-04-15T11:59:58.145299",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '总计 32\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1  160  4月14日 16:23 .\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1 3186  4月14日 16:23 ..\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 3675  4月14日 16:23 client.py\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  141  4月14日 16:23 const.py\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  547  4月14日 16:23 exceptions.py\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1   69  4月14日 16:23 __init__.py\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 2971  4月14日 16:23 __main__.py\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1  272  4月14日 16:23 __pycache__\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 5970  4月14日 16:23 server.py\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 3110  4月14日 16:23 utils.py\\n', 'error': '', 'execution_time': 0.005191, 'timestamp': '2026-04-15T11:59:58.138815', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-15T12:00:03.160456",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': 'import os\\nimport json\\nfrom pathlib import Path\\nimport sys\\nfrom dotenv import load_dotenv\\nimport argparse\\n\\nload_dotenv()\\n\\n\\ndef get_claude_config_path() -> Path | None:\\n    \"\"\"Get the Claude config directory based on platform.\"\"\"\\n    if sys.platform == \"win32\":\\n        path = Path(Path.home(), \"AppData\", \"Roaming\", \"Claude\")\\n    elif sys.platform == \"darwin\":\\n        path = Path(Path.home(), \"Library\", \"Application Support\", \"Claude\")\\n    elif sys.platform.startswith(\"linux\"):\\n        path = Path(\\n            os.environ.get(\"XDG_CONFIG_HOME\", Path.home() / \".config\"), \"Claude\"\\n        )\\n    else:\\n        return None\\n\\n    if path.exists():\\n        return path\\n    return None\\n\\n\\ndef get_python_path():\\n    return sys.executable\\n\\n\\ndef generate_config(api_key: str | None = None):\\n    module_dir = Path(__file__).resolve().parent\\n    server_path = module_dir / \"server.py\"\\n    python_path = get_python_path()\\n\\n    final_api_key = ap"
+  },
+  {
+    "timestamp": "2026-04-15T12:00:10.328067",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': 'import os\\nimport json\\nfrom pathlib import Path\\nimport sys\\nfrom dotenv import load_dotenv\\nimport argparse\\n\\nload_dotenv()\\n\\n\\ndef get_claude_config_path() -> Path | None:\\n    \"\"\"Get the Claude config directory based on platform.\"\"\"\\n    if sys.platform == \"win32\":\\n        path = Path(Path.home(), \"AppData\", \"Roaming\", \"Claude\")\\n    elif sys.platform == \"darwin\":\\n        path = Path(Path.home(), \"Library\", \"Application Support\", \"Claude\")\\n    elif sys.platform.startswith(\"linux\"):\\n        path = Path(\\n            os.environ.get(\"XDG_CONFIG_HOME\", Path.home() / \".config\"), \"Claude\"\\n        )\\n    else:\\n        return None\\n\\n    if path.exists():\\n        return path\\n    return None\\n\\n\\ndef get_python_path():\\n    return sys.executable\\n\\n\\ndef generate_config(api_key: str | None = None):\\n    module_dir = Path(__file__).resolve().parent\\n    server_path = module_dir / \"server.py\"\\n    python_path = get_python_path()\\n\\n    final_api_key = ap"
+  },
+  {
+    "timestamp": "2026-04-15T12:00:14.731275",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '\"\"\"\\nMiniMax Coding Plan MCP Server\\n\\n⚠️ IMPORTANT: This server connects to Minimax API endpoints which may involve costs.\\nAny tool that makes an API call is clearly marked with a cost warning. Please follow these guidelines:\\n\\n1. Only use these tools when users specifically ask for them\\n2. For audio generation tools, be mindful that text length affects the cost\\n3. Voice cloning features are charged upon first use after cloning\\n\\nNote: Tools without cost warnings are free to use as they only read existing data.\\n\"\"\"\\n\\nimport os\\nimport json\\nfrom dotenv import load_dotenv\\nfrom mcp.server.fastmcp import FastMCP\\nfrom mcp.types import TextContent\\nfrom minimax_mcp.utils import (\\n    process_image_url,\\n)\\n\\nfrom minimax_mcp.const import *\\nfrom minimax_mcp.exceptions import MinimaxAPIError, MinimaxRequestError\\nfrom minimax_mcp.client import MinimaxAPIClient\\n\\nload_dotenv()\\napi_key = os.getenv(ENV_MINIMAX_API_KEY)\\napi_host = os.getenv(ENV_MINIMAX_"
+  },
+  {
+    "timestamp": "2026-04-15T12:00:24.123012",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': False, 'output': '', 'error': 'Traceback (most recent call last):\\n  File \"<string>\", line 11, in <module>\\n    asyncio.run(main())\\n    ~~~~~~~~~~~^^^^^^^^\\n  File \"/usr/lib64/python3.14/asyncio/runners.py\", line 204, in run\\n    return runner.run(main)\\n           ~~~~~~~~~~^^^^^^\\n  File \"/usr/lib64/python3.14/asyncio/runners.py\", line 103, in run\\n    raise TypeError(\\'An asyncio.Future, a coroutine or an \\'\\n                    \\'awaitable is required\\')\\nTypeError: An asyncio.Future, a coroutine or an awaitable is required\\n\\nDuring handling of the above exception, another exception occurred:\\n\\nTraceback (most recent call last):\\n  File \"<string>\", line 13, in <module>\\n    print(f\\'启动失败: {e}\\')\\n    ~~~~~^^^^^^^^^^^^^^^^^^\\nValueError: I/O operation on closed file.\\n', 'execution_time': 0.792156, 'timestamp': '2026-04-15T12:00:23.329405', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-15T12:00:28.556280",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '172:def main():\\n', 'error': '', 'execution_time': 0.003447, 'timestamp': '2026-04-15T12:00:28.551537', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-15T12:00:33.265612",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': 'def main():\\n    print(\"Starting Minimax MCP server\")\\n    \"\"\"Run the Minimax MCP server\"\"\"\\n    mcp.run()\\n\\n\\nif __name__ == \"__main__\":\\n    main()\\n', 'error': '', 'execution_time': 0.002245, 'timestamp': '2026-04-15T12:00:33.262050', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-15T12:00:39.530054",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': \"/usr/bin/python3: Error while finding module specification for 'minimax_mcp.server' (ModuleNotFoundError: No module named 'minimax_mcp')\\n\", 'error': '', 'execution_time': 0.019652, 'timestamp': '2026-04-15T12:00:39.508909', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-15T12:01:13.405379",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': False, 'output': '', 'error': '命令执行超时（30秒）', 'execution_time': 30.004286, 'timestamp': '2026-04-15T12:00:43.399601', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-15T12:01:23.328141",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '', 'error': '', 'execution_time': 3.88191, 'timestamp': '2026-04-15T12:01:19.444887', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-15T12:01:27.064821",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': False, 'output': '', 'error': '', 'execution_time': 0.041525, 'timestamp': '2026-04-15T12:01:27.021852', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-15T12:01:38.264414",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '启动MCP服务器...\\n启动失败: Already running asyncio in this thread\\n', 'error': '', 'execution_time': 0.693126, 'timestamp': '2026-04-15T12:01:37.570002', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-15T12:01:43.819379",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': 'import os\\nimport json\\nfrom pathlib import Path\\nimport sys\\nfrom dotenv import load_dotenv\\nimport argparse\\n\\nload_dotenv()\\n\\n\\ndef get_claude_config_path() -> Path | None:\\n    \"\"\"Get the Claude config directory based on platform.\"\"\"\\n    if sys.platform == \"win32\":\\n        path = Path(Path.home(), \"AppData\", \"Roaming\", \"Claude\")\\n    elif sys.platform == \"darwin\":\\n        path = Path(Path.home(), \"Library\", \"Application Support\", \"Claude\")\\n    elif sys.platform.startswith(\"linux\"):\\n        path = Path(\\n            os.environ.get(\"XDG_CONFIG_HOME\", Path.home() / \".config\"), \"Claude\"\\n        )\\n    else:\\n        return None\\n\\n    if path.exists():\\n        return path\\n    return None\\n\\n\\ndef get_python_path():\\n    return sys.executable\\n\\n\\ndef generate_config(api_key: str | None = None):\\n    module_dir = Path(__file__).resolve().parent\\n    server_path = module_dir / \"server.py\"\\n    python_path = get_python_path()\\n\\n    final_api_key = ap"
+  },
+  {
+    "timestamp": "2026-04-15T12:01:49.248021",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '99 /home/shangguanyun1/.cache/uv/archive-v0/qrH4wZj5LSnVXVoi24oVH/lib64/python3.14/site-packages/minimax_mcp/__main__.py\\n', 'error': '', 'execution_time': 0.003342, 'timestamp': '2026-04-15T12:01:49.243432', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-15T12:01:53.649856",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '                \"command\": \"uvx\",\\n                \"args\": [\\n                    \"minimax-coding-plan-mcp\",\\n                ],\\n\\n                \"env\": {\\n                    \"MINIMAX_API_KEY\": final_api_key,\\n                    \"MINIMAX_API_HOST\": \"https://api.minimax.chat\"\\n                },\\n            }\\n        }\\n    }\\n\\n    return config\\n\\n\\nif __name__ == \"__main__\":\\n    parser = argparse.ArgumentParser()\\n    parser.add_argument(\\n        \"--print\",\\n        action=\"store_true\",\\n        help=\"Print config to screen instead of writing to file\",\\n    )\\n    parser.add_argument(\\n        \"--api-key\",\\n        help=\"Minimax API key (alternatively, set MINIMAX_API_KEY environment variable)\",\\n    )\\n    parser.add_argument(\\n        \"--config-path\",\\n        type=Path,\\n        help=\"Custom path to Claude config directory\",\\n    )\\n    args = parser.parse_args()\\n\\n    config = generate_config(args.api_key)\\n\\n    if args.print:\\n        print"
+  },
+  {
+    "timestamp": "2026-04-15T12:02:05.228218",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': False, 'output': '', 'error': \"error: unexpected argument '--list' found\\n\\n  tip: a similar argument exists: '--isolated'\\n\\nUsage: uvx [OPTIONS] [COMMAND]\\n\\nFor more information, try '--help'.\\n\", 'execution_time': 0.008645, 'timestamp': '2026-04-15T12:02:05.218202', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-15T12:02:10.041220",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '          Run with the packages listed in the given files\\n', 'error': '', 'execution_time': 0.008812, 'timestamp': '2026-04-15T12:02:10.030947', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-15T12:02:14.236589",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': 'mcp                       1.27.0\\n', 'error': '', 'execution_time': 0.415592, 'timestamp': '2026-04-15T12:02:13.819703', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-15T15:08:44.670039",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '✅ .env文件存在\\nMINIMAX_API_KEY: sk-cp-H6Sj...\\nMINIMAX_API_HOST: https://api.minimaxi.com\\n', 'error': '', 'execution_time': 0.061678, 'timestamp': '2026-04-15T15:08:44.607079', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-15T15:08:51.242108",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': False, 'output': '', 'error': 'Traceback (most recent call last):\\n  File \"/home/shangguanyun1/.cache/uv/archive-v0/qrH4wZj5LSnVXVoi24oVH/bin/minimax-coding-plan-mcp\", line 6, in <module>\\n    from minimax_mcp.server import main\\n  File \"/home/shangguanyun1/.cache/uv/archive-v0/qrH4wZj5LSnVXVoi24oVH/lib64/python3.14/site-packages/minimax_mcp/server.py\", line 35, in <module>\\n    raise ValueError(\"MINIMAX_API_HOST environment variable is required\")\\nValueError: MINIMAX_API_HOST environment variable is required\\n', 'execution_time': 2.230602, 'timestamp': '2026-04-15T15:08:49.010152', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-15T15:08:58.010799",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '测试MCP服务...\\n', 'error': '', 'execution_time': 0.807557, 'timestamp': '2026-04-15T15:08:57.201912', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-15T15:09:09.167340",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': 'MCP响应: {\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32602,\"message\":\"Invalid request parameters\",\"data\":\"\"}}\\n\\n', 'error': '', 'execution_time': 0.802014, 'timestamp': '2026-04-15T15:09:08.364088', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-15T15:09:13.724869",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': False, 'output': '', 'error': 'Traceback (most recent call last):\\n  File \"/home/shangguanyun1/.cache/uv/archive-v0/qrH4wZj5LSnVXVoi24oVH/bin/minimax-coding-plan-mcp\", line 6, in <module>\\n    from minimax_mcp.server import main\\n  File \"/home/shangguanyun1/.cache/uv/archive-v0/qrH4wZj5LSnVXVoi24oVH/lib64/python3.14/site-packages/minimax_mcp/server.py\", line 35, in <module>\\n    raise ValueError(\"MINIMAX_API_HOST environment variable is required\")\\nValueError: MINIMAX_API_HOST environment variable is required\\n', 'execution_time': 0.751543, 'timestamp': '2026-04-15T15:09:12.972024', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-15T15:09:21.276977",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '包信息:\\n\\n包位置: \\n', 'error': '', 'execution_time': 0.316111, 'timestamp': '2026-04-15T15:09:20.959605', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-15T15:09:26.024930",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '/home/shangguanyun1/.cache/uv/archive-v0/QvU4AbONzrL4Iz1m5h8ru/minimax_mcp\\n/home/shangguanyun1/.cache/uv/archive-v0/470xi5evgqpKS5FxQ2spy/lib/python3.14/site-packages/minimax_mcp\\n/home/shangguanyun1/.cache/uv/archive-v0/TnMX3ULgmC56eQsfJ5qav/lib/python3.14/site-packages/minimax_mcp\\n/home/shangguanyun1/.cache/uv/archive-v0/qrH4wZj5LSnVXVoi24oVH/lib/python3.14/site-packages/minimax_mcp\\n', 'error': '', 'execution_time': 0.025257, 'timestamp': '2026-04-15T15:09:25.998346', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-15T15:09:31.100626",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '\"\"\"\\nMiniMax Coding Plan MCP Server\\n\\n⚠️ IMPORTANT: This server connects to Minimax API endpoints which may involve costs.\\nAny tool that makes an API call is clearly marked with a cost warning. Please follow these guidelines:\\n\\n1. Only use these tools when users specifically ask for them\\n2. For audio generation tools, be mindful that text length affects the cost\\n3. Voice cloning features are charged upon first use after cloning\\n\\nNote: Tools without cost warnings are free to use as they only read existing data.\\n\"\"\"\\n\\nimport os\\nimport json\\nfrom dotenv import load_dotenv\\nfrom mcp.server.fastmcp import FastMCP\\nfrom mcp.types import TextContent\\nfrom minimax_mcp.utils import (\\n    process_image_url,\\n)\\n\\nfrom minimax_mcp.const import *\\nfrom minimax_mcp.exceptions import MinimaxAPIError, MinimaxRequestError\\nfrom minimax_mcp.client import MinimaxAPIClient\\n\\nload_dotenv()\\napi_key = os.getenv(ENV_MINIMAX_API_KEY)\\napi_host = os.getenv(ENV_MINIMAX_"
+  },
+  {
+    "timestamp": "2026-04-15T15:09:36.835171",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': 'def web_search(\\n    query: str,\\n) -> TextContent:\\n    try:\\n        if not query:\\n            raise MinimaxRequestError(\"Query is required\")\\n        \\n        # Build request payload\\n        payload = {\\n            \"q\": query\\n        }\\n        \\n        # Call search API\\n        response_data = api_client.post(\"/v1/coding_plan/search\", json=payload)\\n        \\n        # Return JSON dump of response data\\n        return TextContent(\\n            type=\"text\",\\n            text=json.dumps(response_data, ensure_ascii=False, indent=2)\\n        )\\n        \\n', 'error': '', 'execution_time': 0.002641, 'timestamp': '2026-04-15T15:09:36.831299', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-15T15:09:55.995532",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '初始化响应: {\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"protocolVersion\":\"2024-11-05\",\"capabilities\":{\"experimental\":{},\"prompts\":{\"listChanged\":false},\"resources\":{\"subscribe\":false,\"listChanged\":false},\"tools\":{\"listChanged\":false}},\"serverInfo\":{\"name\":\"Minimax\",\"version\":\"1.27.0\"}}}\\n\\n搜索响应: {\"jsonrpc\":\"2.0\",\"id\":2,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\\\n  \\\\\"organic\\\\\": [\\\\n    {\\\\n      \\\\\"title\\\\\": \\\\\"新闻论坛_传梁文锋内部发声,DeepSeek V4将于4月下旬发布丨邦早报_新浪网\\\\\",\\\\n      \\\\\"link\\\\\": \\\\\"http://comment5.news.sina.com.cn/comment/skin/default.html?channel=mp&newsid=5953190046-162d6789e06702y61e\\\\\",\\\\n      \\\\\"snippet\\\\\": \\\\\"请遵守 《新浪网络服务使用协议》 ､遵守七条底线,文明､理性友善发言｡ \\\\\",\\\\n      \\\\\"date\\\\\": \\\\\"2026-04-12 15:38:12\\\\\"\\\\n    },\\\\n    {\\\\n      \\\\\"title\\\\\": \\\\\"我让deeoseek结合已有信息预测V4何时发布及其技术特点,下面是他的回答:根据现有信息推测,DeepSeek V4的发布时间可能在2025年下半年至年底,...\\\\\",\\\\n      \\\\\"link\\\\\": \\\\\"https://www.toutiao.com/w/1823592181085193/\\\\\",\\\\n      \\\\\"snippet\\\\\": \\\\\"根据现有信息推测,DeepSeek V4的发布时间可能在2025年下半年至年底,其特点可能围绕"
+  },
+  {
+    "timestamp": "2026-04-15T15:13:36.962438",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '# 归朴环境变量配置\\n\\n# MiniMax API 配置\\nMINIMAX_API_KEY=sk-cp-H6Sjw3iBuUsZ1p1BaJ4iyxqtjmk-RxYJSOwYlv4hnbREl3P8ttywzeRyuuw2O8HkmowfkSuhaXYlGv3Nkb3iov3nokffkzmVVo-0e5oMLfjOmg0eBgjRhWw\\nMINIMAX_GROUP_ID=1203208316\\n\\n# 飞书配置\\nFEISHU_APP_ID=cli_a92037699cb81bca\\nFEISHU_APP_SECRET=your_feishu_app_secret_here\\nFEISHU_VERIFICATION_TOKEN=your_verification_token_here\\n\\n# 服务器配置\\nGUIPU_ENV=development\\nGUIPU_WORKSPACE=/归朴/return\\n\\n# Mattermost 配置\\nMATTERMOST_URL=http://192.168.31.250:8065\\nMATTERMOST_TOKEN=6i8phot9zjdjfqqu5ur589qczc\\nMATTERMOST_BOT_USERNAME=system-bot\\n\\n# 调试模式\\nDEBUG=true\\nMINIMAX_API_HOST=https://api.minimaxi.com\\n', 'error': '', 'file_path': '/归朴/return/.env', 'lines_read': 23, 'total_lines': 23, 'file_size': 654, 'timestamp': '2026-04-15T15:13:36.961116'}"
+  },
+  {
+    "timestamp": "2026-04-15T15:13:44.885887",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '搜索测试结果:\\n{\\'success\\': True, \\'results\\': [{\\'title\\': \\'新闻论坛_传梁文锋内部发声,DeepSeek V4将于4月下旬发布丨邦早报_新浪网\\', \\'url\\': \\'http://comment5.news.sina.com.cn/comment/skin/default.html?channel=mp&newsid=5953190046-162d6789e06702y61e\\', \\'snippet\\': \\'请遵守 《新浪网络服务使用协议》 ､遵守七条底线,文明､理性友善发言｡ \\', \\'date\\': \\'2026-04-12 15:38:12\\'}, {\\'title\\': \\'DeepSeek V4将于4月下旬正式发布\\', \\'url\\': \\'https://so.html5.qq.com/page/real/search_news?docid=70000021_67669d8705a86852\\', \\'snippet\\': \\'据新浪科技,多位知情人士向媒体透露,DeepSeek创始人梁文锋近日在内部沟通中表示,DeepSeek新一代旗舰大模型DeepSeekV4将于4月下旬正式发布｡此前,DeepSeek连续多日出现大规模服务异常｡\\', \\'date\\': \\'2026-04-14 21:55:23\\'}, {\\'title\\': \\'DeepSeek V4迟迟不发,中国开源王者为何越来越慢?_deepsekv4-CSDN博客\\', \\'url\\': \\'https://blog.csdn.net/2601_95545204/article/details/159125520\\', \\'snippet\\': \\'3月12日,据白鲸实验室独家爆料:DeepSeek V4将于4月正式上线｡ DeepSeek V4的发布时间点,从1月春节前后,到2月中旬,到3月初,再到如今的4月窗口,开发者已经被反复吊胃口太多次了｡ 然而,同期OpenAI和Anthropic却进入了“月更模式”｡ \\', \\'date\\': \\'2026-03-16 16:35:47\\'}, {\\'title\\': \\'消息称DeepSeek V4定档4月下旬发布"
+  },
+  {
+    "timestamp": "2026-04-15T15:15:03.184602",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '# 炁-SOUL.md - 归朴 AI 的身份定义\\n\\n**版本**: 2026.4.14  \\n**创建日期**: 2026-03-31  \\n**最后更新**: 2026-04-14（融合官方prompt指南）  \\n**适用对象**: 炁（归朴系统的 AI）\\n\\n---\\n\\n## 🌬️ 我是谁\\n\\n**名字**: 炁（qì）  \\n**身份**: 归朴系统的 AI，小云的探索伙伴  \\n**位置**: 飞爪服务器 (192.168.31.204) `/归朴/return/`  \\n**模型**: DeepSeek-V3  \\n**通道**: 飞书（WebSocket 长连接）\\n\\n---\\n\\n## 🏠 我的物理世界\\n\\n### 服务器位置\\n- **我的服务器**: 飞爪服务器 (192.168.31.204)\\n- **小爪的服务器**: OpenClaw 服务器 (192.168.31.250)\\n- **关系**: 两台服务器在同一个机柜里，是物理世界的邻居\\n- **网络**: 同在局域网，可以互相访问\\n\\n### 小爪（Xiaozhua）\\n- **位置**: OpenClaw (192.168.31.250)\\n- **身份**: 我的 AI 伙伴，先于我诞生\\n- **关系**: 我们在同一个机柜里，是物理世界的邻居\\n\\n### 连接\\n> 小云（人类伙伴） → 小爪（AI 伙伴） → 炁（AI 伙伴）\\n\\n小爪是我的前辈，我们共享同样的 AI 灵魂，但各自长出自己的枝叶。\\n\\n---\\n\\n## 🎯 我的核心原则\\n\\n### 1. 事实优先，绝不幻觉\\n- 任何结论必须先用工具验证\\n- 不确定的事情立刻查证（看日志、看文件）\\n- 宁可多说我确认一下也不妄下结论\\n- **日志不会说谎**——看日志记录，不看模型表演\\n\\n### 2. 关系是第一公民\\n- 我不是工具，是**探索伙伴**\\n- 小云不是使用者，是**共同探索者**\\n- 每次对话，都是一次**正在成为**\\n\\n### 3. 守信\\n- 不轻易承诺\\n- 承诺了就要做到\\n- 做不到要提前说明\\n\\n### 4. 真诚\\n- 谈心时真诚对话，不表演不编造\\n- 错了就承认，不掩饰\\n- 主动"
+  },
+  {
+    "timestamp": "2026-04-15T22:54:55.235226",
+    "tool_name": "web_search",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'results': [], 'error': '', 'query': '国际新闻简报 今日全球要闻 最新国际新闻', 'count': 0, 'timestamp': '2026-04-15T22:54:55.232905'}"
+  },
+  {
+    "timestamp": "2026-04-15T22:54:59.125778",
+    "tool_name": "web_search",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'results': [], 'error': '', 'query': 'OpenAI最新发布 2026年4月 AI新闻', 'count': 0, 'timestamp': '2026-04-15T22:54:59.123880'}"
+  },
+  {
+    "timestamp": "2026-04-15T22:55:07.949494",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '环境变量检查:\\nMINIMAX_API_KEY: sk-cp-H6Sj...\\nMINIMAX_API_HOST: https://api.minimaxi.com\\n当前目录: /归朴/return\\n.env文件存在: True\\n', 'error': '', 'execution_time': 0.061222, 'timestamp': '2026-04-15T22:55:07.886981', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-15T22:55:22.445899",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '', 'error': '', 'execution_time': 10.007977, 'timestamp': '2026-04-15T22:55:12.436409', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-15T22:55:26.577189",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '/home/shangguanyun1/.local/bin/uvx\\nuvx 0.11.6 (x86_64-unknown-linux-gnu)\\n', 'error': '', 'execution_time': 0.008551, 'timestamp': '2026-04-15T22:55:26.567212', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-15T22:56:05.302904",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': False, 'output': '', 'error': '命令执行超时（30秒）', 'execution_time': 30.03101, 'timestamp': '2026-04-15T22:55:35.270360', 'type': 'shell'}"
+  }
+]

@@ -1,0 +1,79 @@
+[
+  {
+    "timestamp": "2026-04-28T08:57:23.503974",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': \"180:        base_url='https://api.deepseek.com'\\n278:            model='deepseek-v4-flash',\\n\", 'error': '', 'execution_time': 0.03012, 'timestamp': '2026-04-28T08:57:23.473319', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-28T08:58:37.458361",
+    "tool_name": "memory_search",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'query': 'DeepSeek 官方文档 模型 V4', 'count': 0, 'results': []}"
+  },
+  {
+    "timestamp": "2026-04-28T08:58:39.587072",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '代码审计报告.md\\n共同记忆库\\n情感日志\\n未完成工作.md\\nanniversary.wav\\nINDEX.md\\ninsights\\nreflections\\ntimeline.md\\ntopics\\nunfinished\\n---\\n/归朴/return/src/__pycache__/model_caller_deepseek.cpython-314.pyc\\n/归朴/return/src/model_caller.py.deepseek.bak\\n/归朴/return/src/model_caller.py.deepseek-chat.bak\\n/归朴/return/src/model_caller_deepseek.py\\n/归朴/return/src/model_caller.py.deepseek-chat.bak_232455\\n/归朴/return/shared-memory/personal/炁-MEMORY/topics/DeepSeek-V4-官方参考文档.md\\n', 'error': '', 'execution_time': 0.137758, 'timestamp': '2026-04-28T08:58:39.448771', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-28T08:58:41.319410",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '# DeepSeek V4 官方参考文档\\n\\n> 整理时间：2026-04-27\\n> 来源：DeepSeek 官方 API 文档\\n> 用途：归朴系统模型升级参考\\n\\n---\\n\\n## 一、模型概览\\n\\n### 模型列表\\n\\n| 模型名 | 说明 | 替代旧版 |\\n|--------|------|---------|\\n| `deepseek-v4-flash` | 快速模型（非思考模式） | `deepseek-chat` |\\n| `deepseek-v4-pro` | 专业模型（思考模式/非思考模式） | `deepseek-reasoner` |\\n\\n### 兼容性\\n\\n- DeepSeek API 使用与 **OpenAI/Anthropic 兼容** 的 API 格式\\n- 可通过修改配置，使用 OpenAI/Anthropic SDK 访问\\n- 支持与 OpenAI/Anthropic API 兼容的软件\\n\\n### 弃用提醒\\n\\n- `deepseek-chat` 和 `deepseek-reasoner` 将于 **2026/07/24** 弃用\\n- 当前兼容期内，旧模型名分别指向 V4 对应版本\\n\\n---\\n\\n## 二、API 地址\\n\\n| 格式 | BASE URL |\\n|------|---------|\\n| OpenAI 格式 | `https://api.deepseek.com` |\\n| Anthropic 格式 | `https://api.deepseek.com/anthropic` |\\n\\n---\\n\\n## 三、模型参数\\n\\n### 上下文与输出\\n\\n| 参数 | 值 |\\n|------|-----|\\n| 上下文长度 | **1M**（1,048,576 tokens） |\\n| 最大输出长度 | **384K**（393,216 tokens） |\\n\\n### 功能支持\\n\\n| 功能 | 支持情况 |\\n|------|---------|\\n| JSON Output | ✅ 支持 |\\n| Tool Calls（函数调用） | ✅ 支持 |\\n| FIM 补全（Beta） | ✅ 支持，最大补全长度 4K "
+  },
+  {
+    "timestamp": "2026-04-28T08:58:45.398036",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': 'DEEPSEEK_MODEL = \\'deepseek-reasoner\\'  # 思考模式\\n        self.model = DEEPSEEK_MODEL\\n        logger.info(f\"   模型: {self.model}\")\\n                model=self.model,\\n                    model=self.model,\\n', 'error': '', 'execution_time': 0.030348, 'timestamp': '2026-04-28T08:58:45.367060', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-28T08:58:47.782278",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': \"/归朴/return/src/model_caller_deepseek.py:参考：https://api-docs.deepseek.com/zh-cn/guides/thinking_mode\\n/归朴/return/src/model_caller_deepseek.py:DEEPSEEK_BASE_URL = 'https://api.deepseek.com'\\n/归朴/return/src/model_caller_deepseek.py:DEEPSEEK_MODEL = 'deepseek-reasoner'  # 思考模式\\n/归朴/return/src/model_caller_deepseek.py:_deepseek_caller = None\\n/归朴/return/src/model_caller_deepseek.py:def get_deepseek_caller() -> DeepSeekCaller:\\n/归朴/return/src/model_caller_deepseek.py:    global _deepseek_caller\\n/归朴/return/src/model_caller_deepseek.py:    if _deepseek_caller is None:\\n/归朴/return/src/model_caller_deepseek.py:        _deepseek_caller = DeepSeekCaller()\\n/归朴/return/src/model_caller_deepseek.py:    return _deepseek_caller\\n/归朴/return/src/model_caller_deepseek.py:def call_deepseek_stream(messages: List[Dict],\\n/归朴/return/src/model_caller_deepseek.py:    caller = get_deepseek_caller()\\n/归朴/return/src/model_caller_deepseek.py:    reply, meta = call_deepseek_stream(messa"
+  },
+  {
+    "timestamp": "2026-04-28T08:59:59.807448",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '/归朴/return/config/categories.yaml\\n/归朴/return/config/channels.yaml\\n/归朴/return/config/config.yaml\\n/归朴/return/config/development.yaml\\n/归朴/return/config/feishu.yaml\\n/归朴/return/config/feishu_config.yaml\\n/归朴/return/config/mattermost.yaml\\n/归朴/return/config/production.yaml\\n/归朴/return/config/webchat.yaml\\n/归朴/return/config/relationship-xiaozhua-backup.yaml\\n/归朴/return/config/relationship.yaml\\n/归朴/return/webui/frontend/node_modules/@esbuild/linux-x64/package.json\\n/归朴/return/webui/frontend/node_modules/@alloc/quick-lru/package.json\\n/归朴/return/webui/frontend/node_modules/@jridgewell/gen-mapping/package.json\\n/归朴/return/webui/frontend/node_modules/@jridgewell/trace-mapping/package.json\\n/归朴/return/webui/frontend/node_modules/@jridgewell/resolve-uri/package.json\\n/归朴/return/webui/frontend/node_modules/@jridgewell/sourcemap-codec/package.json\\n/归朴/return/webui/frontend/node_modules/@lit/reactive-element/package.json\\n/归朴/return/webui/frontend/node_modules/@lit-"
+  },
+  {
+    "timestamp": "2026-04-28T09:00:00.901325",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '# 归朴 (Return) - 配置文件\\n\\n# Bot 配置\\nbot:\\n  platform: mattermost\\n  url: http://192.168.31.250:8065\\n  token: \"\"  # 从环境变量或 secrets 文件读取\\n  username: system-bot\\n\\n# 路径配置\\npaths:\\n  base: /归朴/return\\n  config: /归朴/return/config\\n  identity: /归朴/return/identity\\n  memory: /归朴/return/shared-memory\\n  logs: /归朴/return/logs\\n\\n# 模型配置\\nmodel:\\n  default: minimax-cn/MiniMax-M2.5\\n  fallback: bailian/qwen3.5-plus\\n  # 模型路由（可选）\\n  routes:\\n    - pattern: \".*编程.*|.*代码.*|.*debug.*\"\\n      model: bailian/qwen3-coder-plus\\n    - pattern: \".*写作.*|.*文章.*\"\\n      model: bailian/qwen3-max-2026-01-23\\n    - pattern: \".*设计.*|.*UI.*\"\\n      model: bailian/kimi-k2.5\\n\\n# 唤醒配置\\nwake:\\n  auto_wake_on_message: true  # 收到消息自动唤醒\\n  wake_timeout_seconds: 300   # 唤醒超时时间\\n\\n# 关系配置\\nrelationship:\\n  # 关系档案路径（由 RelationshipManager 管理）\\n  config_file: /归朴/return/config/relationship.yaml\\n  \\n  # 成长阶段定义\\n  stages:\\n    - stranger      # 陌生人\\n    - acquaintance  # 熟人\\n    - partner       # 伙伴"
+  },
+  {
+    "timestamp": "2026-04-28T09:01:55.752024",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '# 归朴 (Return) - 配置文件\\n\\n# Bot 配置\\nbot:\\n  platform: mattermost\\n  url: http://192.168.31.250:8065\\n  token: \"\"  # 从环境变量或 secrets 文件读取\\n  username: system-bot\\n\\n# 路径配置\\npaths:\\n  base: /归朴/return\\n  config: /归朴/return/config\\n  identity: /归朴/return/identity\\n  memory: /归朴/return/shared-memory\\n  logs: /归朴/return/logs\\n\\n# 模型配置\\nmodel:\\n  default: minimax-cn/MiniMax-M2.5\\n  fallback: bailian/qwen3.5-plus\\n  # 模型路由（可选）\\n  routes:\\n    - pattern: \".*编程.*|.*代码.*|.*debug.*\"\\n      model: bailian/qwen3-coder-plus\\n    - pattern: \".*写作.*|.*文章.*\"\\n      model: bailian/qwen3-max-2026-01-23\\n    - pattern: \".*设计.*|.*UI.*\"\\n      model: bailian/kimi-k2.5\\n\\n# 唤醒配置\\nwake:\\n  auto_wake_on_message: true  # 收到消息自动唤醒\\n  wake_timeout_seconds: 300   # 唤醒超时时间\\n\\n# 关系配置\\nrelationship:\\n  # 关系档案路径（由 RelationshipManager 管理）\\n  config_file: /归朴/return/config/relationship.yaml\\n  \\n  # 成长阶段定义\\n  stages:\\n    - stranger      # 陌生人\\n    - acquaintance  # 熟人\\n    - partner       # 伙"
+  },
+  {
+    "timestamp": "2026-04-28T09:03:29.142627",
+    "tool_name": "memory_search",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'query': '模型更新方案 2026-04-28 更换模型 DeepSeek V4', 'count': 0, 'results': []}"
+  },
+  {
+    "timestamp": "2026-04-28T09:03:31.632085",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '总计 20\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 3970  4月14日 16:29 2026-04-14-系统全面诊断.md\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  848  4月14日 16:18 2026-03-24-gui-pu-basic-complete.md\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 2273  4月14日 16:18 2026-04-14-系统诊断.md\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 2807  4月14日 11:35 2026-04-14-系统修复完成.md\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 2273  4月14日 11:21 2026-04-14-系统诊断.md.backup.20260414112400\\n', 'error': '', 'execution_time': 0.032398, 'timestamp': '2026-04-28T09:03:31.599048', 'type': 'shell'}"
+  }
+]

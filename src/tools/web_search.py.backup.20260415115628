@@ -1,0 +1,153 @@
+"""
+归朴 - 网页搜索工具（MCP版本）
+
+使用MCP服务进行网页搜索
+"""
+
+from typing import Dict, Any, List
+from datetime import datetime
+from loguru import logger
+import subprocess
+import json
+import os
+import time
+
+
+def _load_env_config():
+    """从.env文件加载配置"""
+    env_path = '/归朴/return/.env'
+    config = {}
+    
+    if os.path.exists(env_path):
+        with open(env_path, 'r') as f:
+            for line in f:
+                line = line.strip()
+                if line and not line.startswith('#'):
+                    if '=' in line:
+                        key, value = line.split('=', 1)
+                        config[key.strip()] = value.strip()
+    
+    return config
+
+
+def _call_mcp_search(query: str) -> Dict[str, Any]:
+    """
+    调用MCP服务进行搜索
+    
+    Args:
+        query: 搜索关键词
+        
+    Returns:
+        MCP返回的搜索结果
+    """
+    # 从环境变量或.env文件获取配置
+    api_key = os.environ.get('MINIMAX_API_KEY')
+    api_host = os.environ.get('MINIMAX_API_HOST')
+    
+    if not api_key or not api_host:
+        # 从.env文件读取
+        config = _load_env_config()
+        api_key = api_key or config.get('MINIMAX_API_KEY')
+        api_host = api_host or config.get('MINIMAX_API_HOST', 'https://api.minimaxi.com')
+    
+    if not api_key:
+        return {
+            'success': False,
+            'error': 'MINIMAX_API_KEY未设置（环境变量或.env文件）',
+            'results': []
+        }
+    
+    uvx_path = '/home/shangguanyun1/.local/bin/uvx'
+    
+    env = os.environ.copy()
+    env['MINIMAX_API_KEY'] = api_key
+    env['MINIMAX_API_HOST'] = api_host
+    
+    try:
+        proc = subprocess.Popen(
+            [uvx_path, 'minimax-coding-plan-mcp'],
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+            env=env,
+            bufsize=1
+        )
+        
+        time.sleep(0.5)
+        
+        # 初始化
+        init_request = {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "initialize",
+            "params": {
+                "protocolVersion": "2024-11-05",
+                "capabilities": {},
+                "clientInfo": {
+                    "name": "炁-MCP搜索",
+                    "version": "1.0"
+                }
+            }
+        }
+        
+        proc.stdin.write(json.dumps(init_request) + '\n')
+        proc.stdin.flush()
+        proc.stdout.readline()  # 读取初始化响应
+        
+        # 搜索请求
+        search_request = {
+            "jsonrpc": "2.0",
+            "id": 2,
+            "method": "tools/call",
+            "params": {
+                "name": "web_search",
+                "arguments": {
+                    "query": query
+                }
+            }
+        }
+        
+        proc.stdin.write(json.dumps(search_request) + '\n')
+        proc.stdin.flush()
+        
+        response = proc.stdout.readline()
+        proc.terminate()
+        
+        # 解析响应
+        response_data = json.loads(response)
+        
+        if 'result' in response_data and 'content' in response_data['result']:
+            content = response_data['result']['content'][0]['text']
+            search_results = json.loads(content)
+            
+            # 转换格式
+            results = []
+            if 'organic' in search_results:
+                for item in search_results['organic']:
+                    results.append({
+                        'title': item.get('title', ''),
+                        'url': item.get('link', ''),
+                        'snippet': item.get('snippet', ''),
+                        'date': item.get('date', '')
+                    })
+            
+            return {
+                'success': True,
+                'results': results,
+                'error': ''
+            }
+        else:
+            return {
+                'success': False,
+                'error': f"MCP搜索失败: {response_data.get('error', '未知错误')}",
+                'results': []
+            }
+            
+    except Exception as e:
+        logger.error(f"MCP搜索异常: {e}")
+        return {
+            'success': False,
+            'error': f"MCP搜索异常: {str(e)}",
+            'results': []
+        }

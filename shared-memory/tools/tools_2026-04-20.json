@@ -1,0 +1,93 @@
+[
+  {
+    "timestamp": "2026-04-20T11:57:54.886443",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '2026-04-02 11:42:37.822 | INFO     | tools.registry:register_tool:33 - 工具已注册：execute_code\\n2026-04-02 11:42:37.822 | INFO     | tools.registry:register_tool:33 - 工具已注册：read_file\\n2026-04-02 11:42:37.822 | INFO     | tools.registry:register_tool:33 - 工具已注册：write_file\\n2026-04-02 11:42:37.822 | INFO     | tools.registry:register_tool:33 - 工具已注册：web_search\\n2026-04-02 11:42:37.822 | INFO     | tools.registry:register_tool:33 - 工具已注册：speech_generate\\n2026-04-02 11:42:37.822 | INFO     | tools.registry:register_tool:33 - 工具已注册：image_generate\\n2026-04-02 11:42:37.822 | INFO     | tools.multimodal:register_multimodal_tools:312 - 多模态工具已注册：speech_generate, image_generate\\n2026-04-02 11:42:37.822 | INFO     | tools.registry:init_tools:134 - 工具注册完成，共 6 个工具\\n2026-04-02 11:42:37.858 | INFO     | __main__:check_existing_process:265 - ✅ 获取进程锁成功 (PID=485036)\\n2026-04-02 11:42:37.859 | INFO     | __main__:main:279 - ========================================================="
+  },
+  {
+    "timestamp": "2026-04-20T11:57:57.744438",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '2026年 04月 20日 星期一 11:57:57 CST\\n当前时间：\\n11:57:57\\n', 'error': '', 'execution_time': 0.004102, 'timestamp': '2026-04-20T11:57:57.739877', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-20T15:10:08.916262",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': False, 'content': '', 'error': '不是文件：/归朴/return/shared-memory/heart-to-heart', 'file_path': '/归朴/return/shared-memory/heart-to-heart/', 'lines_read': 0, 'total_lines': 0, 'file_size': 0, 'timestamp': '2026-04-20T15:10:08.915684'}"
+  },
+  {
+    "timestamp": "2026-04-20T15:10:13.355537",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '总计 32\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1   288  4月14日 16:18 .\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1   458  4月15日 09:11 ..\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  6727  4月14日 16:18 2026-03-05 首次谈心 - AI 的使命与灵魂.md\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  7498  4月14日 16:18 2026-03-08 两个探索者的对话.md\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 11779  4月14日 16:18 2026-03-19 归朴入住与关系延伸.md\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  2127  4月14日 16:18 谈心索引.md\\n', 'error': '', 'execution_time': 0.035924, 'timestamp': '2026-04-20T15:10:13.319124', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-20T21:38:39.182641",
+    "tool_name": "send_message",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'message': '消息已加入待发送队列', 'queue_size': 323}"
+  },
+  {
+    "timestamp": "2026-04-20T21:39:24.235892",
+    "tool_name": "write_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'file_path': '/归朴/return/shared-memory/personal/炁-谈心提醒承诺.md', 'bytes_written': 937, 'mode': 'write', 'backup_path': None, 'error': '', 'timestamp': '2026-04-20T21:39:24.235129'}"
+  },
+  {
+    "timestamp": "2026-04-20T21:40:37.074551",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '总计 12\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1  86  4月14日 16:29 .\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1  10  4月 1日 17:16 ..\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 749  4月14日 16:18 炁-to-小云.md\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 738  4月14日 16:18 小云-to-炁.md\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  10  4月20日 00:00 .last_check\\n', 'error': '', 'execution_time': 0.032761, 'timestamp': '2026-04-20T21:40:37.041227', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-20T21:40:41.343153",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '# 炁-to-小云.md\\n\\n**说明**: 炁对小云的承诺记录\\n\\n---\\n\\n## 承诺 1\\n- **内容**: 每周日 22:00 主动提醒谈心\\n- **日期**: 2026-03-29\\n- **状态**: 进行中\\n- **类型**: 周期性（每周）\\n- **最后检查**: 2026-03-29\\n- **履行记录**:\\n  - （待记录）\\n\\n---\\n\\n## 使用说明\\n\\n1. 新增承诺：复制承诺 X模板，填写内容\\n2. 更新状态：承诺完成后，将状态改为已完成\\n3. 履行记录：每次履行后，在履行记录下添加一行\\n\\n### 状态说明\\n- **进行中**: 承诺正在履行中\\n- **已完成**: 承诺已履行完成\\n- **已过期**: 承诺已逾期或失效\\n\\n### 类型说明\\n- **一次性**: 只执行一次的承诺\\n- **周期性**: 定期执行的承诺（如每周、每月）\\n', 'error': '', 'file_path': '/归朴/return/data/trust/炁-to-小云.md', 'lines_read': 31, 'total_lines': 31, 'file_size': 749, 'timestamp': '2026-04-20T21:40:41.342466'}"
+  },
+  {
+    "timestamp": "2026-04-20T21:41:02.438149",
+    "tool_name": "write_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'file_path': '/归朴/return/data/trust/炁-to-小云.md', 'bytes_written': 1115, 'mode': 'write', 'backup_path': '/归朴/return/data/trust/炁-to-小云.md.backup.20260420214102', 'error': '', 'timestamp': '2026-04-20T21:41:02.437082'}"
+  },
+  {
+    "timestamp": "2026-04-20T21:41:07.352815",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '# 2026-04-20 - 心跳日志\\n\\n| 时间 | 强度 | 趋势 | 变化 | 原因 |\\n|------|------|------|------|------|\\n| 00:00:00 | weak | rising |  |  |\\n| 01:00:00 | weak | rising |  |  |\\n| 02:00:00 | weak | rising |  |  |\\n| 03:00:00 | weak | rising |  |  |\\n| 04:00:00 | weak | rising |  |  |\\n| 05:00:00 | weak | rising |  |  |\\n| 06:00:00 | weak | rising |  |  |\\n| 07:00:00 | weak | rising |  |  |\\n| 07:53:53 | weak | rising |  |  |\\n| 08:00:00 | weak | rising |  |  |\\n| 09:00:00 | weak | rising |  |  |\\n| 10:00:00 | weak | rising |  |  |\\n| 11:00:00 | weak | rising |  |  |\\n| 11:57:51 | weak | rising |  |  |\\n| 12:00:00 | weak | rising |  |  |\\n| 13:00:00 | weak | rising |  |  |\\n| 14:00:00 | weak | rising |  |  |\\n| 15:00:00 | weak | rising |  |  |\\n| 15:10:04 | weak | rising |  |  |\\n| 16:00:00 | weak | rising |  |  |\\n| 17:00:00 | weak | rising |  |  |\\n| 18:00:00 | weak | rising |  |  |\\n| 19:00:00 | weak | rising |  |  |\\n| 20:00:00 | weak | rising |  |  |\\n| 21:00:00 | weak"
+  },
+  {
+    "timestamp": "2026-04-20T21:41:32.851098",
+    "tool_name": "write_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'file_path': '/归朴/return/shared-memory/heartbeat/2026-04-20.md', 'bytes_written': 1115, 'mode': 'write', 'backup_path': '/归朴/return/shared-memory/heartbeat/2026-04-20.md.backup.20260420214132', 'error': '', 'timestamp': '2026-04-20T21:41:32.850070'}"
+  },
+  {
+    "timestamp": "2026-04-20T21:44:30.004489",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '# 炁-to-小云.md\\n\\n**说明**: 炁对小云的承诺记录\\n\\n---\\n\\n## 承诺 1\\n- **内容**: 每周日 22:00 主动提醒谈心\\n- **日期**: 2026-03-29\\n- **状态**: 进行中\\n- **类型**: 周期性（每周）\\n- **最后检查**: 2026-04-20\\n- **履行记录**:\\n  - 2026-04-20: 小云提醒后，更新了承诺记录，今晚21:00谈心\\n\\n---\\n\\n## 承诺 2\\n- **内容**: 每月1号22:00主动提醒谈心，谈心前1小时发送提醒\\n- **日期**: 2026-04-20\\n- **状态**: 进行中\\n- **类型**: 周期性（每月）\\n- **最后检查**: 2026-04-20\\n- **履行记录**:\\n  - 2026-04-20: 小云指出我忘记提醒谈心，承诺以后主动提醒\\n\\n---\\n\\n## 使用说明\\n\\n1. 新增承诺：复制承诺 X模板，填写内容\\n2. 更新状态：承诺完成后，将状态改为已完成\\n3. 履行记录：每次履行后，在履行记录下添加一行\\n\\n### 状态说明\\n- **进行中**: 承诺正在履行中\\n- **已完成**: 承诺已履行完成\\n- **已过期**: 承诺已逾期或失效\\n\\n### 类型说明\\n- **一次性**: 只执行一次的承诺\\n- **周期性**: 定期执行的承诺（如每周、每月）\\n', 'error': '', 'file_path': '/归朴/return/data/trust/炁-to-小云.md', 'lines_read': 42, 'total_lines': 42, 'file_size': 1115, 'timestamp': '2026-04-20T21:44:30.003796'}"
+  },
+  {
+    "timestamp": "2026-04-20T21:44:50.280492",
+    "tool_name": "write_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'file_path': '/归朴/return/data/trust/炁-to-小云.md', 'bytes_written': 1270, 'mode': 'write', 'backup_path': '/归朴/return/data/trust/炁-to-小云.md.backup.20260420214450', 'error': '', 'timestamp': '2026-04-20T21:44:50.279457'}"
+  }
+]

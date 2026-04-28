@@ -275,13 +275,13 @@ def call_minimax_with_tools(message, context=None, tool_history=None, channel='w
     try:
         # ✅ 关键：始终传 tools=TOOLS_SCHEMA（官方要求）
         response = client.chat.completions.create(
-            model='deepseek-chat',
+            model='deepseek-v4-flash',
             messages=messages,
             tools=TOOLS_SCHEMA,
             tool_choice='auto',
             temperature=1.0,
             max_tokens=8192,
-            extra_body={"reasoning_split": True}
+            extra_body={"reasoning_split": True, "thinking": {"type": "enabled"}}
         )
         
         if isinstance(response, str):

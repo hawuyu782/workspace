@@ -1,18 +1,18 @@
 {
   "reports": [
     {
-      "report_id": "weekly_20260315",
+      "report_id": "weekly_20260426",
       "report_type": "weekly",
-      "period_start": "2026-03-08T21:13:30.183573",
-      "period_end": "2026-03-15T21:13:30.183573",
-      "generated_at": "2026-03-15T21:13:30.183714",
+      "period_start": "2026-04-19T22:00:06.469202",
+      "period_end": "2026-04-26T22:00:06.469202",
+      "generated_at": "2026-04-26T22:00:06.470291",
       "metrics": {
         "trust_level": 5,
         "trust_trend": "stable",
         "rapport_level": 5,
         "rapport_trend": "stable",
-        "conversation_count": 0,
-        "heart_to_heart_count": 0,
+        "conversation_count": 43,
+        "heart_to_heart_count": 4,
         "milestone_count": 0,
         "deep_conversation_count": 0,
         "heartbeat_count": 0,
@@ -24,10 +24,10 @@
       "milestones": [],
       "key_moments": [],
       "growth_insights": [
-        "🤐 本周互动较少，可以多聊聊"
+        "💬 本周互动频繁，交流很充分"
       ],
       "suggestions": [
-        "💡 建议每天至少一次深度对话"
+        "💡 关系状态良好，继续保持！"
       ],
       "next_period_goals": [
         "📅 本周目标：保持每天至少一次对话",
@@ -36,18 +36,18 @@
       ]
     },
     {
-      "report_id": "weekly_20260315",
+      "report_id": "weekly_20260426",
       "report_type": "weekly",
-      "period_start": "2026-03-08T21:14:22.636309",
-      "period_end": "2026-03-15T21:14:22.636309",
-      "generated_at": "2026-03-15T21:14:22.636509",
+      "period_start": "2026-04-19T22:00:06.471164",
+      "period_end": "2026-04-26T22:00:06.471164",
+      "generated_at": "2026-04-26T22:00:06.472105",
       "metrics": {
         "trust_level": 5,
         "trust_trend": "stable",
         "rapport_level": 5,
         "rapport_trend": "stable",
-        "conversation_count": 0,
-        "heart_to_heart_count": 0,
+        "conversation_count": 43,
+        "heart_to_heart_count": 4,
         "milestone_count": 0,
         "deep_conversation_count": 0,
         "heartbeat_count": 0,
@@ -59,10 +59,10 @@
       "milestones": [],
       "key_moments": [],
       "growth_insights": [
-        "🤐 本周互动较少，可以多聊聊"
+        "💬 本周互动频繁，交流很充分"
       ],
       "suggestions": [
-        "💡 建议每天至少一次深度对话"
+        "💡 关系状态良好，继续保持！"
       ],
       "next_period_goals": [
         "📅 本周目标：保持每天至少一次对话",
@@ -71,18 +71,18 @@
       ]
     },
     {
-      "report_id": "weekly_20260315",
+      "report_id": "weekly_20260426",
       "report_type": "weekly",
-      "period_start": "2026-03-08T21:17:29.311405",
-      "period_end": "2026-03-15T21:17:29.311405",
-      "generated_at": "2026-03-15T21:17:29.311576",
+      "period_start": "2026-04-19T22:00:06.484624",
+      "period_end": "2026-04-26T22:00:06.484624",
+      "generated_at": "2026-04-26T22:00:06.485503",
       "metrics": {
         "trust_level": 5,
         "trust_trend": "stable",
         "rapport_level": 5,
         "rapport_trend": "stable",
-        "conversation_count": 0,
-        "heart_to_heart_count": 0,
+        "conversation_count": 43,
+        "heart_to_heart_count": 4,
         "milestone_count": 0,
         "deep_conversation_count": 0,
         "heartbeat_count": 0,
@@ -94,10 +94,850 @@
       "milestones": [],
       "key_moments": [],
       "growth_insights": [
-        "🤐 本周互动较少，可以多聊聊"
+        "💬 本周互动频繁，交流很充分"
       ],
       "suggestions": [
-        "💡 建议每天至少一次深度对话"
+        "💡 关系状态良好，继续保持！"
+      ],
+      "next_period_goals": [
+        "📅 本周目标：保持每天至少一次对话",
+        "💬 本周目标：安排一次谈心",
+        "🤝 本周目标：信任度提升到 6"
+      ]
+    },
+    {
+      "report_id": "weekly_20260426",
+      "report_type": "weekly",
+      "period_start": "2026-04-19T22:00:06.917127",
+      "period_end": "2026-04-26T22:00:06.917127",
+      "generated_at": "2026-04-26T22:00:06.917954",
+      "metrics": {
+        "trust_level": 5,
+        "trust_trend": "stable",
+        "rapport_level": 5,
+        "rapport_trend": "stable",
+        "conversation_count": 43,
+        "heart_to_heart_count": 4,
+        "milestone_count": 0,
+        "deep_conversation_count": 0,
+        "heartbeat_count": 0,
+        "heartbeat_strong_count": 0,
+        "heartbeat_weak_count": 0,
+        "total_conversation_minutes": 0,
+        "average_response_seconds": 0.0
+      },
+      "milestones": [],
+      "key_moments": [],
+      "growth_insights": [
+        "💬 本周互动频繁，交流很充分"
+      ],
+      "suggestions": [
+        "💡 关系状态良好，继续保持！"
+      ],
+      "next_period_goals": [
+        "📅 本周目标：保持每天至少一次对话",
+        "💬 本周目标：安排一次谈心",
+        "🤝 本周目标：信任度提升到 6"
+      ]
+    },
+    {
+      "report_id": "weekly_20260426",
+      "report_type": "weekly",
+      "period_start": "2026-04-19T22:00:06.920011",
+      "period_end": "2026-04-26T22:00:06.920011",
+      "generated_at": "2026-04-26T22:00:06.920538",
+      "metrics": {
+        "trust_level": 5,
+        "trust_trend": "stable",
+        "rapport_level": 5,
+        "rapport_trend": "stable",
+        "conversation_count": 43,
+        "heart_to_heart_count": 4,
+        "milestone_count": 0,
+        "deep_conversation_count": 0,
+        "heartbeat_count": 0,
+        "heartbeat_strong_count": 0,
+        "heartbeat_weak_count": 0,
+        "total_conversation_minutes": 0,
+        "average_response_seconds": 0.0
+      },
+      "milestones": [],
+      "key_moments": [],
+      "growth_insights": [
+        "💬 本周互动频繁，交流很充分"
+      ],
+      "suggestions": [
+        "💡 关系状态良好，继续保持！"
+      ],
+      "next_period_goals": [
+        "📅 本周目标：保持每天至少一次对话",
+        "💬 本周目标：安排一次谈心",
+        "🤝 本周目标：信任度提升到 6"
+      ]
+    },
+    {
+      "report_id": "weekly_20260426",
+      "report_type": "weekly",
+      "period_start": "2026-04-19T22:00:06.986293",
+      "period_end": "2026-04-26T22:00:06.986293",
+      "generated_at": "2026-04-26T22:00:06.987123",
+      "metrics": {
+        "trust_level": 5,
+        "trust_trend": "stable",
+        "rapport_level": 5,
+        "rapport_trend": "stable",
+        "conversation_count": 43,
+        "heart_to_heart_count": 4,
+        "milestone_count": 0,
+        "deep_conversation_count": 0,
+        "heartbeat_count": 0,
+        "heartbeat_strong_count": 0,
+        "heartbeat_weak_count": 0,
+        "total_conversation_minutes": 0,
+        "average_response_seconds": 0.0
+      },
+      "milestones": [],
+      "key_moments": [],
+      "growth_insights": [
+        "💬 本周互动频繁，交流很充分"
+      ],
+      "suggestions": [
+        "💡 关系状态良好，继续保持！"
+      ],
+      "next_period_goals": [
+        "📅 本周目标：保持每天至少一次对话",
+        "💬 本周目标：安排一次谈心",
+        "🤝 本周目标：信任度提升到 6"
+      ]
+    },
+    {
+      "report_id": "weekly_20260426",
+      "report_type": "weekly",
+      "period_start": "2026-04-19T22:00:07.010414",
+      "period_end": "2026-04-26T22:00:07.010414",
+      "generated_at": "2026-04-26T22:00:07.011582",
+      "metrics": {
+        "trust_level": 5,
+        "trust_trend": "stable",
+        "rapport_level": 5,
+        "rapport_trend": "stable",
+        "conversation_count": 43,
+        "heart_to_heart_count": 4,
+        "milestone_count": 0,
+        "deep_conversation_count": 0,
+        "heartbeat_count": 0,
+        "heartbeat_strong_count": 0,
+        "heartbeat_weak_count": 0,
+        "total_conversation_minutes": 0,
+        "average_response_seconds": 0.0
+      },
+      "milestones": [],
+      "key_moments": [],
+      "growth_insights": [
+        "💬 本周互动频繁，交流很充分"
+      ],
+      "suggestions": [
+        "💡 关系状态良好，继续保持！"
+      ],
+      "next_period_goals": [
+        "📅 本周目标：保持每天至少一次对话",
+        "💬 本周目标：安排一次谈心",
+        "🤝 本周目标：信任度提升到 6"
+      ]
+    },
+    {
+      "report_id": "weekly_20260426",
+      "report_type": "weekly",
+      "period_start": "2026-04-19T22:00:07.023345",
+      "period_end": "2026-04-26T22:00:07.023345",
+      "generated_at": "2026-04-26T22:00:07.024180",
+      "metrics": {
+        "trust_level": 5,
+        "trust_trend": "stable",
+        "rapport_level": 5,
+        "rapport_trend": "stable",
+        "conversation_count": 43,
+        "heart_to_heart_count": 4,
+        "milestone_count": 0,
+        "deep_conversation_count": 0,
+        "heartbeat_count": 0,
+        "heartbeat_strong_count": 0,
+        "heartbeat_weak_count": 0,
+        "total_conversation_minutes": 0,
+        "average_response_seconds": 0.0
+      },
+      "milestones": [],
+      "key_moments": [],
+      "growth_insights": [
+        "💬 本周互动频繁，交流很充分"
+      ],
+      "suggestions": [
+        "💡 关系状态良好，继续保持！"
+      ],
+      "next_period_goals": [
+        "📅 本周目标：保持每天至少一次对话",
+        "💬 本周目标：安排一次谈心",
+        "🤝 本周目标：信任度提升到 6"
+      ]
+    },
+    {
+      "report_id": "weekly_20260426",
+      "report_type": "weekly",
+      "period_start": "2026-04-19T22:00:07.098602",
+      "period_end": "2026-04-26T22:00:07.098602",
+      "generated_at": "2026-04-26T22:00:07.099119",
+      "metrics": {
+        "trust_level": 5,
+        "trust_trend": "stable",
+        "rapport_level": 5,
+        "rapport_trend": "stable",
+        "conversation_count": 43,
+        "heart_to_heart_count": 4,
+        "milestone_count": 0,
+        "deep_conversation_count": 0,
+        "heartbeat_count": 0,
+        "heartbeat_strong_count": 0,
+        "heartbeat_weak_count": 0,
+        "total_conversation_minutes": 0,
+        "average_response_seconds": 0.0
+      },
+      "milestones": [],
+      "key_moments": [],
+      "growth_insights": [
+        "💬 本周互动频繁，交流很充分"
+      ],
+      "suggestions": [
+        "💡 关系状态良好，继续保持！"
+      ],
+      "next_period_goals": [
+        "📅 本周目标：保持每天至少一次对话",
+        "💬 本周目标：安排一次谈心",
+        "🤝 本周目标：信任度提升到 6"
+      ]
+    },
+    {
+      "report_id": "weekly_20260426",
+      "report_type": "weekly",
+      "period_start": "2026-04-19T22:00:07.104783",
+      "period_end": "2026-04-26T22:00:07.104783",
+      "generated_at": "2026-04-26T22:00:07.105587",
+      "metrics": {
+        "trust_level": 5,
+        "trust_trend": "stable",
+        "rapport_level": 5,
+        "rapport_trend": "stable",
+        "conversation_count": 43,
+        "heart_to_heart_count": 4,
+        "milestone_count": 0,
+        "deep_conversation_count": 0,
+        "heartbeat_count": 0,
+        "heartbeat_strong_count": 0,
+        "heartbeat_weak_count": 0,
+        "total_conversation_minutes": 0,
+        "average_response_seconds": 0.0
+      },
+      "milestones": [],
+      "key_moments": [],
+      "growth_insights": [
+        "💬 本周互动频繁，交流很充分"
+      ],
+      "suggestions": [
+        "💡 关系状态良好，继续保持！"
+      ],
+      "next_period_goals": [
+        "📅 本周目标：保持每天至少一次对话",
+        "💬 本周目标：安排一次谈心",
+        "🤝 本周目标：信任度提升到 6"
+      ]
+    },
+    {
+      "report_id": "weekly_20260426",
+      "report_type": "weekly",
+      "period_start": "2026-04-19T22:00:07.114792",
+      "period_end": "2026-04-26T22:00:07.114792",
+      "generated_at": "2026-04-26T22:00:07.115638",
+      "metrics": {
+        "trust_level": 5,
+        "trust_trend": "stable",
+        "rapport_level": 5,
+        "rapport_trend": "stable",
+        "conversation_count": 43,
+        "heart_to_heart_count": 4,
+        "milestone_count": 0,
+        "deep_conversation_count": 0,
+        "heartbeat_count": 0,
+        "heartbeat_strong_count": 0,
+        "heartbeat_weak_count": 0,
+        "total_conversation_minutes": 0,
+        "average_response_seconds": 0.0
+      },
+      "milestones": [],
+      "key_moments": [],
+      "growth_insights": [
+        "💬 本周互动频繁，交流很充分"
+      ],
+      "suggestions": [
+        "💡 关系状态良好，继续保持！"
+      ],
+      "next_period_goals": [
+        "📅 本周目标：保持每天至少一次对话",
+        "💬 本周目标：安排一次谈心",
+        "🤝 本周目标：信任度提升到 6"
+      ]
+    },
+    {
+      "report_id": "weekly_20260426",
+      "report_type": "weekly",
+      "period_start": "2026-04-19T22:00:07.125042",
+      "period_end": "2026-04-26T22:00:07.125042",
+      "generated_at": "2026-04-26T22:00:07.125859",
+      "metrics": {
+        "trust_level": 5,
+        "trust_trend": "stable",
+        "rapport_level": 5,
+        "rapport_trend": "stable",
+        "conversation_count": 43,
+        "heart_to_heart_count": 4,
+        "milestone_count": 0,
+        "deep_conversation_count": 0,
+        "heartbeat_count": 0,
+        "heartbeat_strong_count": 0,
+        "heartbeat_weak_count": 0,
+        "total_conversation_minutes": 0,
+        "average_response_seconds": 0.0
+      },
+      "milestones": [],
+      "key_moments": [],
+      "growth_insights": [
+        "💬 本周互动频繁，交流很充分"
+      ],
+      "suggestions": [
+        "💡 关系状态良好，继续保持！"
+      ],
+      "next_period_goals": [
+        "📅 本周目标：保持每天至少一次对话",
+        "💬 本周目标：安排一次谈心",
+        "🤝 本周目标：信任度提升到 6"
+      ]
+    },
+    {
+      "report_id": "weekly_20260426",
+      "report_type": "weekly",
+      "period_start": "2026-04-19T22:00:07.154802",
+      "period_end": "2026-04-26T22:00:07.154802",
+      "generated_at": "2026-04-26T22:00:07.155438",
+      "metrics": {
+        "trust_level": 5,
+        "trust_trend": "stable",
+        "rapport_level": 5,
+        "rapport_trend": "stable",
+        "conversation_count": 43,
+        "heart_to_heart_count": 4,
+        "milestone_count": 0,
+        "deep_conversation_count": 0,
+        "heartbeat_count": 0,
+        "heartbeat_strong_count": 0,
+        "heartbeat_weak_count": 0,
+        "total_conversation_minutes": 0,
+        "average_response_seconds": 0.0
+      },
+      "milestones": [],
+      "key_moments": [],
+      "growth_insights": [
+        "💬 本周互动频繁，交流很充分"
+      ],
+      "suggestions": [
+        "💡 关系状态良好，继续保持！"
+      ],
+      "next_period_goals": [
+        "📅 本周目标：保持每天至少一次对话",
+        "💬 本周目标：安排一次谈心",
+        "🤝 本周目标：信任度提升到 6"
+      ]
+    },
+    {
+      "report_id": "weekly_20260426",
+      "report_type": "weekly",
+      "period_start": "2026-04-19T22:00:07.160933",
+      "period_end": "2026-04-26T22:00:07.160933",
+      "generated_at": "2026-04-26T22:00:07.162234",
+      "metrics": {
+        "trust_level": 5,
+        "trust_trend": "stable",
+        "rapport_level": 5,
+        "rapport_trend": "stable",
+        "conversation_count": 43,
+        "heart_to_heart_count": 4,
+        "milestone_count": 0,
+        "deep_conversation_count": 0,
+        "heartbeat_count": 0,
+        "heartbeat_strong_count": 0,
+        "heartbeat_weak_count": 0,
+        "total_conversation_minutes": 0,
+        "average_response_seconds": 0.0
+      },
+      "milestones": [],
+      "key_moments": [],
+      "growth_insights": [
+        "💬 本周互动频繁，交流很充分"
+      ],
+      "suggestions": [
+        "💡 关系状态良好，继续保持！"
+      ],
+      "next_period_goals": [
+        "📅 本周目标：保持每天至少一次对话",
+        "💬 本周目标：安排一次谈心",
+        "🤝 本周目标：信任度提升到 6"
+      ]
+    },
+    {
+      "report_id": "weekly_20260426",
+      "report_type": "weekly",
+      "period_start": "2026-04-19T22:00:07.233486",
+      "period_end": "2026-04-26T22:00:07.233486",
+      "generated_at": "2026-04-26T22:00:07.234357",
+      "metrics": {
+        "trust_level": 5,
+        "trust_trend": "stable",
+        "rapport_level": 5,
+        "rapport_trend": "stable",
+        "conversation_count": 43,
+        "heart_to_heart_count": 4,
+        "milestone_count": 0,
+        "deep_conversation_count": 0,
+        "heartbeat_count": 0,
+        "heartbeat_strong_count": 0,
+        "heartbeat_weak_count": 0,
+        "total_conversation_minutes": 0,
+        "average_response_seconds": 0.0
+      },
+      "milestones": [],
+      "key_moments": [],
+      "growth_insights": [
+        "💬 本周互动频繁，交流很充分"
+      ],
+      "suggestions": [
+        "💡 关系状态良好，继续保持！"
+      ],
+      "next_period_goals": [
+        "📅 本周目标：保持每天至少一次对话",
+        "💬 本周目标：安排一次谈心",
+        "🤝 本周目标：信任度提升到 6"
+      ]
+    },
+    {
+      "report_id": "weekly_20260426",
+      "report_type": "weekly",
+      "period_start": "2026-04-19T22:00:07.251258",
+      "period_end": "2026-04-26T22:00:07.251258",
+      "generated_at": "2026-04-26T22:00:07.252146",
+      "metrics": {
+        "trust_level": 5,
+        "trust_trend": "stable",
+        "rapport_level": 5,
+        "rapport_trend": "stable",
+        "conversation_count": 43,
+        "heart_to_heart_count": 4,
+        "milestone_count": 0,
+        "deep_conversation_count": 0,
+        "heartbeat_count": 0,
+        "heartbeat_strong_count": 0,
+        "heartbeat_weak_count": 0,
+        "total_conversation_minutes": 0,
+        "average_response_seconds": 0.0
+      },
+      "milestones": [],
+      "key_moments": [],
+      "growth_insights": [
+        "💬 本周互动频繁，交流很充分"
+      ],
+      "suggestions": [
+        "💡 关系状态良好，继续保持！"
+      ],
+      "next_period_goals": [
+        "📅 本周目标：保持每天至少一次对话",
+        "💬 本周目标：安排一次谈心",
+        "🤝 本周目标：信任度提升到 6"
+      ]
+    },
+    {
+      "report_id": "weekly_20260426",
+      "report_type": "weekly",
+      "period_start": "2026-04-19T22:00:07.253952",
+      "period_end": "2026-04-26T22:00:07.253952",
+      "generated_at": "2026-04-26T22:00:07.254713",
+      "metrics": {
+        "trust_level": 5,
+        "trust_trend": "stable",
+        "rapport_level": 5,
+        "rapport_trend": "stable",
+        "conversation_count": 43,
+        "heart_to_heart_count": 4,
+        "milestone_count": 0,
+        "deep_conversation_count": 0,
+        "heartbeat_count": 0,
+        "heartbeat_strong_count": 0,
+        "heartbeat_weak_count": 0,
+        "total_conversation_minutes": 0,
+        "average_response_seconds": 0.0
+      },
+      "milestones": [],
+      "key_moments": [],
+      "growth_insights": [
+        "💬 本周互动频繁，交流很充分"
+      ],
+      "suggestions": [
+        "💡 关系状态良好，继续保持！"
+      ],
+      "next_period_goals": [
+        "📅 本周目标：保持每天至少一次对话",
+        "💬 本周目标：安排一次谈心",
+        "🤝 本周目标：信任度提升到 6"
+      ]
+    },
+    {
+      "report_id": "weekly_20260426",
+      "report_type": "weekly",
+      "period_start": "2026-04-19T22:00:07.259064",
+      "period_end": "2026-04-26T22:00:07.259064",
+      "generated_at": "2026-04-26T22:00:07.259610",
+      "metrics": {
+        "trust_level": 5,
+        "trust_trend": "stable",
+        "rapport_level": 5,
+        "rapport_trend": "stable",
+        "conversation_count": 43,
+        "heart_to_heart_count": 4,
+        "milestone_count": 0,
+        "deep_conversation_count": 0,
+        "heartbeat_count": 0,
+        "heartbeat_strong_count": 0,
+        "heartbeat_weak_count": 0,
+        "total_conversation_minutes": 0,
+        "average_response_seconds": 0.0
+      },
+      "milestones": [],
+      "key_moments": [],
+      "growth_insights": [
+        "💬 本周互动频繁，交流很充分"
+      ],
+      "suggestions": [
+        "💡 关系状态良好，继续保持！"
+      ],
+      "next_period_goals": [
+        "📅 本周目标：保持每天至少一次对话",
+        "💬 本周目标：安排一次谈心",
+        "🤝 本周目标：信任度提升到 6"
+      ]
+    },
+    {
+      "report_id": "weekly_20260426",
+      "report_type": "weekly",
+      "period_start": "2026-04-19T22:00:07.262514",
+      "period_end": "2026-04-26T22:00:07.262514",
+      "generated_at": "2026-04-26T22:00:07.263864",
+      "metrics": {
+        "trust_level": 5,
+        "trust_trend": "stable",
+        "rapport_level": 5,
+        "rapport_trend": "stable",
+        "conversation_count": 43,
+        "heart_to_heart_count": 4,
+        "milestone_count": 0,
+        "deep_conversation_count": 0,
+        "heartbeat_count": 0,
+        "heartbeat_strong_count": 0,
+        "heartbeat_weak_count": 0,
+        "total_conversation_minutes": 0,
+        "average_response_seconds": 0.0
+      },
+      "milestones": [],
+      "key_moments": [],
+      "growth_insights": [
+        "💬 本周互动频繁，交流很充分"
+      ],
+      "suggestions": [
+        "💡 关系状态良好，继续保持！"
+      ],
+      "next_period_goals": [
+        "📅 本周目标：保持每天至少一次对话",
+        "💬 本周目标：安排一次谈心",
+        "🤝 本周目标：信任度提升到 6"
+      ]
+    },
+    {
+      "report_id": "weekly_20260426",
+      "report_type": "weekly",
+      "period_start": "2026-04-19T22:00:07.681153",
+      "period_end": "2026-04-26T22:00:07.681153",
+      "generated_at": "2026-04-26T22:00:07.681563",
+      "metrics": {
+        "trust_level": 5,
+        "trust_trend": "stable",
+        "rapport_level": 5,
+        "rapport_trend": "stable",
+        "conversation_count": 43,
+        "heart_to_heart_count": 4,
+        "milestone_count": 0,
+        "deep_conversation_count": 0,
+        "heartbeat_count": 0,
+        "heartbeat_strong_count": 0,
+        "heartbeat_weak_count": 0,
+        "total_conversation_minutes": 0,
+        "average_response_seconds": 0.0
+      },
+      "milestones": [],
+      "key_moments": [],
+      "growth_insights": [
+        "💬 本周互动频繁，交流很充分"
+      ],
+      "suggestions": [
+        "💡 关系状态良好，继续保持！"
+      ],
+      "next_period_goals": [
+        "📅 本周目标：保持每天至少一次对话",
+        "💬 本周目标：安排一次谈心",
+        "🤝 本周目标：信任度提升到 6"
+      ]
+    },
+    {
+      "report_id": "weekly_20260426",
+      "report_type": "weekly",
+      "period_start": "2026-04-19T22:00:07.718695",
+      "period_end": "2026-04-26T22:00:07.718695",
+      "generated_at": "2026-04-26T22:00:07.719509",
+      "metrics": {
+        "trust_level": 5,
+        "trust_trend": "stable",
+        "rapport_level": 5,
+        "rapport_trend": "stable",
+        "conversation_count": 43,
+        "heart_to_heart_count": 4,
+        "milestone_count": 0,
+        "deep_conversation_count": 0,
+        "heartbeat_count": 0,
+        "heartbeat_strong_count": 0,
+        "heartbeat_weak_count": 0,
+        "total_conversation_minutes": 0,
+        "average_response_seconds": 0.0
+      },
+      "milestones": [],
+      "key_moments": [],
+      "growth_insights": [
+        "💬 本周互动频繁，交流很充分"
+      ],
+      "suggestions": [
+        "💡 关系状态良好，继续保持！"
+      ],
+      "next_period_goals": [
+        "📅 本周目标：保持每天至少一次对话",
+        "💬 本周目标：安排一次谈心",
+        "🤝 本周目标：信任度提升到 6"
+      ]
+    },
+    {
+      "report_id": "weekly_20260426",
+      "report_type": "weekly",
+      "period_start": "2026-04-19T22:00:07.727159",
+      "period_end": "2026-04-26T22:00:07.727159",
+      "generated_at": "2026-04-26T22:00:07.728027",
+      "metrics": {
+        "trust_level": 5,
+        "trust_trend": "stable",
+        "rapport_level": 5,
+        "rapport_trend": "stable",
+        "conversation_count": 43,
+        "heart_to_heart_count": 4,
+        "milestone_count": 0,
+        "deep_conversation_count": 0,
+        "heartbeat_count": 0,
+        "heartbeat_strong_count": 0,
+        "heartbeat_weak_count": 0,
+        "total_conversation_minutes": 0,
+        "average_response_seconds": 0.0
+      },
+      "milestones": [],
+      "key_moments": [],
+      "growth_insights": [
+        "💬 本周互动频繁，交流很充分"
+      ],
+      "suggestions": [
+        "💡 关系状态良好，继续保持！"
+      ],
+      "next_period_goals": [
+        "📅 本周目标：保持每天至少一次对话",
+        "💬 本周目标：安排一次谈心",
+        "🤝 本周目标：信任度提升到 6"
+      ]
+    },
+    {
+      "report_id": "weekly_20260426",
+      "report_type": "weekly",
+      "period_start": "2026-04-19T22:00:07.809778",
+      "period_end": "2026-04-26T22:00:07.809778",
+      "generated_at": "2026-04-26T22:00:07.810517",
+      "metrics": {
+        "trust_level": 5,
+        "trust_trend": "stable",
+        "rapport_level": 5,
+        "rapport_trend": "stable",
+        "conversation_count": 43,
+        "heart_to_heart_count": 4,
+        "milestone_count": 0,
+        "deep_conversation_count": 0,
+        "heartbeat_count": 0,
+        "heartbeat_strong_count": 0,
+        "heartbeat_weak_count": 0,
+        "total_conversation_minutes": 0,
+        "average_response_seconds": 0.0
+      },
+      "milestones": [],
+      "key_moments": [],
+      "growth_insights": [
+        "💬 本周互动频繁，交流很充分"
+      ],
+      "suggestions": [
+        "💡 关系状态良好，继续保持！"
+      ],
+      "next_period_goals": [
+        "📅 本周目标：保持每天至少一次对话",
+        "💬 本周目标：安排一次谈心",
+        "🤝 本周目标：信任度提升到 6"
+      ]
+    },
+    {
+      "report_id": "weekly_20260426",
+      "report_type": "weekly",
+      "period_start": "2026-04-19T22:00:07.848307",
+      "period_end": "2026-04-26T22:00:07.848307",
+      "generated_at": "2026-04-26T22:00:07.848822",
+      "metrics": {
+        "trust_level": 5,
+        "trust_trend": "stable",
+        "rapport_level": 5,
+        "rapport_trend": "stable",
+        "conversation_count": 43,
+        "heart_to_heart_count": 4,
+        "milestone_count": 0,
+        "deep_conversation_count": 0,
+        "heartbeat_count": 0,
+        "heartbeat_strong_count": 0,
+        "heartbeat_weak_count": 0,
+        "total_conversation_minutes": 0,
+        "average_response_seconds": 0.0
+      },
+      "milestones": [],
+      "key_moments": [],
+      "growth_insights": [
+        "💬 本周互动频繁，交流很充分"
+      ],
+      "suggestions": [
+        "💡 关系状态良好，继续保持！"
+      ],
+      "next_period_goals": [
+        "📅 本周目标：保持每天至少一次对话",
+        "💬 本周目标：安排一次谈心",
+        "🤝 本周目标：信任度提升到 6"
+      ]
+    },
+    {
+      "report_id": "weekly_20260426",
+      "report_type": "weekly",
+      "period_start": "2026-04-19T22:00:07.855557",
+      "period_end": "2026-04-26T22:00:07.855557",
+      "generated_at": "2026-04-26T22:00:07.856453",
+      "metrics": {
+        "trust_level": 5,
+        "trust_trend": "stable",
+        "rapport_level": 5,
+        "rapport_trend": "stable",
+        "conversation_count": 43,
+        "heart_to_heart_count": 4,
+        "milestone_count": 0,
+        "deep_conversation_count": 0,
+        "heartbeat_count": 0,
+        "heartbeat_strong_count": 0,
+        "heartbeat_weak_count": 0,
+        "total_conversation_minutes": 0,
+        "average_response_seconds": 0.0
+      },
+      "milestones": [],
+      "key_moments": [],
+      "growth_insights": [
+        "💬 本周互动频繁，交流很充分"
+      ],
+      "suggestions": [
+        "💡 关系状态良好，继续保持！"
+      ],
+      "next_period_goals": [
+        "📅 本周目标：保持每天至少一次对话",
+        "💬 本周目标：安排一次谈心",
+        "🤝 本周目标：信任度提升到 6"
+      ]
+    },
+    {
+      "report_id": "weekly_20260426",
+      "report_type": "weekly",
+      "period_start": "2026-04-19T22:00:07.918364",
+      "period_end": "2026-04-26T22:00:07.918364",
+      "generated_at": "2026-04-26T22:00:07.919300",
+      "metrics": {
+        "trust_level": 5,
+        "trust_trend": "stable",
+        "rapport_level": 5,
+        "rapport_trend": "stable",
+        "conversation_count": 43,
+        "heart_to_heart_count": 4,
+        "milestone_count": 0,
+        "deep_conversation_count": 0,
+        "heartbeat_count": 0,
+        "heartbeat_strong_count": 0,
+        "heartbeat_weak_count": 0,
+        "total_conversation_minutes": 0,
+        "average_response_seconds": 0.0
+      },
+      "milestones": [],
+      "key_moments": [],
+      "growth_insights": [
+        "💬 本周互动频繁，交流很充分"
+      ],
+      "suggestions": [
+        "💡 关系状态良好，继续保持！"
+      ],
+      "next_period_goals": [
+        "📅 本周目标：保持每天至少一次对话",
+        "💬 本周目标：安排一次谈心",
+        "🤝 本周目标：信任度提升到 6"
+      ]
+    },
+    {
+      "report_id": "weekly_20260426",
+      "report_type": "weekly",
+      "period_start": "2026-04-19T22:00:58.792329",
+      "period_end": "2026-04-26T22:00:58.792329",
+      "generated_at": "2026-04-26T22:00:58.793154",
+      "metrics": {
+        "trust_level": 5,
+        "trust_trend": "stable",
+        "rapport_level": 5,
+        "rapport_trend": "stable",
+        "conversation_count": 43,
+        "heart_to_heart_count": 4,
+        "milestone_count": 0,
+        "deep_conversation_count": 0,
+        "heartbeat_count": 0,
+        "heartbeat_strong_count": 0,
+        "heartbeat_weak_count": 0,
+        "total_conversation_minutes": 0,
+        "average_response_seconds": 0.0
+      },
+      "milestones": [],
+      "key_moments": [],
+      "growth_insights": [
+        "💬 本周互动频繁，交流很充分"
+      ],
+      "suggestions": [
+        "💡 关系状态良好，继续保持！"
       ],
       "next_period_goals": [
         "📅 本周目标：保持每天至少一次对话",
@@ -106,5 +946,5 @@
       ]
     }
   ],
-  "last_updated": "2026-03-15T21:17:29.311607"
+  "last_updated": "2026-04-26T22:00:58.793249"
 }

@@ -1,0 +1,142 @@
+[
+  {
+    "timestamp": "2026-04-16T09:10:51.797989",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': False, 'output': '', 'error': 'import: unable to open X server `\\' @ error/import.c/ImportImageCommand/348.\\nimport: unable to open X server `\\' @ error/import.c/ImportImageCommand/348.\\n/bin/sh: 行 5: try:: 未找到命令\\n/bin/sh: -c: 行 7: 未预期的记号 \"(\" 附近有语法错误\\n/bin/sh: -c: 行 7: `    start_time = time.time()\\'\\n', 'execution_time': 0.043915, 'timestamp': '2026-04-16T09:10:51.753518', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-16T09:11:00.447255",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '', 'error': '', 'execution_time': 5.006851, 'timestamp': '2026-04-16T09:10:55.439764', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-16T09:11:03.677301",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': False, 'output': '', 'error': '', 'execution_time': 0.044761, 'timestamp': '2026-04-16T09:11:03.632019', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-16T09:11:07.940278",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': 'drwxr-xr-x. 1 shangguanyun1 shangguanyun1   120  4月15日 09:08 mcp\\n=== .env文件内容 ===\\n# MiniMax API 配置\\nMINIMAX_API_KEY=sk-cp-H6Sjw3iBuUsZ1p1BaJ4iyxqtjmk-RxYJSOwYlv4hnbREl3P8ttywzeRyuuw2O8HkmowfkSuhaXYlGv3Nkb3iov3nokffkzmVVo-0e5oMLfjOmg0eBgjRhWw\\nMINIMAX_GROUP_ID=1203208316\\nMINIMAX_API_HOST=https://api.minimaxi.com\\n', 'error': '', 'execution_time': 0.007568, 'timestamp': '2026-04-16T09:11:07.932149', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-16T09:11:12.240593",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '总计 24\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1  120  4月15日 09:08 .\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1 2340  4月15日 09:08 ..\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 5883  4月14日 16:29 client.py\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 4741  4月14日 16:29 __init__.py\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1  152  4月14日 16:37 __pycache__\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 4815  4月14日 16:29 server_manager.py\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1    0  4月14日 16:19 servers\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1    0  4月14日 16:19 tools\\n=== 检查是否有MCP服务脚本 ===\\n/归朴/return/mcp/__init__.py\\n/归朴/return/mcp/client.py\\n/归朴/return/mcp/server_manager.py\\n', 'error': '', 'execution_time': 0.006016, 'timestamp': '2026-04-16T09:11:12.234083', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-16T09:11:15.102947",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '\"\"\"\\n归朴 - 网页搜索工具（MCP版本）\\n\\n使用MCP服务进行网页搜索\\n\"\"\"\\n\\nfrom typing import Dict, Any, List\\nfrom datetime import datetime\\nfrom loguru import logger\\nimport subprocess\\nimport json\\nimport os\\nimport time\\n\\n\\ndef _load_env_config():\\n    \"\"\"从.env文件加载配置\"\"\"\\n    env_path = \\'/归朴/return/.env\\'\\n    config = {}\\n    \\n    if os.path.exists(env_path):\\n        with open(env_path, \\'r\\') as f:\\n            for line in f:\\n                line = line.strip()\\n                if line and not line.startswith(\\'#\\'):\\n                    if \\'=\\' in line:\\n                        key, value = line.split(\\'=\\', 1)\\n                        config[key.strip()] = value.strip()\\n    \\n    return config\\n\\n\\ndef _call_mcp_search(query: str) -> Dict[str, Any]:\\n    \"\"\"\\n    调用MCP服务进行搜索\\n    \\n    Args:\\n        query: 搜索关键词\\n        \\n    Returns:\\n        MCP返回的搜索结果\\n    \"\"\"\\n    # 从环境变量或.env文件获取配置\\n    api_key = os.environ.get(\\'MINIMAX_API_KEY\\')\\n    api_host = os.environ.ge"
+  },
+  {
+    "timestamp": "2026-04-16T09:11:19.609468",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '\"\"\"\\n归朴 - 网页搜索工具（MCP版本）\\n\\n使用MCP服务进行网页搜索\\n\"\"\"\\n\\nfrom typing import Dict, Any, List\\nfrom datetime import datetime\\nfrom loguru import logger\\nimport subprocess\\nimport json\\nimport os\\nimport time\\n\\n\\ndef _load_env_config():\\n    \"\"\"从.env文件加载配置\"\"\"\\n    env_path = \\'/归朴/return/.env\\'\\n    config = {}\\n    \\n    if os.path.exists(env_path):\\n        with open(env_path, \\'r\\') as f:\\n            for line in f:\\n                line = line.strip()\\n                if line and not line.startswith(\\'#\\'):\\n                    if \\'=\\' in line:\\n                        key, value = line.split(\\'=\\', 1)\\n                        config[key.strip()] = value.strip()\\n    \\n    return config\\n\\n\\ndef _call_mcp_search(query: str) -> Dict[str, Any]:\\n    \"\"\"\\n    调用MCP服务进行搜索\\n    \\n    Args:\\n        query: 搜索关键词\\n        \\n    Returns:\\n        MCP返回的搜索结果\\n    \"\"\"\\n    # 从环境变量或.env文件获取配置\\n    api_key = os.environ.get(\\'MINIMAX_API_KEY\\')\\n    api_host = os.environ.get"
+  },
+  {
+    "timestamp": "2026-04-16T09:11:22.988987",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': 'def _call_mcp_search(query: str) -> Dict[str, Any]:\\n    \"\"\"\\n    调用MCP服务进行搜索\\n    \\n    Args:\\n        query: 搜索关键词\\n        \\n    Returns:\\n        MCP返回的搜索结果\\n    \"\"\"\\n    # 从环境变量或.env文件获取配置\\n    api_key = os.environ.get(\\'MINIMAX_API_KEY\\')\\n    api_host = os.environ.get(\\'MINIMAX_API_HOST\\')\\n    \\n    if not api_key or not api_host:\\n        # 从.env文件读取\\n        config = _load_env_config()\\n        api_key = api_key or config.get(\\'MINIMAX_API_KEY\\')\\n        api_host = api_host or config.get(\\'MINIMAX_API_HOST\\', \\'https://api.minimaxi.com\\')\\n    \\n    if not api_key:\\n        return {\\n            \\'success\\': False,\\n            \\'error\\': \\'MINIMAX_API_KEY未设置（环境变量或.env文件）\\',\\n            \\'results\\': []\\n        }\\n    \\n    uvx_path = \\'/home/shangguanyun1/.local/bin/uvx\\'\\n    \\n    env = os.environ.copy()\\n    env[\\'MINIMAX_API_KEY\\'] = api_key\\n', 'error': '', 'execution_time': 0.002657, 'timestamp': '2026-04-16T09:11:22.985784', 'type': 'she"
+  },
+  {
+    "timestamp": "2026-04-16T09:11:26.266179",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '    env[\\'MINIMAX_API_KEY\\'] = api_key\\n    env[\\'MINIMAX_API_HOST\\'] = api_host\\n    \\n    try:\\n        proc = subprocess.Popen(\\n            [uvx_path, \\'minimax-coding-plan-mcp\\'],\\n            stdin=subprocess.PIPE,\\n            stdout=subprocess.PIPE,\\n            stderr=subprocess.PIPE,\\n            text=True,\\n            env=env,\\n            bufsize=1\\n        )\\n        \\n        time.sleep(0.5)\\n        \\n        # 初始化\\n        init_request = {\\n            \"jsonrpc\": \"2.0\",\\n            \"id\": 1,\\n            \"method\": \"initialize\",\\n            \"params\": {\\n                \"protocolVersion\": \"2024-11-05\",\\n                \"capabilities\": {},\\n                \"clientInfo\": {\\n                    \"name\": \"炁-MCP搜索\",\\n                    \"version\": \"1.0\"\\n                }\\n            }\\n        }\\n        \\n        proc.stdin.write(json.dumps(init_request) + \\'\\\\n\\')\\n        proc.stdin.flush()\\n        proc.stdout.readline()  # 读取初始化响应\\n        "
+  },
+  {
+    "timestamp": "2026-04-16T09:11:36.641087",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': 'Downloading pydantic-core (2.0MiB)\\n Downloaded pydantic-core\\nInstalled 40 packages in 79ms\\nTraceback (most recent call last):\\n  File \"/home/shangguanyun1/.cache/uv/archive-v0/mxJYmRyimF1f76xG6hBAn/bin/minimax-coding-plan-mcp\", line 6, in <module>\\n    from minimax_mcp.server import main\\n  File \"/home/shangguanyun1/.cache/uv/archive-v0/mxJYmRyimF1f76xG6hBAn/lib64/python3.14/site-packages/minimax_mcp/server.py\", line 35, in <module>\\n    raise ValueError(\"MINIMAX_API_HOST environment variable is required\")\\nValueError: MINIMAX_API_HOST environment variable is required\\n', 'error': '', 'execution_time': 6.589265, 'timestamp': '2026-04-16T09:11:30.051183', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-16T09:11:46.679282",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '当前环境变量:\\nMINIMAX_API_KEY: sk-cp-H6Sjw3iBuUsZ1p...\\nMINIMAX_API_HOST: \\nMINIMAX_GROUP_ID: \\n=== 测试带环境变量的MCP调用 ===\\n', 'error': '', 'execution_time': 0.856239, 'timestamp': '2026-04-16T09:11:45.822438', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-16T09:11:52.191392",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '加载.env后:\\nMINIMAX_API_HOST: https://api.minimaxi.com\\nTraceback (most recent call last):\\n  File \"/home/shangguanyun1/.cache/uv/archive-v0/mxJYmRyimF1f76xG6hBAn/bin/minimax-coding-plan-mcp\", line 6, in <module>\\n    from minimax_mcp.server import main\\n  File \"/home/shangguanyun1/.cache/uv/archive-v0/mxJYmRyimF1f76xG6hBAn/lib64/python3.14/site-packages/minimax_mcp/server.py\", line 35, in <module>\\n    raise ValueError(\"MINIMAX_API_HOST environment variable is required\")\\nValueError: MINIMAX_API_HOST environment variable is required\\n', 'error': '', 'execution_time': 0.751966, 'timestamp': '2026-04-16T09:11:51.438844', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-16T09:11:56.271857",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '总计 32\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1  160  4月16日 09:11 .\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1 3186  4月16日 09:11 ..\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 3675  4月16日 09:11 client.py\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  141  4月16日 09:11 const.py\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  547  4月16日 09:11 exceptions.py\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1   69  4月16日 09:11 __init__.py\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 2971  4月16日 09:11 __main__.py\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1  272  4月16日 09:11 __pycache__\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 5970  4月16日 09:11 server.py\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 3110  4月16日 09:11 utils.py\\n', 'error': '', 'execution_time': 0.004821, 'timestamp': '2026-04-16T09:11:56.266323', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-16T09:12:00.057953",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': 'fastmcp_log_level = os.getenv(ENV_FASTMCP_LOG_LEVEL) or \"WARNING\"\\n\\nif not api_key:\\n    raise ValueError(\"MINIMAX_API_KEY environment variable is required\")\\nif not api_host:\\n    raise ValueError(\"MINIMAX_API_HOST environment variable is required\")\\n\\nmcp = FastMCP(\"Minimax\",log_level=fastmcp_log_level)\\napi_client = MinimaxAPIClient(api_key, api_host)\\n\\n@mcp.tool(\\n', 'error': '', 'execution_time': 0.002208, 'timestamp': '2026-04-16T09:12:00.055123', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-16T09:12:04.665572",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '\"\"\"\\nMiniMax Coding Plan MCP Server\\n\\n⚠️ IMPORTANT: This server connects to Minimax API endpoints which may involve costs.\\nAny tool that makes an API call is clearly marked with a cost warning. Please follow these guidelines:\\n\\n1. Only use these tools when users specifically ask for them\\n2. For audio generation tools, be mindful that text length affects the cost\\n3. Voice cloning features are charged upon first use after cloning\\n\\nNote: Tools without cost warnings are free to use as they only read existing data.\\n\"\"\"\\n\\nimport os\\nimport json\\nfrom dotenv import load_dotenv\\nfrom mcp.server.fastmcp import FastMCP\\nfrom mcp.types import TextContent\\nfrom minimax_mcp.utils import (\\n    process_image_url,\\n)\\n\\nfrom minimax_mcp.const import *\\nfrom minimax_mcp.exceptions import MinimaxAPIError, MinimaxRequestError\\nfrom minimax_mcp.client import MinimaxAPIClient\\n\\nload_dotenv()\\napi_key = os.getenv(ENV_MINIMAX_API_KEY)\\napi_host = os.getenv(ENV_MINIMAX_"
+  },
+  {
+    "timestamp": "2026-04-16T09:12:09.479915",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '# ENV variables\\nENV_MINIMAX_API_KEY = \"MINIMAX_API_KEY\"\\nENV_MINIMAX_API_HOST = \"MINIMAX_API_HOST\"\\nENV_FASTMCP_LOG_LEVEL = \"FASTMCP_LOG_LEVEL\"', 'error': '', 'execution_time': 0.003209, 'timestamp': '2026-04-16T09:12:09.475954', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-16T09:12:14.015377",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': 'Traceback (most recent call last):\\n  File \"/home/shangguanyun1/.cache/uv/archive-v0/mxJYmRyimF1f76xG6hBAn/bin/minimax-coding-plan-mcp\", line 6, in <module>\\n    from minimax_mcp.server import main\\n  File \"/home/shangguanyun1/.cache/uv/archive-v0/mxJYmRyimF1f76xG6hBAn/lib64/python3.14/site-packages/minimax_mcp/server.py\", line 35, in <module>\\n    raise ValueError(\"MINIMAX_API_HOST environment variable is required\")\\nValueError: MINIMAX_API_HOST environment variable is required\\n', 'error': '', 'execution_time': 0.749888, 'timestamp': '2026-04-16T09:12:13.264856', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-16T09:12:22.646437",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '环境变量已设置\\nMINIMAX_API_KEY: sk-cp-H6Sjw3iBuUsZ1p...\\nMINIMAX_API_HOST: https://api.minimaxi.com\\n', 'error': '', 'execution_time': 0.779597, 'timestamp': '2026-04-16T09:12:21.866179', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-16T09:12:34.691856",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': False, 'output': '启动MCP服务...\\n检查进程...\\n', 'error': '', 'execution_time': 5.144845, 'timestamp': '2026-04-16T09:12:29.546274', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-16T09:12:41.657511",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': \"2026-04-16 09:12:39.257 | INFO     | web_search:web_search:180 - 网页搜索（MCP）：国际新闻简报 (count=5, freshness=None)\\n2026-04-16 09:12:41.637 | INFO     | web_search:web_search:203 - 搜索成功，找到 5 个结果\\n搜索结果: {'success': True, 'results': [{'title': '国际新闻_央视网(cctv.com)', 'url': 'https://news.cctv.com/world/', 'snippet': '关闭视频 印尼雅万高铁累计发送旅客超1500万人次 截至2026年4月14日,东南亚首条高速铁路印尼雅万高铁累计发送旅客数量超过1500万人次｡ 1 ', 'date': '2026-04-15 23:14:29'}, {'title': '国际新闻_网易新闻中心', 'url': 'https://news.163.com/world/', 'snippet': '广告 首页 国内 国际 数读 军事 航空 传媒科技研究院 政务 公益 媒体 王三三 上万美军封锁下 多艘货船成功通过霍尔木兹海峡 11小时前 19909 跟贴 19909 易信 用微信扫码二维码 分享至好友和朋友圈 媒体:苏林刚到北京就乘坐高铁 不难看出是为了什么 11小时前 44 跟贴 44 易信 用微信扫码二维码 分享至好友和朋友圈 美媒担忧:美国的“中国通” 要断代了 美国 唐纳德·特朗普 ', 'date': '2026-04-15 23:05:15'}, {'title': '国际新闻_新闻频道_中华网', 'url': 'https://news.china.com/zh_cn/international/index.html', 'snippet': '黎以美三方会谈结束 同意将正式启动黎以直接谈判 新华社 2026-04-15 催促订单交付,海湾国家全球紧急采购防空弹药 环球时报 2026-04-15 围绕谈判,以媒详解以美领导人表态背后考量 新华社 2026-04-15 以色列“战谈双轨”围困黎巴嫩 意在影响美伊谈判 央视新"
+  }
+]
