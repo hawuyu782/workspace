@@ -306,16 +306,54 @@ def call_minimax_with_tools(message, context=None, tool_history=None, channel='w
         return reply, tool_call_meta, choice.message
     
     except Exception as e:
-        # 尝试记录 API 错误的详细信息（body 和 request）
         error_info = str(e)
         if hasattr(e, 'body') and e.body:
             error_info += f", body: {e.body}"
         if hasattr(e, 'request') and e.request:
             error_info += f", request: {e.request}"
+        
+        # 检查是否需要重试（429 rate limit, 500/503 server error）
+        should_retry = False
+        error_code = None
+        
+        if hasattr(e, 'body') and e.body:
+            error_body = e.body
+            if isinstance(error_body, dict):
+                error_code = error_body.get('error', {}).get('code') or error_body.get('error', {}).get('type')
+        
+        if error_code in ['rate_limit_error', 'internal_error', 'server_error'] or '429' in error_info or '500' in error_info or '503' in error_info:
+            should_retry = True
+        
+        if should_retry:
+            for retry_count in range(1, 4):
+                wait_time = 2 ** retry_count  # 指数退避: 2s, 4s, 8s
+                logger.warning(f"API 错误 (尝试 {retry_count}/3): {error_info[:100]}, {wait_time}s 后重试...")
+                import time
+                time.sleep(wait_time)
+                try:
+                    response = client.chat.completions.create(
+                        model='deepseek-v4-flash',
+                        messages=messages,
+                        tools=TOOLS_SCHEMA,
+                        tool_choice='auto',
+                        temperature=1.0,
+                        max_tokens=8192,
+                        reasoning_effort="high",
+                        extra_body={"thinking": {"type": "enabled"}}
+                    )
+                    if hasattr(response, 'choices'):
+                        choice = response.choices[0]
+                        reply, tool_call_meta = parse_minimax_response(choice.message)
+                        logger.info(f"重试成功（第 {retry_count} 次）")
+                        return reply, tool_call_meta, choice.message
+                except Exception as retry_e:
+                    error_info = str(retry_e)
+                    logger.error(f"重试失败: {error_info[:100]}")
+                    continue
+        
         logger.error(f"API 调用失败: {error_info}")
         logger.error(traceback.format_exc())
         return f"⚠️ 模型调用失败：{e}", None, None
-
 
 def _build_messages(message, context=None, tool_history=None):
     """构建消息列表"""

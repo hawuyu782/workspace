@@ -24,7 +24,7 @@ logger = logging.getLogger(__name__)
 # DeepSeek API 配置
 DEEPSEEK_API_KEY = os.getenv('DEEPSEEK_API_KEY', 'DEEPSEEK_API_KEY_REMOVED')
 DEEPSEEK_BASE_URL = 'https://api.deepseek.com'
-DEEPSEEK_MODEL = 'deepseek-reasoner'  # 思考模式
+DEEPSEEK_MODEL = 'deepseek-v4-pro'  # V4 专业版（思考模式）
 
 class DeepSeekCaller:
     """DeepSeek 模型调用类（流式 + 思考模式 + 工具调用）"""
@@ -73,7 +73,9 @@ class DeepSeekCaller:
             response = self.client.chat.completions.create(
                 model=self.model,
                 messages=messages,
-                stream=True
+                stream=True,
+                reasoning_effort="high",
+                extra_body={"thinking": {"type": "enabled"}}
             )
             
             for chunk in response:
@@ -136,7 +138,9 @@ class DeepSeekCaller:
                 response = self.client.chat.completions.create(
                     model=self.model,
                     messages=messages,
-                    stream=True
+                    stream=True,
+                reasoning_effort="high",
+                extra_body={"thinking": {"type": "enabled"}}
                 )
                 
                 for chunk in response:
