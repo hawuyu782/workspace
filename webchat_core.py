@@ -72,6 +72,8 @@ class WebChatCore:
         current_message = message
         
         for round_num in range(self.MAX_TOOL_ROUNDS):
+            # 记录 tool_history 长度，用于失败时回滚
+            history_len_before = len(tool_history)
             logger.info(f"🔄 第 {round_num + 1} 轮调用")
             
             # ✅ 调用模型（始终传 tools，保留完整 response_message）
@@ -82,6 +84,12 @@ class WebChatCore:
                 channel=self.channel
             )
             
+            # 检查是否需要回滚（API 调用失败但已添加了 assistant 消息）
+            if '⚠️' in (reply or '') and len(tool_history) > history_len_before:
+                rollback_count = len(tool_history) - history_len_before
+                logger.warning("⚠️ API 调用失败，回滚 {} 条消息".format(rollback_count))
+                tool_history = tool_history[:history_len_before]
+
             # 没有工具调用 → 返回最终回复
             if not tool_call:
                 logger.info(f"✅ 第 {round_num + 1} 轮结束，模型直接回复")
