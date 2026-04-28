@@ -118,5 +118,53 @@
       }
     },
     "saved_at": "2026-04-28T09:03:31.728479"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1777346016.200349_user",
+      "role": "user",
+      "content": "刚才我把归朴的新模型配置完了，另外修复了工具调用的bug",
+      "timestamp": "2026-04-28T11:13:36.200356",
+      "metadata": {}
+    },
+    "saved_at": "2026-04-28T11:13:36.200466"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1777346016.200359_ai",
+      "role": "assistant",
+      "content": "⚠️ 模型调用失败：Error code: 400 - {'error': {'message': \"An assistant message with 'tool_calls' must be followed by tool messages responding to each 'tool_call_id'. (insufficient tool messages following tool_calls message)\", 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_request_error'}}",
+      "timestamp": "2026-04-28T11:13:36.200362",
+      "metadata": {
+        "model": "MiniMax-M2.7"
+      }
+    },
+    "saved_at": "2026-04-28T11:13:36.200470"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1777346136.111206_user",
+      "role": "user",
+      "content": "刚才我把归朴的新模型配置完了，另外修复了工具调用的bug，你检查一下",
+      "timestamp": "2026-04-28T11:15:36.111214",
+      "metadata": {}
+    },
+    "saved_at": "2026-04-28T11:15:36.111349"
+  },
+  {
+    "session_id": "feishu_session",
+    "message": {
+      "id": "msg_1777346136.111217_ai",
+      "role": "assistant",
+      "content": "⚠️ 模型调用失败：Error code: 400 - {'error': {'message': \"An assistant message with 'tool_calls' must be followed by tool messages responding to each 'tool_call_id'. (insufficient tool messages following tool_calls message)\", 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_request_error'}}",
+      "timestamp": "2026-04-28T11:15:36.111219",
+      "metadata": {
+        "model": "MiniMax-M2.7"
+      }
+    },
+    "saved_at": "2026-04-28T11:15:36.111353"
   }
 ]

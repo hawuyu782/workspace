@@ -75,5 +75,26 @@
     "user_id": "炁",
     "channel": "feishu",
     "result": "{'success': True, 'output': '总计 20\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 3970  4月14日 16:29 2026-04-14-系统全面诊断.md\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  848  4月14日 16:18 2026-03-24-gui-pu-basic-complete.md\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 2273  4月14日 16:18 2026-04-14-系统诊断.md\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 2807  4月14日 11:35 2026-04-14-系统修复完成.md\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 2273  4月14日 11:21 2026-04-14-系统诊断.md.backup.20260414112400\\n', 'error': '', 'execution_time': 0.032398, 'timestamp': '2026-04-28T09:03:31.599048', 'type': 'shell'}"
+  },
+  {
+    "timestamp": "2026-04-28T11:13:31.592677",
+    "tool_name": "memory_search",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'query': 'V4 模型更新方案', 'count': 0, 'results': []}"
+  },
+  {
+    "timestamp": "2026-04-28T11:13:35.278994",
+    "tool_name": "execute_code",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'output': '总计 632\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1  2754  4月28日 10:44 .\\ndrwxr-xr-x. 1 shangguanyun1 shangguanyun1  2340  4月28日 11:11 ..\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  5195  4月28日 10:44 2026-03-25-归朴框架化更新.md\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 12528  4月28日 10:44 7 个问题可行性报告.md\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  6400  4月28日 10:44 代码审查修复报告_20260321.md\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 12033  4月28日 10:44 飞书流式卡片官方指南.md\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  7051  4月28日 10:44 飞书流式卡片开发总结.md\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  7088  4月28日 10:44 飞书流式卡片使用指南.md\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 13831  4月28日 10:44 飞书通道开发完成报告.md\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1  2007  4月28日 10:44 工具使用指南.md\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 11809  4月28日 10:44 归朴代码维护指南.md\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1   928  4月28日 10:44 归朴待办事项.md\\n-rw-r--r--. 1 shangguanyun1 shangguanyun1 10658  4月28日 10:44 归朴关系延伸与收"
+  },
+  {
+    "timestamp": "2026-04-28T11:15:35.496806",
+    "tool_name": "read_file",
+    "user_id": "炁",
+    "channel": "feishu",
+    "result": "{'success': True, 'content': '# 归朴 (Return) - 配置文件\\n\\n# Bot 配置\\nbot:\\n  platform: mattermost\\n  url: http://192.168.31.250:8065\\n  token: \"\"  # 从环境变量或 secrets 文件读取\\n  username: system-bot\\n\\n# 路径配置\\npaths:\\n  base: /归朴/return\\n  config: /归朴/return/config\\n  identity: /归朴/return/identity\\n  memory: /归朴/return/shared-memory\\n  logs: /归朴/return/logs\\n\\n# 模型配置\\nmodel:\\n  default: minimax-cn/MiniMax-M2.5\\n  fallback: bailian/qwen3.5-plus\\n  # 模型路由（可选）\\n  routes:\\n    - pattern: \".*编程.*|.*代码.*|.*debug.*\"\\n      model: bailian/qwen3-coder-plus\\n    - pattern: \".*写作.*|.*文章.*\"\\n      model: bailian/qwen3-max-2026-01-23\\n    - pattern: \".*设计.*|.*UI.*\"\\n      model: bailian/kimi-k2.5\\n\\n# 唤醒配置\\nwake:\\n  auto_wake_on_message: true  # 收到消息自动唤醒\\n  wake_timeout_seconds: 300   # 唤醒超时时间\\n\\n# 关系配置\\nrelationship:\\n  # 关系档案路径（由 RelationshipManager 管理）\\n  config_file: /归朴/return/config/relationship.yaml\\n  \\n  # 成长阶段定义\\n  stages:\\n    - stranger      # 陌生人\\n    - acquaintance  # 熟人\\n    - partner       # 伙"
   }
 ]

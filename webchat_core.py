@@ -96,74 +96,80 @@ class WebChatCore:
                 final_reply = reply
                 break
             
-            # 有工具调用 → 执行
-            tool_name = tool_call['tool_name']
-            tool_args = tool_call['tool_args']
-            tool_id = tool_call['tool_id']
+            # 有工具调用 → 执行（支持多个工具调用）
+            # tool_call 现在可能是单个 dict 或 dict 列表
+            if not isinstance(tool_call, list):
+                tool_call = [tool_call] if tool_call else []
             
-            logger.info(f"🔧 第 {round_num + 1} 轮：调用工具 {tool_name}({tool_args})")
-            
-            tool_func = get_tool(tool_name)
-            if not tool_func:
-                logger.error(f"工具不存在：{tool_name}")
-                tool_result = {'success': False, 'error': f'工具 {tool_name} 不存在'}
-            else:
-                try:
-                    tool_result = tool_func(**tool_args)
-                    logger.info(f"✅ 工具执行成功：{tool_name}")
-                except Exception as e:
-                    logger.error(f"工具执行失败：{e}")
-                    tool_result = {'success': False, 'error': str(e)}
-            
-            tool_calls_history.append({
-                'round': round_num + 1,
-                'tool_name': tool_name,
-                'tool_args': tool_args,
-                'tool_result': str(tool_result)[:500] if tool_result else None
-            })
-            
-            # 检测重复调用
-            if len(tool_calls_history) >= self.MAX_REPEATED_CALLS:
-                recent_calls = tool_calls_history[-self.MAX_REPEATED_CALLS:]
-                if all(c['tool_name'] == tool_name and c['tool_args'] == tool_args for c in recent_calls):
-                    logger.warning(f"⚠️ 检测到连续 {self.MAX_REPEATED_CALLS} 次相同调用")
-                    final_reply = f"⚠️ 检测到重复的工具调用，可能是模型陷入循环。"
-                    break
-            
-            # ✅ 关键：保留 response_message 为可序列化字典（官方要求）
-            if response_message:
-                # 将 response_message 转换为字典格式，确保可序列化
-                msg_dict = {
-                    "role": "assistant",
-                    "content": response_message.content,
-                    "reasoning_content": getattr(response_message, "reasoning_content", None)
-                }
-                # 如果有 tool_calls，保留它们
-                if hasattr(response_message, 'tool_calls') and response_message.tool_calls:
-                    tc_list = []
-                    for tc in response_message.tool_calls:
-                        tc_dict = {
-                            "id": tc.id,
-                            "type": "function",
-                            "function": {
-                                "name": tc.function.name,
-                                "arguments": tc.function.arguments
+            for tc in tool_call:
+                tool_name = tc['tool_name']
+                tool_args = tc['tool_args']
+                tool_id = tc['tool_id']
+                
+                logger.info("🔧 第 {} 轮：调用工具 {}({})".format(round_num + 1, tool_name, tool_args))
+                
+                tool_func = get_tool(tool_name)
+                if not tool_func:
+                    logger.error("工具不存在：{}".format(tool_name))
+                    tool_result = {'success': False, 'error': '工具 {} 不存在'.format(tool_name)}
+                else:
+                    try:
+                        tool_result = tool_func(**tool_args)
+                        logger.info("✅ 工具执行成功：{}".format(tool_name))
+                    except Exception as e:
+                        logger.error("工具执行失败：{}".format(e))
+                        tool_result = {'success': False, 'error': str(e)}
+                
+                tool_calls_history.append({
+                    'round': round_num + 1,
+                    'tool_name': tool_name,
+                    'tool_args': tool_args,
+                    'tool_result': str(tool_result)[:500] if tool_result else None
+                })
+                
+                # 检测重复调用
+                if len(tool_calls_history) >= self.MAX_REPEATED_CALLS:
+                    recent_calls = tool_calls_history[-self.MAX_REPEATED_CALLS:]
+                    if all(c['tool_name'] == tool_name and c['tool_args'] == tool_args for c in recent_calls):
+                        logger.warning("⚠️ 检测到连续 {} 次相同调用".format(self.MAX_REPEATED_CALLS))
+                        final_reply = "⚠️ 检测到重复的工具调用，可能是模型陷入循环。"
+                        break
+                
+                # 添加 assistant 消息和 tool 消息
+                if response_message:
+                    msg_dict = {
+                        "role": "assistant",
+                        "content": response_message.content,
+                        "reasoning_content": getattr(response_message, "reasoning_content", None)
+                    }
+                    if hasattr(response_message, 'tool_calls') and response_message.tool_calls:
+                        tc_list = []
+                        for t in response_message.tool_calls:
+                            tc_dict = {
+                                "id": t.id,
+                                "type": "function",
+                                "function": {
+                                    "name": t.function.name,
+                                    "arguments": t.function.arguments
+                                }
                             }
-                        }
-                        tc_list.append(tc_dict)
-                    msg_dict["tool_calls"] = tc_list
-                tool_history.append(msg_dict)
-                logger.info(f"🔧 保留 response_message 到历史")
+                            tc_list.append(tc_dict)
+                        msg_dict["tool_calls"] = tc_list
+                    tool_history.append(msg_dict)
+                
+                # 添加工具执行结果
+                tool_history.append({
+                    "role": "tool",
+                    "tool_call_id": tool_id,
+                    "content": str(tool_result)[:1000] if tool_result else ""
+                })
+                
+                self._save_tool_result(tool_name, tool_result)
             
-            # ✅ 添加工具执行结果（标准格式）
-            tool_history.append({
-                "role": "tool",
-                "tool_call_id": tool_id,
-                "content": str(tool_result)[:1000] if tool_result else ""
-            })
-            
-            self._save_tool_result(tool_name, tool_result)
-            current_message = None
+            # 多个 tool_calls 时直接继续下一轮
+            if len(tool_call) > 1:
+                current_message = None
+                continue
         else:
             if not final_reply:
                 final_reply = "⚠️ 任务执行过程中，达到了最大工具调用轮数限制。"
