@@ -172,7 +172,7 @@ def get_client():
         return _client
     if not OPENAI_AVAILABLE:
         return None
-    api_key = 'DEEPSEEK_API_KEY_REMOVED'
+    api_key = os.getenv('DEEPSEEK_API_KEY', '')
     if not api_key:
         return None
     _client = OpenAI(
@@ -271,6 +271,33 @@ def call_minimax_with_tools(message, context=None, tool_history=None, channel='w
     messages = _build_messages(message, context, tool_history)
     
     logger.info(f"调用模型，消息数: {len(messages)}")
+    
+    # ---- 悬挂 tool_call 检测 ----
+    def _fix_dangling_tool_calls(msgs):
+        """检测并修复所有悬挂的 tool_call：遍历全部 assistant 消息，自动补兜底"""
+        fixed = list(msgs)
+        for i in range(len(fixed) - 1, -1, -1):
+            msg = fixed[i]
+            if msg.get("role") != "assistant" or "tool_calls" not in msg or not msg["tool_calls"]:
+                continue
+            responded = set()
+            for j in range(i + 1, len(fixed)):
+                if fixed[j].get("role") == "tool" and "tool_call_id" in fixed[j]:
+                    responded.add(fixed[j]["tool_call_id"])
+            missing = [tc for tc in msg["tool_calls"]
+                       if (tc.get("id") or tc.get("tool_call_id") or "unknown") not in responded]
+            if missing:
+                logger.warning(f"检测到 {len(missing)} 个悬挂 tool_call（位置 {i}），自动补兜底")
+                for tc in missing:
+                    tc_id = tc.get("id") or tc.get("tool_call_id") or "unknown"
+                    fixed.insert(i + 1, {
+                        "role": "tool",
+                        "tool_call_id": tc_id,
+                        "content": json.dumps({"error": "tool_call_dangling", "message": "工具调用结果丢失，自动跳过"})
+                    })
+        return fixed
+    
+    messages = _fix_dangling_tool_calls(messages)
     
     try:
         # ✅ 关键：始终传 tools=TOOLS_SCHEMA（官方要求）

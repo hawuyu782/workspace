@@ -22,7 +22,7 @@ from src.config import SOUL_FILE, USER_FILE
 logger = logging.getLogger(__name__)
 
 # DeepSeek API 配置
-DEEPSEEK_API_KEY = os.getenv('DEEPSEEK_API_KEY', 'DEEPSEEK_API_KEY_REMOVED')
+DEEPSEEK_API_KEY = os.getenv('DEEPSEEK_API_KEY', '')
 DEEPSEEK_BASE_URL = 'https://api.deepseek.com'
 DEEPSEEK_MODEL = 'deepseek-v4-pro'  # V4 专业版（思考模式）
 
